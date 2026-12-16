@@ -31,6 +31,29 @@ URL_BOOSTS = "https://api.dexscreener.com/token-boosts/latest/v1"
 URL_GOPLUS_EVM = "https://api.gopluslabs.io/api/v1/token_security/{chain_id}?contract_addresses={addr}"
 URL_GOPLUS_SOL = "https://api.gopluslabs.io/api/v1/solana/token_security?contract_addresses={addr}"
 
+# 欧易 Web3 网页自己在用的内部行情/风险接口（抓包确认，公开可读、无需 API Key）。
+# v5 公开 quote 接口要 API Key（一直 401），这个才是欧易 App/网页"搜索合约地址"时真正请求的接口。
+# 用它拿到的价格、涨跌、买卖税、貔貅标记，就是你在欧易里看到的那一套数据。
+URL_OKX_TOKEN_CHECK = "https://web3.okx.com/priapi/v1/dx/trade/single/toastTokenCheck"
+OKX_CHAIN_ID = {
+    "eth": "1", "ethereum": "1",
+    "bsc": "56", "bnb": "56",
+    "base": "8453",
+    "solana": "501",
+    "arbitrum": "42161",
+    "polygon": "137", "polygon_pos": "137",
+    "x-layer": "196",
+}
+OKX_NATIVE = {
+    "1": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "56": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "137": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "196": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "42161": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "8453": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "501": "So11111111111111111111111111111111111111112",
+}
+
 # GoPlus 链的 chainId 映射（EVM 链）
 GOPLUS_CHAIN_ID = {
     "eth": "1", "ethereum": "1",
@@ -122,12 +145,16 @@ def hours_since(created_str):
         return None
 
 
-def http_get_json(url, timeout=20, retries=4):
-    """GitHub 海外服务器直连，无需代理。带重试扛偶发抖动。"""
+def http_get_json(url, timeout=20, retries=4, headers=None):
+    """GitHub 海外服务器直连，无需代理。带重试扛偶发抖动。
+    本地若设置了 HTTPS_PROXY 环境变量，urllib 会自动走代理。"""
     last_err = None
+    base_headers = {"User-Agent": UA, "Accept": "application/json"}
+    if headers:
+        base_headers.update(headers)
     for i in range(retries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+            req = urllib.request.Request(url, headers=base_headers)
             with urllib.request.build_opener().open(req, timeout=timeout) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         except Exception as e:
@@ -136,6 +163,109 @@ def http_get_json(url, timeout=20, retries=4):
                 import time
                 time.sleep(1.5 * (i + 1))
     raise last_err
+
+
+def okx_token_check(token):
+    """用欧易自己的接口核验：这个币在欧易 DEX 到底搜不搜得到，并取回欧易官方数据。
+    注意接口对不认识的合约会 fallback 成原生币（如 SOL/BNB），
+    必须核对回显的 tokenContractAddress，否则会把原生币当成新币误推。
+    """
+    chain = (token.get("chain") or "").lower()
+    addr = token.get("address") or ""
+    cid = OKX_CHAIN_ID.get(chain)
+    native = OKX_NATIVE.get(cid or "", "")
+    res = {"ok": False, "reason": "", "chain_id": cid}
+    if not cid or not addr or not native:
+        res["reason"] = "欧易未接入该链"
+        return res
+    params = urllib.parse.urlencode({
+        "fromTokenAddress": native,
+        "toTokenAddress": addr,
+        "chainId": cid,
+    })
+    url = f"{URL_OKX_TOKEN_CHECK}?{params}"
+    try:
+        d = http_get_json(url, timeout=20, retries=2, headers={
+            "Referer": "https://web3.okx.com/",
+            "Origin": "https://web3.okx.com",
+        })
+    except Exception as e:
+        res["reason"] = f"欧意接口请求失败: {str(e)[:60]}"
+        return res
+    if d.get("code") != 0:
+        res["reason"] = f"欧意返回异常: {d.get('msg') or d.get('code')}"
+        return res
+    data = d.get("data") or {}
+    if str(data.get("errorCode") or "0") != "0":
+        res["reason"] = f"欧意查询失败: {data.get('errorCode')}"
+        return res
+    t = data.get("toTokenInfo") or {}
+    got_addr = (t.get("tokenContractAddress") or "").lower()
+    if got_addr != addr.lower():
+        # 接口把不认识的地址回退成了原生币，说明欧易没收录这个合约
+        res["reason"] = "欧意未收录该合约（搜不到）"
+        return res
+    tags = []
+    for group in (t.get("tagList") or []):
+        if isinstance(group, list):
+            tags.extend(group)
+        elif group:
+            tags.append(group)
+    res.update({
+        "ok": True,
+        "symbol": t.get("tokenSymbol") or "",
+        "name": t.get("tokenName") or "",
+        "price": t.get("price") or "",
+        "change": t.get("change") or "",
+        "buy_tax": t.get("buyTaxes") or "0",
+        "sell_tax": t.get("sellTaxes") or "0",
+        "honeypot": t.get("isHoneypot"),
+        "safemoon": t.get("isSafeMoonToken"),
+        "custom": t.get("isCustomToken"),
+        "liquidity": t.get("liquidity") or "",
+        "market_cap": t.get("marketCap") or "",
+        "risk_level": t.get("riskLevel") or "",
+        "tags": tags,
+    })
+    return res
+
+
+def okx_risk_label(info):
+    """基于欧易官方字段做拦截判断。返回 (level, label, lines)
+    level: danger=拦下不推 / warn=带警告 / safe=正常
+    """
+    danger, warn, lines = [], [], []
+    if str(info.get("honeypot")) == "1":
+        danger.append("欧意标记：貔貅盘（买后不能卖）")
+    try:
+        bt, st = float(info.get("buy_tax") or 0), float(info.get("sell_tax") or 0)
+        if bt >= 10 or st >= 10:
+            danger.append(f"欧意税费过高：买 {bt:g}% / 卖 {st:g}%")
+        elif bt > 0 or st > 0:
+            warn.append(f"欧意交易税：买 {bt:g}% / 卖 {st:g}%")
+    except Exception:
+        pass
+    try:
+        p = float(info.get("price") or 0)
+        c = float(info.get("change") or 0)
+        if p <= 0:
+            danger.append("欧意显示价格已归零")
+        elif c <= -90:
+            danger.append(f"欧意显示已暴跌 {c:.1f}%（疑似归零盘）")
+    except Exception:
+        pass
+    tags = info.get("tags") or []
+    if "lowLiquidity" in tags:
+        warn.append("欧意标记：流动性偏低")
+    if "communityRecognized" in tags:
+        lines.append("欧意社区已认可该币")
+    if info.get("risk_level"):
+        lines.append(f"欧意风险等级：{info['risk_level']}")
+    if danger:
+        return "danger", "🔴 欧意高危", danger + warn
+    if warn:
+        return "warn", "🟡 欧意有风险", warn + lines
+    return "safe", "🟢 欧意数据正常", lines or ["欧意未标记异常"]
 
 
 def check_token_security(token):
@@ -437,7 +567,13 @@ def build_message(t):
     sec_label = t.get("security_label", "⚪ 未检测")
     sec_level = t.get("security_level", "unknown")
     sec_emoji = {"safe": "🟢", "warn": "🟡", "danger": "🔴", "unknown": "⚪"}.get(sec_level, "⚪")
-    title = f"{sec_emoji} {sym} · {chain_label(t.get('chain',''))}" + (f" · {age}上线" if age else "")
+    okx = t.get("okx_info") or {}
+    okx_ok = bool(okx.get("ok"))
+    # 币名/代码以欧意官方返回为准，保证和你搜索框里看到的一致（之前手动核对配错过）
+    if okx_ok:
+        sym = okx.get("symbol") or sym
+        name = okx.get("name") or name
+    title = f"{sec_emoji}{'✅欧意可搜' if okx_ok else ''} {sym} · {chain_label(t.get('chain',''))}" + (f" · {age}上线" if age else "")
     lines = [
         f"### 🆕 链上新币：{name} ({sym})",
         f"> ## {sec_label} 安全体检",
@@ -450,11 +586,31 @@ def build_message(t):
         lines.append("> ⚠️ 未收录检测库，**务必自己查貔貅后再买**")
     lines += [
         "",
-        f"**链**：{chain_label(t.get('chain',''))}（欧易可交易）",
+        f"**链**：{chain_label(t.get('chain',''))}（已用欧易接口核实可搜到）",
         f"**建池时间**：{t.get('created_at') or '未知'}" + (f"（{age}）" if age else ""),
-        f"**价格**：{fmt_price(t.get('price_usd')) if t.get('price_usd') not in (None, '') else '未知'}",
+        f"**价格**：{fmt_price(okx.get('price') or t.get('price_usd')) if (okx.get('price') or t.get('price_usd')) not in (None, '', 0) else '未知'}"
+        + ("（欧意实时）" if okx_ok and okx.get("price") else ""),
         f"**流动性**：{fmt_money(t.get('liquidity') or 0)}",
     ]
+    if okx_ok:
+        chg = ""
+        if okx.get("change") not in (None, ""):
+            try:
+                chg = f"（{float(okx['change']):+.2f}%）"
+            except Exception:
+                pass
+        lines += [
+            "",
+            "### ✅ 欧易官方数据（已核对合约，搜到的就是它）",
+            f"**欧意显示名**：{okx.get('symbol') or '-'} · {okx.get('name') or '-'}",
+            f"**欧意价格**：{fmt_price(okx.get('price'))}{chg}",
+            f"**买入税 / 卖出税**：{okx.get('buy_tax', '?')}% / {okx.get('sell_tax', '?')}%",
+            f"**欧意貔貅标记**：{'⚠️ 是，别买' if str(okx.get('honeypot')) == '1' else '否'}",
+        ]
+        if okx.get("tags"):
+            lines.append(f"**欧意标签**：{', '.join(okx['tags'])}")
+        if okx.get("risk_level"):
+            lines.append(f"**欧意风险等级**：{okx['risk_level']}")
     if t.get("volume_h24") not in ("", None):
         try:
             lines.append(f"**24h 交易量**：{fmt_money(t['volume_h24'])}")
@@ -480,14 +636,17 @@ def build_message(t):
         "\n1. 复制上面那串合约地址"
         "\n2. 打开欧易 App → 行情 → 链上 → 兑换，点顶部搜索框粘贴合约地址"
         "\n3. 选对链 → 填几 U → 点兑换、钱包确认"
-        "\n> 刚建池几分钟若搜不到，是聚合器延迟，等几分钟或点下方链接直买。"
+        "\n> 本条已用欧意官方接口核实该合约可搜到；若 App 短暂搜不到，等几秒刷新重试。"
         "\n[👉 打开欧易 DEX 兑换页](https://web3.okx.com/dex-swap)"
     )
     if t.get("url"):
         lines.append(f"\n[🛒 搜不到就点这里直买]({t['url']})")
     lines.append(
-        "\n---\n> ❗ 以上自动体检仅供参考，新币风险极高。只投全亏也不心疼的钱，"
-        "第一次先买几 U 立刻试着卖一次，卖得掉再考虑加量。"
+        "\n---\n**⏱ 买前 60 秒自查（躲开貔貅/归零盘）**："
+        "\n1. 上面欧意貔貅标记必须是「否」，买卖税最好是 0%"
+        "\n2. 欧意涨跌已跌 90% 以上的直接放弃（雷达已自动拦截这类）"
+        "\n3. 先买 1–2U，立刻试着卖掉一次：卖得掉、到账正常再考虑加量"
+        "\n4. 只投全亏也不心疼的钱，绝不追高、绝不一次 all in"
     )
     return title, "\n".join(lines)
 
@@ -569,23 +728,17 @@ def verify_okx_mode():
                 row["liq_usd"] = (p.get("liquidity") or {}).get("usd")
         except Exception as e:
             row["dexscreener_err"] = str(e)[:120]
-        if cid and cid in stable:
-            sta, dec = stable[cid]
-            amount = str(10 ** dec)
-            q = ("https://web3.okx.com/api/v5/dex/aggregator/quote?chainId=" + cid +
-                 "&fromTokenAddress=" + sta + "&toTokenAddress=" + addr +
-                 "&amount=" + amount + "&slippage=0.5")
-            try:
-                r = http_get_json(q, timeout=25)
-                row["okx_code"] = r.get("code")
-                row["okx_msg"] = r.get("msg")
-                data = r.get("data") or []
-                if data:
-                    row["okx_toAmount"] = data[0].get("toTokenAmount")
-                    row["okx_price"] = data[0].get("price")
-                    row["okx_dex"] = data[0].get("dexContractAddress")
-            except Exception as e:
-                row["okx_err"] = str(e)[:160]
+        # 改用欧易网页自己在用的接口（v5 公开 quote 要 API Key，一直 401 不可用）
+        info = okx_token_check({"chain": chain, "address": addr})
+        row["okx_searchable"] = bool(info.get("ok"))
+        row["okx_reason"] = info.get("reason") or ""
+        if info.get("ok"):
+            for k in ("symbol", "name", "price", "change", "buy_tax", "sell_tax",
+                      "honeypot", "liquidity", "market_cap", "risk_level", "tags"):
+                row["okx_" + k] = info.get(k)
+            lvl, label, detail = okx_risk_label(info)
+            row["okx_risk"] = label
+            row["okx_risk_detail"] = detail
         results.append(row)
         log("VERIFY_ROW " + json.dumps(row, ensure_ascii=False))
     save_json("verify_result.json", results)
@@ -594,7 +747,7 @@ def verify_okx_mode():
 
 def main():
     args = sys.argv[1:]
-    if (os.environ.get("MODE") or "").strip() == "verify":
+    if (os.environ.get("MODE") or "").strip() == "verify" or "--okxcheck" in args:
         verify_okx_mode()
         return
     seen = set(load_json(SEEN_FILE, []))
@@ -652,39 +805,57 @@ def main():
     if new:
         log(f"[排序] 欧易优先+最新：{', '.join((t.get('symbol') or t.get('name') or '?') + '[' + chain_label(t.get('chain','')) + ']' for t in new[:5])}")
 
-    if "--dry" in args:
-        log("[试运行] 不推送。前 10 个新币：")
-        for t in new[:10]:
-            log(f"  {t.get('symbol') or t.get('name')} | {chain_label(t['chain'])} | "
-                f"建池 {t.get('created_at')} | 价格 {fmt_price(t.get('price_usd')) if t.get('price_usd') else '未知'} | "
-                f"流动性 {fmt_money(t.get('liquidity'))}")
-        return
-
     # 每日额度控制
     sent_today, today = check_daily_limit()
     remain = max(0, DAILY_PUSH_LIMIT - sent_today) if DAILY_PUSH_LIMIT > 0 else 999
     quota = min(MAX_PUSH_PER_RUN, remain)
     log(f"[额度] 今日已推 {sent_today}/{DAILY_PUSH_LIMIT if DAILY_PUSH_LIMIT else '∞'}，本轮可推 {quota} 条")
 
-    # 安全体检 + 价格补全：逐个检查候选币，🔴貔貅直接拦下不推。
-    # 多查几个，保证扣掉高危后仍能凑够 quota 条。
-    if quota > 0:
-        checked = []
-        blocked = 0
-        for t in new[:max(quota * 4, 20)]:
-            lvl, label, detail = check_token_security(t)
-            t["security_level"], t["security_label"], t["security_detail"] = lvl, label, detail
-            if lvl == "danger":
-                blocked += 1
-                seen.add(t["key"])   # 高危的直接标记，不再重复检测
-                log(f"  [拦截·貔貅] {t.get('symbol')} ({chain_label(t.get('chain',''))}): {'; '.join(detail[:2])}")
-                continue
-            checked.append(t)
-            if len(checked) >= quota:
-                break
-        log(f"[体检] 高危拦下 {blocked} 个，可推 {len(checked)} 个")
-    else:
-        checked = []
+    # 第一步：欧易官方接口核实（核心要求：推的一定是欧易里搜得到、能交易的币）
+    okx_pass, okx_blocked = [], 0
+    check_limit = max(quota * 6, 30) if (quota > 0 or "--dry" in args) else 0
+    for t in new[:check_limit]:
+        info = okx_token_check(t)
+        if not info.get("ok"):
+            okx_blocked += 1
+            seen.add(t["key"])   # 欧意查不到的，不重复查
+            log(f"  [拦截·欧意查不到] {t.get('symbol')} ({chain_label(t.get('chain',''))}): {info.get('reason')}")
+            continue
+        lvl, label, detail = okx_risk_label(info)
+        t["okx_info"] = info
+        t["okx_level"], t["okx_label"], t["okx_detail"] = lvl, label, detail
+        if lvl == "danger":
+            okx_blocked += 1
+            seen.add(t["key"])
+            log(f"  [拦截·欧意高危] {t.get('symbol')}: {'; '.join(detail[:2])}")
+            continue
+        okx_pass.append(t)
+    log(f"[欧意核实] 欧意可搜到且无高危 {len(okx_pass)} 个，拦下 {okx_blocked} 个")
+
+    if "--dry" in args:
+        log("[试运行] 不推送。欧意核实通过的币：")
+        for t in okx_pass[:10]:
+            info = t.get("okx_info") or {}
+            log(f"  {info.get('symbol') or t.get('symbol')} | {chain_label(t['chain'])} | "
+                f"建池 {t.get('created_at')} | 欧意价 {fmt_price(info.get('price'))} | "
+                f"涨跌 {info.get('change')}% | 税 {info.get('buy_tax')}/{info.get('sell_tax')} | "
+                f"流动性 {fmt_money(t.get('liquidity'))}")
+        return
+
+    # 第二步：GoPlus 链上体检，在欧意数据之上再叠一层貔貅/控盘检查
+    checked, blocked = [], 0
+    for t in okx_pass:
+        lvl, label, detail = check_token_security(t)
+        t["security_level"], t["security_label"], t["security_detail"] = lvl, label, detail
+        if lvl == "danger":
+            blocked += 1
+            seen.add(t["key"])   # 高危的直接标记，不再重复检测
+            log(f"  [拦截·链上高危] {t.get('symbol')}: {'; '.join(detail[:2])}")
+            continue
+        checked.append(t)
+        if len(checked) >= quota:
+            break
+    log(f"[体检] 链上高危拦下 {blocked} 个，可推 {len(checked)} 个")
 
     # 补全价格：新池接口有时不给价格，只查即将推送的几条，避免多调接口
     for t in checked:
