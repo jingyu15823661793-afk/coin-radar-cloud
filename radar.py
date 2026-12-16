@@ -28,6 +28,22 @@ CLOCK_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "clock.jso
 
 URL_PROFILES = "https://api.dexscreener.com/token-profiles/latest/v1"
 URL_BOOSTS = "https://api.dexscreener.com/token-boosts/latest/v1"
+URL_GOPLUS_EVM = "https://api.gopluslabs.io/api/v1/token_security/{chain_id}?contract_addresses={addr}"
+URL_GOPLUS_SOL = "https://api.gopluslabs.io/api/v1/solana/token_security?contract_addresses={addr}"
+
+# GoPlus 链的 chainId 映射（EVM 链）
+GOPLUS_CHAIN_ID = {
+    "eth": "1", "ethereum": "1",
+    "bsc": "56",
+    "base": "8453",
+    "arbitrum": "42161",
+    "polygon": "137", "polygon_pos": "137",
+    "x-layer": "196",
+}
+
+# 只扫欧易 DEX 支持的链：从源头保证推的币能在欧易看到/交易。
+# robinhood、arc 等新链欧易尚未接入，直接从扫描列表移除。
+SCAN_CHAINS = {"solana", "eth", "bsc", "base", "arbitrum", "polygon", "x-layer"}
 
 # GeckoTerminal 网络（OKX 截图里的类别都覆盖）
 GECKO_NETWORKS = {
@@ -38,8 +54,7 @@ GECKO_NETWORKS = {
     "arbitrum": "arbitrum",
     "polygon": "polygon_pos",
     "x-layer": "x-layer",
-    "arc": "arc",
-    "robinhood": "robinhood",
+    # arc / robinhood 已移除：欧易 DEX 未接入，推了也买不了
 }
 
 CHAIN_LABELS = {
@@ -121,6 +136,96 @@ def http_get_json(url, timeout=20, retries=4):
                 import time
                 time.sleep(1.5 * (i + 1))
     raise last_err
+
+
+def check_token_security(token):
+    """GoPlus 貔貅/风险体检。返回 (level, label, detail_lines)。
+    level: 'safe' 安全 / 'warn' 有风险 / 'danger' 貔貅(拦下不推) / 'unknown' 未收录
+    """
+    chain = token.get("chain", "")
+    addr = token.get("address", "")
+    if not addr:
+        return "unknown", "⚪ 未检测", ["无合约地址"]
+    try:
+        if chain == "solana":
+            raw = http_get_json(URL_GOPLUS_SOL.format(addr=addr), timeout=20, retries=2)
+            result = (raw.get("result") or {}) if isinstance(raw, dict) else {}
+            info = result.get(addr) or {}
+            if not info:
+                return "unknown", "⚪ 未收录", ["GoPlus 暂无该币数据"]
+            checks = []
+            danger, warn = [], []
+            # 冻结/增发/改余额/不可转账 = 项目方可作恶
+            if (info.get("mintable") or {}).get("status") == "1":
+                warn.append("可增发")
+            if (info.get("freezable") or {}).get("status") == "1":
+                danger.append("可冻结持仓")
+            if (info.get("balance_mutable_authority") or {}).get("status") == "1":
+                danger.append("可篡改余额")
+            if str(info.get("non_transferable", "0")) == "1":
+                danger.append("禁止转账")
+            if (info.get("transfer_fee") or {}).get("status") == "1":
+                warn.append("有转账税")
+            if (info.get("metadata_mutable") or {}).get("status") == "1":
+                warn.append("资料可改")
+            checks.append(f"开源：{'是' if (info.get('is_open_source') if isinstance(info.get('is_open_source'),str) else '1') != '0' else '否'}")
+        else:
+            cid = GOPLUS_CHAIN_ID.get(chain)
+            if not cid:
+                return "unknown", "⚪ 未收录", ["该链暂无检测规则"]
+            raw = http_get_json(URL_GOPLUS_EVM.format(chain_id=cid, addr=addr), timeout=20, retries=2)
+            result = (raw.get("result") or {}) if isinstance(raw, dict) else {}
+            info = result.get(addr.lower()) or result.get(addr) or {}
+            if not info:
+                return "unknown", "⚪ 未收录", ["GoPlus 暂无该币数据"]
+            checks = []
+            danger, warn = [], []
+            honeypot = str(info.get("is_honeypot", "0"))
+            cannot_sell = str(info.get("cannot_sell_all", "0"))
+            if honeypot == "1":
+                danger.append("貔貅盘(买后不能卖)")
+            if cannot_sell == "1":
+                danger.append("无法全部卖出")
+            def pct(x):
+                try:
+                    return float(x)
+                except Exception:
+                    return 0.0
+            buy_tax, sell_tax = pct(info.get("buy_tax")), pct(info.get("sell_tax"))
+            if sell_tax >= 10 or buy_tax >= 10:
+                danger.append(f"高额税(买{buy_tax:.0f}%/卖{sell_tax:.0f}%)")
+            elif sell_tax > 0 or buy_tax > 0:
+                warn.append(f"交易税(买{buy_tax:.0f}%/卖{sell_tax:.0f}%)")
+            if str(info.get("is_blacklisted", "0")) == "1":
+                warn.append("有黑名单")
+            if str(info.get("is_mintable", "0")) == "1":
+                warn.append("可增发")
+            if str(info.get("transfer_pausable", "0")) == "1":
+                warn.append("可暂停交易")
+            if str(info.get("hidden_owner", "0")) == "1":
+                warn.append("隐藏庄家")
+            creator_pct = pct(info.get("creator_percent")) * 100
+            if creator_pct >= 50:
+                danger.append(f"创建者持仓{creator_pct:.0f}%")
+            elif creator_pct >= 20:
+                warn.append(f"创建者持仓{creator_pct:.0f}%")
+            owner_pct = pct(info.get("owner_percentage")) * 100
+            if owner_pct >= 20:
+                warn.append(f"项目方持仓{owner_pct:.0f}%")
+            holders = int(pct(info.get("holder_count")))
+            lps = info.get("lp_holders") or []
+            lp_locked = any(str(x.get("is_locked", "0")) == "1" for x in lps)
+            if lps and not lp_locked:
+                warn.append("LP未锁定(可抽池)")
+            checks.append(f"持币地址 {holders} 个")
+        # 组装结论
+        if danger:
+            return "danger", "🔴 高危", danger + warn
+        if warn:
+            return "warn", "🟡 有风险", warn + checks
+        return "safe", "🟢 未见明显风险", checks
+    except Exception as e:
+        return "unknown", "⚪ 检测失败", [str(e)[:60]]
 
 
 def load_json(path, default):
@@ -329,10 +434,23 @@ def build_message(t):
     name = t.get("name") or t.get("symbol") or "未知"
     sym = t.get("symbol") or ""
     age = age_text(t.get("created_at", ""))
-    title = f"🆕 新币 {sym} · {chain_label(t.get('chain',''))}" + (f" · {age}上线" if age else "")
+    sec_label = t.get("security_label", "⚪ 未检测")
+    sec_level = t.get("security_level", "unknown")
+    sec_emoji = {"safe": "🟢", "warn": "🟡", "danger": "🔴", "unknown": "⚪"}.get(sec_level, "⚪")
+    title = f"{sec_emoji} {sym} · {chain_label(t.get('chain',''))}" + (f" · {age}上线" if age else "")
     lines = [
         f"### 🆕 链上新币：{name} ({sym})",
-        f"**链**：{chain_label(t.get('chain',''))}",
+        f"> ## {sec_label} 安全体检",
+    ]
+    sec_detail = t.get("security_detail") or []
+    if sec_detail:
+        for d in sec_detail[:6]:
+            lines.append(f"> - {d}")
+    if sec_level == "unknown":
+        lines.append("> ⚠️ 未收录检测库，**务必自己查貔貅后再买**")
+    lines += [
+        "",
+        f"**链**：{chain_label(t.get('chain',''))}（欧易可交易）",
         f"**建池时间**：{t.get('created_at') or '未知'}" + (f"（{age}）" if age else ""),
         f"**价格**：{fmt_price(t.get('price_usd')) if t.get('price_usd') not in (None, '') else '未知'}",
         f"**流动性**：{fmt_money(t.get('liquidity') or 0)}",
@@ -357,33 +475,19 @@ def build_message(t):
         desc = t["description"].replace("\n", " ")[:180]
         lines.append(f"\n**简介**：{desc}")
     lines.append(f"\n**合约**：`{t['address']}`")
-    chain = t.get("chain", "")
-    if chain in OKX_CHAINS:
-        # 欧易支持这条链：给欧易搜索买入步骤，并附直买链接兜底
-        lines.append(
-            "\n---\n**📲 在欧易买入（照着做）**："
-            "\n1. 复制上面那串合约地址"
-            "\n2. 打开欧易 App → 行情 → 链上 → 兑换，点顶部搜索框粘贴合约地址"
-            "\n3. 点进该币 → 选对链 → 填几 U → 点兑换、钱包确认"
-            "\n[👉 打开欧易 DEX 兑换页](https://web3.okx.com/dex-swap)"
-            "\n> 若刚建池还搜不到（聚合器有延迟），用下方直买链接，一样连欧易钱包。"
-        )
-    else:
-        # 欧易还没接入这条链：明确说明，直接给 DEXScreener 直买入口
-        lines.append(
-            f"\n---\n> ⚠️ **这条币在「{chain_label(chain)}」链上，欧易 DEX 暂未接入，"
-            "在欧易里搜不到是正常的，不是币有问题。**"
-            "\n> 想第一时间买，就用下面的链上直买链接（可连欧易 Web3 钱包）："
-        )
-    if t.get("url"):
-        lines.append(f"\n[🛒 **点这里直接买 / 查看交易对**]({t['url']})")
     lines.append(
-        "\n---\n> ⚠️ **买前 60 秒自查（防貔貅 / 防归零）**："
-        "\n> ① 能否卖出：把合约地址贴到查币工具，卖出被拦 = 貔貅，直接放弃"
-        "\n> ② 流动性锁定：没锁 = 项目方可随时抽池跑路、价格归零"
-        "\n> ③ 持币集中度：前 10 名占比太高 = 庄家控盘，随时砸盘"
-        "\n> ④ 终极验证：先买几 U 马上试卖一次，卖得掉才说明不是貔貅"
-        "\n> ❗只投全亏也不心疼的钱，涨得再猛也别加量"
+        "\n---\n**📲 在欧易买入（照着做）**："
+        "\n1. 复制上面那串合约地址"
+        "\n2. 打开欧易 App → 行情 → 链上 → 兑换，点顶部搜索框粘贴合约地址"
+        "\n3. 选对链 → 填几 U → 点兑换、钱包确认"
+        "\n> 刚建池几分钟若搜不到，是聚合器延迟，等几分钟或点下方链接直买。"
+        "\n[👉 打开欧易 DEX 兑换页](https://web3.okx.com/dex-swap)"
+    )
+    if t.get("url"):
+        lines.append(f"\n[🛒 搜不到就点这里直买]({t['url']})")
+    lines.append(
+        "\n---\n> ❗ 以上自动体检仅供参考，新币风险极高。只投全亏也不心疼的钱，"
+        "第一次先买几 U 立刻试着卖一次，卖得掉再考虑加量。"
     )
     return title, "\n".join(lines)
 
@@ -495,23 +599,45 @@ def main():
     quota = min(MAX_PUSH_PER_RUN, remain)
     log(f"[额度] 今日已推 {sent_today}/{DAILY_PUSH_LIMIT if DAILY_PUSH_LIMIT else '∞'}，本轮可推 {quota} 条")
 
-    # 补全价格：新池接口有时不给价格，只查即将推送的几条，避免多调接口
+    # 安全体检 + 价格补全：逐个检查候选币，🔴貔貅直接拦下不推。
+    # 多查几个，保证扣掉高危后仍能凑够 quota 条。
     if quota > 0:
-        for t in new[:quota]:
-            if t.get("price_usd") in (None, "", 0):
-                enrich_pair_info(t)
+        checked = []
+        blocked = 0
+        for t in new[:max(quota * 4, 20)]:
+            lvl, label, detail = check_token_security(t)
+            t["security_level"], t["security_label"], t["security_detail"] = lvl, label, detail
+            if lvl == "danger":
+                blocked += 1
+                seen.add(t["key"])   # 高危的直接标记，不再重复检测
+                log(f"  [拦截·貔貅] {t.get('symbol')} ({chain_label(t.get('chain',''))}): {'; '.join(detail[:2])}")
+                continue
+            checked.append(t)
+            if len(checked) >= quota:
+                break
+        log(f"[体检] 高危拦下 {blocked} 个，可推 {len(checked)} 个")
+    else:
+        checked = []
+
+    # 补全价格：新池接口有时不给价格，只查即将推送的几条，避免多调接口
+    for t in checked:
+        if t.get("price_usd") in (None, "", 0):
+            enrich_pair_info(t)
 
     pushed = 0
     failed = []
-    for t in new[:quota]:
+    for t in checked:
         title, desp = build_message(t)
         if send_serverchan(title, desp, log):
             pushed += 1
             seen.add(t["key"])
         else:
             failed.append(t)   # 推送失败的留下，下一轮重试，避免漏推
-    # 因额度用尽而没轮到的：如果还够新就留给下一轮/明天，否则标记掉避免反复出现
-    for t in new[quota:]:
+    # 未进入推送的：太老的标记掉避免反复出现；其余留给下一轮继续体检
+    pushed_keys = {t["key"] for t in checked}
+    for t in new:
+        if t["key"] in pushed_keys:
+            continue
         h = hours_since(t.get("created_at", ""))
         if h is None or h > MAX_AGE_HOURS:
             seen.add(t["key"])
