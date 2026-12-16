@@ -528,8 +528,75 @@ def bump_daily_limit(today, n):
 
 
 # ---------------- 主流程 ----------------
+def verify_okx_mode():
+    """MODE=verify：用欧易官方 quote 接口实测最近推送的币能否在欧易交易。"""
+    okx_chain = {
+        "ethereum": "1", "eth": "1", "bsc": "56", "bnb": "56",
+        "x-layer": "196", "solana": "501", "arbitrum": "42161",
+        "base": "8453", "polygon": "137", "optimism": "10",
+        "avalanche": "43114", "fantom": "250", "linea": "59144",
+        "blast": "81457", "scroll": "534352", "sui": "784", "ton": "607",
+    }
+    stable = {
+        "1": ("0xdAC17F958D2ee523a2206206994597C13D831ec7", 6),
+        "56": ("0x55d398326f99059fF775485246999027B3197955", 18),
+        "501": ("EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", 6),
+        "8453": ("0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", 6),
+        "42161": ("0xaf88d065e77c8cC2239327C5EDb3A432268e5831", 6),
+        "137": ("0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359", 6),
+        "196": ("0x5a770D1e9BF2983AD47Ed5089A049C2Cd2b9C28d", 18),
+    }
+    seen = load_json(SEEN_FILE, [])
+    tokens = seen[-8:]
+    log(f"=== 欧易官方接口实测 最近 {len(tokens)} 个推送币 ===")
+    results = []
+    for item in tokens:
+        parts = item.split(":", 1)
+        chain = parts[0]
+        addr = parts[1] if len(parts) > 1 else ""
+        cid = okx_chain.get((chain or "").lower())
+        row = {"chain": chain, "address": addr, "okx_chain_id": cid}
+        try:
+            d = http_get_json("https://api.dexscreener.com/latest/dex/tokens/" + addr, timeout=25)
+            pairs = d.get("pairs") or []
+            if pairs:
+                p = max(pairs, key=lambda x: float((x.get("liquidity") or {}).get("usd") or 0))
+                row["symbol"] = (p.get("baseToken") or {}).get("symbol")
+                row["dex"] = p.get("dexId")
+                row["price_usd"] = p.get("priceUsd")
+                row["created_at"] = p.get("pairCreatedAt")
+                row["change"] = p.get("priceChange")
+                row["liq_usd"] = (p.get("liquidity") or {}).get("usd")
+        except Exception as e:
+            row["dexscreener_err"] = str(e)[:120]
+        if cid and cid in stable:
+            sta, dec = stable[cid]
+            amount = str(10 ** dec)
+            q = ("https://web3.okx.com/api/v5/dex/aggregator/quote?chainId=" + cid +
+                 "&fromTokenAddress=" + sta + "&toTokenAddress=" + addr +
+                 "&amount=" + amount + "&slippage=0.5")
+            try:
+                r = http_get_json(q, timeout=25)
+                row["okx_code"] = r.get("code")
+                row["okx_msg"] = r.get("msg")
+                data = r.get("data") or []
+                if data:
+                    row["okx_toAmount"] = data[0].get("toTokenAmount")
+                    row["okx_price"] = data[0].get("price")
+                    row["okx_dex"] = data[0].get("dexContractAddress")
+            except Exception as e:
+                row["okx_err"] = str(e)[:160]
+        results.append(row)
+        log("VERIFY_ROW " + json.dumps(row, ensure_ascii=False))
+    save_json("verify_result.json", results)
+    log("=== VERIFY DONE ===")
+
+
 def main():
     args = sys.argv[1:]
+    if (os.environ.get("MODE") or "").strip() == "verify":
+        verify_okx_mode()
+        return
     seen = set(load_json(SEEN_FILE, []))
 
     # 测试模式：只发一条，验证密钥
