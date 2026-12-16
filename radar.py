@@ -334,9 +334,17 @@ def build_message(t):
         desc = t["description"].replace("\n", " ")[:180]
         lines.append(f"\n**简介**：{desc}")
     lines.append(f"\n**合约**：`{t['address']}`")
+    lines.append(
+        "\n---\n**📲 在欧易买入（照着做）**："
+        "\n1. 复制上面那串合约地址"
+        "\n2. 打开欧易 App → 行情 → 链上 → 兑换，点顶部搜索框粘贴合约地址"
+        "\n3. 点进该币 → 选对链 → 填几 U → 点兑换、钱包确认"
+        "\n搜不到就用万能入口：Web3 钱包 → DEX → 兑换 → 粘贴合约地址"
+        "\n[👉 打开欧易 DEX 兑换页](https://web3.okx.com/dex-swap)"
+    )
     if t.get("url"):
         lines.append(f"\n[📊 在 {t.get('platform','DEX')} 查看]({t['url']})")
-    lines.append("\n> ⚠️ 链上新币风险极高，谨防貔貅盘，DYOR。")
+    lines.append("\n> ⚠️ 链上新币风险极高，一次几 U 小额试水，谨防貔貅盘，DYOR。")
     return title, "\n".join(lines)
 
 
