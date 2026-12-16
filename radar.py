@@ -61,6 +61,10 @@ MAX_PUSH_PER_RUN = 5       # 单次运行最多推 5 条
 DAILY_PUSH_LIMIT = 5       # Server酱免费版每天 5 条上限，0=不限
 CHAINS = []                # 空 = 全部链
 
+# 欧易 Web3 DEX 兑换实际支持的链：这些链才提示去欧易搜索买入。
+# Robinhood / Arc 等新链欧易尚未接入，搜不到，改为直接给 DEXScreener 直买链接。
+OKX_CHAINS = {"solana", "eth", "ethereum", "bsc", "base", "arbitrum", "polygon", "polygon_pos", "x-layer"}
+
 BJ_TZ = timezone(timedelta(hours=8))
 
 
@@ -353,16 +357,26 @@ def build_message(t):
         desc = t["description"].replace("\n", " ")[:180]
         lines.append(f"\n**简介**：{desc}")
     lines.append(f"\n**合约**：`{t['address']}`")
-    lines.append(
-        "\n---\n**📲 在欧易买入（照着做）**："
-        "\n1. 复制上面那串合约地址"
-        "\n2. 打开欧易 App → 行情 → 链上 → 兑换，点顶部搜索框粘贴合约地址"
-        "\n3. 点进该币 → 选对链 → 填几 U → 点兑换、钱包确认"
-        "\n搜不到就用万能入口：Web3 钱包 → DEX → 兑换 → 粘贴合约地址"
-        "\n[👉 打开欧易 DEX 兑换页](https://web3.okx.com/dex-swap)"
-    )
+    chain = t.get("chain", "")
+    if chain in OKX_CHAINS:
+        # 欧易支持这条链：给欧易搜索买入步骤，并附直买链接兜底
+        lines.append(
+            "\n---\n**📲 在欧易买入（照着做）**："
+            "\n1. 复制上面那串合约地址"
+            "\n2. 打开欧易 App → 行情 → 链上 → 兑换，点顶部搜索框粘贴合约地址"
+            "\n3. 点进该币 → 选对链 → 填几 U → 点兑换、钱包确认"
+            "\n[👉 打开欧易 DEX 兑换页](https://web3.okx.com/dex-swap)"
+            "\n> 若刚建池还搜不到（聚合器有延迟），用下方直买链接，一样连欧易钱包。"
+        )
+    else:
+        # 欧易还没接入这条链：明确说明，直接给 DEXScreener 直买入口
+        lines.append(
+            f"\n---\n> ⚠️ **这条币在「{chain_label(chain)}」链上，欧易 DEX 暂未接入，"
+            "在欧易里搜不到是正常的，不是币有问题。**"
+            "\n> 想第一时间买，就用下面的链上直买链接（可连欧易 Web3 钱包）："
+        )
     if t.get("url"):
-        lines.append(f"\n[📊 在 {t.get('platform','DEX')} 查看]({t['url']})")
+        lines.append(f"\n[🛒 **点这里直接买 / 查看交易对**]({t['url']})")
     lines.append(
         "\n---\n> ⚠️ **买前 60 秒自查（防貔貅 / 防归零）**："
         "\n> ① 能否卖出：把合约地址贴到查币工具，卖出被拦 = 貔貅，直接放弃"
@@ -458,10 +472,14 @@ def main():
         new = [t for t in new if (t.get("liquidity") or 0) >= MIN_LIQUIDITY]
         log(f"[过滤] 流动性≥${MIN_LIQUIDITY} 剩 {len(new)} 个（滤掉 {before-len(new)} 个）")
 
-    # 按建池时间排序：越新越靠前，确保 5 条额度优先给刚上线的
-    new.sort(key=lambda t: hours_since(t.get("created_at", "")) if hours_since(t.get("created_at", "")) is not None else 9999)
+    # 排序：欧易支持的链优先（用户要在欧易买），其次按建池时间越新越靠前
+    def sort_key(t):
+        okx_first = 0 if t.get("chain") in OKX_CHAINS else 1
+        age = hours_since(t.get("created_at", ""))
+        return (okx_first, age if age is not None else 9999)
+    new.sort(key=sort_key)
     if new:
-        log(f"[排序] 最新优先：{', '.join((t.get('symbol') or t.get('name') or '?') + '(' + (age_text(t.get('created_at','')) or '?') + ')' for t in new[:5])}")
+        log(f"[排序] 欧易优先+最新：{', '.join((t.get('symbol') or t.get('name') or '?') + '[' + chain_label(t.get('chain','')) + ']' for t in new[:5])}")
 
     if "--dry" in args:
         log("[试运行] 不推送。前 10 个新币：")
