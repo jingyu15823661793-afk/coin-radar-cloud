@@ -1,0 +1,69 @@
+name: 新币雷达 · 云端盯盘
+
+# 触发方式：
+# 1. 每 5 分钟自动跑一次（GitHub 海外服务器，与你电脑无关）
+# 2. 手动触发：可在 Actions 页面点 "Run workflow"，mode 填 test 可测推送
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: '运行模式：normal=正常扫描，test=测试微信推送，dry=只扫描不推送'
+        required: false
+        default: 'normal'
+
+# 允许把 seen.json / clock.json 提交回仓库（跨运行去重的关键）
+permissions:
+  contents: write
+
+# 防止同时有多个实例在跑
+concurrency:
+  group: coin-radar
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: 拉取仓库代码
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 运行雷达
+        env:
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          MODE: ${{ github.event.inputs.mode || 'normal' }}
+        run: |
+          case "$MODE" in
+            test)
+              echo "=== 手动测试推送模式 ==="
+              python radar.py --test
+              ;;
+            dry)
+              echo "=== 试运行（只扫描不推送）==="
+              python radar.py --dry
+              ;;
+            *)
+              python radar.py
+              ;;
+          esac
+
+      - name: 保存去重记录并保持仓库活跃
+        run: |
+          git config user.name "coin-radar-bot"
+          git config user.email "coin-radar-bot@users.noreply.github.com"
+          echo "{\"last_run\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}" > heartbeat.json
+          git add seen.json clock.json heartbeat.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update radar state [skip ci]"
+            git push
+            echo "状态已保存"
+          else
+            echo "无状态变化"
+          fi
