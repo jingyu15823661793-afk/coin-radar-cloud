@@ -146,6 +146,23 @@ def fmt_money(v):
     return f"${v:.2f}"
 
 
+def fmt_price(v):
+    """价格格式化：小币价保留足够小数位，避免显示成 $0.00"""
+    try:
+        v = float(v)
+    except Exception:
+        return "?"
+    if v <= 0:
+        return "$0"
+    if v >= 1000:
+        return f"${v:,.2f}"
+    if v >= 1:
+        return "$" + f"{v:.4f}".rstrip("0").rstrip(".")
+    if v >= 1e-10:
+        return "$" + f"{v:.12f}".rstrip("0").rstrip(".")
+    return f"${v:.12g}"
+
+
 def chain_label(chain):
     c = (chain or "").lower()
     return CHAIN_LABELS.get(c, (chain or "").upper())
@@ -204,6 +221,7 @@ def fetch_gecko_new_pools():
                         "symbol": symbol, "name": name,
                         "created_at": parse_created(attr.get("pool_created_at", "")),
                         "liquidity": float(attr.get("reserve_in_usd") or 0),
+                        "price_usd": attr.get("base_token_price_usd") or "",
                         "volume_h24": ((attr.get("volume_usd") or {}).get("h24")) or "0",
                         "price_change": ((attr.get("price_change_percentage") or {}).get("h24")) or "",
                         "fdv": attr.get("fdv_usd") or "",
@@ -312,6 +330,7 @@ def build_message(t):
         f"### 🆕 链上新币：{name} ({sym})",
         f"**链**：{chain_label(t.get('chain',''))}",
         f"**建池时间**：{t.get('created_at') or '未知'}" + (f"（{age}）" if age else ""),
+        f"**价格**：{fmt_price(t.get('price_usd')) if t.get('price_usd') not in (None, '') else '未知'}",
         f"**流动性**：{fmt_money(t.get('liquidity') or 0)}",
     ]
     if t.get("volume_h24") not in ("", None):
@@ -344,7 +363,14 @@ def build_message(t):
     )
     if t.get("url"):
         lines.append(f"\n[📊 在 {t.get('platform','DEX')} 查看]({t['url']})")
-    lines.append("\n> ⚠️ 链上新币风险极高，一次几 U 小额试水，谨防貔貅盘，DYOR。")
+    lines.append(
+        "\n---\n> ⚠️ **买前 60 秒自查（防貔貅 / 防归零）**："
+        "\n> ① 能否卖出：把合约地址贴到查币工具，卖出被拦 = 貔貅，直接放弃"
+        "\n> ② 流动性锁定：没锁 = 项目方可随时抽池跑路、价格归零"
+        "\n> ③ 持币集中度：前 10 名占比太高 = 庄家控盘，随时砸盘"
+        "\n> ④ 终极验证：先买几 U 马上试卖一次，卖得掉才说明不是貔貅"
+        "\n> ❗只投全亏也不心疼的钱，涨得再猛也别加量"
+    )
     return title, "\n".join(lines)
 
 
@@ -441,7 +467,8 @@ def main():
         log("[试运行] 不推送。前 10 个新币：")
         for t in new[:10]:
             log(f"  {t.get('symbol') or t.get('name')} | {chain_label(t['chain'])} | "
-                f"建池 {t.get('created_at')} | 流动性 {fmt_money(t.get('liquidity'))}")
+                f"建池 {t.get('created_at')} | 价格 {fmt_price(t.get('price_usd')) if t.get('price_usd') else '未知'} | "
+                f"流动性 {fmt_money(t.get('liquidity'))}")
         return
 
     # 每日额度控制
@@ -449,6 +476,12 @@ def main():
     remain = max(0, DAILY_PUSH_LIMIT - sent_today) if DAILY_PUSH_LIMIT > 0 else 999
     quota = min(MAX_PUSH_PER_RUN, remain)
     log(f"[额度] 今日已推 {sent_today}/{DAILY_PUSH_LIMIT if DAILY_PUSH_LIMIT else '∞'}，本轮可推 {quota} 条")
+
+    # 补全价格：新池接口有时不给价格，只查即将推送的几条，避免多调接口
+    if quota > 0:
+        for t in new[:quota]:
+            if t.get("price_usd") in (None, "", 0):
+                enrich_pair_info(t)
 
     pushed = 0
     failed = []
