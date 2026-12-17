@@ -36,6 +36,7 @@ from datetime import datetime, timedelta, timezone
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SEEN_FILE = os.path.join(BASE_DIR, "seen.json")    # 第一层：已推正式消息的币
 CLOCK_FILE = os.path.join(BASE_DIR, "clock.json")  # 额度 + 预警去重 + 健康状态
+OKX_SEEN_FILE = os.path.join(BASE_DIR, "okx_seen.json")  # 历史确认进欧易的币（链:合约，小写，永久累积）
 
 # ---------- 第一层：欧易主站 ----------
 RANK_URL = "https://www.okx.com/priapi/v5/rubik/dex/web/rank"
@@ -105,6 +106,7 @@ WARN_RISKL_MIN = 3
 # ---------- 额度与容错 ----------
 MAX_PUSH_PER_RUN = 5                  # 第一层单轮最多 5 条
 DAILY_PUSH_LIMIT = 5                  # Server酱免费版：两层合计每日 5 条
+RESERVE_FOR_MAIN = 3                  # 给正式信号预留的额度，预警不得占用
 HTTP_TIMEOUT = 20
 HTTP_RETRIES = 1                      # 失败重试 1 次（共 2 次尝试）
 CONSECUTIVE_FAIL_ALERT = 3            # 连续 3 次运行失败发微信报警
@@ -169,11 +171,11 @@ def http_get_json(url, timeout=HTTP_TIMEOUT, retries=HTTP_RETRIES):
 
 
 def send_serverchan(title, desp, log_fn):
-    """Server酱微信推送。返回是否成功。"""
+    """Server酱微信推送。必须解析返回 JSON、code==0 才算成功。"""
     key = (os.environ.get("SERVERCHAN_SENDKEY") or "").strip()
     if not key:
         log_fn("[推送] 未配置 SERVERCHAN_SENDKEY")
-        return False
+        return False, "no_sendkey"
     try:
         data = urllib.parse.urlencode({"title": title, "desp": desp}).encode("utf-8")
         req = urllib.request.Request(
@@ -181,12 +183,43 @@ def send_serverchan(title, desp, log_fn):
             headers={"Content-Type": "application/x-www-form-urlencoded", "User-Agent": UA})
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         with opener.open(req, timeout=20) as resp:
-            result = resp.read().decode("utf-8")
-        log_fn(f"[推送] Server酱返回: {result[:160]}")
-        return True
+            raw = resp.read().decode("utf-8")
+        # Server酱 response: {"code":0,"message":"","data":{"pushid":"...","readkey":"...","error":"SUCCESS","errno":0}}
+        ok, code, msg = parse_serverchan_response(raw)
+        if ok:
+            log_fn(f"[推送] 成功 code={code}")
+            return True, "ok"
+        log_fn(f"[推送] 失败 code={code} msg={msg} raw={raw[:160]}")
+        return False, f"code={code}"
     except Exception as e:
-        log_fn(f"[推送] 失败: {e}")
-        return False
+        log_fn(f"[推送] 异常: {e}")
+        return False, "exception"
+
+
+def parse_serverchan_response(raw):
+    """解析 Server酱返回体。返回 (是否成功, code, message)。
+    成功判定：HTTP 层已到；JSON 可解析；code==0；data.error==SUCCESS（若存在该字段）。"""
+    try:
+        d = json.loads(raw)
+    except Exception as e:
+        return False, "unparseable", f"json解析失败:{e}"
+    if not isinstance(d, dict):
+        return False, "bad_type", "返回非对象"
+    code = d.get("code")
+    # code==0 为主判定（兼容数字 0 与字符串 "0"）
+    code_ok = (code == 0) or (str(code).strip() == "0")
+    if not code_ok:
+        return False, code, str(d.get("message") or "")
+    data = d.get("data")
+    if isinstance(data, dict):
+        # Turbo 版带 data.error=="SUCCESS"；若存在则必须匹配
+        err = data.get("error")
+        if err is not None and str(err).upper() != "SUCCESS":
+            return False, code, f"data.error={err}"
+        errno = data.get("errno")
+        if errno is not None and str(errno) not in ("0", "None"):
+            return False, code, f"data.errno={errno}"
+    return True, code, str(d.get("message") or "")
 
 
 # =====================================================================
@@ -262,8 +295,22 @@ def make_key(chain, ca):
 # =====================================================================
 
 def fetch_okx_whitelist():
-    """拉欧易当前已收录（榜单内）币，构建 chain:ca 白名单，供预警排除。"""
+    """拉欧易当前已收录（榜单内）币，构建 chain:ca 白名单。
+
+    返回 (wl, status, detail)：
+      wl     = 本次成功拉取到的 key 集合（小写 chain:ca）
+      status = ok / partial / failed
+        - ok      规划页全部成功，且最后一页不满（确认翻到尽头）
+        - partial 至少一页成功，但存在失败页，或最后一页满页（可能还有更多）
+        - failed  一页都没成功（wl 为空）
+      detail = {pages_ok, pages_fail, pages_planned, last_page_full, rows}
+    失败页只记录、不中止，覆盖是否完整由 status 表达，调用方据此决定预警行为。
+    """
     wl = set()
+    pages_ok = 0
+    pages_fail = 0
+    last_page_full = False
+    total_rows = 0
     for page in range(1, WHITELIST_PAGES + 1):
         params = dict(WHITELIST_PARAMS)
         params["page"] = page
@@ -271,21 +318,43 @@ def fetch_okx_whitelist():
         try:
             d = http_get_json(url)
         except Exception as e:
+            pages_fail += 1
             log(f"[白名单] 第 {page} 页拉取失败：{e}")
             continue
         if str(d.get("code")) != "0":
-            log(f"[白名单] 返回异常 code={d.get('code')}")
+            pages_fail += 1
+            log(f"[白名单] 第 {page} 页返回异常 code={d.get('code')}")
             continue
+        pages_ok += 1
         rows = ((d.get("data") or {}).get("marketListsTokenInfos") or [])
+        total_rows += len(rows)
         for r in rows:
             ca = (r.get("ca") or "").strip()
             chain = str(r.get("chain") or "")
             if ca and chain:
                 wl.add(make_key(chain, ca))
         if len(rows) < WHITELIST_PARAMS["pageSize"]:
+            last_page_full = False
             break
-    log(f"[白名单] 欧易当前已收录 {len(wl)} 个币（用于早期预警排除）")
-    return wl
+        last_page_full = True  # 本页满，可能还有下一页未拉取
+
+    if pages_ok == 0:
+        status = "failed"
+    elif pages_fail > 0 or last_page_full:
+        status = "partial"   # 有失败页，或最后一页满（可能未翻尽）→ 覆盖不完整
+    else:
+        status = "ok"
+
+    detail = {
+        "pages_ok": pages_ok,
+        "pages_fail": pages_fail,
+        "pages_planned": WHITELIST_PAGES,
+        "rows": total_rows,
+        "keys": len(wl),
+        "last_page_full": last_page_full,
+    }
+    log(f"[白名单] status={status} 收集 {len(wl)} 个（成功页{pages_ok}/{WHITELIST_PAGES}）")
+    return wl, status, detail
 
 
 def fetch_okx_recent_tokens():
@@ -568,14 +637,19 @@ def check_warn_trigger(c):
     return True, reasons
 
 
-def build_warn_message(c, reasons):
-    """第二层预警正文：醒目提示尚未进入欧易、无法交易。"""
+def build_warn_message(c, reasons, coverage="ok"):
+    """第二层预警正文：收录状态一律标为未确认，绝不断言"尚未进入欧易"。
+    coverage=ok/partial 只影响措辞强度，均不声称可交易或不可交易。"""
     sym = c.get("symbol") or "未知"
-    title = f"⚡ 早期预警（尚未进欧易）· {sym}"
+    title = f"⚡ 早期预警（收录状态未确认）· {sym}"
     reason_lines = "\n".join(f"- {x}" for x in reasons[:6]) or "- 无"
-    desp = f"""> ## ⚠️ 当前无法在欧易交易，仅作提前关注
-> 该币**尚未进入欧易 DEX**，暂时**不能在欧易 App 直接交易**。
-> 以下仅为链上早期异动预警，供提前观察；若之后进入欧易，会另推「🆕 刚进欧易」正式消息。
+    if coverage == "partial":
+        cover_note = ("> 本轮欧易已收录名单仅**部分获取、覆盖不完整**，因此**无法确认**该币是否已被欧易收录。\n")
+    else:
+        cover_note = ("> 该币在**当前已收录名单**中暂未检索到；名单并非全量，**实际收录状态尚未确认**。\n")
+    desp = f"""> ## ⚠️ 欧易收录状态未确认，仅作提前关注
+> 本条为链上早期异动预警，**未确认该币能否在欧易 App 交易**，请勿据此下单。
+{cover_note}> 若之后确认进入欧易，会另推「🆕 刚进欧易」正式消息。
 
 ### 一、预警原因（链上热度）
 {reason_lines}
@@ -593,7 +667,7 @@ def build_warn_message(c, reasons):
 - **市值**：{fmt_money(c.get('mcap')) if c.get('mcap') else '-'}
 
 ### 四、现在能做什么
-1. 先把合约地址存好，**不要**在欧易里搜（现在大概率搜不到）。
+1. 先把合约地址存好，是否已在欧易收录请以 App 实际搜索为准。
 2. 可去 DexScreener 观察走势：
    [🔍 查看该币](https://dexscreener.com/{c.get('dex_chain')}/{c['address']})
 3. 等收到「🆕 刚进欧易」正式推送后，再按其中的步骤在 App 买入。
@@ -618,6 +692,56 @@ def write_field(field, value):
     c = read_state()
     c[field] = value
     save_json(CLOCK_FILE, c)
+
+
+def load_okx_seen():
+    """读取历史确认进欧易的币。返回 (set, err)；err 非空表示读取/解析失败。
+    兼容格式：list[str] 或 {"keys":[str]} 或旧纯字符串列表；统一小写。
+    文件不存在返回空集合、无错误（首次运行）。读取异常时绝不返回空集合冒充正常。"""
+    if not os.path.exists(OKX_SEEN_FILE):
+        return set(), None
+    try:
+        with open(OKX_SEEN_FILE, "r", encoding="utf-8") as f:
+            d = json.load(f)
+    except Exception as e:
+        return None, f"读取异常:{e}"
+    keys = set()
+    try:
+        if isinstance(d, dict):
+            seq = d.get("keys", [])
+        elif isinstance(d, list):
+            seq = d
+        else:
+            return None, "格式非法"
+        for x in seq:
+            if not isinstance(x, str):
+                continue
+            x = x.strip().lower()
+            if x:
+                keys.add(x)
+    except Exception as e:
+        return None, f"解析异常:{e}"
+    return keys, None
+
+
+def save_okx_seen(keys):
+    """原子写入 okx_seen.json（临时文件+os.replace），避免写一半损坏历史。
+    成功返回 True；任何异常返回 False 且不触碰原文件。"""
+    tmp = OKX_SEEN_FILE + ".tmp"
+    payload = {"keys": sorted({str(k).strip().lower() for k in keys if str(k).strip()})}
+    try:
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+        os.replace(tmp, OKX_SEEN_FILE)
+        return True
+    except Exception as e:
+        log(f"[okx_seen] 写入失败（历史未改动）:{e}")
+        try:
+            if os.path.exists(tmp):
+                os.remove(tmp)
+        except Exception:
+            pass
+        return False
 
 
 def check_daily_limit():
@@ -647,7 +771,7 @@ def mark_run_failure(h, reason):
     write_field("health", h)
     log(f"[健康] 连续失败 {h['consecutive_fail']}/{CONSECUTIVE_FAIL_ALERT} 次：{reason}")
     if h["consecutive_fail"] >= CONSECUTIVE_FAIL_ALERT and not h.get("alerted"):
-        ok = send_serverchan(
+        ok, _ = send_serverchan(
             "🚨 雷达异常",
             f"新币雷达连续 {h['consecutive_fail']} 次运行失败，请检查。\n\n"
             f"- 时间：{h['last_fail']}\n- 原因：{h['last_reason']}", log)
@@ -667,6 +791,101 @@ def mark_run_success(h):
 
 
 # =====================================================================
+# 第二层：早期预警（独立函数，整体异常隔离）
+# =====================================================================
+
+def run_warning_layer(mode, warn_candidates, main_tokens, sent_today,
+                      warn_sent_today, total_remain, main_pushed):
+    """执行第二层预警，返回 (本轮预警推送数, warn_seen集合)。
+    本函数吞掉所有异常：任何失败只记录日志并安全停止第二层，绝不影响第一层。"""
+    pushed = 0
+    warn_seen = set()
+    try:
+        log("---- 第二层 · 早期预警（收录状态未确认）----")
+
+        # 1) 历史确认名单：读取失败 -> 停止第二层
+        hist, err = load_okx_seen()
+        if err:
+            log(f"[预警·停止] 历史确认名单读取失败（{err}），本轮停止第二层预警")
+            return 0, warn_seen
+        if hist is None:
+            log("[预警·停止] 历史确认名单不可用，本轮停止第二层预警")
+            return 0, warn_seen
+
+        # 2) 当前白名单：failed -> 停止第二层
+        wl, status, detail = fetch_okx_whitelist()
+        if status == "failed":
+            log("[预警·停止] 白名单全部获取失败，本轮停止第二层预警（防止空白名单放行）")
+            return 0, warn_seen
+
+        # 3) 排除集合 = 当前白名单 ∪ 历史确认 ∪ 本轮第一层正式币
+        main_keys = {t.get("key") for t in (main_tokens or []) if t.get("key")}
+        exclude = set(wl) | set(hist) | main_keys
+        log(f"[预警·排除] 当前白名单{len(wl)} + 历史确认{len(hist)} + 本轮正式{len(main_keys)} "
+            f"= 排除 {len(exclude)} 个（status={status}）")
+
+        # 4) 累积写回：把本轮成功拉到的白名单并入历史（失败 -> 停止第二层，历史不丢）
+        merged = set(hist) | set(wl)
+        if not save_okx_seen(merged):
+            log("[预警·停止] 历史确认名单写入失败，本轮停止第二层预警（历史未被清空）")
+            return 0, warn_seen
+
+        # 5) 去重与热度筛选
+        warn_seen = set(str(x).lower() for x in read_state().get("warn_seen", []))
+        fresh_warn = []
+        skip_in_okx = skip_seen = skip_heat = 0
+        for c in warn_candidates:
+            if c["key"] in exclude:
+                skip_in_okx += 1
+                continue
+            if c["key"] in warn_seen:
+                skip_seen += 1
+                continue
+            fired, reasons = check_warn_trigger(c)
+            if not fired:
+                skip_heat += 1
+                continue
+            c["warn_reasons"] = reasons
+            c["coverage"] = status
+            fresh_warn.append(c)
+        log(f"[预警·筛选] 候选 {len(warn_candidates)} -> 触发 {len(fresh_warn)} 个"
+            f"（已确认收录/正式排除 {skip_in_okx}，已预警 {skip_seen}，热度不足 {skip_heat}）")
+
+        # 6) 额度（与阶段1一致：三重约束，正式优先）
+        fresh_warn.sort(key=lambda x: -x.get("vol_h1", 0))
+        remain_after_main = max(0, total_remain - main_pushed)
+        warn_pool = max(0, DAILY_PUSH_LIMIT - RESERVE_FOR_MAIN) if DAILY_PUSH_LIMIT > 0 else 999
+        warn_remain_pool = max(0, warn_pool - warn_sent_today)
+        warn_remain_day = max(0, WARN_DAILY_LIMIT - warn_sent_today)
+        warn_quota = min(WARN_MAX_PUSH_PER_RUN, warn_remain_day, warn_remain_pool, remain_after_main)
+        log(f"[预警·额度] 预警池{warn_pool}(预留正式{RESERVE_FOR_MAIN})/单轮{WARN_MAX_PUSH_PER_RUN}"
+            f"/池剩余{warn_remain_pool}/每日上限余{warn_remain_day}/共享剩余{remain_after_main}"
+            f" -> 本轮可预警 {warn_quota}")
+
+        # 7) 推送 / 试运行
+        if mode == "dry":
+            log("[预警·试运行] 待预警列表：")
+            for c in fresh_warn[:10]:
+                log(f"  {c['symbol']} | {c['chain_name']} | 1h额 {fmt_money(c['vol_h1'])} | "
+                    f"1h涨 {c['change_h1']:+.1f}% | 笔数 {int(c['txns_h1'])} | 合约 {c['address'][:12]}…")
+        else:
+            for c in fresh_warn[:warn_quota]:
+                title, desp = build_warn_message(c, c["warn_reasons"], c.get("coverage", "ok"))
+                ok, why = send_serverchan(title, desp, log)
+                if ok:
+                    pushed += 1
+                    warn_seen.add(c["key"])
+                else:
+                    log(f"[预警·推送] {c['symbol']} 未成功（{why}），本条不去重，下轮重试；停止本层")
+                    break
+            write_field("warn_seen", list(warn_seen)[-2000:])
+        return pushed, warn_seen
+    except Exception as e:
+        log(f"[预警·隔离] 第二层内部异常，已安全停止（不影响第一层）：{e}")
+        return pushed, warn_seen
+
+
+# =====================================================================
 # 主流程
 # =====================================================================
 
@@ -677,7 +896,7 @@ def main():
 
     if mode == "test":
         log("=== 测试推送模式 ===")
-        ok = send_serverchan("新币雷达·云端测试 ✅", "微信收到这条，说明推送通道正常。", log)
+        ok, _ = send_serverchan("新币雷达·云端测试 ✅", "微信收到这条，说明推送通道正常。", log)
         log("测试完成：" + ("成功" if ok else "失败，请检查 SERVERCHAN_SENDKEY"))
         return
 
@@ -702,8 +921,10 @@ def main():
     mark_run_success(h)
 
     sent_today, warn_sent_today, today = check_daily_limit()
-    total_remain = max(0, DAILY_PUSH_LIMIT - sent_today) if DAILY_PUSH_LIMIT > 0 else 999
-    log(f"[额度] 今日正式 {sent_today} + 预警 {warn_sent_today}，"
+    used_today = sent_today + warn_sent_today
+    # 共享额度：正式 + 预警合计，必须从总量里扣掉两者，不能只扣正式
+    total_remain = max(0, DAILY_PUSH_LIMIT - used_today) if DAILY_PUSH_LIMIT > 0 else 999
+    log(f"[额度] 今日已用 正式{sent_today}+预警{warn_sent_today}={used_today}，"
         f"共享上限 {DAILY_PUSH_LIMIT}，剩余 {total_remain}")
 
     results = {"main_pushed": 0, "warn_pushed": 0}
@@ -735,59 +956,26 @@ def main():
     else:
         for t in checked[:main_quota]:
             title, desp = build_message(t)
-            if send_serverchan(title, desp, log):
+            ok, why = send_serverchan(title, desp, log)
+            if ok:
                 results["main_pushed"] += 1
-                seen.add(t["key"])
+                seen.add(t["key"])   # 只有确认 code==0 才写入去重
             else:
-                log(f"[正式·推送] {t['symbol']} 失败，停止本层推送")
+                # 发送失败/未确认成功：不写 seen，下一轮仍会重试
+                log(f"[正式·推送] {t['symbol']} 未成功（{why}），本条不去重，下轮重试；停止本层")
                 break
+        # 只保存成功推送过的 key（danger 拦截的 key 也在此集合中）
         save_json(SEEN_FILE, list(seen)[-3000:])
 
-    # ---------- 第二层：早期预警 ----------
-    log("---- 第二层 · 早期预警（尚未进欧易）----")
-    wl = fetch_okx_whitelist()
-    warn_seen = set(str(x).lower() for x in read_state().get("warn_seen", []))
-
-    fresh_warn = []
-    skip_in_okx = skip_seen = skip_heat = 0
-    for c in warn_candidates:
-        if c["key"] in wl:
-            skip_in_okx += 1
-            continue
-        if c["key"] in warn_seen:
-            skip_seen += 1
-            continue
-        fired, reasons = check_warn_trigger(c)
-        if not fired:
-            skip_heat += 1
-            continue
-        c["warn_reasons"] = reasons
-        fresh_warn.append(c)
-    log(f"[预警·筛选] 候选 {len(warn_candidates)} -> 触发 {len(fresh_warn)} 个"
-        f"（已进欧易排除 {skip_in_okx}，已预警 {skip_seen}，热度不足 {skip_heat}）")
-
-    fresh_warn.sort(key=lambda x: -x.get("vol_h1", 0))  # 预热层内部按成交额排序
-    remain_after_main = max(0, total_remain - results["main_pushed"])
-    warn_remain_day = max(0, WARN_DAILY_LIMIT - warn_sent_today)
-    warn_quota = min(WARN_MAX_PUSH_PER_RUN, warn_remain_day, remain_after_main)
-    log(f"[预警·额度] 单轮{WARN_MAX_PUSH_PER_RUN}/每日{WARN_DAILY_LIMIT}/共享剩余{remain_after_main}"
-        f" -> 本轮可预警 {warn_quota}")
-
-    if mode == "dry":
-        log("[预警·试运行] 待预警列表：")
-        for c in fresh_warn[:10]:
-            log(f"  {c['symbol']} | {c['chain_name']} | 1h额 {fmt_money(c['vol_h1'])} | "
-                f"1h涨 {c['change_h1']:+.1f}% | 笔数 {int(c['txns_h1'])} | 合约 {c['address'][:12]}…")
-    else:
-        for c in fresh_warn[:warn_quota]:
-            title, desp = build_warn_message(c, c["warn_reasons"])
-            if send_serverchan(title, desp, log):
-                results["warn_pushed"] += 1
-                warn_seen.add(c["key"])
-            else:
-                log(f"[预警·推送] {c['symbol']} 失败，停止本层推送")
-                break
-        write_field("warn_seen", list(warn_seen)[-2000:])
+    # ---------- 第二层：早期预警（整体异常隔离，绝不影响第一层）----------
+    warn_seen = set()  # 供末尾日志使用；隔离函数内会重新加载
+    try:
+        results["warn_pushed"], warn_seen = run_warning_layer(
+            mode, warn_candidates, main_tokens, sent_today, warn_sent_today,
+            total_remain, results["main_pushed"])
+    except Exception as e:
+        # 兜底：即便隔离函数自身有漏网异常，也绝不让第二层中断主流程
+        log(f"[预警·隔离] 第二层未预期异常，已安全停止（不影响第一层）：{e}")
 
     # ---- 保存额度 ----
     if mode != "dry":
