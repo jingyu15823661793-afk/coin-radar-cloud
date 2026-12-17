@@ -1,18 +1,28 @@
 # -*- coding: utf-8 -*-
 """
-新币雷达 - 双层结构（云端版）
+新币雷达 - 双层结构（云端版 · 第三阶段）
 ================================
 
-第一层 · 正式可交易推送（主策略，优先）：
-    数据源 = 欧易主站 DEX 榜单 www.okx.com/priapi/v5/rubik/dex/web/rank
-    条件   = 已进入欧易链上，且 firstpt（欧易首次记录时间）在 8 分钟内
-    排序   = age_min 升序（越新越优先），次排序流动性降序，绝不用涨幅
-    推送   = 可在欧易 App 直接交易，附风险分级与买入步骤
+第一层 · 正式推送（主策略）：发现层 → 确认层 → 风控层 → 推送层
+    [发现层] 欧易自身数据源，两个源独立异常处理：
+        A. /priapi/v1/dx/market/v2/smartmoney/signal/gems-list?chainId=  (逐链)
+           用 firstSignalTime 作为「首次聪明钱信号时间」，tokenCreateTime 作为「币创建时间」
+        B. /priapi/v1/dx/market/v2/ranking/hot-search
+           含 tokenCreateTime；该源没有服务端首次发现时间字段，不得冒充
+    [确认层] 只用欧易自己的接口交叉验证兑换路径：
+       search?keyword=<CA> / allTokens?chainId= / pool/list?chainId=&tokenContractAddress=
+       /public/swap/chain/list
+       必须合约精确匹配 + 链ID匹配 + 币种列表命中 + 有效可路由池 + 非空数据
+    [风控层] 沿用既有风控字段规则，补防追高、时间一致性、蜜罐/税率/冻结未知处理
+    [推送层] 四类条件全通过才推；五种时间分别列出，无可靠字段写「未知」
+       固定标注：「欧易兑换路径已确认，实时买卖报价尚未验证，请在欧易 App 内人工确认。」
+    原 rank 接口不再承担新币发现，只作辅助行情/风控与白名单来源。
+    排序 = 发现时间升序 + 流动性降序，绝不用涨幅。
+    注意：有兑换页面/兑换路径 ≠ 已验证真实买卖报价；本程序不取得也不伪造报价。
 
 第二层 · 早期预警（辅助，不影响主策略准确性）：
     数据源 = DexScreener（新收录 / 提升代币 + 实时热度）
-    条件   = 尚未进入欧易，但链上热度明显（成交额放大 + 交易笔数增加 + 非高危）
-    推送   = 明确标注「尚未进入欧易，暂不能在 App 交易，仅提前关注」
+    推送   = 明确标注「欧易收录状态未确认，仅提前关注」
     一个币只预警一次；之后若进入欧易，仍按第一层推正式消息
 
 共享：微信推送、每日 5 条额度（正式优先、预警次之）、连续失败报警。
@@ -55,9 +65,37 @@ WHITELIST_PARAMS = {"categoryModuleId": 30, "uniqueKey": 30, "categoryType": 30,
                     "volumePeriod": 4, "mentionedPeriod": 4}
 WHITELIST_PAGES = 2                   # 约 150 个已收录币
 
-MAX_AGE_MINUTES = 8                   # 正式推送：首次记录 8 分钟内
+MAX_AGE_MINUTES = 8                   # (旧第一层参数，保留兼容，不再用于新币发现)
 CLOCK_SKEW_MINUTES = 1.5              # 允许时钟误差
 MAX_PAGES = 3                         # 候选多时最多翻页数
+
+# ---------- 第三阶段：新币发现层（欧易自身接口）----------
+OKX_WEB3_BASE = "https://web3.okx.com"
+GEMS_URL = OKX_WEB3_BASE + "/priapi/v1/dx/market/v2/smartmoney/signal/gems-list"
+HOT_SEARCH_URL = OKX_WEB3_BASE + "/priapi/v1/dx/market/v2/ranking/hot-search"
+GEMS_CHAINS = ("501", "56", "1", "8453", "4663", "196")  # 前期调查实测可返回数据的 6 条链
+
+# ---------- 第三阶段：欧易兑换路径确认层 ----------
+SEARCH_URL = OKX_WEB3_BASE + "/priapi/v1/dx/market/v2/search"
+ALLTOKENS_URL = OKX_WEB3_BASE + "/priapi/v1/dx/trade/multi/allTokens"
+POOL_LIST_URL = OKX_WEB3_BASE + "/priapi/v1/dx/market/pool/list"
+SWAP_CHAIN_LIST_URL = OKX_WEB3_BASE + "/priapi/v1/dx/public/swap/chain/list"
+
+MAX_SIGNAL_AGE_MINUTES = 30            # gems 首次聪明钱信号 ≤30 分钟才算「早」
+MAX_CREATE_AGE_MINUTES = 120           # 币创建时间上限（两个源都受此约束）
+MAX_CREATE_TO_SIGNAL_HOURS = 48         # 创建→信号间隔上限，防止拿老币当新币
+MAX_VERIFY_PER_RUN = 8                  # 单轮最多做几枚币的兑换路径验证（控请求量）
+MIN_ROUTED_POOL_LIQ = 1500             # 可路由池最小流动性（美元）
+MAX_VERIFY_CALLS_PER_RUN = 40          # 单轮确认层请求上限
+
+# ---------- 第三阶段：风控新增阈值（宁可少推）----------
+MAX_INCREASE_MULTIPLIER = 3.0           # gems 最大涨幅倍数上限（防追高）
+MAX_MCAP_GROWTH = 3.0                  # currentMcap / firstSignalMcap 上限
+MAX_CHANGE_1H = 80                     # 1 小时涨幅上限（%）
+MAX_CHANGE_24H = 300                    # 24 小时涨幅上限（%）
+MAX_TAX_RATE = 0.05                     # 买/卖税上限（5%）
+MIN_VOLUME_24H = 1000                   # 24h 成交额下限（美元）
+REQUIRE_RISK_FIELDS = True              # 关键风险字段缺失 -> unknown -> 不推送
 
 # ---------- 第二层：DexScreener 早期预警 ----------
 DEX_PROFILES_URL = "https://api.dexscreener.com/token-profiles/latest/v1"
@@ -481,6 +519,386 @@ def check_risk(t):
     return "safe", [info]
 
 
+# =====================================================================
+# 第三阶段 · 新币发现层（两个源完全独立，互不影响）
+# =====================================================================
+
+def ca_equal(a, b):
+    """合约地址精确匹配：EVM(0x) 大小写不敏感；其余链(如 Solana base58)大小写敏感。"""
+    a, b = str(a or "").strip(), str(b or "").strip()
+    if not a or not b:
+        return False
+    if a.lower().startswith("0x") and b.lower().startswith("0x"):
+        return a.lower() == b.lower()
+    return a == b
+
+
+def chain_equal(a, b):
+    return str(a).strip() == str(b).strip() if a not in (None, "") and b not in (None, "") else False
+
+
+def truthy(v):
+    """只认明确的真值，避免把 unknown/None 当成 True。"""
+    if v is True:
+        return True
+    if isinstance(v, (int, float)) and v == 1:
+        return True
+    return str(v).strip().lower() in ("true", "1")
+
+
+def _fmt_ts(dt):
+    return dt.strftime("%Y-%m-%d %H:%M:%S") if dt else "未知"
+
+
+def fetch_gems_candidates():
+    """发现源 A：聪明钱信号 gems-list，逐链独立请求。
+    返回 (candidates, status)；status=ok/partial/failed（按链计）。
+    每条候选记录 tokenInfo / firstSignalTime / tokenCreateTime / 市值与涨幅字段。"""
+    out, ok_chains, fail_chains = [], 0, 0
+    for chain in GEMS_CHAINS:
+        url = GEMS_URL + "?chainId=" + urllib.parse.quote(str(chain))
+        try:
+            d = http_get_json(url)
+        except Exception as e:
+            fail_chains += 1
+            log(f"[发现·gems] 链 {chain} 请求失败：{e}")
+            continue
+        if str(d.get("code")) != "0":
+            fail_chains += 1
+            log(f"[发现·gems] 链 {chain} 返回异常 code={d.get('code')} msg={d.get('msg')}")
+            continue
+        ok_chains += 1
+        gems = ((d.get("data") or {}).get("gems") or [])
+        log(f"[发现·gems] 链 {chain} 返回 {len(gems)} 条信号")
+        for g in gems:
+            if not isinstance(g, dict):
+                continue
+            ti = g.get("tokenInfo") or {}
+            ca = str(ti.get("tokenContractAddress") or "").strip()
+            cid = str(ti.get("chainId") or chain).strip()
+            if not ca or not cid:
+                continue
+            create_dt = parse_firstpt(ti.get("tokenCreateTime"))
+            signal_dt = parse_firstpt(g.get("firstSignalTime"))
+            out.append({
+                "key": make_key(cid, ca), "chain": cid,
+                "chain_name": chain_label(cid), "address": ca,
+                "symbol": ti.get("tokenSymbol") or "未知",
+                "name": ti.get("tokenName") or ti.get("tokenSymbol") or "未知",
+                "source": "gems-list", "chain_id": str(chain),
+                "discovery_kind": "firstSignalTime",
+                "discovery_dt": signal_dt, "create_dt": create_dt,
+                "signal_dt": signal_dt,
+                "create_time": _fmt_ts(create_dt), "signal_time": _fmt_ts(signal_dt),
+                "first_signal_mcap": fnum(g.get("firstSignalMcap")),
+                "current_mcap": fnum(g.get("currentMcap")),
+                "max_increase_multiplier": fnum(g.get("maxIncreaseMultiplier")),
+                "max_increase_percentage": fnum(g.get("maxIncreasePercentage")),
+                "gems_type": g.get("gemsType"), "signal_label": g.get("signalLabel"),
+                "token_info": ti,
+            })
+    status = "failed" if ok_chains == 0 else ("partial" if fail_chains else "ok")
+    log(f"[发现·gems] 汇总 {len(out)} 条候选，成功链 {ok_chains}/{len(GEMS_CHAINS)}，status={status}")
+    return out, status
+
+
+def fetch_hot_search_candidates():
+    """发现源 B：hot-search。该源无服务端「首次发现时间」字段，
+    只能用 tokenCreateTime（币创建时间）作为新鲜度依据，绝不冒充欧易发现时间。"""
+    try:
+        d = http_get_json(HOT_SEARCH_URL)
+    except Exception as e:
+        log(f"[发现·hot] 请求失败：{e}")
+        return [], "failed"
+    if str(d.get("code")) != "0":
+        log(f"[发现·hot] 返回异常 code={d.get('code')} msg={d.get('msg')}")
+        return [], "failed"
+    rows = d.get("data") or []
+    if not isinstance(rows, list):
+        log("[发现·hot] data 非列表，按空数据处理")
+        return [], "failed"
+    out = []
+    for r in rows:
+        if not isinstance(r, dict):
+            continue
+        ca = str(r.get("tokenContractAddress") or "").strip()
+        cid = str(r.get("chainId") or "").strip()
+        if not ca or not cid:
+            continue
+        create_dt = parse_firstpt(r.get("tokenCreateTime"))
+        out.append({
+            "key": make_key(cid, ca), "chain": cid,
+            "chain_name": chain_label(cid), "address": ca,
+            "symbol": r.get("tokenSymbol") or "未知",
+            "name": r.get("tokenName") or r.get("tokenSymbol") or "未知",
+            "source": "hot-search",
+            "discovery_kind": "tokenCreateTime(该源无首次发现时间字段)",
+            "discovery_dt": create_dt, "create_dt": create_dt, "signal_dt": None,
+            "create_time": _fmt_ts(create_dt), "signal_time": "未知",
+            "price": r.get("price") or "", "change1h": fnum(r.get("change1H")),
+            "change4h": fnum(r.get("change4H")), "change24h": fnum(r.get("change24H")),
+            "total_liquidity": fnum(r.get("totalLiquidity")),
+            "market_cap": fnum(r.get("marketCap")),
+            "volume": fnum(r.get("volume")), "volume24h": fnum(r.get("volume24h")),
+            "risk_level": r.get("riskLevel"), "risk_control_level": r.get("riskControlLevel"),
+            "token_tag_vo": r.get("tokenTagVO") or {},
+            "tags": r.get("tagList") or [],
+        })
+    log(f"[发现·hot] 汇总 {len(out)} 条候选（固定热搜榜，非全量新币列表）")
+    return out, "ok"
+
+
+def discover_new_tokens():
+    """合并两个发现源并做新鲜度筛选。两源独立异常隔离：一个失败不影响另一个。
+    返回 (candidates, statuses, stats)。"""
+    statuses, stats = {}, {"raw": 0, "dedup": 0, "fresh": 0, "stale": 0,
+                           "future": 0, "bad_time": 0}
+    all_rows = []
+    for name, fn in (("gems-list", fetch_gems_candidates), ("hot-search", fetch_hot_search_candidates)):
+        try:
+            rows, st = fn()
+            statuses[name] = st
+            all_rows.extend(rows)
+        except Exception as e:
+            statuses[name] = "failed"
+            log(f"[发现·隔离] {name} 未预期异常，已跳过（不影响另一源）：{e}")
+    stats["raw"] = len(all_rows)
+
+    # 去重：gems-list 优先（有服务端首次信号时间，时间语义更明确）
+    by_key = {}
+    for r in all_rows:
+        k = r.get("key")
+        if not k:
+            continue
+        if k not in by_key or (r.get("source") == "gems-list" and by_key[k].get("source") != "gems-list"):
+            by_key[k] = r
+        else:
+            # 同源/已存在时，合并 hot-search 的行情字段作为补充
+            cur = by_key[k]
+            for f in ("price", "change1h", "change4h", "change24h", "total_liquidity",
+                      "market_cap", "volume", "volume24h", "risk_level",
+                      "risk_control_level", "token_tag_vo", "tags"):
+                if cur.get(f) in (None, "", 0, 0.0, {}, []) and r.get(f) not in (None, "", 0, 0.0, {}, []):
+                    cur[f] = r[f]
+            if r.get("source") == "hot-search" and cur.get("source") == "gems-list":
+                cur["also_in_hot_search"] = True
+    stats["dedup"] = len(by_key)
+
+    fresh = []
+    for r in by_key.values():
+        dt = r.get("discovery_dt")
+        age = age_minutes(dt)
+        if dt is None or age is None:
+            stats["bad_time"] += 1
+            log(f"  [发现·丢弃] {r['symbol']}：发现时间缺失/无效")
+            continue
+        if age < -CLOCK_SKEW_MINUTES:
+            stats["future"] += 1
+            log(f"  [发现·丢弃] {r['symbol']}：发现时间在未来 {age:.1f} 分钟")
+            continue
+        limit = (MAX_SIGNAL_AGE_MINUTES if r.get("source") == "gems-list"
+                 else MAX_CREATE_AGE_MINUTES)
+        if age > limit + CLOCK_SKEW_MINUTES:
+            stats["stale"] += 1
+            continue
+        ca = r.get("create_dt")
+        if ca is not None:
+            cage = age_minutes(ca)
+            if cage is not None and cage > MAX_CREATE_AGE_MINUTES + CLOCK_SKEW_MINUTES:
+                stats["stale"] += 1
+                continue
+        r["discovery_age_min"] = max(0.0, age)
+        r["discovery_time"] = _fmt_ts(dt)
+        fresh.append(r)
+    stats["fresh"] = len(fresh)
+    log(f"[发现·筛选] 原始 {stats['raw']} -> 去重 {stats['dedup']} -> 新鲜 {stats['fresh']} "
+        f"（超时 {stats['stale']}，时间无效 {stats['bad_time']}，未来时间 {stats['future']}）"
+        f"；源状态 {statuses}")
+    return fresh, statuses, stats
+
+
+# =====================================================================
+# 第三阶段 · 欧易兑换路径确认层
+# =====================================================================
+
+def _budget_get(url, budget):
+    if budget is not None:
+        if budget.get("left", 0) <= 0:
+            raise RuntimeError("确认层请求预算耗尽（本轮不再发请求）")
+        budget["left"] -= 1
+    return http_get_json(url)
+
+
+def fetch_swap_chain_ids(budget=None):
+    """欧易兑换链配置清单（真实响应 38 条链）。返回 (set, err)。"""
+    try:
+        d = _budget_get(SWAP_CHAIN_LIST_URL, budget)
+    except Exception as e:
+        return set(), f"chain/list 请求失败:{e}"
+    if str(d.get("code")) != "0":
+        return set(), f"chain/list code={d.get('code')}"
+    rows = d.get("data") or []
+    ids = {str(x.get("chainId")).strip() for x in rows
+           if isinstance(x, dict) and x.get("chainId") not in (None, "")}
+    if not ids:
+        return set(), "chain/list 返回空数据"
+    return ids, None
+
+
+def verify_okx_swap_path(t, chain_ids=None, budget=None):
+    """对单个候选币做欧易自身接口的兑换路径交叉验证。
+    返回 (ok, detail, fails)。detail 保存每一步真实证据，fails 为未通过的原因。
+    明确语义：data.supportTx = 该 token 是否支持交易；pool[].routed = 该池是否被聚合路由选中。
+    本函数不接触任何报价接口，也不声称「已验证真实买卖报价」。"""
+    ca, chain = t.get("address"), str(t.get("chain") or "")
+    fails = []
+    detail = {
+        "ca": ca, "chain": chain,
+        "chain_list": "未检查", "search": "未检查", "all_tokens": "未检查",
+        "pool": "未检查", "quote": "未验证（不调用、不声称可成交）",
+        "routed_pools": [], "pool_create_time": "未知",
+        "support_tx": None, "market_fields": {}, "risk_fields": {},
+    }
+    if not ca or not chain:
+        return False, detail, ["候选缺少合约地址或链ID"]
+
+    # 1) 链配置：必须在欧易兑换链清单内（真实字段 chainId）
+    if chain_ids is None:
+        ids, err = fetch_swap_chain_ids(budget)
+        if err:
+            fails.append(f"兑换链清单不可用（{err}）")
+        chain_ids = ids
+    if chain_ids is not None and chain_ids:
+        if chain not in chain_ids:
+            fails.append(f"链ID {chain} 不在欧易兑换链清单（{len(chain_ids)} 条链）")
+            detail["chain_list"] = "不匹配"
+        else:
+            detail["chain_list"] = "匹配"
+    elif chain_ids is not None:
+        fails.append("兑换链清单为空数据")
+        detail["chain_list"] = "空数据"
+
+    # 2) search?keyword=<CA>：合约精确匹配 + 链ID匹配
+    try:
+        d = _budget_get(SEARCH_URL + "?keyword=" + urllib.parse.quote(str(ca)), budget)
+    except Exception as e:
+        fails.append(f"search 请求失败:{e}")
+        d = None
+    if d is not None:
+        if str(d.get("code")) != "0":
+            fails.append(f"search code={d.get('code')} msg={d.get('msg')}")
+        else:
+            rows = d.get("data") or []
+            hits = [r for r in rows if isinstance(r, dict)
+                    and ca_equal(r.get("tokenContractAddress"), ca)
+                    and chain_equal(r.get("chainId"), chain)]
+            if not hits:
+                fails.append(f"search 未精确命中（返回 {len(rows)} 行）")
+                detail["search"] = "未命中"
+            else:
+                r = hits[0]
+                detail["search"] = "精确命中"
+                detail["market_fields"] = {
+                    "price": r.get("price"), "liquidity": r.get("liquidity"),
+                    "marketCap": r.get("marketCap"), "change": r.get("change"),
+                    "volume": r.get("volume"), "holderAmount": r.get("holderAmount"),
+                    "tokenDetailPageUrl": r.get("tokenDetailPageUrl"),
+                    "tokenSupportTradeModeVO": r.get("tokenSupportTradeModeVO"),
+                }
+                detail["risk_fields"] = {
+                    "riskLevel": r.get("riskLevel"), "riskControlLevel": r.get("riskControlLevel"),
+                    "matchType": r.get("matchType"),
+                }
+                t.setdefault("symbol", r.get("tokenSymbol") or "未知")
+                if not t.get("name") or t.get("name") == "未知":
+                    t["name"] = r.get("tokenName") or t.get("name")
+
+    # 3) allTokens?chainId=：欧易兑换币种全集必须命中，且 isHoneypot 明确为 0
+    try:
+        d = _budget_get(ALLTOKENS_URL + "?chainId=" + urllib.parse.quote(chain), budget)
+    except Exception as e:
+        fails.append(f"allTokens 请求失败:{e}")
+        d = None
+    token_row = None
+    if d is not None:
+        if str(d.get("code")) != "0":
+            fails.append(f"allTokens code={d.get('code')}")
+        else:
+            rows = d.get("data") or []
+            hits = [r for r in rows if isinstance(r, dict)
+                    and ca_equal(r.get("tokenContractAddress"), ca)
+                    and chain_equal(r.get("chainId"), chain)]
+            if not hits:
+                fails.append(f"allTokens 未命中兑换币种列表（{len(rows)} 行）")
+                detail["all_tokens"] = "未命中"
+            else:
+                token_row = hits[0]
+                detail["all_tokens"] = "命中"
+                detail["risk_fields"].update({
+                    "isHoneypot": token_row.get("isHoneypot"),
+                    "isAuth": token_row.get("isAuth"),
+                    "isCustomToken": token_row.get("isCustomToken"),
+                    "isSafeMoonToken": token_row.get("isSafeMoonToken"),
+                    "buyTaxes": token_row.get("buyTaxes"), "sellTaxes": token_row.get("sellTaxes"),
+                    "riskLevel_allTokens": token_row.get("riskLevel"),
+                    "fromMarket": token_row.get("fromMarket"),
+                    "tokenCategory": token_row.get("tokenCategory"),
+                })
+                if not detail["market_fields"]:
+                    detail["market_fields"] = {
+                        "price": token_row.get("price"), "liquidity": token_row.get("liquidity"),
+                        "marketCap": token_row.get("marketCap"), "change": token_row.get("change"),
+                    }
+    # 4) pool/list：有效池子 / 可路由 / 非空 / supportTx / 池中确有目标合约
+    try:
+        d = _budget_get(POOL_LIST_URL + "?chainId=" + urllib.parse.quote(chain)
+                        + "&tokenContractAddress=" + urllib.parse.quote(str(ca)), budget)
+    except Exception as e:
+        fails.append(f"pool/list 请求失败:{e}")
+        d = None
+    if d is not None:
+        if str(d.get("code")) != "0":
+            fails.append(f"pool/list code={d.get('code')}")
+        else:
+            dd = d.get("data") or {}
+            pools = dd.get("list") or []
+            support_tx = dd.get("supportTx")
+            detail["support_tx"] = support_tx
+            if not pools:
+                fails.append("pool/list 池子为空数据")
+                detail["pool"] = "空数据"
+            else:
+                detail["pool"] = f"{len(pools)} 个池"
+                routed_ok, stamps = [], []
+                for p in pools:
+                    if not isinstance(p, dict):
+                        continue
+                    info = p.get("poolTokenInfoList") or []
+                    ca_in_pool = any(isinstance(x, dict) and ca_equal(x.get("tokenContractAddress"), ca)
+                                     for x in info)
+                    liq = fnum(p.get("liquidity"))
+                    rec = {"dexName": p.get("dexName"), "pairAddress": p.get("pairAddress"),
+                           "liquidity": liq, "routed": p.get("routed"), "ca_in_pool": ca_in_pool}
+                    if truthy(p.get("routed")) and liq >= MIN_ROUTED_POOL_LIQ and ca_in_pool:
+                        routed_ok.append(rec)
+                    detail["routed_pools"].append(rec)
+                    try:
+                        ct = int(p.get("createTimestamp") or 0)
+                        if ct > 0:
+                            stamps.append(ct)
+                    except Exception:
+                        pass
+                if not routed_ok:
+                    fails.append("无有效可路由池（routed/流动性/池内合约未同时满足）")
+                if support_tx is not True and not truthy(support_tx):
+                    fails.append(f"data.supportTx 非真（{support_tx!r}）")
+                if stamps:
+                    detail["pool_create_time"] = _fmt_ts(parse_firstpt(min(stamps)))
+    ok = len(fails) == 0
+    detail["fails"] = list(fails)
+    return ok, detail, fails
+
+
 def build_message(t):
     """第一层推送正文。"""
     sym = t.get("symbol") or "未知"
@@ -529,6 +947,297 @@ def build_message(t):
 - 风险字段来自欧易自身，仅供参考；小额试水，绝不追高，绝不 all in。
 """
     return title, desp
+
+
+# =====================================================================
+# 第三阶段 · 风控层（保留既有规则 + 新增早期币专项）
+# =====================================================================
+
+def _has(v):
+    return v is not None and str(v).strip() != ""
+
+
+def check_risk_stage3(t, detail):
+    """第三阶段风控。返回 (level, reasons, unknown_fields)。
+    level: danger(拦截) / unknown(信息不足，按「宁可少推」拦截，绝不当安全币)
+           / warn(可推但必须标注) / safe(可推)。
+    只依据欧易自身接口返回的真实字段，不猜测、不把缺失当 0。"""
+    danger, warn, unknown = [], [], []
+    mf = detail.get("market_fields") or {}
+    rf = detail.get("risk_fields") or {}
+    pools = detail.get("routed_pools") or []
+
+    # --- 关键风险字段完整性（缺失则 unknown，绝不判安全）---
+    if REQUIRE_RISK_FIELDS:
+        if not _has(rf.get("riskLevel")):
+            unknown.append("欧易风险等级 riskLevel 缺失")
+        if not _has(rf.get("riskControlLevel")):
+            unknown.append("欧易风控等级 riskControlLevel 缺失")
+        if not _has(rf.get("isHoneypot")):
+            unknown.append("蜜罐标记 isHoneypot 缺失")
+        if not _has(mf.get("price")):
+            unknown.append("价格字段缺失")
+        if not _has(mf.get("liquidity")):
+            unknown.append("流动性字段缺失")
+    # 冻结/持仓集中/项目方持仓：确认层无直接字段，如实标注为未判定（不冒充安全）
+    freeze_note = "冻结权限：欧易确认层无直接字段，未判定"
+    hold_note = "持仓集中度/项目方持仓：确认层无直接字段，未判定"
+
+    # --- 蜜罐 / 冻结 / 税率 ---
+    if truthy(rf.get("isHoneypot")):
+        danger.append("蜜罐标记 isHoneypot=1（可能无法卖出）")
+    if truthy(rf.get("isSafeMoonToken")):
+        danger.append("SafeMoon 类代币（反射/特殊税机制，风险高）")
+    buy_tax, sell_tax = fnum(rf.get("buyTaxes")), fnum(rf.get("sellTaxes"))
+    if buy_tax > MAX_TAX_RATE or sell_tax > MAX_TAX_RATE:
+        danger.append(f"买卖税过高 buy={buy_tax:.3f} sell={sell_tax:.3f}（>{MAX_TAX_RATE}）")
+    if fnum(rf.get("riskLevel")) >= WARN_RISKL_MIN:
+        danger.append(f"欧易风险等级 {rf.get('riskLevel')}（≥{WARN_RISKL_MIN}）")
+    if fnum(rf.get("riskControlLevel")) >= WARN_RISKL_MIN:
+        danger.append(f"欧易风控等级 {rf.get('riskControlLevel')}（≥{WARN_RISKL_MIN}）")
+
+    # --- 价格 / 流动性 / 跌幅（沿用既有阈值）---
+    # 字段缺失只记 unknown，绝不把「没有数据」误判成「价格归零 / 流动性不足」
+    if _has(mf.get("price")):
+        price = fnum(mf.get("price"))
+        if price <= BLOCK_PRICE_MAX:
+            danger.append("价格为零或无效")
+    if _has(mf.get("liquidity")):
+        liq = fnum(mf.get("liquidity"))
+        if liq < BLOCK_LIQ_MIN:
+            danger.append(f"流动性 {fmt_money(liq)}（<{BLOCK_LIQ_MIN}）")
+    if pools:
+        best_pool_liq = max([fnum(p.get("liquidity")) for p in pools] or [0.0])
+        if best_pool_liq < MIN_ROUTED_POOL_LIQ:
+            danger.append(f"可路由池最大流动性 {fmt_money(best_pool_liq)}（<{MIN_ROUTED_POOL_LIQ}）")
+    elif REQUIRE_RISK_FIELDS:
+        unknown.append("可路由池数据缺失")
+    chg = fnum(mf.get("change")) if _has(mf.get("change")) else 0.0
+    if chg <= BLOCK_CHANGE_MIN:
+        danger.append(f"跌幅 {chg:.1f}%（≤{BLOCK_CHANGE_MIN}%）")
+
+    # --- 追高风险（涨幅过高）---
+    c1h, c24h = fnum(t.get("change1h")), fnum(t.get("change24h"))
+    if c1h > MAX_CHANGE_1H:
+        danger.append(f"1 小时涨幅 {c1h:.1f}%（>{MAX_CHANGE_1H}%，追高）")
+    if c24h > MAX_CHANGE_24H:
+        danger.append(f"24 小时涨幅 {c24h:.1f}%（>{MAX_CHANGE_24H}%，追高）")
+    if chg > MAX_CHANGE_24H:
+        danger.append(f"搜索接口涨幅 {chg:.1f}%（>{MAX_CHANGE_24H}%，追高）")
+    mult = fnum(t.get("max_increase_multiplier"))
+    if mult > MAX_INCREASE_MULTIPLIER:
+        danger.append(f"信号后最大涨幅倍数 {mult:g}（>{MAX_INCREASE_MULTIPLIER}，追高）")
+    fsm, cm = fnum(t.get("first_signal_mcap")), fnum(t.get("current_mcap"))
+    if fsm > 0 and cm > 0 and cm / fsm > MAX_MCAP_GROWTH:
+        danger.append(f"市值自首次信号已放大 {cm/fsm:.1f} 倍（>{MAX_MCAP_GROWTH}，追高）")
+
+    # --- 成交量异常 ---
+    vol24 = fnum(t.get("volume24h")) or fnum(mf.get("volume"))
+    if vol24 > 0 and vol24 < MIN_VOLUME_24H:
+        danger.append(f"成交额 {fmt_money(vol24)} 过低（<{MIN_VOLUME_24H}）")
+    mcap = fnum(t.get("market_cap")) or fnum(mf.get("marketCap"))
+    if vol24 > 0 and mcap > 0 and vol24 / mcap > 50:
+        warn.append(f"成交额/市值比 {vol24/mcap:.1f} 异常偏高（请人工复核）")
+
+    # --- 持仓过度集中 / 项目方持仓（有真实字段才判，没有则只标注）---
+    top10 = fnum(t.get("top10")) if _has(t.get("top10")) else None
+    dev = fnum(t.get("dev_hold")) if _has(t.get("dev_hold")) else None
+    if top10 is not None:
+        if top10 >= BLOCK_TOP10_MIN:
+            danger.append(f"前十地址持仓 {top10:.1f}%（≥{BLOCK_TOP10_MIN}%）")
+        elif top10 >= WARN_TOP10_MIN:
+            warn.append(f"前十地址持仓 {top10:.1f}%（≥{WARN_TOP10_MIN}%）")
+    if dev is not None:
+        if dev >= BLOCK_DEV_MIN:
+            danger.append(f"项目方持仓 {dev*100:.1f}%（≥{BLOCK_DEV_MIN*100:.0f}%）")
+        elif dev >= WARN_DEV_MIN:
+            warn.append(f"项目方持仓 {dev*100:.1f}%（≥{WARN_DEV_MIN*100:.0f}%）")
+
+    # --- 创建时间与首次信号时间不一致 ---
+    cd, sd = t.get("create_dt"), t.get("signal_dt")
+    if cd and sd:
+        delta_min = (sd - cd).total_seconds() / 60.0
+        if delta_min < -CLOCK_SKEW_MINUTES:
+            danger.append(f"首次信号早于币创建 {-delta_min:.1f} 分钟（时间不一致）")
+        elif delta_min > MAX_CREATE_TO_SIGNAL_HOURS * 60:
+            danger.append(f"创建→首次信号 {delta_min/60:.1f} 小时（>{MAX_CREATE_TO_SIGNAL_HOURS}h，非早期币）")
+    elif t.get("source") == "gems-list" and not cd:
+        unknown.append("币创建时间 tokenCreateTime 缺失")
+
+    # --- 黄色警告 ---
+    if _has(rf.get("riskLevel")) and fnum(rf.get("riskLevel")) == 2:
+        warn.append("欧易风险等级 2（非零风险）")
+    if not t.get("rank_risk_fields"):
+        warn.append("欧易 DEX 榜单风控字段未覆盖该币（榜单只作辅助行情，不作为发现源）")
+
+    reasons_base = danger + warn + [freeze_note, hold_note] + [f"信息未判定：{x}" for x in unknown]
+    if danger:
+        return "danger", danger + warn, unknown
+    if unknown:
+        return "unknown", reasons_base, unknown
+    if warn:
+        return "warn", warn + [freeze_note, hold_note], unknown
+    return "safe", [freeze_note, hold_note], unknown
+
+
+# =====================================================================
+# 第三阶段 · 推送层
+# =====================================================================
+
+QUOTE_DISCLAIMER = "欧易兑换路径已确认，实时买卖报价尚未验证，请在欧易 App 内人工确认。"
+
+
+def build_stage3_message(t):
+    """第三阶段正式推送正文：五种时间分开列，无可靠字段写「未知」，附报价未验证标注。"""
+    sym, name = t.get("symbol") or "未知", t.get("name") or "未知"
+    level = t.get("risk_level", "safe")
+    reasons = t.get("risk_reasons") or []
+    n = int(t.get("discovery_age_min", 0))
+    if level == "warn":
+        title = f"⚠️ 欧易早期新币（有风险）· {sym} · {n}分钟前"
+        verdict = "🟡 **黄色警告**：以下风险项请务必看清再决定"
+    else:
+        title = f"🆕 欧易早期新币 · {sym} · {n}分钟前"
+        verdict = "🟢 **绿色**：欧易确认层未标记高危风险（风险字段仍有未判定项，见下）"
+    reason_lines = "\n".join(f"- {x}" for x in reasons[:10]) or "- 无"
+    routed = t.get("verify_detail", {}).get("routed_pools") or []
+    pool_lines = "\n".join(
+        f"- {p.get('dexName')} 流动性 {fmt_money(p.get('liquidity'))}，routed={p.get('routed')}，池内合约匹配={p.get('ca_in_pool')}"
+        for p in routed[:5]) or "- 无"
+    desp = f"""### 一、风险结论
+{verdict}
+{reason_lines}
+
+> **{QUOTE_DISCLAIMER}**
+> 有兑换页面 / 可路由池 ≠ 已验证真实买卖报价；本程序不预测涨幅、不保证成交。
+
+### 二、五种时间（严格区分，无可靠字段写未知）
+- **币创建时间**（tokenCreateTime）：{t.get('create_time', '未知')}
+- **首次聪明钱信号时间**（firstSignalTime）：{t.get('signal_time', '未知')}
+- **池子创建时间**（pool/list.createTimestamp）：{t.get('verify_detail', {}).get('pool_create_time', '未知')}
+- **欧易收录时间**：未知（欧易接口无此字段）
+- **App 开放兑换时间**：未知（欧易接口无此字段）
+- 发现依据：{t.get('source')} / {t.get('discovery_kind')}，发现时刻 {t.get('discovery_time', '未知')}
+
+### 三、基本信息
+- **币名**：{name}（{sym}）
+- **链**：{t.get('chain_name') or chain_label(t.get('chain'))}（chainId={t.get('chain')}）
+- **合约地址**：`{t['address']}`
+
+### 四、欧易确认层真实数据
+- **search 按合约精确命中**：{t.get('verify_detail', {}).get('search')}
+- **兑换币种列表 allTokens**：{t.get('verify_detail', {}).get('all_tokens')}；**兑换链清单**：{t.get('verify_detail', {}).get('chain_list')}
+- **池子**：{t.get('verify_detail', {}).get('pool')}；**data.supportTx**：{t.get('verify_detail', {}).get('support_tx')}
+- **可路由池（routed=池子被聚合路由选中）**：
+{pool_lines}
+- **价格**：{fmt_price(t.get('verify_detail', {}).get('market_fields', {}).get('price'))}
+- **流动性**：{fmt_money(t.get('verify_detail', {}).get('market_fields', {}).get('liquidity'))}
+- **市值**：{fmt_money(t.get('verify_detail', {}).get('market_fields', {}).get('marketCap')) if t.get('verify_detail', {}).get('market_fields', {}).get('marketCap') else '-'}
+- **实时买卖报价**：{t.get('verify_detail', {}).get('quote')}
+
+### 五、欧易 App 人工确认步骤（务必自己确认报价）
+1. 复制上方合约地址
+2. 打开欧易 App → 行情 →「链上 / DEX」→「兑换」
+3. 顶部搜索框粘贴合约地址，确认链与上方一致
+4. **先看 App 内能否给出真实买卖报价**；无报价或报错就不要下单
+5. 若 App 有报价且你仍决定参与：先买 1–3U 测试
+6. 立刻尝试卖出，卖得掉再考虑加量
+
+[👉 打开欧易 DEX 榜单](https://www.okx.com/zh-hans/markets/dex)
+
+### 六、重要提醒
+- {QUOTE_DISCLAIMER}
+- 判定依据为欧易 gems-list / hot-search 的早期时间字段 + 欧易 search/allTokens/pool/list 的兑换路径确认，**不是**「刚进榜单」，也**不是**涨幅榜。
+- 不保证涨幅、不预测最高点、不使用事后价格计算收益；风险字段仅供参考，小额试水，绝不追高。
+"""
+    return title, desp
+
+
+def run_main_layer(mode, total_remain, h):
+    """第三阶段第一层主管线：发现 -> 兑换路径确认 -> 风控 -> 推送。
+    返回 (pushed, seen, stats)。绝不自动买卖、绝不取得报价。"""
+    stats = {"discovered": 0, "verify_attempted": 0, "verify_passed": 0,
+             "verify_failed": 0, "risk_danger": 0, "risk_unknown": 0,
+             "risk_passed": 0, "pushed": 0}
+    cands, statuses, dstats = discover_new_tokens()
+    stats["discovered"] = len(cands)
+    stats["discovery_status"] = statuses
+    stats["discovery_stats"] = dstats
+    if all(v == "failed" for v in statuses.values()) or not statuses:
+        mark_run_failure(h, "第三阶段两个发现源均失败")
+        log("[正式·停止] 两个发现源均失败，本轮跳过第一层")
+        return 0, set(), stats, cands
+    mark_run_success(h)
+
+    seen = set(str(x).lower() for x in load_json(SEEN_FILE, []))
+    new = [t for t in cands if t["key"] not in seen]
+    log(f"[正式·去重] 未推送过 {len(new)} 个")
+
+    budget = {"left": MAX_VERIFY_CALLS_PER_RUN}
+    chain_ids, cerr = fetch_swap_chain_ids(budget)
+    if cerr:
+        log(f"[确认·链清单] 获取失败：{cerr}（逐币验证仍继续，链不匹配会拦截）")
+
+    checked = []
+    for t in new[:MAX_VERIFY_PER_RUN]:
+        stats["verify_attempted"] += 1
+        try:
+            ok, detail, fails = verify_okx_swap_path(t, chain_ids, budget)
+        except Exception as e:
+            log(f"  [确认·异常] {t['symbol']} 兑换路径验证异常：{e}")
+            stats["verify_failed"] += 1
+            continue
+        if not ok:
+            stats["verify_failed"] += 1
+            log(f"  [确认·拦截] {t['symbol']}（{t['chain']}）：{'；'.join(fails[:3])}")
+            continue
+        stats["verify_passed"] += 1
+        t["verify_detail"] = detail
+        t["price"] = (detail.get("market_fields") or {}).get("price")
+        level, reasons, unk = check_risk_stage3(t, detail)
+        t["risk_level"], t["risk_reasons"] = level, reasons
+        if level == "danger":
+            stats["risk_danger"] += 1
+            seen.add(t["key"])
+            log(f"  [风控·拦截] {t['symbol']}：{'; '.join(reasons[:2])}")
+            continue
+        if level == "unknown":
+            stats["risk_unknown"] += 1
+            seen.add(t["key"])
+            log(f"  [风控·信息不足] {t['symbol']}：{'; '.join(unk[:3])}（按宁可少推拦截）")
+            continue
+        stats["risk_passed"] += 1
+        checked.append(t)
+        log(f"  [通过] {t['symbol']} | {t['source']} | 发现 {t['discovery_time']} | 风控 {level}")
+
+    # 排序：发现时间升序（越早发现越优先）+ 流动性降序，绝不用涨幅
+    checked.sort(key=lambda x: (x.get("discovery_age_min", 9999),
+                                -fnum((x.get("verify_detail") or {}).get("market_fields", {}).get("liquidity"))))
+    log("[正式·排序] 发现时间升序 + 流动性降序（未用涨幅）")
+    main_quota = min(MAX_PUSH_PER_RUN, total_remain)
+    log(f"[正式·额度] 本轮可推 {main_quota}")
+
+    pushed = 0
+    if mode == "dry":
+        log("[正式·试运行] 待推列表：")
+        for t in checked[:10]:
+            log(f"  {t['symbol']} | {t['chain_name']} | {t['source']} | {t['discovery_time']} | "
+                f"{t['discovery_age_min']:.1f}分钟前 | {t['risk_level']}")
+        if not checked:
+            log("  （本轮无同时通过发现/路径/风控的币 —— 按「宁可少推」不推送）")
+    else:
+        for t in checked[:main_quota]:
+            title, desp = build_stage3_message(t)
+            ok, why = send_serverchan(title, desp, log)
+            if ok:
+                pushed += 1
+                seen.add(t["key"])   # 只有确认 code==0 才写入去重
+            else:
+                log(f"[正式·推送] {t['symbol']} 未成功（{why}），本条不去重，下轮重试；停止本层")
+                break
+        save_json(SEEN_FILE, list(seen)[-3000:])
+    stats["pushed"] = pushed
+    return pushed, seen, stats, cands
 
 
 # =====================================================================
@@ -900,25 +1609,15 @@ def main():
         log("测试完成：" + ("成功" if ok else "失败，请检查 SERVERCHAN_SENDKEY"))
         return
 
-    log(f"=== 新币雷达开始（双层 | 正式窗口 {MAX_AGE_MINUTES} 分钟 | 模式：{mode}）===")
+    log("=== 新币雷达开始（第三阶段：发现层 -> 兑换路径确认层 -> 风控层 -> 推送层 | "
+        f"信号窗口 {MAX_SIGNAL_AGE_MINUTES} 分钟 | 模式：{mode}）===")
 
-    # ---- 两层数据抓取 ----
-    try:
-        main_tokens, main_ok = fetch_okx_recent_tokens()
-    except Exception as e:
-        main_tokens, main_ok = [], False
-        log(f"[正式·数据] 抓取异常：{e}")
+    # 第二层数据（DexScreener）先抓，独立异常隔离
     try:
         warn_candidates, warn_ok = fetch_dex_candidates()
     except Exception as e:
         warn_candidates, warn_ok = [], False
         log(f"[预警·数据] 抓取异常：{e}")
-
-    if not (main_ok or warn_ok):
-        mark_run_failure(h, "两层数据源均请求失败")
-        log("[完成] 两层数据源均失败，结束")
-        return
-    mark_run_success(h)
 
     sent_today, warn_sent_today, today = check_daily_limit()
     used_today = sent_today + warn_sent_today
@@ -929,49 +1628,26 @@ def main():
 
     results = {"main_pushed": 0, "warn_pushed": 0}
 
-    # ---------- 第一层：正式推送 ----------
-    log("---- 第一层 · 刚进欧易（正式）----")
-    seen = set(str(x).lower() for x in load_json(SEEN_FILE, []))
-    new = [t for t in main_tokens if t["key"] not in seen]
-    log(f"[正式·去重] 未推送过 {len(new)} 个")
-    checked = []
-    for t in new:
-        level, reasons = check_risk(t)
-        t["risk_level"], t["risk_reasons"] = level, reasons
-        if level == "danger":
-            seen.add(t["key"])
-            log(f"  [正式·拦截] {t['symbol']}：{'; '.join(reasons[:2])}")
-            continue
-        checked.append(t)
-    checked.sort(key=lambda x: (x.get("age_min_raw", 9999), -fnum(x.get("liq"))))
-    log("[正式·排序] 首次记录时间升序 + 流动性降序（未用涨幅）")
-    main_quota = min(MAX_PUSH_PER_RUN, total_remain)
-    log(f"[正式·额度] 本轮可推 {main_quota}")
-
-    if mode == "dry":
-        log("[正式·试运行] 待推列表：")
-        for t in checked[:10]:
-            log(f"  {t['symbol']} | {t['chain_name']} | {t['first_time']} | "
-                f"{t['age_min']}分钟前 | 价 {fmt_price(t['price'])} | {t['risk_level']}")
-    else:
-        for t in checked[:main_quota]:
-            title, desp = build_message(t)
-            ok, why = send_serverchan(title, desp, log)
-            if ok:
-                results["main_pushed"] += 1
-                seen.add(t["key"])   # 只有确认 code==0 才写入去重
-            else:
-                # 发送失败/未确认成功：不写 seen，下一轮仍会重试
-                log(f"[正式·推送] {t['symbol']} 未成功（{why}），本条不去重，下轮重试；停止本层")
-                break
-        # 只保存成功推送过的 key（danger 拦截的 key 也在此集合中）
-        save_json(SEEN_FILE, list(seen)[-3000:])
+    # ---------- 第一层：第三阶段主管线（发现 -> 确认 -> 风控 -> 推送）----------
+    log("---- 第一层 · 欧易早期新币（第三阶段）----")
+    seen, discovery_candidates, stage3_stats = set(), [], {}
+    try:
+        results["main_pushed"], seen, stage3_stats, discovery_candidates = run_main_layer(
+            mode, total_remain, h)
+    except Exception as e:
+        mark_run_failure(h, f"第三阶段第一层未预期异常:{e}")
+        log(f"[正式·隔离] 第一层未预期异常，已安全停止（不影响第二层）：{e}")
+    if not warn_ok and all(v == "failed" for v in
+                           (stage3_stats.get("discovery_status") or {"none": "failed"}).values()):
+        mark_run_failure(h, "发现层与预警层数据源均失败")
+        log("[完成] 发现层与预警层数据源均失败，结束")
+        return
 
     # ---------- 第二层：早期预警（整体异常隔离，绝不影响第一层）----------
     warn_seen = set()  # 供末尾日志使用；隔离函数内会重新加载
     try:
         results["warn_pushed"], warn_seen = run_warning_layer(
-            mode, warn_candidates, main_tokens, sent_today, warn_sent_today,
+            mode, warn_candidates, discovery_candidates, sent_today, warn_sent_today,
             total_remain, results["main_pushed"])
     except Exception as e:
         # 兜底：即便隔离函数自身有漏网异常，也绝不让第二层中断主流程
