@@ -4,7 +4,9 @@
   "health": {
     "consecutive_fail": 0,
     "alerted": false,
-    "last_ok": "2026-12-17 15:37:53",
+    "last_ok": "2026-12-17 16:34:36",
     "last_reason": ""
-  }
+  },
+  "warn_seen": [],
+  "warn_sent": 0
 }
