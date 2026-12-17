@@ -15,7 +15,7 @@
 推送前按欧易自身风险字段做分级体检，高危直接拦截，风险项醒目标注。
 
 - 仅用 Python 标准库，无第三方依赖
-- seen.json / clock.json / health.json 由 workflow 自动提交回仓库
+- seen.json / clock.json 由 workflow 自动提交回仓库；健康状态并入 clock.json
 - SendKey 只从环境变量 SERVERCHAN_SENDKEY 读取
 - 运行模式：normal（默认）、--dry（只扫描不推送）、--test（测推送通道）
 """
@@ -35,7 +35,8 @@ from datetime import datetime, timedelta, timezone
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SEEN_FILE = os.path.join(BASE_DIR, "seen.json")
 CLOCK_FILE = os.path.join(BASE_DIR, "clock.json")
-HEALTH_FILE = os.path.join(BASE_DIR, "health.json")
+# 健康状态并入 clock.json（workflow 已提交回仓库，无需改动 workflow 文件）
+HEALTH_FILE = CLOCK_FILE
 
 RANK_URL = "https://www.okx.com/priapi/v5/rubik/dex/web/rank"
 
@@ -472,9 +473,29 @@ def build_message(t):
 # 状态与额度
 # =====================================================================
 
+def read_state():
+    """clock.json 同时承载每日额度(date/sent)与健康状态(health)。"""
+    return load_json(CLOCK_FILE, {})
+
+
+def write_health(h):
+    """只更新 health 字段，保留 date/sent，避免相互覆盖。"""
+    c = read_state()
+    c["health"] = h
+    save_json(CLOCK_FILE, c)
+
+
+def write_daily(today, sent):
+    """只更新 date/sent，保留 health 字段。"""
+    c = read_state()
+    c["date"] = today
+    c["sent"] = sent
+    save_json(CLOCK_FILE, c)
+
+
 def check_daily_limit():
     """返回 (今日已推币种数, 今天日期)。"""
-    c = load_json(CLOCK_FILE, {})
+    c = read_state()
     today = beijing_now().strftime("%Y-%m-%d")
     if c.get("date") != today:
         return 0, today
@@ -485,7 +506,7 @@ def check_daily_limit():
 
 
 def load_health():
-    h = load_json(HEALTH_FILE, {})
+    h = read_state().get("health", {})
     try:
         h["consecutive_fail"] = int(h.get("consecutive_fail", 0))
     except Exception:
@@ -498,7 +519,7 @@ def mark_run_failure(h, reason):
     h["consecutive_fail"] += 1
     h["last_fail"] = beijing_now().strftime("%Y-%m-%d %H:%M:%S")
     h["last_reason"] = str(reason)[:200]
-    save_json(HEALTH_FILE, h)
+    write_health(h)
     log(f"[健康] 连续失败 {h['consecutive_fail']}/{CONSECUTIVE_FAIL_ALERT} 次：{reason}")
     if h["consecutive_fail"] >= CONSECUTIVE_FAIL_ALERT and not h.get("alerted"):
         ok = send_serverchan(
@@ -510,14 +531,14 @@ def mark_run_failure(h, reason):
         if ok:
             h["alerted"] = True
             h["last_alert"] = h["last_fail"]
-            save_json(HEALTH_FILE, h)
+            write_health(h)
 
 
 def mark_run_success(h):
     """记录一次成功；此前若有失败计数则清零。"""
     if h.get("consecutive_fail") or h.get("alerted"):
         log(f"[健康] 运行恢复，清除此前 {h.get('consecutive_fail', 0)} 次失败记录")
-    save_json(HEALTH_FILE, {
+    write_health({
         "consecutive_fail": 0,
         "alerted": False,
         "last_ok": beijing_now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -606,7 +627,7 @@ def main():
             log(f"[推送] {t['symbol']} 失败，留待下轮重试")
             break   # 推送通道异常时不再继续消耗剩余额度
 
-    save_json(CLOCK_FILE, {"date": today, "sent": sent_today + pushed})
+    write_daily(today, sent_today + pushed)
     save_json(SEEN_FILE, list(seen)[-3000:])
     log(f"[完成] 本轮推送 {pushed} 条，累计记录 {len(seen)} 个币")
 
