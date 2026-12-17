@@ -1,0 +1,46 @@
+# 第三阶段 · 云端确认层接口只读验证（专用 verify 模式）
+# 仅存在于 dev-stage3-main79 独立分支；不修改正式 radar.yml。
+# 只有手动 workflow_dispatch，不设 cron / push / PR 触发。
+# 无任何 Secrets、无 git commit/push、不写正式状态文件。
+name: 第三阶段 · 云端确认层接口验证(只读)
+
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: '验证备注（仅记录，不影响脚本行为）'
+        required: false
+        default: '云端确认层三接口真实响应验证'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: 拉取仓库代码
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 运行只读接口验证（不推送、不写状态）
+        env:
+          VERIFY_NOTE: ${{ github.event.inputs.note }}
+        run: |
+          echo "=== 云端确认层只读验证开始 ==="
+          echo "分支: ${GITHUB_REF}  commit: ${GITHUB_SHA}"
+          python verify_stage3.py 2>&1 | tee verify_stdout.log
+          echo "=== 只读验证结束（未提交任何状态文件）==="
+
+      - name: 上传证据产物（artifact，不写入仓库）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-evidence-${{ github.run_id }}
+          path: |
+            verify_report.json
+            verify_stdout.log
+          if-no-files-found: warn
+          retention-days: 7
