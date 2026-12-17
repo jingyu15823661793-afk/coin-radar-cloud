@@ -1,4 +1,10 @@
 {
   "date": "2026-12-17",
-  "sent": 5
+  "sent": 5,
+  "health": {
+    "consecutive_fail": 0,
+    "alerted": false,
+    "last_ok": "2026-12-17 15:14:24",
+    "last_reason": ""
+  }
 }
