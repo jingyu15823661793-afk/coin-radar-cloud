@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: '运行模式：normal=正常扫描，test=测试微信推送，dry=只扫描不推送'
+        description: '运行模式：normal=正常扫描，test=测试微信推送，dry=只扫描不推送，verify=云端确认层只读验证(不推送/不写状态)'
         required: false
         default: 'normal'
 
@@ -49,12 +49,28 @@ jobs:
               echo "=== 试运行（只扫描不推送）==="
               python radar.py --dry
               ;;
+            verify)
+              echo "=== 云端确认层只读验证（不推送、不写正式状态、不放宽风控）==="
+              python verify_stage3.py 2>&1 | tee verify_stdout.log
+              ;;
             *)
               python radar.py
               ;;
           esac
 
+      - name: 上传验证证据（仅 verify 模式，artifact 不写仓库）
+        if: github.event.inputs.mode == 'verify'
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-evidence-${{ github.run_id }}
+          path: |
+            verify_report.json
+            verify_stdout.log
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: 保存去重记录并保持仓库活跃
+        if: github.event.inputs.mode != 'verify'
         run: |
           git config user.name "coin-radar-bot"
           git config user.email "coin-radar-bot@users.noreply.github.com"
