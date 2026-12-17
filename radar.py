@@ -454,7 +454,6 @@ def main():
         else:
             log(f"[推送] {t['symbol']} 失败，留待下轮重试")
 
-    bump = load_json(CLOCK_FILE, {})
     save_json(CLOCK_FILE, {"date": today, "sent": sent_today + pushed})
     save_json(SEEN_FILE, list(seen)[-3000:])
     log(f"[完成] 本轮推送 {pushed} 条，累计记录 {len(seen)} 个币")
