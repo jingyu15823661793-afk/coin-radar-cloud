@@ -4,12 +4,12 @@
   "health": {
     "consecutive_fail": 0,
     "alerted": false,
-    "last_ok": "2026-12-18 10:09:56",
+    "last_ok": "2026-12-18 16:06:41",
     "last_reason": ""
   },
   "warn_seen": [
-    "501:6qqbqebusqon1yblxd3o8duy18odupflsvdudx4mpump",
-    "501:aqilgoasmrxbal5ds6nqwwycua1c8nayp4n1hj4p3kch"
+    "501:aqilgoasmrxbal5ds6nqwwycua1c8nayp4n1hj4p3kch",
+    "501:6qqbqebusqon1yblxd3o8duy18odupflsvdudx4mpump"
   ],
   "warn_sent": 2
 }
