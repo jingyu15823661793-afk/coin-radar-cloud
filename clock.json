@@ -4,14 +4,14 @@
   "health": {
     "consecutive_fail": 0,
     "alerted": false,
-    "last_ok": "2026-12-19 14:59:25",
+    "last_ok": "2026-12-19 20:57:08",
     "last_reason": ""
   },
   "warn_seen": [
-    "501:5ymzyuvhepaqwv7q8qezkepm51ybdwjygfddyb3ypump",
-    "501:6qqbqebusqon1yblxd3o8duy18odupflsvdudx4mpump",
+    "501:aqilgoasmrxbal5ds6nqwwycua1c8nayp4n1hj4p3kch",
     "8453:0xa36ca3686e7ba91a21b136ac5acff664c0a2f4ad",
-    "501:aqilgoasmrxbal5ds6nqwwycua1c8nayp4n1hj4p3kch"
+    "501:5ymzyuvhepaqwv7q8qezkepm51ybdwjygfddyb3ypump",
+    "501:6qqbqebusqon1yblxd3o8duy18odupflsvdudx4mpump"
   ],
   "warn_sent": 2
 }
