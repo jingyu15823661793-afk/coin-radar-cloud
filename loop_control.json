@@ -1,0 +1,5 @@
+{
+  "enabled": true,
+  "interval_minutes": 5,
+  "note": "自驱循环开关。enabled=true 时云端每次扫描结束会自动触发下一次(约5分钟后)。改 false 推送到 main 即可停止循环。"
+}

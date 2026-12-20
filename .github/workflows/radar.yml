@@ -3,6 +3,8 @@ name: 新币雷达 · 云端盯盘
 # 触发方式：
 # 1. 每 5 分钟自动跑一次（GitHub 海外服务器，与你电脑无关）
 # 2. 手动触发：可在 Actions 页面点 "Run workflow"，mode 填 test 可测推送
+# 3. 自驱循环：每次跑完自动排下一次(约5分钟后)，绕开 GitHub 免费版 schedule 削峰。
+#    开关见仓库根目录 loop_control.json（enabled=false 即停）
 on:
   schedule:
     - cron: '*/5 * * * *'
@@ -25,7 +27,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - name: 拉取仓库代码
         uses: actions/checkout@v4
@@ -67,3 +69,32 @@ jobs:
           else
             echo "无状态变化"
           fi
+
+      - name: 自驱循环 - 排下一次扫描
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.SELF_TRIGGER_TOKEN }}
+        run: |
+          echo "=== 自驱循环检查 ==="
+          if [ ! -f loop_control.json ]; then
+            echo "无 loop_control.json，跳过自触发"
+            exit 0
+          fi
+          ENABLED=$(python -c "import json;print(str(json.load(open('loop_control.json')).get('enabled',False)).lower())" 2>/dev/null || echo "false")
+          if [ "$ENABLED" != "true" ]; then
+            echo "自驱循环已关闭(enabled=$ENABLED)，本轮不排下一次"
+            exit 0
+          fi
+          # 对齐到下一个 5 分钟整点，保证稳定节奏、不空转
+          NOW=$(date +%s)
+          NEXT=$(( (NOW / 300 + 1) * 300 ))
+          SLEEP=$(( NEXT - NOW ))
+          echo "等待 ${SLEEP}s 到下一个 5 分钟边界后自触发"
+          sleep "$SLEEP"
+          REPO="${{ github.repository }}"
+          CODE=$(curl -s -o /dev/null -w "%{http_code}" -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$REPO/actions/workflows/radar.yml/dispatches" \
+            -d '{"ref":"main","inputs":{"mode":"normal"}}')
+          echo "自触发下一次扫描: HTTP $CODE"
