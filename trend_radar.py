@@ -17,7 +17,7 @@
 
 设计原则（用户定调）：
   - 只信号+推送，绝不碰钱包/私钥/下单
-  - 少而精：每天最多 2 条新币，同一币只推一次（12h冷却后可再推），宁可几天不出
+  - 少而精：每天最多 2 条新币，同一币一天只推一次（24h冷却后才可能再推），宁可几天不出
   - 不自己臆造过滤（历史教训：自建过滤方向反了，把高赔率币筛掉）
   - 推送的币必须欧易链上搜得到：用 price.json 报价做可兑校验
   - 只推送、不跟踪下单；离场警报单独推、不占新币额度
@@ -34,7 +34,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-SEEN_FILE = os.path.join(BASE_DIR, "trend_seen.json")       # {mint: 最后推送时间戳}（12h冷却）
+SEEN_FILE = os.path.join(BASE_DIR, "trend_seen.json")       # {mint: 最后推送时间戳}（24h冷却，一天只推一次）
 COUNT_FILE = os.path.join(BASE_DIR, "trend_count.json")
 WATCH_FILE = os.path.join(BASE_DIR, "trend_watch.json")     # {mint: {symbol, base_cap, pushed_at, exited}}
 EXITED_FILE = os.path.join(BASE_DIR, "trend_exited.json")   # 已发过离场警报的 mint 列表
@@ -52,7 +52,7 @@ MIN_AGE_MIN = 0           # new 榜本身就是新币，不再额外卡年龄
 MAX_AGE_MIN = 360         # 超过 6 小时不算"新"
 
 MIN_LIQUID_MCAP = 10_000  # 可兑校验：当前市值≥1万美元（回测验证此档欧易基本能按地址搜到并成交）
-RECOOL_HOURS = 12         # 同币冷却期：12h 后再次满足则当新信号重推，并更新收益基准
+RECOOL_HOURS = 24         # 同币冷却期：24h（一天）内只推一次，满 24h 后再次满足才当新信号重推
 
 
 def log(msg):
