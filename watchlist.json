@@ -1,1 +1,67 @@
-{}
+{
+  "bsc:0xc0db6e0a825df5c9006eea3c7d9d2009b4003e79": {
+    "key": "bsc:0xc0db6e0a825df5c9006eea3c7d9d2009b4003e79",
+    "net": "bsc",
+    "chain": "BSC",
+    "address": "0xc0db6e0a825df5c9006eea3c7d9d2009b4003e79",
+    "pool_addr": "0xfd53f191a125b694946419baa4544df7dcc6cacd",
+    "symbol": "属虎链",
+    "name": "属虎链",
+    "dex": "pancakeswap_v2",
+    "created_iso": "2026-12-20T12:41:57Z",
+    "first_seen_ts": 1797771015.1784453,
+    "first_price": 8.53234571899603e-05,
+    "first_buys": 42,
+    "first_buyers": 12,
+    "first_liq": 24202.094,
+    "snapshots": 2,
+    "last_snap": {
+      "price": 8.5879845846826e-05,
+      "fdv": 85323.31584,
+      "liq": 22692.2745,
+      "created_iso": "2026-12-20T12:41:57Z",
+      "age_m": 8.306478016666667,
+      "chg_m5": 35.0,
+      "chg_h1": 131.279,
+      "vol_m5": 15404.2927628125,
+      "vol_h1": 19461.6009738654,
+      "buys_m5": 51,
+      "sells_m5": 36,
+      "buyers_m5": 14,
+      "buys_h1": 76,
+      "sells_h1": 45,
+      "net": "bsc",
+      "chain": "BSC",
+      "address": "0xc0db6e0a825df5c9006eea3c7d9d2009b4003e79",
+      "pool_addr": "0xfd53f191a125b694946419baa4544df7dcc6cacd",
+      "symbol": "属虎链",
+      "name": "属虎链",
+      "dex": "pancakeswap_v2",
+      "key": "bsc:0xc0db6e0a825df5c9006eea3c7d9d2009b4003e79",
+      "reasons": [
+        "已观察 2 轮（约 5 分钟），买盘仍在持续",
+        "5m 14 个买家买入 51 笔（首观 42 笔）",
+        "5m 成交额 $15.4K，1h 涨幅 +131.3%（已启动未暴涨）",
+        "池流动性 $22.7K（首观 $24.2K，未撤池）",
+        "价格 $0.0000858798（站稳）"
+      ],
+      "level": "MEDIUM",
+      "risks": [
+        "链上早期币无法 100% 识别貔貅/归零，务必在欧易 App 小额试买卖核验后再决定"
+      ],
+      "confirm_desc": "观察 2 轮确认 | 建池 8.3m | 5m 14人/51笔 | 额 $15.4K | 1h +131.3% | 池 $22.7K",
+      "onchain": {
+        "source": "GoPlus",
+        "honeypot": "0",
+        "blacklist": "0",
+        "mintable": "0",
+        "buy_tax": "0.0%",
+        "sell_tax": "0.0%",
+        "owner_pct": "1.0%",
+        "lp_lock": "LP 已锁仓或主要在 dead 地址",
+        "open_source": "1"
+      }
+    },
+    "misses": 0
+  }
+}
