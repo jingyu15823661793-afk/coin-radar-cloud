@@ -66,7 +66,11 @@ jobs:
           git add seen.json clock.json heartbeat.json okx_seen.json watchlist.json trend_seen.json trend_count.json trend_watch.json trend_exited.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "chore: update radar state [skip ci]"
-            git push
+            # 先对齐云端最新提交：手动改过 main 会让直接 push 变成 non-fast-forward 被拒，
+            # 导致状态/心跳一直回写不上去。rebase 后强制走 HEAD:main，push 失败则显式报错。
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main || { echo "状态回写 push 失败"; exit 1; }
             echo "状态已保存"
           else
             echo "无状态变化"
