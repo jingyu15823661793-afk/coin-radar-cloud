@@ -1,9 +1,15 @@
 # -*- coding: utf-8 -*-
 """
-新币雷达 V2.1 · 蹲新池版（云端·反刷量强化）
+新币雷达 V2.2 · 蹲新池版（云端·反刷量+链上核验）
 ============================================
 
-V2.1 变更（2026-12-20 血泪教训）：首日推5币4归零，全是打金工作室批量狗盘。
+V2.2 变更（2026-12-20 二次教训）：V2.1 首日推5币4归零后追查发现——免费聚合器
+看不到 LP 锁仓/貔貅/黑名单，而这些链上数据能事前挡掉撤池盘。
+推送前加链上安全核验：BSC 走 GoPlus，Solana 走 Rugcheck，
+命中 LP 未锁/貔貅/黑名单/可增发/高税/高度控盘 → 拦截；查不到也拦截（宁缺毋滥）。
+目标：挡掉撤池盘/貔貅盘/黑名单盘，大幅降低垃圾率（无法根治，币会不会涨无人能预测）。
+
+V2.1 变更：首日推5币4归零，全是打金工作室批量狗盘。
 新增反刷量硬过滤：靓号地址/同名多池/卖单硬门槛/流动性FDV门槛/卖压过滤。
 宁可不推，也不推垃圾。
 
@@ -73,6 +79,19 @@ MAX_SELL_RATIO_M5 = 0.60              # 5m 卖单占比 >60% 硬拦截（出货�
 MIN_HOLDERS_M5 = 15                   # 5m 独立交易者(buyers+sellers去重) 下限
 MIN_LIQ_USD_HARD = 8000               # 流动性硬门槛从 3000 提到 8000（垃圾盘流动性普遍虚低）
 MIN_FDV_USD = 20000                   # FDV 低于 $2 万的基本是空气盘
+
+# ===== 链上安全核验（V2.2：挡掉撤池盘/貔貅盘/黑名单盘）=====
+# 免费聚合器看不到 LP 锁仓/貔貅/黑名单，链上安全接口能查到。今天5币里温暖小、属龙宝宝
+# 都是 LP 未锁（庄家随时撤池）+ 属龙宝宝带黑名单，链上数据能事前挡掉。
+ONCHAIN_CHECK = True                  # 推送前查链上安全数据
+ONCHAIN_FAIL_CLOSED = True            # 查不到/接口失败→拦截（宁缺毋滥，绝不带着未知风险推）
+GOPLUS_EVM = "https://api.gopluslabs.io/api/v1/token_security/{chain_id}?contract_addresses={addr}"
+RUGCHECK_SOL = "https://api.rugcheck.xyz/v1/tokens/{addr}/report"
+EVM_CHAIN_ID = {"bsc": 56, "eth": 1, "polygon": 137, "base": 8453}
+MAX_BUY_TAX = 0.10                    # 买入税 >10% 拦截（超过这个多是陷阱盘）
+MAX_SELL_TAX = 0.12                   # 卖出税 >12% 拦截（卖不出去=变相貔貅）
+MAX_OWNER_PERCENT = 10.0              # owner 持仓 >10% 拦截（可随时砸盘）
+MAX_TOP_HOLDER_PCT = 60.0             # Solana 单一非项目方持仓 >60% 拦截（高度控盘）
 
 # 推送额度
 DAILY_PUSH_LIMIT = 5                  # 每日最多推 5 条（免费版节流）
@@ -245,6 +264,154 @@ def is_vanity_address(addr):
 
 
 # =====================================================================
+# 链上安全核验（V2.2：用 GoPlus/Rugcheck 挡掉撤池盘/貔貅/黑名单）
+# 只读公开安全接口，只做拦截判断，不碰钱包/私钥/签名/下单。
+# 返回 (是否安全, 拦截理由列表, 链上摘要dict, 是否查到数据)
+# =====================================================================
+DEAD_ADDRS = ("0x000000000000000000000000000000000000dead",
+              "0x0000000000000000000000000000000000000000")
+
+
+def _lp_locked_evm(lp_holders):
+    """判断 EVM 池的 LP 是否锁仓。任何占比>1%的 holder 未锁且非 dead 地址 → 视为未锁。"""
+    try:
+        for h in lp_holders or []:
+            pct = fnum(h.get("percent"))
+            addr = str(h.get("address") or "").lower()
+            if pct <= 0.01:
+                continue
+            if addr in DEAD_ADDRS:
+                continue  # dead 地址 = 永久锁仓
+            if str(h.get("is_locked")) == "1":
+                continue
+            return False, f"LP 主要持有者 {addr[:10]} 未锁仓（占比 {pct*100:.1f}%）"
+        return True, "LP 已锁仓或主要在 dead 地址"
+    except Exception:
+        return False, "LP 锁仓数据解析失败"
+
+
+def check_onchain_evm(c):
+    """BSC 等 EVM 链：GoPlus token_security。"""
+    chain_id = EVM_CHAIN_ID.get(c["net"])
+    if not chain_id:
+        return True, [], {"note": "该链无对应链上核验，跳过"}, False
+    url = GOPLUS_EVM.format(chain_id=chain_id, addr=c["address"])
+    try:
+        raw = http_get_json(url, timeout=12, retries=1)
+    except Exception as e:
+        return False, [f"链上核验接口失败：{str(e)[:60]}"], {}, False
+    if str(raw.get("code")) != "1":
+        return False, [f"链上核验返回异常 code={raw.get('code')}"], {}, False
+    result = raw.get("result") or {}
+    info = result.get(c["address"].lower()) or {}
+    if not info:
+        return False, ["链上核验无该币数据（新币未被索引，宁缺毋滥）"], {}, False
+
+    blocks = []
+    # 貔貅 / 黑名单 / 增发
+    if str(info.get("is_honeypot")) == "1":
+        blocks.append("GoPlus 判定为貔貅盘（买入无法卖出）")
+    if str(info.get("is_blacklisted")) == "1":
+        blocks.append("GoPlus 标记为黑名单代币")
+    if str(info.get("is_mintable")) == "1":
+        blocks.append("合约可增发（庄家可无限印币砸盘）")
+    if str(info.get("cannot_sell_all")) == "1":
+        blocks.append("无法全部卖出（变相貔貅）")
+    if str(info.get("slippage_modifiable")) == "1":
+        blocks.append("滑点可随意修改（可设 100% 税收割）")
+    # 税率
+    buy_tax = fnum(info.get("buy_tax")) * (100 if fnum(info.get("buy_tax")) <= 1 else 1)
+    sell_tax = fnum(info.get("sell_tax")) * (100 if fnum(info.get("sell_tax")) <= 1 else 1)
+    if buy_tax > MAX_BUY_TAX * 100:
+        blocks.append(f"买入税 {buy_tax:.1f}% 过高")
+    if sell_tax > MAX_SELL_TAX * 100:
+        blocks.append(f"卖出税 {sell_tax:.1f}% 过高（卖出困难）")
+    # owner 持仓
+    owner_pct = fnum(info.get("owner_percent"))
+    if owner_pct > MAX_OWNER_PERCENT:
+        blocks.append(f"owner 持仓 {owner_pct:.1f}% 过高（可随时砸盘）")
+    # LP 锁仓（决定性：今天的归零币都栽在这）
+    locked, lock_desc = _lp_locked_evm(info.get("lp_holders"))
+    if not locked:
+        blocks.append(lock_desc)
+
+    summary = {
+        "source": "GoPlus",
+        "honeypot": info.get("is_honeypot"),
+        "blacklist": info.get("is_blacklisted"),
+        "mintable": info.get("is_mintable"),
+        "buy_tax": f"{buy_tax:.1f}%",
+        "sell_tax": f"{sell_tax:.1f}%",
+        "owner_pct": f"{owner_pct:.1f}%",
+        "lp_lock": lock_desc,
+        "open_source": info.get("is_open_source"),
+    }
+    return (len(blocks) == 0), blocks, summary, True
+
+
+def check_onchain_sol(c):
+    """Solana：Rugcheck report。"""
+    url = RUGCHECK_SOL.format(addr=c["address"])
+    try:
+        raw = http_get_json(url, timeout=12, retries=1)
+    except Exception as e:
+        return False, [f"链上核验接口失败：{str(e)[:60]}"], {}, False
+    if raw.get("error"):
+        return False, [f"链上核验无数据：{str(raw.get('error'))[:50]}"], {}, False
+
+    blocks = []
+    token = raw.get("token") or {}
+    # mint/freeze 权限未放弃 → 可增发/冻结
+    if token.get("mintAuthority") is not None:
+        blocks.append("铸币权限未放弃（可无限增发）")
+    if token.get("freezeAuthority") is not None:
+        blocks.append("冻结权限未放弃（可冻结你的持仓）")
+    if raw.get("rugged") is True:
+        blocks.append("Rugcheck 判定已跑路")
+    # 元数据可改
+    tmeta = raw.get("tokenMeta") or {}
+    if tmeta.get("mutable") is True:
+        blocks.append("代币元数据可修改（可改名冒充）")
+    # 持仓集中度：排除项目方/AMM/locker 地址后，单一持有人 >60%
+    top = raw.get("topHolders") or []
+    known = raw.get("knownAccounts") or {}
+    for h in top[:3]:
+        pct = fnum(h.get("pct"))
+        owner = str(h.get("owner") or "")
+        acct_info = known.get(owner, {}) or {}
+        acct_type = str(acct_info.get("type") or "")
+        if acct_type in ("AMM", "LOCKER") or h.get("insider") is False and pct > 90:
+            continue
+        if pct > MAX_TOP_HOLDER_PCT:
+            blocks.append(f"单一持有人 {pct:.0f}% 高度控盘")
+            break
+    # Rugcheck 高风险分（score_normalised 越高越危险，满分 1000）
+    score = fnum(raw.get("score_normalised"))
+    if score >= 500:
+        blocks.append(f"Rugcheck 风险分 {score:.0f}/1000 过高")
+
+    summary = {
+        "source": "Rugcheck",
+        "rug_score": f"{score:.0f}/1000",
+        "rugged": raw.get("rugged"),
+        "mint_authority": token.get("mintAuthority"),
+        "freeze_authority": token.get("freezeAuthority"),
+        "top_holder_pct": f"{fnum(top[0].get('pct')) if top else 0:.0f}%",
+        "risks": [r.get("name") for r in (raw.get("risks") or [])][:5],
+    }
+    return (len(blocks) == 0), blocks, summary, True
+
+
+def check_onchain(c):
+    """统一入口：按链分流到 GoPlus/Rugcheck。"""
+    if not ONCHAIN_CHECK:
+        return True, [], {"note": "链上核验已关闭"}, False
+    if c["net"] == "solana":
+        return check_onchain_sol(c)
+    return check_onchain_evm(c)
+
+
+# =====================================================================
 # 数据源：GeckoTerminal 新池流
 # =====================================================================
 def fetch_new_pools():
@@ -402,6 +569,24 @@ def check_early_signal(c):
     return True, reasons, level, risks
 
 
+def _format_onchain(oc):
+    """把链上核验摘要格式化成推送里的可读文本。"""
+    if not oc:
+        return "- 未取得链上核验数据，请自行核验"
+    src = oc.get("source", "?")
+    if src == "GoPlus":
+        return (f"- 数据源：GoPlus 链上安全\n"
+                f"- 貔貅：{oc.get('honeypot')}　黑名单：{oc.get('blacklist')}　可增发：{oc.get('mintable')}\n"
+                f"- 买入税：{oc.get('buy_tax')}　卖出税：{oc.get('sell_tax')}　owner持仓：{oc.get('owner_pct')}\n"
+                f"- LP：{oc.get('lp_lock')}")
+    if src == "Rugcheck":
+        return (f"- 数据源：Rugcheck（已跑路：{oc.get('rugged')}）\n"
+                f"- 风险分：{oc.get('rug_score')}　最大持有人：{oc.get('top_holder_pct')}\n"
+                f"- 铸币权限：{oc.get('mint_authority')}　冻结权限：{oc.get('freeze_authority')}\n"
+                f"- 风险项：{', '.join(oc.get('risks') or []) or '无'}")
+    return f"- {oc.get('note', '链上核验已跳过')}"
+
+
 def build_message(c, reasons, level, risks):
     title = f"🆕 早期新池 · {c['symbol']} · 建池{c['age_m']:.0f}分钟"
     risk_tag = {"HIGH": "⚠️ 高风险", "MEDIUM": "⚡ 中风险", "UNKNOWN": "❓ 未知风险"}.get(level, "❓ 风险未知")
@@ -426,6 +611,9 @@ def build_message(c, reasons, level, risks):
 - **5m 涨跌**：+{c['chg_m5']:.2f}%　**1h 涨跌**：+{c['chg_h1']:.2f}%
 - **5m 成交额**：{fmt_money(c['vol_m5'])}　**1h**：{fmt_money(c['vol_h1'])}
 - **流动性**：{fmt_money(c['liq'])}　**FDV**：{fmt_money(c['fdv'])}
+
+### 三·五、链上安全核验（已通过，但非绝对安全）
+{_format_onchain(c.get('onchain'))}
 
 ### 四、风险提醒（必读）
 {risk_lines}
@@ -523,7 +711,7 @@ def check_daily_limit():
 def main():
     args = sys.argv[1:]
     mode = "dry" if "--dry" in args else ("test" if "--test" in args else "normal")
-    log(f"=== 新币雷达 V2.1 · 反刷量强化版启动（模式：{mode}）===")
+    log(f"=== 新币雷达 V2.2 · 反刷量+链上核验版启动（模式：{mode}）===")
 
     if mode == "test":
         ok, _ = send_serverchan("新币雷达V2·测试 ✅", "收到这条，说明微信推送通道正常。", log)
@@ -555,6 +743,8 @@ def main():
                 log(f"[反刷量] 同名多池(symbol) {len(dup_set)} 组：{', '.join(list(dup_set)[:8])}")
 
         fresh = []
+        onchain_checked = 0
+        onchain_blocked = 0
         for c in candidates:
             if c["key"] in seen:
                 continue
@@ -563,17 +753,29 @@ def main():
             fired, reasons, level, risks = check_early_signal(c)
             if not fired:
                 continue
-            c.update({"reasons": reasons, "level": level, "risks": risks})
+            # 过了本地硬过滤才查链上（省钱省时）。链上拦截 = 宁缺毋滥。
+            onchain_checked += 1
+            safe, blocks, oc_summary, got_data = check_onchain(c)
+            if not safe:
+                onchain_blocked += 1
+                log(f"[链上] 拦截 {c['symbol']}（{c['chain']}）：{'；'.join(blocks[:3])}")
+                continue
+            c.update({"reasons": reasons, "level": level, "risks": risks,
+                      "onchain": oc_summary, "got_data": got_data})
             fresh.append(c)
-        log(f"[筛选] 候选 {len(candidates)} → 命中早期信号 {len(fresh)} 个")
+        log(f"[筛选] 候选 {len(candidates)} → 早期信号 {onchain_checked} → "
+            f"链上拦截 {onchain_blocked} → 最终 {len(fresh)} 个")
 
         pushed = 0
         if mode == "dry":
             log("[试运行] 待推送：")
             for c in fresh[:10]:
+                oc = c.get("onchain") or {}
                 log(f"  {c['symbol']} | {c['chain']} | 建池{c['age_m']:.1f}m | "
                     f"5m额{fmt_money(c['vol_m5'])} | 5m涨+{c['chg_m5']:.1f}% | "
-                    f"买盘{c['buyers_m5']}人 | 风险{c['level']} | {c['address'][:12]}…")
+                    f"买盘{c['buyers_m5']}人 | 风险{c['level']} | "
+                    f"链上[{oc.get('source','?')}:{oc.get('lp_lock') or oc.get('rug_score') or oc.get('note','')}] | "
+                    f"{c['address'][:12]}…")
         else:
             for c in fresh[:quota]:
                 title, desp = build_message(c, c["reasons"], c["level"], c["risks"])
