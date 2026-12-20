@@ -14,22 +14,22 @@
     "first_buys": 63,
     "first_buyers": 62,
     "first_liq": 10638.8932,
-    "snapshots": 7,
+    "snapshots": 8,
     "last_snap": {
-      "price": 6.279715206737954e-05,
-      "fdv": 62952.18431,
-      "liq": 15242.1325,
+      "price": 7.644052702467807e-05,
+      "fdv": 75841.0858,
+      "liq": 16913.1798,
       "created_iso": "2026-12-20T11:59:17Z",
-      "age_m": 25.95831905,
-      "chg_m5": 29.464,
-      "chg_h1": 99.568,
-      "vol_m5": 2371.8550024753,
-      "vol_h1": 17681.959789529,
-      "buys_m5": 1086,
-      "sells_m5": 905,
-      "buyers_m5": 396,
-      "buys_h1": 5902,
-      "sells_h1": 4955,
+      "age_m": 30.989263366666666,
+      "chg_m5": 20.648,
+      "chg_h1": 140.428,
+      "vol_m5": 2143.5441270012,
+      "vol_h1": 19761.5075111951,
+      "buys_m5": 1035,
+      "sells_m5": 867,
+      "buyers_m5": 389,
+      "buys_h1": 6913,
+      "sells_h1": 5802,
       "net": "solana",
       "chain": "Solana",
       "address": "2FFHXTDbVcAbmLh1eLsPntQ3kJdGJ9Uz38S9p6tKUfHJ",
@@ -37,32 +37,7 @@
       "symbol": "ASTRA 6.3",
       "name": "ASTRA 6.3",
       "dex": "pumpswap",
-      "key": "solana:2ffhxtdbvcabmlh1elspntq3kjdgj9uz38s9p6tkufhj",
-      "reasons": [
-        "已观察 7 轮（约 30 分钟），买盘仍在持续",
-        "5m 396 个买家买入 1086 笔（首观 63 笔）",
-        "5m 成交额 $2.4K，1h 涨幅 +99.6%（已启动未暴涨）",
-        "池流动性 $15.2K（首观 $10.6K，未撤池）",
-        "价格 $0.0000627972（站稳）"
-      ],
-      "level": "MEDIUM",
-      "risks": [
-        "流动性偏低，价格可能剧烈波动",
-        "链上早期币无法 100% 识别貔貅/归零，务必在欧易 App 小额试买卖核验后再决定"
-      ],
-      "confirm_desc": "观察 7 轮确认 | 建池 26.0m | 5m 396人/1086笔 | 额 $2.4K | 1h +99.6% | 池 $15.2K",
-      "onchain": {
-        "source": "Rugcheck",
-        "rug_score": "37/1000",
-        "rugged": false,
-        "mint_authority": null,
-        "freeze_authority": null,
-        "top_holder_pct": "27%",
-        "risks": [
-          "Single holder ownership",
-          "High holder concentration"
-        ]
-      }
+      "key": "solana:2ffhxtdbvcabmlh1elspntq3kjdgj9uz38s9p6tkufhj"
     },
     "misses": 0
   }
