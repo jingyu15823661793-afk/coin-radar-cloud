@@ -1,1 +1,44 @@
-{}
+{
+  "bsc:0xfba90607f794f87707330630c98c48bf44253980": {
+    "key": "bsc:0xfba90607f794f87707330630c98c48bf44253980",
+    "net": "bsc",
+    "chain": "BSC",
+    "address": "0xfba90607f794f87707330630c98c48bf44253980",
+    "pool_addr": "0xb26ec9b942b6d3aec84ba6dddf386a9dfd2f826a",
+    "symbol": "Don't Panic",
+    "name": "慌啥子嘛",
+    "dex": "pancakeswap-v3-bsc",
+    "created_iso": "2026-12-20T15:19:26Z",
+    "first_seen_ts": 1797780313.518881,
+    "first_price": 6.36546651735061e-05,
+    "first_buys": 412,
+    "first_buyers": 287,
+    "first_liq": 9234.4712,
+    "snapshots": 2,
+    "last_snap": {
+      "price": 4.49184850125321e-07,
+      "fdv": 452.3942687,
+      "liq": 9977.0795,
+      "created_iso": "2026-12-20T15:19:26Z",
+      "age_m": 5.792355316666667,
+      "chg_m5": -94.95,
+      "chg_h1": -32.817,
+      "vol_m5": 75638.6178932181,
+      "vol_h1": 79902.7075427727,
+      "buys_m5": 453,
+      "sells_m5": 389,
+      "buyers_m5": 325,
+      "buys_h1": 479,
+      "sells_h1": 395,
+      "net": "bsc",
+      "chain": "BSC",
+      "address": "0xfba90607f794f87707330630c98c48bf44253980",
+      "pool_addr": "0xb26ec9b942b6d3aec84ba6dddf386a9dfd2f826a",
+      "symbol": "Don't Panic",
+      "name": "慌啥子嘛",
+      "dex": "pancakeswap-v3-bsc",
+      "key": "bsc:0xfba90607f794f87707330630c98c48bf44253980"
+    },
+    "misses": 0
+  }
+}
