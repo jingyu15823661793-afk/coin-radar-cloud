@@ -1,1 +1,44 @@
-{}
+{
+  "solana:eybnltaawxwhxzvauvwquryndam43mfja9bgaf4lwav4": {
+    "key": "solana:eybnltaawxwhxzvauvwquryndam43mfja9bgaf4lwav4",
+    "net": "solana",
+    "chain": "Solana",
+    "address": "EyBnLTAAwXwhxzvAuVWQURyndAM43mfjA9bgaf4LwAV4",
+    "pool_addr": "7LYN17y88o3fKQjupB3bB8CWoUmJ75Ap4Gfu8gRLvLkT",
+    "symbol": "WAVE",
+    "name": "Tetsuo Wave",
+    "dex": "pumpswap",
+    "created_iso": "2026-12-20T09:08:13Z",
+    "first_seen_ts": 1797757812.8201368,
+    "first_price": 0.0017103434768953156,
+    "first_buys": 137,
+    "first_buyers": 136,
+    "first_liq": 24755.3069,
+    "snapshots": 2,
+    "last_snap": {
+      "price": 0.0018087216109414165,
+      "fdv": 1760898.229,
+      "liq": 25116.7815,
+      "created_iso": "2026-12-20T09:08:13Z",
+      "age_m": 1.99938695,
+      "chg_m5": 9.027,
+      "chg_h1": 9.027,
+      "vol_m5": 14501.4731114676,
+      "vol_h1": 14501.4731114676,
+      "buys_m5": 170,
+      "sells_m5": 22,
+      "buyers_m5": 169,
+      "buys_h1": 170,
+      "sells_h1": 22,
+      "net": "solana",
+      "chain": "Solana",
+      "address": "EyBnLTAAwXwhxzvAuVWQURyndAM43mfjA9bgaf4LwAV4",
+      "pool_addr": "7LYN17y88o3fKQjupB3bB8CWoUmJ75Ap4Gfu8gRLvLkT",
+      "symbol": "WAVE",
+      "name": "Tetsuo Wave",
+      "dex": "pumpswap",
+      "key": "solana:eybnltaawxwhxzvauvwquryndam43mfja9bgaf4lwav4"
+    },
+    "misses": 0
+  }
+}
