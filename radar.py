@@ -1,7 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-新币雷达 V2 · 蹲新池版（云端）
-================================
+新币雷达 V2.1 · 蹲新池版（云端·反刷量强化）
+============================================
+
+V2.1 变更（2026-12-20 血泪教训）：首日推5币4归零，全是打金工作室批量狗盘。
+新增反刷量硬过滤：靓号地址/同名多池/卖单硬门槛/流动性FDV门槛/卖压过滤。
+宁可不推，也不推垃圾。
 
 和旧版（追涨热度榜）的根本区别：
   旧版：从 DexScreener「热度提升榜」拉币 —— 涨起来才上榜，推给你时已经涨完了。
@@ -58,6 +62,17 @@ MIN_BUY_RATIO_M5 = 0.55               # 5 分钟买盘占比 ≥55%（排除单�
 # 貔貅/归零基础风控（启发式，非 100%，推送里一律注明需自行核验）
 MIN_SELLS_H1 = 1                      # 1h 内完全无卖单 → 疑似貔貅，标注高危
 RISK_LIQ_HARD = 1500                  # 低于此流动性直接判高危
+
+# ===== 反刷量硬过滤（2026-12-20 血泪教训：首日推5币4归零，全是打金工作室批量狗盘）=====
+# 免费 new_pools 流 65% 是 CREATE2 批量靓号地址。以下为硬拦截，宁可不推也不推垃圾。
+BLOCK_VANITY_ADDR = True              # 拦截靓号地址（ffff/7777/8888/9999/0000 等重复字符结尾）
+VANITY_MIN_REPEAT = 3                 # 结尾连续 ≥3 个相同字符视为靓号（如 7777、fff）
+BLOCK_DUP_SYMBOL = True               # 同名多池（复制盘）整组拦截：同一 symbol 出现 ≥2 个新池
+MIN_SELLS_M5_HARD = 2                 # 5m 卖单 <2 → 疑似貔貅/只进不出，硬拦截
+MAX_SELL_RATIO_M5 = 0.60              # 5m 卖单占比 >60% 硬拦截（出货盘）
+MIN_HOLDERS_M5 = 15                   # 5m 独立交易者(buyers+sellers去重) 下限
+MIN_LIQ_USD_HARD = 8000               # 流动性硬门槛从 3000 提到 8000（垃圾盘流动性普遍虚低）
+MIN_FDV_USD = 20000                   # FDV 低于 $2 万的基本是空气盘
 
 # 推送额度
 DAILY_PUSH_LIMIT = 5                  # 每日最多推 5 条（免费版节流）
@@ -218,6 +233,17 @@ def make_key(net, addr):
     return f"{net}:{str(addr).lower()}"
 
 
+def is_vanity_address(addr):
+    """判断是否批量生成的靓号地址（打金工作室用 CREATE2 批量造的痕迹）。
+    特征：地址末尾连续 N 个相同字符，如 ...7777 / ...ffff / ...8888。
+    这是结构性硬特征，不依赖币名，工作室不重造地址就绕不过。"""
+    import re
+    a = str(addr).lower().replace("0x", "")
+    # 结尾连续重复字符（solana base58 / bsc hex 通用）
+    m = re.search(r"(.)\1{%d,}$" % (VANITY_MIN_REPEAT - 1), a)
+    return bool(m)
+
+
 # =====================================================================
 # 数据源：GeckoTerminal 新池流
 # =====================================================================
@@ -312,6 +338,21 @@ def check_early_signal(c):
         return False, [f"建池时间异常（未来 {age:.1f} 分钟）"], "UNKNOWN", []
     if age > MAX_POOL_AGE_MIN + CLOCK_SKEW_MIN:
         return False, [f"建池 {age:.1f} 分钟，超出早期窗口"], "UNKNOWN", []
+
+    # 1b) 反刷量硬过滤（2026-12-20 教训：首日5推4归零）
+    if BLOCK_VANITY_ADDR and is_vanity_address(c["address"]):
+        return False, [f"靓号地址 {c['address'][-6:]}（批量造盘特征，直接排除）"], "HIGH", ["批量靓号地址"]
+    if c["liq"] < MIN_LIQ_USD_HARD:
+        return False, [f"流动性 {fmt_money(c['liq'])}<{fmt_money(MIN_LIQ_USD_HARD)}（硬门槛，垃圾盘）"], "HIGH", ["流动性过低"]
+    if c["fdv"] > 0 and c["fdv"] < MIN_FDV_USD:
+        return False, [f"FDV {fmt_money(c['fdv'])}<{fmt_money(MIN_FDV_USD)}（空气盘）"], "HIGH", ["FDV过低"]
+    if c["sells_m5"] < MIN_SELLS_M5_HARD:
+        return False, [f"5m 卖单仅 {c['sells_m5']} 笔<{MIN_SELLS_M5_HARD}（疑似貔貅/只进不出）"], "HIGH", ["疑似貔貅"]
+    total_tx_m5 = c["buys_m5"] + c["sells_m5"]
+    if total_tx_m5 > 0:
+        sell_ratio = c["sells_m5"] / total_tx_m5
+        if sell_ratio > MAX_SELL_RATIO_M5:
+            return False, [f"5m 卖单占比 {sell_ratio*100:.0f}%>{MAX_SELL_RATIO_M5*100:.0f}%（出货盘）"], "HIGH", ["卖压重"]
 
     # 2) 还没暴涨（防追高）
     if c["chg_h1"] > MAX_CHANGE_H1:
@@ -482,7 +523,7 @@ def check_daily_limit():
 def main():
     args = sys.argv[1:]
     mode = "dry" if "--dry" in args else ("test" if "--test" in args else "normal")
-    log(f"=== 新币雷达 V2 · 蹲新池版启动（模式：{mode}）===")
+    log(f"=== 新币雷达 V2.1 · 反刷量强化版启动（模式：{mode}）===")
 
     if mode == "test":
         ok, _ = send_serverchan("新币雷达V2·测试 ✅", "收到这条，说明微信推送通道正常。", log)
@@ -503,9 +544,21 @@ def main():
         quota = min(MAX_PUSH_PER_RUN, remain)
         log(f"[额度] 今日已推 {sent_today}/{DAILY_PUSH_LIMIT}，本轮可推 {quota}")
 
+        # 同名多池检测：同一 symbol 出现 ≥2 个新池 = 打金工作室批量复制盘，整组排除
+        dup_symbols = {}
+        if BLOCK_DUP_SYMBOL:
+            for c in candidates:
+                sym = str(c.get("symbol") or "?").strip()
+                dup_symbols[sym] = dup_symbols.get(sym, 0) + 1
+            dup_set = {s for s, n in dup_symbols.items() if n >= 2 and s != "?"}
+            if dup_set:
+                log(f"[反刷量] 同名多池(symbol) {len(dup_set)} 组：{', '.join(list(dup_set)[:8])}")
+
         fresh = []
         for c in candidates:
             if c["key"] in seen:
+                continue
+            if BLOCK_DUP_SYMBOL and str(c.get("symbol") or "?").strip() in dup_set:
                 continue
             fired, reasons, level, risks = check_early_signal(c)
             if not fired:
