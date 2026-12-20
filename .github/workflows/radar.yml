@@ -37,25 +37,6 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: 运行雷达
-        env:
-          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
-          MODE: ${{ github.event.inputs.mode || 'normal' }}
-        run: |
-          case "$MODE" in
-            test)
-              echo "=== 手动测试推送模式 ==="
-              python radar.py --test
-              ;;
-            dry)
-              echo "=== 试运行（只扫描不推送）==="
-              python radar.py --dry
-              ;;
-            *)
-              python radar.py
-              ;;
-          esac
-
       - name: 净流入趋势信号（官方回测·只读不交易）
         continue-on-error: true
         env:
@@ -64,7 +45,8 @@ jobs:
         run: |
           case "$MODE" in
             test)
-              echo "测试模式跳过趋势信号扫描"
+              echo "=== 测试推送通道（净流入信号）==="
+              python -c "import sys; sys.path.insert(0,'.'); from radar import send_serverchan; send_serverchan('净流入信号·测试 ✅', '收到说明微信推送通道正常。当前只保留净流入信号。', print)"
               ;;
             dry)
               echo "=== 净流入趋势信号（试运行）==="
@@ -73,26 +55,6 @@ jobs:
             *)
               echo "=== 净流入趋势信号（实时）==="
               python trend_radar.py --live
-              ;;
-          esac
-
-      - name: 收录即推信号（毕业榜代理·只读不交易）
-        continue-on-error: true
-        env:
-          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
-          MODE: ${{ github.event.inputs.mode || 'normal' }}
-        run: |
-          case "$MODE" in
-            test)
-              echo "测试模式跳过收录信号扫描"
-              ;;
-            dry)
-              echo "=== 收录即推信号（试运行）==="
-              python listing_radar.py --dry
-              ;;
-            *)
-              echo "=== 收录即推信号（实时）==="
-              python listing_radar.py --live
               ;;
           esac
 
