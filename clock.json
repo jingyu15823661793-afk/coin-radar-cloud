@@ -4,16 +4,9 @@
   "health": {
     "consecutive_fail": 0,
     "alerted": false,
-    "last_ok": "2026-12-20 09:53:51",
+    "last_ok": "",
     "last_reason": ""
   },
-  "warn_seen": [
-    "501:aqilgoasmrxbal5ds6nqwwycua1c8nayp4n1hj4p3kch",
-    "8453:0xa36ca3686e7ba91a21b136ac5acff664c0a2f4ad",
-    "1:0x04f2e9770e5e314cf7dc8847fabc0a984082e303",
-    "501:fznqerf4prnyb6szo8rwerrajh21fleztphphfypump",
-    "501:5ymzyuvhepaqwv7q8qezkepm51ybdwjygfddyb3ypump",
-    "501:6qqbqebusqon1yblxd3o8duy18odupflsvdudx4mpump"
-  ],
-  "warn_sent": 2
+  "warn_seen": [],
+  "warn_sent": 0
 }
