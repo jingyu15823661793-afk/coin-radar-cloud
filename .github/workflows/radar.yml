@@ -76,12 +76,32 @@ jobs:
               ;;
           esac
 
+      - name: 收录即推信号（毕业榜代理·只读不交易）
+        continue-on-error: true
+        env:
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          MODE: ${{ github.event.inputs.mode || 'normal' }}
+        run: |
+          case "$MODE" in
+            test)
+              echo "测试模式跳过收录信号扫描"
+              ;;
+            dry)
+              echo "=== 收录即推信号（试运行）==="
+              python listing_radar.py --dry
+              ;;
+            *)
+              echo "=== 收录即推信号（实时）==="
+              python listing_radar.py --live
+              ;;
+          esac
+
       - name: 保存去重记录并保持仓库活跃
         run: |
           git config user.name "coin-radar-bot"
           git config user.email "coin-radar-bot@users.noreply.github.com"
           echo "{\"last_run\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}" > heartbeat.json
-          git add seen.json clock.json heartbeat.json okx_seen.json watchlist.json trend_seen.json trend_count.json 2>/dev/null || true
+          git add seen.json clock.json heartbeat.json okx_seen.json watchlist.json trend_seen.json trend_count.json trend_watch.json trend_exited.json listing_seen.json listing_count.json listing_watch.json listing_exited.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "chore: update radar state [skip ci]"
             git push
