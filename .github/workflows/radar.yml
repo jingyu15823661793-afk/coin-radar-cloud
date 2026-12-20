@@ -63,7 +63,12 @@ jobs:
           git config user.name "coin-radar-bot"
           git config user.email "coin-radar-bot@users.noreply.github.com"
           echo "{\"last_run\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}" > heartbeat.json
-          git add seen.json clock.json heartbeat.json okx_seen.json watchlist.json trend_seen.json trend_count.json trend_watch.json trend_exited.json 2>/dev/null || true
+          # 逐个 add 存在的文件：git add 只要列表里有不存在的文件就整条失败、一个都不暂存，
+          # 导致 diff --cached 永远为空、状态/心跳再也不回写。heartbeat 必定存在，先单独 add。
+          git add heartbeat.json
+          for f in seen.json clock.json okx_seen.json watchlist.json trend_seen.json trend_count.json trend_watch.json trend_exited.json; do
+            [ -f "$f" ] && git add "$f"
+          done
           if ! git diff --cached --quiet; then
             git commit -m "chore: update radar state [skip ci]"
             # 先对齐云端最新提交：手动改过 main 会让直接 push 变成 non-fast-forward 被拒，
