@@ -61,7 +61,7 @@ jobs:
           git config user.name "coin-radar-bot"
           git config user.email "coin-radar-bot@users.noreply.github.com"
           echo "{\"last_run\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}" > heartbeat.json
-          git add seen.json clock.json heartbeat.json okx_seen.json 2>/dev/null || true
+          git add seen.json clock.json heartbeat.json okx_seen.json watchlist.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "chore: update radar state [skip ci]"
             git push
