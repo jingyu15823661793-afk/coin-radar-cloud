@@ -181,6 +181,7 @@ def check_exit_alerts(dry):
         desp = (
             f"### 离场警报\n"
             f"- 你之前收到的币 **{sym}** 现在查不到报价了（或流动性已枯竭）。\n"
+            f"- 合约地址：`{m}`\n"
             f"- 推送时基准市值：**{fmt_money(base)}**\n"
             f"- 查不到报价通常意味着：欧易链上已很难搜到 / 卖不掉（流动性撤了）。\n"
             f"- 请尽快去 App 核验；如果已无法成交，把它当作已出局，别再补仓。\n\n"
@@ -302,6 +303,8 @@ def main():
         bt = backtest.get("new_6h", {})
         base_cap = float(c.get("_quote_mcap") or 0)
         desp = (
+            f"### 🪙 合约地址（复制下面这串去欧易 App 链上兑换搜索）\n"
+            f"`{c.get('mint')}`\n\n"
             f"### 📌 收益基准（看这里，别看App的涨幅）\n"
             f"- 本条推送时市值：**{fmt_money(base_cap)}**\n"
             f"- 以后算收益 = 现价市值 ÷ {fmt_money(base_cap)}：涨到{fmt_money(base_cap*2)}是2倍、"
