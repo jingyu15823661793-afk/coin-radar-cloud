@@ -56,12 +56,32 @@ jobs:
               ;;
           esac
 
+      - name: pump.fun 早期信号（只读·不交易）
+        continue-on-error: true
+        env:
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          MODE: ${{ github.event.inputs.mode || 'normal' }}
+        run: |
+          case "$MODE" in
+            test)
+              echo "测试模式跳过 pump.fun 扫描"
+              ;;
+            dry)
+              echo "=== pump.fun 早期信号（试运行）==="
+              python pump_radar.py --dry
+              ;;
+            *)
+              echo "=== pump.fun 早期信号（实时）==="
+              python pump_radar.py --live
+              ;;
+          esac
+
       - name: 保存去重记录并保持仓库活跃
         run: |
           git config user.name "coin-radar-bot"
           git config user.email "coin-radar-bot@users.noreply.github.com"
           echo "{\"last_run\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}" > heartbeat.json
-          git add seen.json clock.json heartbeat.json okx_seen.json watchlist.json 2>/dev/null || true
+          git add seen.json clock.json heartbeat.json okx_seen.json watchlist.json pump_state.json pump_seen.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "chore: update radar state [skip ci]"
             git push
