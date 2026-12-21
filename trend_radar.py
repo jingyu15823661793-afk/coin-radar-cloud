@@ -47,9 +47,16 @@ SEEN_FILE = os.path.join(BASE_DIR, "trend_seen.json")       # {mint: 最后推�
 COUNT_FILE = os.path.join(BASE_DIR, "trend_count.json")
 WATCH_FILE = os.path.join(BASE_DIR, "trend_watch.json")     # {mint: {symbol, base_cap, pushed_at, exited}}
 EXITED_FILE = os.path.join(BASE_DIR, "trend_exited.json")   # 已发过离场警报的 mint 列表
+PUSH_LOG_FILE = os.path.join(BASE_DIR, "push_log.jsonl")    # append-only：仅在 Server酱真实推送成功后写一条
+RULES_VERSION = "sell_rules_v1"
+
+# 真实推送留痕用：当前 commit 与 run_id（GitHub Actions 注入；本地为空时写 unknown）
+CODE_COMMIT = os.environ.get("GITHUB_SHA", "") or ""
+RUN_ID = os.environ.get("GITHUB_RUN_ID", "") or ""
 
 TRENDING_URL = "https://pumpdata.fun/trending.json"
 PRICE_URL = "https://pumpdata.fun/price.json"
+CANDLES_URL = "https://pumpdata.fun/candles"   # 二次承接/基准价：官方OHLCV（数组顺序见下，禁止搞反 high/low）
 RUG_URL = "https://api.rugcheck.xyz/v1/tokens"       # 免费增强：持有人/流动性/权限/风险
 FREE_LAUNCH_URL = "https://pumpdata.fun/free/launch"  # 免费增强：内部人持仓/curve/同名币
 # 独立可兑数据源（2026-12-21 加）：不再用 pumpdata 自证"欧易能买"。
@@ -72,6 +79,15 @@ MIN_DEX_VOLUME_24H = 20_000  # 独立可兑：24h 成交额≥$2万，排除有�
 MIN_GECKO_RESERVE_USD = 5_000 # 独立可兑：GeckoTerminal 储备≥$5k 交叉确认
 DEX_FAIL_OPEN = True  # 双源都拉不到时放行（免费接口限流常见），但推送文案会标注"可兑未交叉确认"
 RECOOL_HOURS = 24         # 同币冷却期：24h（一天）内只推一次，满 24h 后再次满足才当新信号重推
+
+# 二次承接 / 防追高（入场过滤升级，面向 5-10U 小仓）
+# 用 pumpdata candles 短周期K线确认"毕业后没有立刻破位、且买盘重新放量"。
+# 数组顺序严格为 [ts_ms, open, high, low, close, vol_sol, vol_usd]——基准价=首根close，峰值=max(high,close)，禁止搞反 high/low。
+ENTRY_RES = os.environ.get("ENTRY_RES", "1m")          # K线周期：1m/5m
+ENTRY_BARS = int(os.environ.get("ENTRY_BARS", "6"))    # 取最近N根K线做承接确认（至少3根才有意义）
+MAX_CHASE_PCT = float(os.environ.get("MAX_CHASE_PCT", "25"))  # 当前价相对基准首根close涨幅超过此值→判追高跳过，不占配额
+ENTRY_FAIL_OPEN = True   # candles 拉不到/额度耗尽时放行（免key仅300次/天，429常见），文案标注"未做二次承接确认"
+MIN_TREND_BARS = 3       # 有效K线少于此数则不判承接，按 fail-open 放行（数据太薄硬判会误杀）
 
 # 增强层门槛（只拦客观致命风险，不设主观集中度/市值门槛以免误杀早期币）
 REQUIRE_ACTIVE_1H = True   # 交易活跃：要求最近1h净流入>0，拦"6h榜里已断流"的僵尸币
@@ -376,6 +392,121 @@ def tradability_check(c):
             return True, "两个独立可兑源都拉不到（限流或未被索引），宁缺毋滥", info
         info["unverified"] = True
     return False, "", info
+
+
+def fetch_candles(mint, res=None, limit=None):
+    """拉 pumpdata 官方OHLCV。返回 [{ts,open,high,low,close,vol_sol,vol_usd}, ...]（已按时间升序、按ts_ms去重）。
+    数组顺序严格 [ts_ms, open, high, low, close, vol_sol, vol_usd]。失败/异常返回 []。"""
+    res = res or ENTRY_RES
+    limit = limit or ENTRY_BARS
+    try:
+        now = int(time.time())
+        frm = now - max(limit, ENTRY_BARS) * 60 * (5 if res == "5m" else 1) - 120
+        u = f"{CANDLES_URL}/{mint}.json?res={res}&from={frm}&to={now}&limit={max(limit, ENTRY_BARS)}"
+        d = get(u, timeout=20)
+        raw = (d or {}).get("candles") or []
+        out = []
+        seen_ts = set()
+        for x in raw:
+            if not isinstance(x, list) or len(x) < 7:
+                continue
+            try:
+                ts, o, h, l, c, vs, vu = x[0], x[1], x[2], x[3], x[4], x[5], x[6]
+                if c is None or float(c) <= 0 or ts in seen_ts:
+                    continue
+                seen_ts.add(ts)
+                out.append({"ts": ts, "open": o, "high": h, "low": l,
+                            "close": float(c), "vol_sol": float(vs or 0), "vol_usd": float(vu or 0)})
+            except (TypeError, ValueError):
+                continue
+        out.sort(key=lambda z: z["ts"])
+        return out
+    except Exception as e:
+        log(f"[承接] candles 拉取失败（{type(e).__name__}）：{mint[:8]}")
+        return []
+
+
+def second_entry_check(c):
+    """二次承接/防追高硬条件。返回 (是否拦, 原因, snapshot)。
+    snapshot 含 base_price(首根close)、last_price、peak_mult、chase_pct、bars 等，供文案与 push_log 使用。"""
+    mint = c["mint"]
+    bars = fetch_candles(mint)
+    snap = {"res": ENTRY_RES, "bars": len(bars), "confirmed": False, "base_source": "pumpdata_candles_first_close"}
+    if len(bars) < MIN_TREND_BARS:
+        # 数据太薄（很多币毕业后K线稀疏），不硬判，按 fail-open 放行
+        msg = f"二次承接：仅 {len(bars)} 根K线（<{MIN_TREND_BARS}），数据太薄放行"
+        log(f"[承接] {c.get('symbol')} {msg}")
+        if not ENTRY_FAIL_OPEN:
+            return True, msg, snap
+        snap["skip_reason"] = "thin_bars"
+        return False, "", snap
+
+    base = bars[0]["close"]               # 基准价=首根close（严格不用high/low）
+    last = bars[-1]["close"]
+    peak = max(max(b["high"] or b["close"], b["close"]) for b in bars)  # 峰值=max(high,close)
+    chase_pct = (last / base - 1) * 100 if base > 0 else 0.0
+    snap.update({"base_price": base, "last_price": last,
+                 "peak_mult": round(peak / base, 3) if base > 0 else None,
+                 "chase_pct": round(chase_pct, 2)})
+
+    # 硬条件 b：防追高——当前价相对基准偏离超上限则跳过，且不占配额（在配额判断前拦）
+    if chase_pct > MAX_CHASE_PCT:
+        msg = f"防追高：现价较基准已 +{chase_pct:.1f}%（>{MAX_CHASE_PCT}%），跳过不占配额"
+        log(f"[承接] 拦 {c.get('symbol')}：{msg}")
+        return True, msg, snap
+
+    # 硬条件 a：二次承接——最近至少2根K线未跌破关键低点（窗口内最低low），且买盘重新放量
+    window_low = min((b["low"] if b["low"] is not None else b["close"]) for b in bars[:-2] or bars)
+    last2 = bars[-2:]
+    held = all(b["close"] >= window_low for b in last2)          # 最近2根收盘未跌破关键低点
+    prev_vols = [b["vol_usd"] for b in bars[:-2] or bars]
+    prev_avg = sum(prev_vols) / len(prev_vols) if prev_vols else 0
+    recent_vol = max(b["vol_usd"] for b in last2)
+    vol_re = recent_vol >= prev_avg if prev_avg > 0 else True     # 买盘/成交重新放量（以USD成交量代理）
+    snap.update({"window_low": window_low, "held_above_low": held,
+                 "prev_avg_vol_usd": round(prev_avg, 2), "recent_max_vol_usd": round(recent_vol, 2),
+                 "vol_rebound": vol_re})
+
+    if not held:
+        msg = "二次承接：最近2根K线跌破关键低点（破位未承接），跳过"
+        log(f"[承接] 拦 {c.get('symbol')}：{msg}")
+        return True, msg, snap
+    if not vol_re:
+        msg = "二次承接：最近成交未放量（承接不足），跳过"
+        log(f"[承接] 拦 {c.get('symbol')}：{msg}")
+        return True, msg, snap
+
+    snap["confirmed"] = True
+    log(f"[承接] {c.get('symbol')} 通过：基准 {base:.3g}→现价 {last:.3g}（+{chase_pct:.1f}%）、"
+        f"守住低点、成交重新放量")
+    return False, "", snap
+
+
+def append_push_log(rec):
+    """仅在 Server酱真实推送成功后 append 一行 JSON。去重：冷却期内同 mint 不写第二条。"""
+    try:
+        existing = []
+        if os.path.exists(PUSH_LOG_FILE):
+            with open(PUSH_LOG_FILE, encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        existing.append(json.loads(line))
+                    except Exception:
+                        continue
+        # 去重检查：同一 mint 在冷却期内已有成功推送记录 → 不再写
+        cutoff = rec["ts_epoch"] - RECOOL_HOURS * 3600
+        if any(x.get("mint") == rec["mint"] and x.get("ts_epoch", 0) > cutoff for x in existing):
+            log(f"[留痕] {rec['mint'][:8]} 冷却期内已有推送记录，跳过重复写入")
+            return False
+        with open(PUSH_LOG_FILE, "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        return True
+    except Exception as e:
+        log(f"[留痕] 写 push_log 失败（{type(e).__name__}）：{e}")
+        return False
 
 
 def fetch_rugcheck(mint):
@@ -791,9 +922,32 @@ def main():
     passed = enhanced
     log(f"[增强] 风险核验后通过 {len(passed)} 个（权限正常、非死池）")
 
+    # 二次承接 / 防追高：在配额切片之前做，被拦下的币不占每日2条配额。
+    # candles 免key 300次/天，设调用上限：最多检查 quota*3+1 个候选，避免打爆额度。
+    entry_checked = []
+    entry_calls = 0
+    entry_cap = quota * 3 + 1 if quota > 0 else 0
+    for c in passed:
+        if len(entry_checked) >= quota or entry_calls >= entry_cap:
+            break
+        if is_cooling(seen, c["mint"], now):
+            continue
+        block, why, snap = second_entry_check(c)
+        entry_calls += 1
+        c["_entry"] = snap
+        if block:
+            continue   # 防追高/破位/承接不足：跳过且不占配额
+        entry_checked.append(c)
+    passed = entry_checked
+    log(f"[承接] 二次承接后通过 {len(passed)} 个（查了 {entry_calls} 个，上限 {entry_cap}；"
+        f"防追高阈值 +{MAX_CHASE_PCT}%）")
+
     if mode == "dry":
         for c in passed[:10]:
-            log("  ✅ " + fmt_coin(c) + f" | 推送基准市值 {fmt_money(c.get('_quote_mcap'))}")
+            e = c.get("_entry") or {}
+            base_p = e.get("base_price")
+            log("  ✅ " + fmt_coin(c) + f" | 推送基准市值 {fmt_money(c.get('_quote_mcap'))}"
+                + (f" | 承接基准价 {base_p:.3g} USDC（+{e.get('chase_pct')}%）" if base_p else " | 未做二次承接确认"))
             log("     " + fmt_enhanced(c))
         if not passed:
             log("  （本轮无新信号，正常——宁缺毋滥）")
@@ -805,56 +959,33 @@ def main():
     for c in passed[:quota]:
         title = f"净流入信号 · {c.get('symbol') or '?'}"
         base_cap = float(c.get("_quote_mcap") or 0)
-        mt = c.get("_matches") or {}
-        # 真实同类币赔率段：用官方 matches 分布，不编造、不用幸存者口径的泛化百分比
-        odds_line = ""
-        if mt.get("n"):
-            odds_line = (
-                f"- 📊 **同类历史币 {mt['n']} 个**：次日峰值中位 {mt.get('peak_p50', '?')}x、"
-                f"前25% {mt.get('peak_p75', '?')}x、前10% {mt.get('peak_p90', '?')}x；"
-                f"次日收盘中位 {mt.get('close_p50', '?')}x。"
-                f"这是过去相似币的真实统计分布，**不是对本币的预测**。\n"
-            )
+        # 同类币赔率 _matches 仍在上方确认段提取并保留在币数据里，仅推送文案精简后不再展示（避免回测数字被误读为本币承诺）
         tr = c.get("_tradability") or {}
         dex = tr.get("dex") or {}
-        tradability_line = ""
-        if dex:
-            tradability_line = (f"- 链上交叉核验：{dex['pools']} 个池、合计流动性 {fmt_money(dex['liq_usd'])}、"
-                                f"24h成交额 {fmt_money(dex['vol24_usd'])}（独立于 pumpdata 的第三方数据）\n")
-        elif tr.get("unverified"):
-            tradability_line = "- ⚠️ 独立可兑源本轮未覆盖，**能否在欧易成交未交叉确认**，务必自己先搜一下\n"
+        # 短文案：symbol + CA + 基准价 + 双源深度快照 + 作废/止盈/离场线，可执行、无回测承诺
+        e = c.get("_entry") or {}
+        base_p = e.get("base_price")
+        chase = e.get("chase_pct")
+        base_line = (f"基准价 **{base_p:.3g} USDC**（pumpdata candles 首根close，收益=现价÷基准）"
+                     if base_p else f"基准市值 **{fmt_money(base_cap)}**（收益=现价市值÷基准）")
+        if e.get("skip_reason") == "thin_bars":
+            base_line += "（K线太薄，未做二次承接确认）"
+        gecko = (c.get("_tradability") or {}).get("gecko") or {}
+        snap_line = (f"- 池子深度：DexScreener {dex.get('pools', '?')} 池 / 流动性 {fmt_money(dex.get('liq_usd'))} / 24h量 {fmt_money(dex.get('vol24_usd'))}"
+                     if dex else "- 池子深度：DexScreener 本轮未覆盖")
+        if gecko:
+            snap_line += f"；GeckoTerminal 储备 {fmt_money(gecko.get('reserve_usd'))}"
         desp = (
-            f"### 🪙 合约地址（复制下面这串去欧易 App 链上兑换搜索）\n"
-            f"`{c.get('mint')}`\n\n"
-            f"### 📌 收益基准（看这里，别看App的涨幅）\n"
-            f"- 本条推送时市值：**{fmt_money(base_cap)}**\n"
-            f"- 以后算收益 = 现价市值 ÷ {fmt_money(base_cap)}：涨到{fmt_money(base_cap*2)}是2倍、"
-            f"{fmt_money(base_cap*5)}是5倍、{fmt_money(base_cap*10)}是10倍\n"
-            f"- ⚠️ 欧易App里列表页和详情页涨幅不同，是因为两个页面各取了不同的起点、口径还随币变"
-            f"（官方字段是滚动24h，还可能多套口径并存）。那两个数字都不是你的买入成本，"
-            f"**只有本条推送基准才准**\n\n"
-            f"### 为什么推给你\n"
-            f"- 信号源：pumpdata 净流入榜新币（该榜的历史回测和数据由 pumpdata 提供，"
-            f"**非本系统实盘成绩**）\n"
-            f"- 已核验当前有报价、市值≥{fmt_money(MIN_LIQUID_MCAP)}；最近1小时仍有净流入"
-            f"（不是挂榜的断流僵尸币）\n"
-            + tradability_line
-            + odds_line
-            + f"### 币的情况\n{fmt_coin(c)}\n\n"
-            f"### 🔍 盘口体检（免费链上数据，帮你自己判断）\n{_desp_enhanced(c)}\n\n"
-            f"### 💰 想赚钱，卖出比买入更重要（必读）\n"
-            f"- 这类早期币多数会冲高回落，**'曾经涨过'不等于'还会涨'**：分批止盈、"
-            f"落袋为安通常比死扛更稳\n"
-            f"- 操作框架（仅供参考，不是本币预测）：到 2/3/5 倍可分批止盈锁定利润；"
-            f"从高点回撤≥30% 考虑保护剩余本金\n"
-            f"- 系统会单独推止盈/回落/离场提醒，但**是否卖出由你决定、系统不交易**；"
-            f"以上无胜率承诺，盈亏自负\n\n"
-            f"### 风险提醒（必读）\n"
-            f"- 这是极高风险的早期币，**多数会跌、不少会归零**；峰值常在数小时内出现，也可能立刻归零\n"
-            f"- 有池≠能按市值成交：卖出会砸盘、接口限流、撤池都可能让你卖不掉\n"
-            f"- 务必在欧易 App 小额试买卖核验，绝不追高、绝不 all in\n"
-            f"- 以上为客观数据与统计，不是买入建议，盈亏自负\n\n"
-            f"[查看该币核验页](https://pumpdata.fun/check/{c.get('mint')})"
+            f"**{c.get('symbol') or '?'}** · Solana\n\n"
+            f"CA（欧易App链上兑换搜索）：\n`{c.get('mint')}`\n\n"
+            f"{base_line}" + (f"；现价较基准 +{chase}%" if chase is not None else "") + "\n\n"
+            f"池子深度快照：\n{snap_line}\n\n"
+            f"---\n"
+            f"**作废线**：现价较基准涨超 +{MAX_CHASE_PCT:g}% 不追；滑点明显过高/池子过薄则放弃\n"
+            f"**止盈线**：5U 小仓—到 2.0x 可全出；10U—到 2.0x 先出本，余仓从高点回撤≥{int(DRAWDOWN_PCT*100)}% 保护\n"
+            f"**离场线**：跌破承接低点 / 连续无量 / 超 {TIME_STOP_HOURS}h 未达标则清仓\n\n"
+            f"系统只提醒不交易；高位币多数归零，务必小额试买卖、自担风险。\n"
+            f"[核验页](https://pumpdata.fun/check/{c.get('mint')})"
         )
         ok, why = send_serverchan(title, desp, log)
         if ok:
@@ -865,6 +996,28 @@ def main():
                 "pushed_at": now, "exited": False,
                 "peak_cap": base_cap, "alerted": [],  # 卖出纪律：历史峰值 + 已提醒档位
             }
+            # 留痕：仅推送成功后 append（含去重）
+            rec = {
+                "ts_utc": datetime.now(timezone.utc).isoformat(),
+                "ts_epoch": now,
+                "run_id": RUN_ID,
+                "code_commit": CODE_COMMIT,
+                "chain": "solana",
+                "mint": c["mint"],
+                "symbol_snapshot": c.get("symbol"),
+                "verify_sources": {
+                    "dex": (c.get("_tradability") or {}).get("dex"),
+                    "gecko": (c.get("_tradability") or {}).get("gecko"),
+                    "unverified": bool((c.get("_tradability") or {}).get("unverified")),
+                    "entry": {k: e.get(k) for k in ("res", "bars", "confirmed", "base_price", "chase_pct", "held_above_low", "vol_rebound")},
+                },
+                "baseline_price_usd": base_p,
+                "baseline_source": "pumpdata_candles_first_close" if base_p else "pumpdata_quote_mcap_fallback",
+                "liquidity_usd_snap": (dex or {}).get("liq_usd"),
+                "serverchan_pushed": True,
+                "rules_version": RULES_VERSION,
+            }
+            append_push_log(rec)
             log(f"[推送] 已推 {c.get('symbol')}（基准 {fmt_money(base_cap)}）")
         else:
             log(f"[推送] 失败：{why}")

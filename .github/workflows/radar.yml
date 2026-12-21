@@ -66,7 +66,9 @@ jobs:
           # 逐个 add 存在的文件：git add 只要列表里有不存在的文件就整条失败、一个都不暂存，
           # 导致 diff --cached 永远为空、状态/心跳再也不回写。heartbeat 必定存在，先单独 add。
           git add heartbeat.json
-          for f in seen.json clock.json okx_seen.json watchlist.json trend_seen.json trend_count.json trend_watch.json trend_exited.json; do
+          # push_log.jsonl：Server酱推送成功后由脚本 append-only 写入，随本步一起提交留痕。
+          # 只暂存已有文件，避免 git add 因列表含不存在的文件整条失败。
+          for f in seen.json clock.json okx_seen.json watchlist.json trend_seen.json trend_count.json trend_watch.json trend_exited.json push_log.jsonl; do
             [ -f "$f" ] && git add "$f"
           done
           if ! git diff --cached --quiet; then
