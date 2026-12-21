@@ -32,13 +32,22 @@ WATCH_FILE = os.path.join(BASE_DIR, "early_watch.json")     # {mint: {symbol, fi
 SEEN_FILE = os.path.join(BASE_DIR, "early_seen.json")       # 已推过的 mint（去重）
 COUNT_FILE = os.path.join(BASE_DIR, "early_count.json")     # 独立每日额度
 PUSH_LOG_FILE = os.path.join(BASE_DIR, "push_log.jsonl")    # 与主线共用留痕（lane 字段区分）
-RULES_VERSION = "early_lane_v3_volume_bundle"
+RULES_VERSION = "early_lane_v4_tradability_floor"
 
 # 成交量门槛（2026-12-21 加，真实数据 AUC=0.92）：candles 首根 vol_usd。
 # 112 毕业币分位：p10=$430 / p25=$1732 / 中位=$20414；
 # 门槛 $1000 时通过 77%、中位峰 11.1x、仅漏 6 个暴涨币——治"市值挂着没成交"的死盘。
 MIN_FIRST_BAR_VOL_USD = 1000
 VOLUME_FAIL_OPEN = True   # candles 限流/拉不到时放行（429 常见），留痕标注
+
+# ===== 可交易性硬门槛（2026-12-22 加，fail-close）=====
+# 背景：早期线推过 NOCTHAR，线上核查 liq=None / 成交0 / K线0根 = 死盘，买了卖不掉。
+# 根因：主线 tradability_check 只在 0<liq<$8k 时拦，liq=0 反而放行；成交量闸门 fail-open。
+# 新门槛与主线不同：
+#   - 主线 liq=0 / 双源拿不到都放行；本门槛一律拦（fail-close）。
+#   - 阈值 $2k（主线 $8k），不误伤刚启动的真早期币；只挡"根本不能交易的盘"，不判断高位。
+MIN_TRADABLE_LIQ_USD = 2000      # 主池流动性下限（DexScreener liq 或 Gecko 储备，任一达标即可）
+MIN_TRADABLE_VOL_USD = 1000      # 任一源成交量 >$1000 即视为有真实成交（低门槛，只挡零成交挂单盘）
 
 LAUNCHES_URL = "https://pumpdata.fun/launches/since.json"
 PRICE_URL = "https://pumpdata.fun/price.json"
@@ -198,6 +207,43 @@ def hard_filter(rec):
     if BLOCK_DEV_FULL_DUMP and dev_sold >= 0.99:
         return False, "DEV清仓"
     return True, "通过"
+
+
+def tradability_floor(info, first_bar_vol=None):
+    """可交易性硬门槛（fail-close）。返回 (是否拦, 拦截原因, 快照dict)。
+
+    与主线 tradability_check 的关键区别：
+      主线：liq=0 或双源拉不到 → 放行（fail-open），死盘因此漏过；
+      本门槛：拿不到"能成交"的证据 → 一律拦（fail-close），宁可少推不推死盘。
+
+    判定：
+      流动性 = max(DexScreener 全池 liq_usd, GeckoTerminal 储备 usd)，必须 ≥ $2k；
+      真实成交 = DexScreener 24h量 或 首根K线 vol_usd，至少一个 > $1000。
+      两源都没数据 / 流动性为0 / 无成交 → 拦。
+    """
+    dex = (info or {}).get("dex") or {}
+    gecko = (info or {}).get("gecko") or {}
+    liq_dex = fnum(dex.get("liq_usd"), 0)
+    vol24_dex = fnum(dex.get("vol24_usd"), 0)
+    liq_gecko = fnum(gecko.get("reserve_usd"), 0)
+    vol24_gecko = fnum(gecko.get("vol24_usd"), 0)
+    bar_vol = fnum(first_bar_vol, 0)
+
+    liq = max(liq_dex, liq_gecko)
+    vol = max(vol24_dex, vol24_gecko, bar_vol)
+    snap = {
+        "liq_dex_usd": liq_dex, "liq_gecko_usd": liq_gecko, "liq_max_usd": liq,
+        "vol24_dex_usd": vol24_dex, "vol24_gecko_usd": vol24_gecko,
+        "first_bar_vol_usd": bar_vol, "vol_max_usd": vol,
+        "liq_pass": liq >= MIN_TRADABLE_LIQ_USD, "vol_pass": vol >= MIN_TRADABLE_VOL_USD,
+    }
+    if liq <= 0 and vol <= 0:
+        return True, "双源都拿不到流动性/成交数据（限流或未索引），无法证明能成交", snap
+    if liq < MIN_TRADABLE_LIQ_USD:
+        return True, f"主池流动性仅 ${liq:,.0f}（<${MIN_TRADABLE_LIQ_USD:,}，买了卖不掉）", snap
+    if vol < MIN_TRADABLE_VOL_USD:
+        return True, f"查不到真实成交（24h量/首根量最高 ${vol:,.0f} <${MIN_TRADABLE_VOL_USD:,}，挂单死盘）", snap
+    return False, "", snap
 
 
 def fmt_coin(rec):
@@ -395,6 +441,25 @@ def main():
         + ("(fail-open放行)" if vol_unknown else ""))
     candidates = vol_ok
 
+    # ---- 可交易性硬门槛（fail-close，2026-12-22 加）----
+    # 上面两道是 fail-open（拉不到就放行），这道是最终闸门：拿不到"能成交"证据一律拦。
+    # 治 NOCTHAR 那种 liq=None/成交0/K线0根 的挂单死盘。
+    floor_ok = []
+    floor_blocked = {}
+    for c in candidates:
+        block, why, snap = tradability_floor(c.get("_tradability"), c.get("_first_bar_vol"))
+        c["_tradability_floor"] = snap
+        if block:
+            key = why.split("（")[0].strip()
+            floor_blocked[key] = floor_blocked.get(key, 0) + 1
+            continue
+        floor_ok.append(c)
+    if floor_blocked:
+        log(f"[硬门槛] 可交易性不足拦 {len(floor_blocked)} 类：{floor_blocked}")
+    log(f"[硬门槛] fail-close 通过后剩 {len(candidates)} → {len(floor_ok)} 个"
+        f"（需流动性≥${MIN_TRADABLE_LIQ_USD:,} 且 成交≥${MIN_TRADABLE_VOL_USD:,}）")
+    candidates = floor_ok
+
     # 排序：bundle 高（启动资金信号）+ 首根成交量大 优先；两者都指向更可能启动的币。
     # 真实数据：bundle>35% 毕业率14.6% vs 低bundle 1.1%；成交量 AUC=0.92。
     def rank_score(c):
@@ -442,12 +507,16 @@ def main():
             depth_line += "\n> ⚠️ **可兑未完全确认**（仅单一链上源覆盖，请自己搜 CA 核验能否成交）"
         v0 = c.get("_first_bar_vol")
         vol_line = (f"首分钟成交 ${v0:,.0f}" if v0 is not None else "首分钟成交 数据缺失(限流)")
+        tf = c.get("_tradability_floor") or {}
+        floor_line = (f"可交易性硬门槛✅：流动性 ${fnum(tf.get('liq_max_usd')):,.0f} / "
+                      f"成交 ${fnum(tf.get('vol_max_usd')):,.0f}（双源交叉确认，非挂单死盘）")
         desp = (
             f"**{c.get('symbol') or '?'}** · Solana · 早期实验线\n\n"
             f"CA（欧易App链上兑换搜索）：\n`{mint}`\n\n"
             f"当前市值 **${mc:,.0f}**（观察 {c.get('_age_min')} 分钟，从 ${fnum(c.get('first_mcap')):,.0f} 涨上来）\n"
             f"{depth_line}\n"
-            f"量能：{vol_line}\n\n"
+            f"量能：{vol_line}\n"
+            f"{floor_line}\n\n"
             f"开局体检：DEV 发 {c.get('deployer_launches')} / 毕业 {c.get('deployer_graduations')}"
             f" · bundle {fnum(c.get('bundle_share')):.0%}(启动抢筹)"
             f" · 早期买入 {fnum(c.get('early_buy_share')):.0%}\n\n"
@@ -484,6 +553,7 @@ def main():
                 "vol24_usd_snap": (dex or {}).get("vol24_usd"),
                 "gecko_reserve_usd_snap": (gecko or {}).get("reserve_usd"),
                 "first_bar_vol_usd": c.get("_first_bar_vol"),
+                "tradability_floor": c.get("_tradability_floor"),   # fail-close 硬门槛快照（流动性/成交双条件）
                 "verify_sources": {"dex": dex or None, "gecko": gecko or None, "unverified": bool(tr.get("unverified"))},
                 "first_hour_filters": {
                     "dev_launches": c.get("deployer_launches"),
