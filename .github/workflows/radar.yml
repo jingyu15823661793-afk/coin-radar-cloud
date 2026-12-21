@@ -58,6 +58,23 @@ jobs:
               ;;
           esac
 
+      - name: curve早期实验线（独立额度·只读不交易）
+        continue-on-error: true
+        env:
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          MODE: ${{ github.event.inputs.mode || 'normal' }}
+        run: |
+          case "$MODE" in
+            test|dry)
+              echo "=== 早期实验线（试运行，不推送）==="
+              python early_lane.py --dry
+              ;;
+            *)
+              echo "=== 早期实验线（实时）==="
+              python early_lane.py --live
+              ;;
+          esac
+
       - name: 保存去重记录并保持仓库活跃
         run: |
           git config user.name "coin-radar-bot"
@@ -68,7 +85,7 @@ jobs:
           git add heartbeat.json
           # push_log.jsonl：Server酱推送成功后由脚本 append-only 写入，随本步一起提交留痕。
           # 只暂存已有文件，避免 git add 因列表含不存在的文件整条失败。
-          for f in seen.json clock.json okx_seen.json watchlist.json trend_seen.json trend_count.json trend_watch.json trend_exited.json push_log.jsonl; do
+          for f in seen.json clock.json okx_seen.json watchlist.json trend_seen.json trend_count.json trend_watch.json trend_exited.json push_log.jsonl early_state.json early_watch.json early_seen.json early_count.json pump_state.json pump_seen.json; do
             [ -f "$f" ] && git add "$f"
           done
           if ! git diff --cached --quiet; then

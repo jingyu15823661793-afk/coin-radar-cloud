@@ -766,9 +766,10 @@ def main():
     mode = "live" if live else "dry"
     log(f"=== 净流入趋势信号启动（{mode}）===")
 
-    # 先跑卖出纪律提醒（离场 + 止盈/回落/时间止损，都单独推、不占新币额度）
-    check_exit_alerts(dry=not live)
-    check_take_profit_alerts(dry=not live)
+    # 卖出时机由用户自己判断（2026-12-21 用户明确"你不管我怎么卖"）——停掉自动卖出提醒。
+    # 函数体保留备查；需要恢复时取消下面两行注释即可。
+    # check_exit_alerts(dry=not live)
+    # check_take_profit_alerts(dry=not live)
 
     params = {"window": WINDOW, "lane": LANE, "limit": LIMIT}
     url = TRENDING_URL + "?" + urllib.parse.urlencode(params)
@@ -962,7 +963,7 @@ def main():
         # 同类币赔率 _matches 仍在上方确认段提取并保留在币数据里，仅推送文案精简后不再展示（避免回测数字被误读为本币承诺）
         tr = c.get("_tradability") or {}
         dex = tr.get("dex") or {}
-        # 短文案：symbol + CA + 基准价 + 双源深度快照 + 作废/止盈/离场线，可执行、无回测承诺
+        # 文案只讲币本身：symbol + CA + 基准价 + 双源深度快照。卖出时机由用户自己判断，系统不再给止盈/离场线。
         e = c.get("_entry") or {}
         base_p = e.get("base_price")
         chase = e.get("chase_pct")
@@ -981,10 +982,7 @@ def main():
             f"{base_line}" + (f"；现价较基准 +{chase}%" if chase is not None else "") + "\n\n"
             f"池子深度快照：\n{snap_line}\n\n"
             f"---\n"
-            f"**作废线**：现价较基准涨超 +{MAX_CHASE_PCT:g}% 不追；滑点明显过高/池子过薄则放弃\n"
-            f"**止盈线**：5U 小仓—到 2.0x 可全出；10U—到 2.0x 先出本，余仓从高点回撤≥{int(DRAWDOWN_PCT*100)}% 保护\n"
-            f"**离场线**：跌破承接低点 / 连续无量 / 超 {TIME_STOP_HOURS}h 未达标则清仓\n\n"
-            f"系统只提醒不交易；高位币多数归零，务必小额试买卖、自担风险。\n"
+            f"系统只选币、不交易；何时卖出由你自己判断。早期币多数归零，务必小额试、自担风险。\n"
             f"[核验页](https://pumpdata.fun/check/{c.get('mint')})"
         )
         ok, why = send_serverchan(title, desp, log)
