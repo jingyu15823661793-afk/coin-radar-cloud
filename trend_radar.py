@@ -159,6 +159,14 @@ def fmt_enhanced(c):
             parts.append(f"curve {float(launch['curve_progress']):.0%}")
         if launch.get("same_name_before") is not None:
             parts.append(f"同名币 {launch['same_name_before']}个")
+    bundle = c.get("_bundle") or {}
+    if bundle.get("buyers_10s") is not None:
+        parts.append(f"开局10秒 {bundle['buyers_10s']}钱包/{float(bundle.get('supply_share') or 0):.0%}")
+    dep = c.get("_deployer") or {}
+    if dep.get("now_launches") is not None:
+        parts.append(f"部署者 {dep['now_launches']}发/{dep.get('now_graduations')}毕业")
+    if c.get("_check_flag_says"):
+        parts.append("标记:" + ";".join(c["_check_flag_says"][:2])[:120])
     return "增强: " + " | ".join(parts) if parts else "增强: 数据不可用（放行）"
 
 
@@ -190,6 +198,26 @@ def _desp_enhanced(c):
             lines.append(f"- 内部人持仓占比：{float(launch['insider_share']):.1%}")
         if launch.get("same_name_before") is not None:
             lines.append(f"- 同名币历史：{launch['same_name_before']} 个（越多越像流水线）")
+    # 第一项：官方 check 现成数据（bundle / 部署者 / 风险标记）
+    bundle = c.get("_bundle") or {}
+    if bundle.get("buyers_10s") is not None:
+        share = bundle.get("supply_share")
+        share_s = f"{float(share):.1%}" if share is not None else "?"
+        lines.append(f"- 开局10秒：{bundle['buyers_10s']} 个钱包买入，占供应 {share_s}")
+        if bundle.get("top_buyer_share") is not None:
+            lines.append(f"- 开局最大买家占比：{float(bundle['top_buyer_share']):.1%}")
+    dep = c.get("_deployer") or {}
+    if dep.get("now_launches") is not None:
+        lines.append(f"- 部署者历史：累计发币 {dep['now_launches']} 个 / 毕业 {dep.get('now_graduations')} 个"
+                     + (f"（近1天 {dep['launches_last_day']} 个）" if dep.get("launches_last_day") else ""))
+    ck_ins = c.get("_ck_insider")
+    if ck_ins is not None:
+        lines.append(f"- 官方内部人持仓：{float(ck_ins):.1%}")
+    sold = c.get("_sold_together") or {}
+    if sold.get("wallets"):
+        lines.append(f"- 同步卖出：{sold['wallets']} 个钱包曾一起卖出 {float(sold.get('supply_share') or 0):.1%} 供应")
+    for say in (c.get("_check_flag_says") or [])[:3]:
+        lines.append(f"- ⚠️ 官方标记：{say}")
     return "\n".join(lines)
 
 
@@ -409,11 +437,34 @@ def main():
             continue
         rules = str(ck.get("rules_say") or "")
         flags = [f.get("flag") for f in (ck.get("flags") or [])]
+        flag_says = [str(f.get("says") or "") for f in (ck.get("flags") or []) if f.get("says")]
         if "skip" in rules.lower():
             log(f"[确认] 拦 {c.get('symbol')}：官方 check 判 skip（{flags}）")
             continue
         c["_check_rules"] = rules
         c["_check_flags"] = flags
+        c["_check_flag_says"] = flag_says
+        # 第一项：把 check 里现成的 launch 数据挂上（无额外请求）
+        launch_ck = ck.get("launch") or {}
+        bundle = launch_ck.get("bundle_at_creation") or {}
+        dep = launch_ck.get("deployer") or {}
+        c["_bundle"] = {
+            "buyers_10s": bundle.get("buyers_first_10s"),
+            "supply_share": bundle.get("supply_share"),
+            "top_buyer_share": bundle.get("top_buyer_share"),
+        }
+        c["_deployer"] = {
+            "launches": dep.get("launches"),
+            "graduations": dep.get("graduations"),
+            "now_launches": (dep.get("now") or {}).get("launches"),
+            "now_graduations": (dep.get("now") or {}).get("graduations"),
+            "launches_last_day": dep.get("launches_last_day"),
+        }
+        c["_ck_insider"] = launch_ck.get("insider_supply_share")
+        sold = launch_ck.get("sold_together") or {}
+        c["_sold_together"] = {
+            "wallets": sold.get("wallets"), "supply_share": sold.get("supply_share"),
+        }
         confirmed.append(c)
     passed = confirmed
     log(f"[过滤] 二次确认后通过 {len(passed)} 个（官方 check 未判 skip）")
