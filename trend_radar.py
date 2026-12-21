@@ -52,6 +52,10 @@ TRENDING_URL = "https://pumpdata.fun/trending.json"
 PRICE_URL = "https://pumpdata.fun/price.json"
 RUG_URL = "https://api.rugcheck.xyz/v1/tokens"       # 免费增强：持有人/流动性/权限/风险
 FREE_LAUNCH_URL = "https://pumpdata.fun/free/launch"  # 免费增强：内部人持仓/curve/同名币
+# 独立可兑数据源（2026-12-21 加）：不再用 pumpdata 自证"欧易能买"。
+# DexScreener 免 key、300次/分；GeckoTerminal 免 key、10次/分。实测字段见 2026-12-21 记录。
+DEXSCREENER_URL = "https://api.dexscreener.com/tokens/v1/solana"
+GECKO_URL = "https://api.geckoterminal.com/api/v2/networks/solana/tokens"
 UA = "Mozilla/5.0 (compatible; CoinRadarTrend/1.0)"
 
 WINDOW = "6h"
@@ -63,6 +67,10 @@ MIN_AGE_MIN = 0           # new 榜本身就是新币，不再额外卡年龄
 MAX_AGE_MIN = 360         # 超过 6 小时不算"新"
 
 MIN_LIQUID_MCAP = 10_000  # 可兑校验：当前市值≥1万美元（回测验证此档欧易基本能按地址搜到并成交）
+MIN_DEX_LIQUID_USD = 8_000   # 独立可兑：DexScreener 全部池合计流动性≥$8k，才认定"真能成交"
+MIN_DEX_VOLUME_24H = 20_000  # 独立可兑：24h 成交额≥$2万，排除有池但无人交易的死池
+MIN_GECKO_RESERVE_USD = 5_000 # 独立可兑：GeckoTerminal 储备≥$5k 交叉确认
+DEX_FAIL_OPEN = True  # 双源都拉不到时放行（免费接口限流常见），但推送文案会标注"可兑未交叉确认"
 RECOOL_HOURS = 24         # 同币冷却期：24h（一天）内只推一次，满 24h 后再次满足才当新信号重推
 
 # 增强层门槛（只拦客观致命风险，不设主观集中度/市值门槛以免误杀早期币）
@@ -70,12 +78,14 @@ REQUIRE_ACTIVE_1H = True   # 交易活跃：要求最近1h净流入>0，拦"6h�
 MIN_POOL_LIQUID_USD = 5000 # 死池拦截：RugCheck 池子流动性<$5000 拦掉（极宽松，只挡没盘口的）
 RUG_FAIL_OPEN = True       # RugCheck 拉不到时放行（免费API可能限流），只记录、不误杀
 
-# 卖出纪律（只提醒、不交易；全球调研：meme币持仓超几小时多为负收益，赚的策略都靠快速止盈/止损）
+# 卖出纪律（只提醒、不交易；2026-12-21 按本地回测 bt_sell_result 校准）
+# 回测结论：里程碑止盈(中位1.5x/胜率79.7%)与冲高回落(中位1.695x)有效；
+#          死扛中位0.124(-87.6%)；时间止损几乎无效(中位0.133)，仅保留作热度衰减提示，不鼓励当作赚钱手段。
 TP_MILESTONES = (2, 3, 5, 10)   # 上涨里程碑：分批止盈提醒档位（本轮只推新跨过的最高一档，防刷屏）
-DRAWDOWN_PCT = 0.30             # 冲高回落：从峰值回撤≥30%提醒保护利润
+DRAWDOWN_PCT = 0.30             # 冲高回落：从峰值回撤≥30%提醒保护利润（与回测 DRAWDOWN=0.3 一致）
 DRAWDOWN_MIN_MULT = 2.0         # 峰值须≥2倍才启用回落提醒（没涨过的不提醒，避免噪音）
-TIME_STOP_HOURS = 24            # 时间止损：推后≥24h仍未达1.5倍，提醒热度衰减可换仓
-TIME_STOP_MAX_MULT = 1.5
+TIME_STOP_HOURS = 24            # 时间止损：推后≥24h仍未达1.5倍，提醒热度衰减（回测证明收益贡献≈0，仅提示）
+TIME_STOP_MAX_MULT = 1.5        # 与回测 TIME_STOP_MULT=1.5 一致
 MAX_ALERTS_PER_RUN = 3          # 单轮最多推3条卖出提醒，防刷屏+防耗尽Server酱每日额度
 
 
@@ -253,6 +263,29 @@ def _desp_enhanced(c):
         lines.append(f"- 同步卖出：{sold['wallets']} 个钱包曾一起卖出 {float(sold.get('supply_share') or 0):.1%} 供应")
     for say in (c.get("_check_flag_says") or [])[:3]:
         lines.append(f"- ⚠️ 官方标记：{say}")
+
+    # 独立可兑交叉校验（2026-12-21 加）：链上真金白银的池子，比 pumpdata 单源自证更硬
+    tr = c.get("_tradability") or {}
+    dex, gecko = tr.get("dex"), tr.get("gecko")
+    if dex:
+        lines.append(f"- 链上可兑(DexScreener)：**{dex['pools']} 个池** / 合计流动性 **{fmt_money(dex['liq_usd'])}**"
+                     f" / 24h成交额 {fmt_money(dex['vol24_usd'])}")
+    if gecko:
+        lines.append(f"- 交叉确认(GeckoTerminal)：储备 {fmt_money(gecko['reserve_usd'])}"
+                     + (" / 已毕业迁入池 ✅" if gecko.get("graduated") else " / 曲线中未毕业"))
+    if tr.get("unverified"):
+        lines.append("- ⚠️ 两个独立可兑源本轮都没数据，无法交叉确认能否成交，请务必在欧易 App 自己搜合约地址核验")
+
+    # 同类历史币真实赔率：把"能赚钱的概率"用官方历史统计讲清楚，替代误导性的泛化回测百分比
+    mt = c.get("_matches") or {}
+    if mt.get("n"):
+        dead = mt.get("dead_pct")
+        dead_s = f" / 次日无成交视同归零 {dead}%" if dead is not None else ""
+        lines.append(f"- 📊 同类历史币 {mt['n']} 个（{mt.get('at_age_h', '?')}h 状态相似）："
+                     f"次日峰值中位 {mt.get('peak_p50', '?')}x / 前25% {mt.get('peak_p75', '?')}x"
+                     f" / 前10% {mt.get('peak_p90', '?')}x{dead_s}")
+        lines.append(f"- 📊 同类币次日收盘中位 {mt.get('close_p50', '?')}x，毕业比例 {mt.get('graduated_share', '?')}"
+                     "（历史相似币的统计分布，不是对本币的预测）")
     return "\n".join(lines)
 
 
@@ -272,6 +305,78 @@ def batch_quotes(mints):
             log(f"[可兑] 报价批量查询失败：{type(e).__name__} {e}")
         time.sleep(1)
     return out
+
+
+def check_dex_liquidity(mint):
+    """独立可兑源 DexScreener：返回该 mint 全部池的合计流动性/24h量/池数/最高FDV。
+    失败或查不到返回 None。失败不硬拦（免费接口限流常见），由调用方按 DEX_FAIL_OPEN 决定。"""
+    try:
+        arr = get(f"{DEXSCREENER_URL}/{mint}", timeout=20)
+        if not isinstance(arr, list) or not arr:
+            return None
+        liq = 0.0
+        vol24 = 0.0
+        fdv = 0.0
+        pools = 0
+        for p in arr:
+            if (p.get("baseToken") or {}).get("address") != mint:
+                continue
+            pools += 1
+            liq += float((p.get("liquidity") or {}).get("usd") or 0)
+            vol24 += float((p.get("volume") or {}).get("h24") or 0)
+            fdv = max(fdv, float(p.get("fdv") or 0))
+        if pools == 0:
+            return None
+        return {"liq_usd": liq, "vol24_usd": vol24, "fdv_usd": fdv, "pools": pools}
+    except Exception as e:
+        log(f"[可兑DEX] DexScreener 拉取失败（{type(e).__name__}）：{mint[:8]}")
+        return None
+
+
+def check_gecko_reserve(mint):
+    """独立可兑源 GeckoTerminal：返回储备/24h量/毕业状态。失败返回 None。"""
+    try:
+        d = get(f"{GECKO_URL}/{mint}", timeout=20)
+        if not isinstance(d, dict):
+            return None
+        a = (d.get("data") or {}).get("attributes") or {}
+        if not a:
+            return None
+        lp = a.get("launchpad_details") or {}
+        return {
+            "reserve_usd": float(a.get("total_reserve_in_usd") or 0),
+            "vol24_usd": float((a.get("volume") or {}).get("h24") or 0),
+            "graduated": bool(lp.get("completed")),
+            "graduated_at": lp.get("completed_at"),
+        }
+    except Exception as e:
+        log(f"[可兑DEX] GeckoTerminal 拉取失败（{type(e).__name__}）：{mint[:8]}")
+        return None
+
+
+def tradability_check(c):
+    """独立可兑交叉校验：DexScreener + GeckoTerminal 双源。
+    返回 (是否拦, 原因, 挂到币上的展示dict)。
+    任一源明确给出"有池但流动性/成交量不达标"→ 拦；双源都拿不到 → 按 DEX_FAIL_OPEN 决定。"""
+    mint = c["mint"]
+    dex = check_dex_liquidity(mint)
+    gecko = check_gecko_reserve(mint)
+    info = {"dex": dex, "gecko": gecko}
+
+    if dex is not None:
+        if dex["liq_usd"] > 0 and dex["liq_usd"] < MIN_DEX_LIQUID_USD:
+            return True, f"链上池合计流动性仅 {fmt_money(dex['liq_usd'])}（<{fmt_money(MIN_DEX_LIQUID_USD)}，买了卖不掉）", info
+        if 0 < dex["vol24_usd"] < MIN_DEX_VOLUME_24H:
+            return True, f"24h成交额仅 {fmt_money(dex['vol24_usd'])}（<{fmt_money(MIN_DEX_VOLUME_24H)}，死池）", info
+    if gecko is not None:
+        if 0 < gecko["reserve_usd"] < MIN_GECKO_RESERVE_USD:
+            return True, f"GeckoTerminal 储备仅 {fmt_money(gecko['reserve_usd'])}（交叉验证流动性不足）", info
+
+    if dex is None and gecko is None:
+        if not DEX_FAIL_OPEN:
+            return True, "两个独立可兑源都拉不到（限流或未被索引），宁缺毋滥", info
+        info["unverified"] = True
+    return False, "", info
 
 
 def fetch_rugcheck(mint):
@@ -623,6 +728,17 @@ def main():
         c["_sold_together"] = {
             "wallets": sold.get("wallets"), "supply_share": sold.get("supply_share"),
         }
+        # 同类历史币真实赔率（pumpdata 官方 matches，非本币预测、非臆造）
+        matches = launch_ck.get("matches") or {}
+        peak = matches.get("peak_day1") or {}
+        close = matches.get("close_day1") or {}
+        c["_matches"] = {
+            "n": matches.get("n"),
+            "graduated_share": matches.get("graduated_share"),
+            "peak_p50": peak.get("p50"), "peak_p75": peak.get("p75"), "peak_p90": peak.get("p90"),
+            "close_p50": close.get("p50"), "dead_pct": peak.get("dead"),
+            "at_age_h": round(float(matches.get("at_age_s") or 0) / 3600, 1),
+        }
         confirmed.append(c)
     passed = confirmed
     log(f"[过滤] 二次确认后通过 {len(passed)} 个（官方 check 未判 skip）")
@@ -639,7 +755,24 @@ def main():
         c["_quote_mcap"] = mc
         tradable.append(c)
     passed = tradable
-    log(f"[可兑] 校验后通过 {len(passed)} 个（有报价且市值≥{fmt_money(MIN_LIQUID_MCAP)}）")
+    log(f"[可兑] pumpdata报价校验后通过 {len(passed)} 个（有报价且市值≥{fmt_money(MIN_LIQUID_MCAP)}）")
+
+    # 独立可兑交叉校验（2026-12-21 加）：不再只靠 pumpdata 自证，改查链上真实池/流动性/成交量
+    cross_checked = []
+    for c in passed:
+        block, why, info = tradability_check(c)
+        c["_tradability"] = info
+        if block:
+            log(f"[可兑DEX] 拦 {c.get('symbol')}：{why}")
+            continue
+        if info.get("unverified"):
+            log(f"[可兑DEX] {c.get('symbol')}：双源均未覆盖，按 fail-open 放行（推送会标注未交叉确认）")
+        else:
+            d = info.get("dex") or {}
+            log(f"[可兑DEX] {c.get('symbol')}：池 {d.get('pools')} 个 / 流动性 {fmt_money(d.get('liq_usd'))} / 24h量 {fmt_money(d.get('vol24_usd'))}")
+        cross_checked.append(c)
+    passed = cross_checked
+    log(f"[可兑DEX] 独立交叉校验后通过 {len(passed)} 个")
 
     # 增强层：RugCheck（持有人/流动性/权限/风险）+ free/launch（内部人/curve/同名币）
     # 只拦客观致命风险，其余数据挂到币上供推送展示，让用户自己判断
@@ -672,8 +805,25 @@ def main():
     pushed = 0
     for c in passed[:quota]:
         title = f"净流入信号 · {c.get('symbol') or '?'}"
-        bt = backtest.get("new_6h", {})
         base_cap = float(c.get("_quote_mcap") or 0)
+        mt = c.get("_matches") or {}
+        # 真实同类币赔率段：用官方 matches 分布，不编造、不用幸存者口径的泛化百分比
+        odds_line = ""
+        if mt.get("n"):
+            odds_line = (
+                f"- 📊 **同类历史币 {mt['n']} 个**：次日峰值中位 {mt.get('peak_p50', '?')}x、"
+                f"前25% {mt.get('peak_p75', '?')}x、前10% {mt.get('peak_p90', '?')}x；"
+                f"次日收盘中位 {mt.get('close_p50', '?')}x。"
+                f"这是过去相似币的真实统计分布，**不是对本币的预测**。\n"
+            )
+        tr = c.get("_tradability") or {}
+        dex = tr.get("dex") or {}
+        tradability_line = ""
+        if dex:
+            tradability_line = (f"- 链上交叉核验：{dex['pools']} 个池、合计流动性 {fmt_money(dex['liq_usd'])}、"
+                                f"24h成交额 {fmt_money(dex['vol24_usd'])}（独立于 pumpdata 的第三方数据）\n")
+        elif tr.get("unverified"):
+            tradability_line = "- ⚠️ 独立可兑源本轮未覆盖，**能否在欧易成交未交叉确认**，务必自己先搜一下\n"
         desp = (
             f"### 🪙 合约地址（复制下面这串去欧易 App 链上兑换搜索）\n"
             f"`{c.get('mint')}`\n\n"
@@ -685,20 +835,25 @@ def main():
             f"（官方字段是滚动24h，还可能多套口径并存）。那两个数字都不是你的买入成本，"
             f"**只有本条推送基准才准**\n\n"
             f"### 为什么推给你\n"
-            f"- 这是 pumpdata 官方回测过的信号：净流入榜新币\n"
-            f"- 官方回测：1小时后仍在上市市值之上 {bt.get('at_or_above_listed_cap_1h_later_pct', '?')}%、"
-            f"6h内翻倍 {bt.get('doubled_within_6h_pct', '?')}%、"
-            f"24h内毕业 {bt.get('graduated_within_24h_pct', '?')}%\n"
-            f"- 随机新币基线仅 {bt.get('baseline_new_under_1h', {}).get('at_or_above_listed_cap_1h_later_pct', '4.3')}%\n"
-            f"- 已核验当前有报价、市值≥{fmt_money(MIN_LIQUID_MCAP)}（欧易链上基本能按地址搜到）\n"
-            f"- 最近1小时仍有净流入（不是挂榜的断流僵尸币）\n\n"
-            f"### 币的情况\n{fmt_coin(c)}\n\n"
+            f"- 信号源：pumpdata 净流入榜新币（该榜的历史回测和数据由 pumpdata 提供，"
+            f"**非本系统实盘成绩**）\n"
+            f"- 已核验当前有报价、市值≥{fmt_money(MIN_LIQUID_MCAP)}；最近1小时仍有净流入"
+            f"（不是挂榜的断流僵尸币）\n"
+            + tradability_line
+            + odds_line
+            + f"### 币的情况\n{fmt_coin(c)}\n\n"
             f"### 🔍 盘口体检（免费链上数据，帮你自己判断）\n{_desp_enhanced(c)}\n\n"
+            f"### 💰 想赚钱，卖出比买入更重要（必读）\n"
+            f"- 本地回测（69个样本）：死扛不动中位 **-87.6%**、胜率 5.8%；"
+            f"按里程碑分批止盈中位 **1.5倍**、胜率约 80%（**理论值，已排除归零币、未扣滑点，不代表未来**）\n"
+            f"- 操作框架：到 2/3/5 倍分批止盈锁定利润；从高点回撤≥30% 考虑保护剩余本金；"
+            f"别把'曾经涨过'当成'还会涨'\n"
+            f"- 系统会单独推止盈/回落/离场提醒，但**是否卖出由你决定、系统不交易**\n\n"
             f"### 风险提醒（必读）\n"
-            f"- 回测是统计规律，**不代表这个币一定涨**；多数币仍会跌\n"
-            f"- 峰值通常在数小时内出现，但也可能立刻归零\n"
-            f"- 请在欧易 App 小额试买卖核验，绝不追高、绝不 all in\n"
-            f"- 这不是买入建议，盈亏自负\n\n"
+            f"- 这是极高风险的早期币，**多数会跌、不少会归零**；峰值常在数小时内出现，也可能立刻归零\n"
+            f"- 有池≠能按市值成交：卖出会砸盘、接口限流、撤池都可能让你卖不掉\n"
+            f"- 务必在欧易 App 小额试买卖核验，绝不追高、绝不 all in\n"
+            f"- 以上为客观数据与统计，不是买入建议，盈亏自负\n\n"
             f"[查看该币核验页](https://pumpdata.fun/check/{c.get('mint')})"
         )
         ok, why = send_serverchan(title, desp, log)
