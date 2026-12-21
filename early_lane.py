@@ -32,7 +32,13 @@ WATCH_FILE = os.path.join(BASE_DIR, "early_watch.json")     # {mint: {symbol, fi
 SEEN_FILE = os.path.join(BASE_DIR, "early_seen.json")       # 已推过的 mint（去重）
 COUNT_FILE = os.path.join(BASE_DIR, "early_count.json")     # 独立每日额度
 PUSH_LOG_FILE = os.path.join(BASE_DIR, "push_log.jsonl")    # 与主线共用留痕（lane 字段区分）
-RULES_VERSION = "early_lane_v2_liquidity"
+RULES_VERSION = "early_lane_v3_volume_bundle"
+
+# 成交量门槛（2026-12-21 加，真实数据 AUC=0.92）：candles 首根 vol_usd。
+# 112 毕业币分位：p10=$430 / p25=$1732 / 中位=$20414；
+# 门槛 $1000 时通过 77%、中位峰 11.1x、仅漏 6 个暴涨币——治"市值挂着没成交"的死盘。
+MIN_FIRST_BAR_VOL_USD = 1000
+VOLUME_FAIL_OPEN = True   # candles 限流/拉不到时放行（429 常见），留痕标注
 
 LAUNCHES_URL = "https://pumpdata.fun/launches/since.json"
 PRICE_URL = "https://pumpdata.fun/price.json"
@@ -41,8 +47,13 @@ UA = "Mozilla/5.0 (compatible; CoinRadarEarly/1.0)"
 # ===== 过滤门槛（宁缺毋滥）=====
 MAX_DEV_LAUNCHES = 30          # DEV 历史发币>30 且毕业率<5% → 流水线惯犯
 MIN_DEV_GRAD_RATIO = 0.05
-MAX_BUNDLE_SHARE = 0.35        # 前10秒 bundle 供应占比>35% → 控盘
-MAX_EARLY_BUY_SHARE = 0.50     # 前10秒早期买入占比>50% → 高度控盘
+# bundle 方向已按真实数据修正（2026-12-21）：
+#   12-19 全量 48538 新币分档毕业率 bundle 0-5%=1.1% / 5-15%=1.2% / 15-35%=2.0% / >35%=14.6%；
+#   112 毕业币 AUC=0.84（高bundle中位峰11.5x vs 低1.5x）。bundle 是启动资金/抢筹信号，不是控盘。
+#   案例 A18Vnt(BANTHROPIC) bundle=79%、同秒毕业，现市值$244万——旧规则会误杀这类币。
+BUNDLE_BOOST_MIN = 0.35        # bundle≥35% → 强启动信号，排序加分（不再拦截）
+MIN_BUNDLE_SHARE = 0.0         # 不设下限：低bundle虽毕业率低，但仍有 1.1% 是真机会，交给成交量门槛判断
+MAX_EARLY_BUY_SHARE = 0.80     # 前10秒早期买入占比>80% 才拦（放宽：原50%会误伤抢筹盘）
 BLOCK_DEV_FULL_DUMP = True     # DEV 卖出所买100% → 拦
 MIN_MCAP_USD = 3000            # 观察期回查市值下限（<3k 太粉尘/太早）
 MAX_MCAP_USD = 30000           # 观察期回查市值上限（>3万已涨过一波，属主线区间）
@@ -154,10 +165,9 @@ def hard_filter(rec):
         return False, f"DEV惯犯(发{dl}毕{dg})"
     if dl >= 12 and dg == 0:
         return False, f"DEV流水线(发{dl}币0毕业)"
-    if bundle > MAX_BUNDLE_SHARE:
-        return False, f"bundle控盘({bundle:.0%})"
+    # bundle 高 = 启动资金信号，放行（旧规则误杀，已按真实数据修正）
     if early > MAX_EARLY_BUY_SHARE:
-        return False, f"early集中({early:.0%})"
+        return False, f"early过度集中({early:.0%})"
     if BLOCK_DEV_FULL_DUMP and dev_sold >= 0.99:
         return False, "DEV清仓"
     return True, "通过"
@@ -329,9 +339,45 @@ def main():
     candidates = tradable_cands
     log(f"[可兑] 双源流动性校验后剩 {len(candidates)} 个（池≥$8k / 24h量≥$2万 / 储备≥$5k）")
 
-    # 按市值从低到高排（更靠前的优先）
-    candidates.sort(key=lambda c: fnum(c.get("_mcap_now"), 0))
-    log(f"[候选] 回查后落在 ${MIN_MCAP_USD:,}~${MAX_MCAP_USD:,} 且仍上涨的 {len(candidates)} 个")
+    # ---- 成交量硬门槛（治"市值挂着没成交"的死盘，AUC=0.92）----
+    # 用 pumpdata 官方 candles 首根 vol_usd；< $1000 视为无真实成交，拦。
+    # candles 免key 有 429 限流，拉不到时 fail-open 放行并留痕，不误伤。
+    vol_ok = []
+    vol_blocked = 0
+    vol_unknown = 0
+    for c in candidates:
+        try:
+            from trend_radar import fetch_candles
+            bars = fetch_candles(c["mint"], res="1m", limit=3)
+            v0 = fnum(bars[0].get("vol_usd"), 0) if bars else None
+        except Exception:
+            v0 = None
+        if v0 is None:
+            vol_unknown += 1
+            c["_first_bar_vol"] = None
+            if not VOLUME_FAIL_OPEN:
+                continue
+            vol_ok.append(c)
+        elif v0 < MIN_FIRST_BAR_VOL_USD:
+            vol_blocked += 1
+            continue
+        else:
+            c["_first_bar_vol"] = v0
+            vol_ok.append(c)
+    log(f"[量能] 首根成交≥${MIN_FIRST_BAR_VOL_USD:,} 通过 {len(vol_ok)} / 拦死盘 {vol_blocked} / 数据缺失 {vol_unknown}"
+        + ("(fail-open放行)" if vol_unknown else ""))
+    candidates = vol_ok
+
+    # 排序：bundle 高（启动资金信号）+ 首根成交量大 优先；两者都指向更可能启动的币。
+    # 真实数据：bundle>35% 毕业率14.6% vs 低bundle 1.1%；成交量 AUC=0.92。
+    def rank_score(c):
+        b = fnum(c.get("bundle_share"), 0)
+        v = fnum(c.get("_first_bar_vol"), 0)
+        boost = 1.0 if b >= BUNDLE_BOOST_MIN else 0.0
+        return (boost, v)
+    candidates.sort(key=rank_score, reverse=True)
+    log(f"[候选] 回查后落在 ${MIN_MCAP_USD:,}~${MAX_MCAP_USD:,} 且仍上涨的 {len(candidates)} 个"
+        + "（按 bundle启动信号/量能 优先排序）")
 
     if mode == "dry":
         for c in candidates[:15]:
@@ -361,13 +407,16 @@ def main():
             depth_line += f"；GeckoTerminal 储备 ${fnum(gecko.get('reserve_usd')):,.0f}"
         if tr.get("unverified"):
             depth_line += "（双源未覆盖，去 App 自己搜 CA 核验能否成交）"
+        v0 = c.get("_first_bar_vol")
+        vol_line = (f"首分钟成交 ${v0:,.0f}" if v0 is not None else "首分钟成交 数据缺失(限流)")
         desp = (
             f"**{c.get('symbol') or '?'}** · Solana · 早期实验线\n\n"
             f"CA（欧易App链上兑换搜索）：\n`{mint}`\n\n"
             f"当前市值 **${mc:,.0f}**（观察 {c.get('_age_min')} 分钟，从 ${fnum(c.get('first_mcap')):,.0f} 涨上来）\n"
-            f"{depth_line}\n\n"
+            f"{depth_line}\n"
+            f"量能：{vol_line}\n\n"
             f"开局体检：DEV 发 {c.get('deployer_launches')} / 毕业 {c.get('deployer_graduations')}"
-            f" · bundle {fnum(c.get('bundle_share')):.0%}"
+            f" · bundle {fnum(c.get('bundle_share')):.0%}(启动抢筹)"
             f" · 早期买入 {fnum(c.get('early_buy_share')):.0%}\n\n"
             f"这是 curve 早期、未毕业的币，波动极大、多数归零；请自己在欧易 App 搜 CA 核验，小额试、自担风险。\n"
             f"[核验页](https://pumpdata.fun/check/{mint})"
@@ -394,6 +443,7 @@ def main():
                 "liquidity_usd_snap": (dex or {}).get("liq_usd"),
                 "vol24_usd_snap": (dex or {}).get("vol24_usd"),
                 "gecko_reserve_usd_snap": (gecko or {}).get("reserve_usd"),
+                "first_bar_vol_usd": c.get("_first_bar_vol"),
                 "verify_sources": {"dex": dex or None, "gecko": gecko or None, "unverified": bool(tr.get("unverified"))},
                 "first_hour_filters": {
                     "dev_launches": c.get("deployer_launches"),
