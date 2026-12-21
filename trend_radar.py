@@ -70,6 +70,14 @@ REQUIRE_ACTIVE_1H = True   # 交易活跃：要求最近1h净流入>0，拦"6h�
 MIN_POOL_LIQUID_USD = 5000 # 死池拦截：RugCheck 池子流动性<$5000 拦掉（极宽松，只挡没盘口的）
 RUG_FAIL_OPEN = True       # RugCheck 拉不到时放行（免费API可能限流），只记录、不误杀
 
+# 卖出纪律（只提醒、不交易；全球调研：meme币持仓超几小时多为负收益，赚的策略都靠快速止盈/止损）
+TP_MILESTONES = (2, 3, 5, 10)   # 上涨里程碑：分批止盈提醒档位（本轮只推新跨过的最高一档，防刷屏）
+DRAWDOWN_PCT = 0.30             # 冲高回落：从峰值回撤≥30%提醒保护利润
+DRAWDOWN_MIN_MULT = 2.0         # 峰值须≥2倍才启用回落提醒（没涨过的不提醒，避免噪音）
+TIME_STOP_HOURS = 24            # 时间止损：推后≥24h仍未达1.5倍，提醒热度衰减可换仓
+TIME_STOP_MAX_MULT = 1.5
+MAX_ALERTS_PER_RUN = 3          # 单轮最多推3条卖出提醒，防刷屏+防耗尽Server酱每日额度
+
 
 def log(msg):
     ts = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M:%S")
@@ -159,6 +167,15 @@ def fmt_enhanced(c):
             parts.append(f"curve {float(launch['curve_progress']):.0%}")
         if launch.get("same_name_before") is not None:
             parts.append(f"同名币 {launch['same_name_before']}个")
+        eb = launch.get("early_blocks") or {}
+        if eb:
+            b0 = eb.get("block_0") or {}
+            b12 = eb.get("blocks_1_2") or {}
+            parts.append(f"开局资金 部署者{b0.get('deployer_sol', 0):.2f}SOL/其他{b0.get('other_wallets', 0)}钱包"
+                         f"·1-2块{b12.get('other_wallets', 0)}钱包")
+        eh = launch.get("early_hold") or {}
+        if eh.get("share_at_graduation") is not None:
+            parts.append(f"早期买家留存 {float(eh['share_at_graduation']):.1%}({eh.get('wallets')}钱包)")
     bundle = c.get("_bundle") or {}
     if bundle.get("buyers_10s") is not None:
         parts.append(f"开局10秒 {bundle['buyers_10s']}钱包/{float(bundle.get('supply_share') or 0):.0%}")
@@ -198,6 +215,24 @@ def _desp_enhanced(c):
             lines.append(f"- 内部人持仓占比：{float(launch['insider_share']):.1%}")
         if launch.get("same_name_before") is not None:
             lines.append(f"- 同名币历史：{launch['same_name_before']} 个（越多越像流水线）")
+        # 早期资金结构：判断"真热闹 vs 部署者自己开钱包装的假热闹"
+        eb = launch.get("early_blocks") or {}
+        if eb:
+            b0 = eb.get("block_0") or {}
+            b12 = eb.get("blocks_1_2") or {}
+            b310 = eb.get("blocks_3_10") or {}
+            dep_sol = float(b0.get("deployer_sol") or 0)
+            oth0_sol = float(b0.get("other_sol") or 0)
+            lines.append(f"- 开局资金：部署者 {dep_sol:.2f} SOL / 其他 {b0.get('other_wallets', 0)} 钱包 {oth0_sol:.2f} SOL"
+                         + ("  ⚠️ 开局部署者自己砸得多，警惕自买自卖" if dep_sol > oth0_sol and dep_sol > 0 else ""))
+            n_wallets = (b0.get("other_wallets", 0) + b12.get("other_wallets", 0)
+                         + b310.get("other_wallets", 0))
+            lines.append(f"- 前10块独立钱包：约 {n_wallets} 个（越多越不像单人控盘）")
+        eh = launch.get("early_hold") or {}
+        if eh.get("share_at_graduation") is not None:
+            share = float(eh["share_at_graduation"])
+            lines.append(f"- 早期买家留存：{eh.get('wallets')} 个早期钱包，毕业时仍持有 {share:.1%}"
+                         + ("  ✅ 留得多=有信心" if share >= 0.25 else "  ⚠️ 留得少=早期买家已砸盘"))
     # 第一项：官方 check 现成数据（bundle / 部署者 / 风险标记）
     bundle = c.get("_bundle") or {}
     if bundle.get("buyers_10s") is not None:
@@ -277,6 +312,7 @@ def fetch_free_launch(mint):
             "curve_progress": d.get("curve_progress"),
             "same_name_before": d.get("same_name_before"),
             "early_hold": d.get("early_buyers_hold"),
+            "early_blocks": d.get("early_blocks"),
             "deployer": (d.get("deployer") or {}).get("address"),
             "ready": True,
         }
@@ -368,14 +404,136 @@ def check_exit_alerts(dry):
     save_json(EXITED_FILE, sorted(exited)[-2000:])
 
 
+def _alert_once(mint, info, stage, title, desp, sent, log, dry):
+    """某阶段卖出提醒只发一次：已提醒过则跳过。返回本轮是否成功推送。"""
+    alerted = info.get("alerted") or []
+    if stage in alerted:
+        return False
+    if dry:
+        log(f"  [卖出dry] {info.get('symbol') or mint[:6]} · {stage}")
+        return False
+    from radar import send_serverchan
+    ok, why = send_serverchan(title, desp, log)
+    if ok:
+        alerted.append(stage)
+        info["alerted"] = alerted
+        log(f"  [卖出] 已推 {info.get('symbol') or mint[:6]} · {stage}")
+    else:
+        log(f"  [卖出] 推送失败（{stage}）：{why}")
+    return ok
+
+
+def check_take_profit_alerts(dry):
+    """卖出纪律提醒：上涨里程碑分批止盈 / 冲高回落 / 时间止损。
+    单独推、不占新币额度；每阶段只提醒一次（状态写在 trend_watch.json 的 alerted/peak_cap）。"""
+    watch = load_json(WATCH_FILE, {})
+    exited = set(load_json(EXITED_FILE, []))
+    if not watch:
+        return
+    active = [m for m in watch if not watch[m].get("exited") and m not in exited]
+    if not active:
+        return
+    quotes = batch_quotes(active)
+    log(f"[卖出] 检查 {len(active)} 个已推币的止盈/止损条件")
+    now = now_ts()
+    sent = 0
+    changed = False
+
+    for m in active:
+        if sent >= MAX_ALERTS_PER_RUN:
+            log(f"[卖出] 本轮已达上限 {MAX_ALERTS_PER_RUN} 条，其余下一轮再查")
+            break
+        info = watch[m] or {}
+        base = float(info.get("base_cap") or 0)
+        if base <= 0:
+            continue
+        mc = quotes.get(m)
+        sym = info.get("symbol") or "?"
+        unit = (
+            f"### 合约地址（复制去欧易 App 链上兑换搜索）\n`{m}`\n\n"
+            f"- 推送基准市值：{fmt_money(base)}｜当前市值：{fmt_money(mc) if mc is not None else '查不到'}\n"
+        )
+        tail = "\n- 这是客观价格提醒，不是投资建议；币圈波动极大，盈亏自负。\n\n[核验页](https://pumpdata.fun/check/" + m + ")"
+        pushed_at = float(info.get("pushed_at") or now)
+
+        # 更新历史峰值（有报价且更高才更新）
+        peak = float(info.get("peak_cap") or base)
+        if mc is not None and mc > peak:
+            info["peak_cap"] = mc
+            peak = mc
+            changed = True
+
+        # 1) 上涨里程碑：只推"当前跨过的最高且未提醒过"的一档
+        if mc is not None:
+            mult = mc / base
+            hit = [x for x in TP_MILESTONES if mult >= x and f"tp{x}x" not in (info.get("alerted") or [])]
+            if hit:
+                x = max(hit)
+                title = f"📈 止盈提醒 · {sym} 到 {x} 倍"
+                desp = (
+                    f"### 📈 上涨里程碑：{sym} 已到 {x} 倍\n"
+                    f"- 你之前收到的 **{sym}** 现在市值 **{fmt_money(mc)}**，是推送基准 "
+                    f"**{fmt_money(base)}** 的 **{mult:.1f} 倍**。\n\n"
+                    + unit
+                    + f"- 分批止盈思路：到 {x} 倍可考虑先出一部分锁定利润，剩余仓位继续看。\n"
+                    f"- 全球实盘统计：meme 币持仓超过几小时多为负收益，赚的策略都靠**及时止盈**。\n"
+                    + tail
+                )
+                ok = _alert_once(m, info, f"tp{x}x", title, desp, sent, log, dry)
+                if ok:
+                    sent += 1
+                    changed = True
+
+        # 2) 冲高回落：峰值曾≥2倍，当前从峰值回撤≥30%，且未提醒过
+        if mc is not None and peak >= base * DRAWDOWN_MIN_MULT:
+            drawdown = (peak - mc) / peak
+            if drawdown >= DRAWDOWN_PCT and "drawdown" not in (info.get("alerted") or []):
+                title = f"⚠️ 冲高回落 · {sym}"
+                desp = (
+                    f"### ⚠️ 冲高回落提醒：{sym}\n"
+                    f"- **{sym}** 曾冲到 **{fmt_money(peak)}**（{peak/base:.1f} 倍），"
+                    f"现在回落到 **{fmt_money(mc)}**，从最高点回撤 **{drawdown:.0%}**。\n\n"
+                    + unit
+                    + f"- 冲高回落通常是资金撤离信号，可考虑保护已有利润（减仓/离场），别坐过山车。\n"
+                    + tail
+                )
+                ok = _alert_once(m, info, "drawdown", title, desp, sent, log, dry)
+                if ok:
+                    sent += 1
+                    changed = True
+
+        # 3) 时间止损：推后≥24h仍未达1.5倍，且未提醒过
+        age_h = (now - pushed_at) / 3600
+        if (mc is not None and age_h >= TIME_STOP_HOURS
+                and mc < base * TIME_STOP_MAX_MULT and "timeout" not in (info.get("alerted") or [])):
+            title = f"⏳ 时间止损 · {sym}"
+            desp = (
+                f"### ⏳ 热度衰减提醒：{sym}\n"
+                f"- **{sym}** 推送已 **{age_h:.0f} 小时**，现在市值 **{fmt_money(mc)}**，"
+                f"仅为基准的 **{mc/base:.2f} 倍**（未达 {TIME_STOP_MAX_MULT} 倍）。\n\n"
+                + unit
+                + f"- meme 币热度衰减极快，长时间不涨通常意味着资金已撤。可考虑换仓到新信号，别耗在冷币上。\n"
+                + tail
+            )
+            ok = _alert_once(m, info, "timeout", title, desp, sent, log, dry)
+            if ok:
+                sent += 1
+                changed = True
+
+    if changed and not dry:
+        save_json(WATCH_FILE, watch)
+    log(f"[卖出] 本轮提醒 {sent} 条")
+
+
 def main():
     args = sys.argv[1:]
     live = "--live" in args
     mode = "live" if live else "dry"
     log(f"=== 净流入趋势信号启动（{mode}）===")
 
-    # 第3项：先跑离场警报（不占新币额度）
+    # 先跑卖出纪律提醒（离场 + 止盈/回落/时间止损，都单独推、不占新币额度）
     check_exit_alerts(dry=not live)
+    check_take_profit_alerts(dry=not live)
 
     params = {"window": WINDOW, "lane": LANE, "limit": LIMIT}
     url = TRENDING_URL + "?" + urllib.parse.urlencode(params)
@@ -550,6 +708,7 @@ def main():
             watch[c["mint"]] = {
                 "symbol": c.get("symbol"), "base_cap": base_cap,
                 "pushed_at": now, "exited": False,
+                "peak_cap": base_cap, "alerted": [],  # 卖出纪律：历史峰值 + 已提醒档位
             }
             log(f"[推送] 已推 {c.get('symbol')}（基准 {fmt_money(base_cap)}）")
         else:
