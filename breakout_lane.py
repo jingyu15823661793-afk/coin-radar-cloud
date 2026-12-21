@@ -352,6 +352,7 @@ def main():
             + ("> ⚠️ **可兑未完全确认**（仅单一链上源覆盖，请自己搜 CA 核验能否成交）\n" if (not dex or not gecko) else "") + "\n"
             f"这是上市后的放量启动信号（早期线可能已推过一次）。"
             f"放量后也可能立刻砸盘，请自己在欧易 App 搜 CA 核验，小额试、自担风险。\n"
+            f"👉 [点此打开欧易App·DEX兑换]({__import__('radar').okx_app_link(mint)})\n"
             f"[核验页](https://pumpdata.fun/check/{mint})"
         )
         if live:

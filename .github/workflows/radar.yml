@@ -95,7 +95,7 @@ jobs:
               ;;
           esac
 
-      - name: 持续上涨线（4根/20min·每日≤3条·北京时间）
+      - name: 持续上涨线（4根/20min·每日≤15条·北京时间）
         continue-on-error: true
         env:
           SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
@@ -108,7 +108,7 @@ jobs:
               python steady_rise_run.py
               ;;
             *)
-              echo "=== 持续上涨线（实时，每日≤3条）==="
+              echo "=== 持续上涨线（实时，每日≤15条）==="
               python steady_rise_run.py --live
               ;;
           esac

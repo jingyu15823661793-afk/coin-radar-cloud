@@ -650,6 +650,7 @@ def check_exit_alerts(dry):
             f"- 查不到报价通常意味着：欧易链上已很难搜到 / 卖不掉（流动性撤了）。\n"
             f"- 请尽快去 App 核验；如果已无法成交，把它当作已出局，别再补仓。\n\n"
             f"- 这是客观状态提醒，不是价格预测。\n"
+            f"👉 [点此打开欧易App·DEX兑换]({__import__('radar').okx_app_link(m)})\n"
             f"[核验页](https://pumpdata.fun/check/{m})"
         )
         if dry:
@@ -715,7 +716,7 @@ def check_take_profit_alerts(dry):
             f"### 合约地址（复制去欧易 App 链上兑换搜索）\n`{m}`\n\n"
             f"- 推送基准市值：{fmt_money(base)}｜当前市值：{fmt_money(mc) if mc is not None else '查不到'}\n"
         )
-        tail = "\n- 这是客观价格提醒，不是投资建议；币圈波动极大，盈亏自负。\n\n[核验页](https://pumpdata.fun/check/" + m + ")"
+        tail = "\n- 这是客观价格提醒，不是投资建议；币圈波动极大，盈亏自负。\n\n👉 [点此打开欧易App·DEX兑换](" + __import__('radar').okx_app_link(m) + ")\n[核验页](https://pumpdata.fun/check/" + m + ")"
         pushed_at = float(info.get("pushed_at") or now)
 
         # 更新历史峰值（有报价且更高才更新）
@@ -1017,6 +1018,7 @@ def main():
             f"池子深度快照：\n{snap_line}\n\n"
             f"---\n"
             f"系统只选币、不交易；何时卖出由你自己判断。早期币多数归零，务必小额试、自担风险。\n"
+            f"👉 [点此打开欧易App·DEX兑换]({__import__('radar').okx_app_link(c.get('mint'))})\n"
             f"[核验页](https://pumpdata.fun/check/{c.get('mint')})"
         )
         ok, channel, why = push_notify(title, desp, log, priority="B", lane="main")

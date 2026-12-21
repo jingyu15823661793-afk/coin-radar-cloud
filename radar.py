@@ -938,12 +938,21 @@ PUSH_LOG_FILE = os.path.join(BASE_DIR, "push_log.jsonl")
 # 主备通道：主 Server酱（已实现），备 PushPlus（本层新增）
 PUSHPLUS_TOKEN = (os.environ.get("PUSHPLUS_TOKEN") or "").strip()
 PRIMARY_FAIL_THRESHOLD = 2      # 主通道连续失败 N 次后切备（跨轮持久）
-GLOBAL_DAILY_CAP = 10           # 全局每日推送软上限（三线叠加；0=不启用）
+GLOBAL_DAILY_CAP = 30           # 全局每日推送软上限（三线叠加；2026-12-22 从10提到30，配合持续上涨线扩容；0=不启用）
 PRIORITY_TAG = {
     "S": "S级·极早期",          # 早期线
     "A": "A级·放量二次",        # 放量线
     "B": "B级·趋势净流入",      # 主线
 }
+
+
+def okx_app_link(mint):
+    """欧易 App universal link：点开跳 App 的 DEX 兑换页。
+    官方格式 web3.okx.com/download?deeplink=<编码后的 okx://wallet/dapp/url?dappUrl=...>。
+    OKX DEX 无公开 CA 预填参数，故推送里 CA 单独一行方便复制粘贴搜索。"""
+    dapp = "https://web3.okx.com/dex-swap"
+    inner = "okx://wallet/dapp/url?dappUrl=" + urllib.parse.quote(dapp, safe="")
+    return "https://web3.okx.com/download?deeplink=" + urllib.parse.quote(inner, safe="")
 
 # push_log 审计回填字段（预留，后续回查任务填写；不写则不占位）
 AUDIT_FIELDS = ("push_after_30m_high_pct", "push_after_2h_result")

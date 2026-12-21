@@ -452,6 +452,7 @@ def main():
             f" · bundle {fnum(c.get('bundle_share')):.0%}(启动抢筹)"
             f" · 早期买入 {fnum(c.get('early_buy_share')):.0%}\n\n"
             f"这是 curve 早期、未毕业的币，波动极大、多数归零；请自己在欧易 App 搜 CA 核验，小额试、自担风险。\n"
+            f"👉 [点此打开欧易App·DEX兑换]({__import__('radar').okx_app_link(mint)})\n"
             f"[核验页](https://pumpdata.fun/check/{mint})"
         )
         ok, channel, why = push_notify(title, desp, log, priority="S", lane="early_curve")

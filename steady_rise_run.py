@@ -12,9 +12,11 @@ import time
 import urllib.parse
 from datetime import datetime, timezone, timedelta
 
+
 BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
 import steady_rise_lane as sr
+from radar import okx_app_link
 from early_lane import (log, get, load_json, save_json, fnum, now_ts, parse_launches,
                         LAUNCHES_URL, PUSH_LOG_FILE)
 from trend_radar import batch_quotes
@@ -27,8 +29,8 @@ DRY_LOG = os.path.join(BASE, "steady_rise_dry.jsonl")
 GT_OHLCV = ("https://api.geckoterminal.com/api/v2/networks/solana/pools/{pool}/ohlcv/minute"
             "?aggregate=5&limit=100")
 MIN_MCAP, MAX_MCAP = 2000, 500000
-DAILY_CAP = 3              # 本线每日最多推 3 条（防刷屏）
-MAX_PER_RUN = 1            # 每轮最多推 1 条
+DAILY_CAP = 15             # 本线每日上限（用户 2026-12-22 要求从3提到15；全局日上限仍生效）
+MAX_PER_RUN = 2            # 每轮最多推 2 条（行情密集时不漏）
 MIN_GAP_MIN = 30           # 同币冷却 30 分钟
 
 
@@ -152,8 +154,10 @@ def main():
                 f"价格 **{det['price']:.3g}**，仍在窗口高点附近。\n"
                 f"推送前涨幅（相对入池价）：{det.get('prepush_x')}x；"
                 f"相对首根：{det.get('from_start_x')}x（高位与否请自己判断）。\n\n"
-                f"说明：这是新线试运行信号（回测假信号率约 13.5%），请自己搜 CA 核验能否成交，小额试、自担风险。\n"
-                f"[核验页](https://pumpdata.fun/check/{m})"
+                f"👉 [点此打开欧易App·DEX兑换]({okx_app_link(m)})\n"
+                f"（打开后在兑换页下方币种搜索框**粘贴上面 CA**，选 Solana 网络核验后交易）\n\n"
+                f"说明：这是新线信号（回测假信号率约 13.5%），请自己核验能否成交，小额试、自担风险。\n"
+                f"[链上核验页](https://pumpdata.fun/check/{m})"
             )
             ok, channel, why = push_notify(title, desp, log, priority="A", lane="steady_rise")
             if not ok:
