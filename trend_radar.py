@@ -15,6 +15,15 @@
              24h内毕业 22.2%；随机新币基线仅 4.3% / 0.6%。
   → 相比随机新币，站住市值 6.7 倍、毕业 37 倍提升。
 
+增强层（免费、实测全通，2026-12-21 加上）：
+  - RugCheck 免费 API：https://api.rugcheck.xyz/v1/tokens/{mint}/report
+    → 持有人分布 / top集中度 / 池子流动性 / mint-freeze权限 / 风险分 / 内幕网络
+  - pumpdata 免费前缀：https://pumpdata.fun/free/launch/{mint}（免key 300次/天）
+    → 内部人持仓占比 / curve进度 / 同名币数量 / 部署者地址
+  - 交易活跃：trending 的 net_sol_1h 字段（最近1h净流入），拦掉"6h榜里已断流"的僵尸币
+  - 这两层只拦"客观致命风险"（权限未撤销/死池/已断流），其余数据展示给用户自己判断，
+    不拍脑袋设集中度/市值门槛（历史教训：自建过滤会误杀早期高赔率币）
+
 设计原则（用户定调）：
   - 只信号+推送，绝不碰钱包/私钥/下单
   - 少而精：每天最多 2 条新币，同一币一天只推一次（24h冷却后才可能再推），宁可几天不出
@@ -41,6 +50,8 @@ EXITED_FILE = os.path.join(BASE_DIR, "trend_exited.json")   # 已发过离场警
 
 TRENDING_URL = "https://pumpdata.fun/trending.json"
 PRICE_URL = "https://pumpdata.fun/price.json"
+RUG_URL = "https://api.rugcheck.xyz/v1/tokens"       # 免费增强：持有人/流动性/权限/风险
+FREE_LAUNCH_URL = "https://pumpdata.fun/free/launch"  # 免费增强：内部人持仓/curve/同名币
 UA = "Mozilla/5.0 (compatible; CoinRadarTrend/1.0)"
 
 WINDOW = "6h"
@@ -53,6 +64,11 @@ MAX_AGE_MIN = 360         # 超过 6 小时不算"新"
 
 MIN_LIQUID_MCAP = 10_000  # 可兑校验：当前市值≥1万美元（回测验证此档欧易基本能按地址搜到并成交）
 RECOOL_HOURS = 24         # 同币冷却期：24h（一天）内只推一次，满 24h 后再次满足才当新信号重推
+
+# 增强层门槛（只拦客观致命风险，不设主观集中度/市值门槛以免误杀早期币）
+REQUIRE_ACTIVE_1H = True   # 交易活跃：要求最近1h净流入>0，拦"6h榜里已断流"的僵尸币
+MIN_POOL_LIQUID_USD = 5000 # 死池拦截：RugCheck 池子流动性<$5000 拦掉（极宽松，只挡没盘口的）
+RUG_FAIL_OPEN = True       # RugCheck 拉不到时放行（免费API可能限流），只记录、不误杀
 
 
 def log(msg):
@@ -119,6 +135,64 @@ def fmt_coin(c):
             f"https://pump.fun/coin/{c.get('mint')}")
 
 
+def fmt_enhanced(c):
+    """增强层数据的紧凑展示（dry 日志 + 推送共用）。"""
+    rug = c.get("_rug") or {}
+    launch = c.get("_launch") or {}
+    parts = []
+    if rug.get("ready"):
+        top = rug.get("top_holders") or []
+        top1 = top[0]["pct"] if top else 0
+        parts.append(f"持有人 {rug.get('total_holders')}")
+        parts.append(f"top1 {top1:.1f}%/top5 {sum(h['pct'] for h in top):.1f}%")
+        parts.append(f"池子流动性 {fmt_money(rug.get('liquidity_usd'))}")
+        parts.append(f"RugCheck风险分 {rug.get('score')}/100")
+        parts.append(f"权限 mint={rug.get('mint_auth') or '已撤'}/freeze={rug.get('freeze_auth') or '已撤'}")
+        if rug.get("risks"):
+            parts.append("风险:" + ";".join(f"{r.get('name')}({r.get('value')})" for r in rug["risks"][:3]))
+        if rug.get("insider_nets"):
+            parts.append(f"内幕网络 {rug['insider_nets']}个")
+    if launch.get("ready"):
+        if launch.get("insider_share") is not None:
+            parts.append(f"内部人持仓 {float(launch['insider_share']):.1%}")
+        if launch.get("curve_progress") is not None:
+            parts.append(f"curve {float(launch['curve_progress']):.0%}")
+        if launch.get("same_name_before") is not None:
+            parts.append(f"同名币 {launch['same_name_before']}个")
+    return "增强: " + " | ".join(parts) if parts else "增强: 数据不可用（放行）"
+
+
+def _desp_enhanced(c):
+    """推送用的多行盘口体检 markdown。"""
+    rug = c.get("_rug") or {}
+    launch = c.get("_launch") or {}
+    lines = []
+    if rug.get("ready"):
+        top = rug.get("top_holders") or []
+        top1 = top[0]["pct"] if top else 0
+        lines.append(f"- 持有人数：**{rug.get('total_holders')}** 个")
+        lines.append(f"- 持仓集中度：top1 {top1:.1f}% / 前5 {sum(h['pct'] for h in top):.1f}%"
+                     + ("  ⚠️ 偏高" if top1 > 40 else ""))
+        lines.append(f"- 池子流动性：{fmt_money(rug.get('liquidity_usd'))}")
+        lines.append(f"- RugCheck 风险分：**{rug.get('score')}/100**（越低越好）")
+        auth = []
+        if rug.get("mint_auth") not in (None, ""): auth.append("铸币权未撤")
+        if rug.get("freeze_auth") not in (None, ""): auth.append("冻结权未撤")
+        lines.append(f"- 权限：{'⚠️ ' + '/'.join(auth) if auth else '铸币/冻结权均已撤销 ✅'}")
+        for r in (rug.get("risks") or [])[:3]:
+            lines.append(f"- 风险项：{r.get('name')} {r.get('value')}")
+        if rug.get("insider_nets"):
+            lines.append(f"- 内幕关联网络：{rug['insider_nets']} 个地址")
+    else:
+        lines.append("- 链上体检数据本轮不可用（免费接口限流），已放行，请自行核验")
+    if launch.get("ready"):
+        if launch.get("insider_share") is not None:
+            lines.append(f"- 内部人持仓占比：{float(launch['insider_share']):.1%}")
+        if launch.get("same_name_before") is not None:
+            lines.append(f"- 同名币历史：{launch['same_name_before']} 个（越多越像流水线）")
+    return "\n".join(lines)
+
+
 def batch_quotes(mints):
     """批量查当前报价。返回 {mint: market_cap_usd or None}。死币/无报价=None。"""
     out = {m: None for m in mints}
@@ -135,6 +209,70 @@ def batch_quotes(mints):
             log(f"[可兑] 报价批量查询失败：{type(e).__name__} {e}")
         time.sleep(1)
     return out
+
+
+def fetch_rugcheck(mint):
+    """免费增强：拉 RugCheck 报告。返回精简 dict 或 None（失败/限流）。"""
+    try:
+        d = get(f"{RUG_URL}/{mint}/report", timeout=15)
+        risks = [{"name": r.get("name"), "level": r.get("level"),
+                  "value": r.get("value", "")} for r in (d.get("risks") or [])]
+        holders = []
+        for h in (d.get("topHolders") or [])[:5]:
+            holders.append({
+                "pct": round(float(h.get("pct") or 0), 2),
+                "owner": h.get("owner"), "insider": bool(h.get("insider")),
+            })
+        return {
+            "score": d.get("score_normalised"),
+            "total_holders": d.get("totalHolders"),
+            "top_holders": holders,
+            "liquidity_usd": d.get("totalMarketLiquidity") or 0,
+            "mint_auth": d.get("mintAuthority"),
+            "freeze_auth": d.get("freezeAuthority"),
+            "creator_balance": d.get("creatorBalance"),
+            "insider_nets": d.get("graphInsidersDetected") or 0,
+            "risks": risks,
+            "ready": True,
+        }
+    except Exception as e:
+        log(f"[增强] RugCheck 拉取失败（{type(e).__name__}）：{mint[:8]}")
+        return None
+
+
+def fetch_free_launch(mint):
+    """免费增强：pumpdata /free/launch（免key 300次/天）。内部人持仓/curve/同名币。"""
+    try:
+        d = get(f"{FREE_LAUNCH_URL}/{mint}", timeout=15)
+        return {
+            "insider_share": d.get("insider_supply_share"),
+            "curve_progress": d.get("curve_progress"),
+            "same_name_before": d.get("same_name_before"),
+            "early_hold": d.get("early_buyers_hold"),
+            "deployer": (d.get("deployer") or {}).get("address"),
+            "ready": True,
+        }
+    except Exception as e:
+        log(f"[增强] free/launch 拉取失败（{type(e).__name__}）：{mint[:8]}")
+        return None
+
+
+def hard_risk_check(rug):
+    """客观致命风险拦截。返回 (是否拦, 原因)。只拦不误杀早期币的硬指标。"""
+    if rug is None:
+        return False, ""  # 拉不到 → 放行（RUG_FAIL_OPEN）
+    if not rug.get("ready"):
+        return False, ""
+    # 权限未撤销：项目方能增发/冻结 → 致命
+    if rug.get("mint_auth") not in (None, ""):
+        return True, "铸币权限未撤销（可增发）"
+    if rug.get("freeze_auth") not in (None, ""):
+        return True, "冻结权限未撤销（可冻结持仓）"
+    # 死池：流动性极低 → 买了卖不掉
+    liq = float(rug.get("liquidity_usd") or 0)
+    if liq > 0 and liq < MIN_POOL_LIQUID_USD:  # liq=0 视为数据缺失，不拦
+        return True, f"池子流动性过低（{fmt_money(liq)}）"
+    return False, ""
 
 
 def load_seen():
@@ -250,9 +388,15 @@ def main():
             continue
         if age > MAX_AGE_MIN:
             continue
+        # 交易活跃：最近1h净流入>0，拦掉"6h榜里早期冲过、后面已断流"的僵尸币
+        if REQUIRE_ACTIVE_1H:
+            net1h = c.get("net_sol_1h")
+            if net1h is not None and float(net1h) <= 0:
+                log(f"[活跃] 拦 {c.get('symbol')}：最近1h净流入={net1h}（已断流，6h数据是旧账）")
+                continue
         passed.append(c)
 
-    log(f"[初筛] 通过 {len(passed)} / {len(coins)}（市值≤{fmt_money(MAX_MCAP_USD)}、年龄≤{MAX_AGE_MIN}分钟、非冷却期）")
+    log(f"[初筛] 通过 {len(passed)} / {len(coins)}（市值≤{fmt_money(MAX_MCAP_USD)}、年龄≤{MAX_AGE_MIN}分钟、非冷却期、1h内有净流入）")
 
     # 二次确认：官方 check 的 rules_say，skip 的直接拦掉
     confirmed = []
@@ -288,9 +432,28 @@ def main():
     passed = tradable
     log(f"[可兑] 校验后通过 {len(passed)} 个（有报价且市值≥{fmt_money(MIN_LIQUID_MCAP)}）")
 
+    # 增强层：RugCheck（持有人/流动性/权限/风险）+ free/launch（内部人/curve/同名币）
+    # 只拦客观致命风险，其余数据挂到币上供推送展示，让用户自己判断
+    enhanced = []
+    for c in passed:
+        mint = c["mint"]
+        rug = fetch_rugcheck(mint)
+        block, why = hard_risk_check(rug)
+        if block:
+            log(f"[增强] 拦 {c.get('symbol')}：{why}")
+            continue
+        launch = fetch_free_launch(mint)
+        c["_rug"] = rug
+        c["_launch"] = launch
+        enhanced.append(c)
+        time.sleep(0.5)  # 免费API温柔点，别触发限流
+    passed = enhanced
+    log(f"[增强] 风险核验后通过 {len(passed)} 个（权限正常、非死池）")
+
     if mode == "dry":
         for c in passed[:10]:
             log("  ✅ " + fmt_coin(c) + f" | 推送基准市值 {fmt_money(c.get('_quote_mcap'))}")
+            log("     " + fmt_enhanced(c))
         if not passed:
             log("  （本轮无新信号，正常——宁缺毋滥）")
         return
@@ -318,8 +481,10 @@ def main():
             f"6h内翻倍 {bt.get('doubled_within_6h_pct', '?')}%、"
             f"24h内毕业 {bt.get('graduated_within_24h_pct', '?')}%\n"
             f"- 随机新币基线仅 {bt.get('baseline_new_under_1h', {}).get('at_or_above_listed_cap_1h_later_pct', '4.3')}%\n"
-            f"- 已核验当前有报价、市值≥{fmt_money(MIN_LIQUID_MCAP)}（欧易链上基本能按地址搜到）\n\n"
+            f"- 已核验当前有报价、市值≥{fmt_money(MIN_LIQUID_MCAP)}（欧易链上基本能按地址搜到）\n"
+            f"- 最近1小时仍有净流入（不是挂榜的断流僵尸币）\n\n"
             f"### 币的情况\n{fmt_coin(c)}\n\n"
+            f"### 🔍 盘口体检（免费链上数据，帮你自己判断）\n{_desp_enhanced(c)}\n\n"
             f"### 风险提醒（必读）\n"
             f"- 回测是统计规律，**不代表这个币一定涨**；多数币仍会跌\n"
             f"- 峰值通常在数小时内出现，但也可能立刻归零\n"
