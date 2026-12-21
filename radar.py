@@ -921,5 +921,232 @@ def main():
         log(f"[隔离] 主流程异常已安全停止：{e}")
 
 
+# =====================================================================
+# 增强层（2026-12-21）：三条线共用的可靠性工具
+#   - 主备双通道推送（Server酱主 / PushPlus 备，解析业务码）
+#   - 优先级标签 S/A/B + 通道标记
+#   - 全局每日推送软上限（跨三条线，读 push_log.jsonl 当日计数）
+#   - 每日心跳自检（含各线推送数 / 接口失败 / 快照降级）
+#   - push_log 审计回填字段预留
+# 说明：本层不改旧 V2.3 主流程，只新增函数供 trend/early/breakout 三条线 import。
+# =====================================================================
+import hashlib
+
+METRICS_FILE = os.path.join(BASE_DIR, "radar_metrics.json")
+PUSH_LOG_FILE = os.path.join(BASE_DIR, "push_log.jsonl")
+
+# 主备通道：主 Server酱（已实现），备 PushPlus（本层新增）
+PUSHPLUS_TOKEN = (os.environ.get("PUSHPLUS_TOKEN") or "").strip()
+PRIMARY_FAIL_THRESHOLD = 2      # 主通道连续失败 N 次后切备（跨轮持久）
+GLOBAL_DAILY_CAP = 10           # 全局每日推送软上限（三线叠加；0=不启用）
+PRIORITY_TAG = {
+    "S": "S级·极早期",          # 早期线
+    "A": "A级·放量二次",        # 放量线
+    "B": "B级·趋势净流入",      # 主线
+}
+
+# push_log 审计回填字段（预留，后续回查任务填写；不写则不占位）
+AUDIT_FIELDS = ("push_after_30m_high_pct", "push_after_2h_result")
+
+
+def load_metrics():
+    d = load_json(METRICS_FILE, {})
+    return d if isinstance(d, dict) else {}
+
+
+def save_metrics(m):
+    return save_json(METRICS_FILE, m)
+
+
+def bump_metric(field, n=1):
+    """线程/进程内单次累加并落盘（每日按日期自动清零）。"""
+    m = load_metrics()
+    today = beijing_now().strftime("%Y-%m-%d")
+    if m.get("date") != today:
+        m = {"date": today}
+    m[field] = int(m.get(field, 0)) + n
+    save_metrics(m)
+    return m[field]
+
+
+def send_pushplus(title, desp, log_fn):
+    """PushPlus 备通道。未配置 token 时安全跳过（返回 False + 明确原因）。"""
+    token = (os.environ.get("PUSHPLUS_TOKEN") or "").strip()
+    if not token:
+        return False, "no_pushplus_token"
+    try:
+        payload = json.dumps({
+            "token": token,
+            "title": title,
+            "content": desp.replace("\n", "<br>"),
+            "template": "html",
+        }).encode("utf-8")
+        req = urllib.request.Request(
+            "https://www.pushplus.plus/send", data=payload,
+            headers={"User-Agent": UA, "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT) as resp:
+            raw = json.loads(resp.read().decode("utf-8"))
+        code = raw.get("code")
+        ok = int(code) == 200 if code is not None else False
+        return ok, (raw.get("msg") or f"code={code}")
+    except Exception as e:
+        return False, f"exception:{e}"
+
+
+def _rec_date_beijing(rec):
+    """把 push_log 记录的时间戳转成北京时间日期（YYYY-MM-DD）。
+    push_log 的 ts_utc 是 UTC 日期字符串，直接与北京时间日期比较会错 8 小时。
+    优先用 ts_epoch（绝对时间戳），回退解析 ts_utc。"""
+    import datetime as _dt
+    ep = rec.get("ts_epoch")
+    if ep is not None:
+        try:
+            return _dt.datetime.fromtimestamp(float(ep), _dt.timezone(_dt.timedelta(hours=8))).strftime("%Y-%m-%d")
+        except Exception:
+            pass
+    ts = rec.get("ts_utc") or ""
+    if ts:
+        try:
+            d = _dt.datetime.fromisoformat(ts.replace("Z", "+00:00"))
+            if d.tzinfo is None:
+                d = d.replace(tzinfo=_dt.timezone.utc)
+            return d.astimezone(_dt.timezone(_dt.timedelta(hours=8))).strftime("%Y-%m-%d")
+        except Exception:
+            return ts[:10]
+    return ""
+
+
+def global_push_count_today(log_fn=None):
+    """读 push_log.jsonl，统计当日（北京时间）三条线累计成功推送数。"""
+    today = beijing_now().strftime("%Y-%m-%d")
+    n = 0
+    try:
+        if os.path.exists(PUSH_LOG_FILE):
+            with open(PUSH_LOG_FILE, encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        rec = json.loads(line)
+                    except Exception:
+                        continue
+                    if _rec_date_beijing(rec) == today:
+                        n += 1
+    except Exception as e:
+        if log_fn:
+            log_fn(f"[全局额度] 读取 push_log 失败：{e}")
+    return n
+
+
+def within_global_cap(log_fn=None):
+    """是否仍在全局每日软上限内。GLOBAL_DAILY_CAP<=0 视为不启用。"""
+    if not GLOBAL_DAILY_CAP or GLOBAL_DAILY_CAP <= 0:
+        return True
+    used = global_push_count_today(log_fn)
+    if used >= GLOBAL_DAILY_CAP:
+        if log_fn:
+            log_fn(f"[全局额度] 当日三线累计 {used}≥{GLOBAL_DAILY_CAP}，本轮跳过推送")
+        return False
+    return True
+
+
+def push_notify(title, desp, log_fn, priority=None, lane="unknown", dry=False):
+    """
+    三条线统一推送入口：主 Server酱 → 连续失败切 PushPlus 备。
+    返回 (ok, channel, reason)。title 会加【优先级标签】与通道标记。
+    dry=True 时不真实推送，返回 (True, "dry", "dry")，供试运行验证文案。
+    """
+    if priority and priority in PRIORITY_TAG:
+        title = f"【{PRIORITY_TAG[priority]}】{title}"
+    if dry:
+        return True, "dry", "dry"
+
+    m = load_metrics()
+    fail_streak = int(m.get("primary_fail_streak", 0))
+
+    ok, why = send_serverchan(title, desp, log_fn)
+    if ok:
+        if fail_streak:
+            m["primary_fail_streak"] = 0
+            save_metrics(m)
+        return True, "serverchan", why
+
+    # 主通道失败：累加连续失败并统计
+    fail_streak += 1
+    m["primary_fail_streak"] = fail_streak
+    save_metrics(m)
+    bump_metric("push_fail")
+
+    if fail_streak >= PRIMARY_FAIL_THRESHOLD and PUSHPLUS_TOKEN:
+        ok2, why2 = send_pushplus(f"[备通道]{title}", desp, log_fn)
+        if ok2:
+            bump_metric("fallback_push")
+            log_fn(f"[推送] 主通道连续失败 {fail_streak} 次，已切 PushPlus 备通道")
+            return True, "pushplus(fallback)", why2
+        log_fn(f"[推送] 备通道也失败：{why2}")
+        return False, "failed", f"primary:{why}|fallback:{why2}"
+
+    if not PUSHPLUS_TOKEN:
+        log_fn("[推送] 未配置 PUSHPLUS_TOKEN（备通道未启用），主通道失败不切备")
+    return False, "failed", why
+
+
+def audit_fields_for(rec):
+    """给 push_log 记录补审计回填字段空位（供后续回查任务填写）。"""
+    for fld in AUDIT_FIELDS:
+        rec.setdefault(fld, None)
+    return rec
+
+
+def daily_heartbeat(log_fn=None, dry=False):
+    """
+    每日一次心跳自检：当日各线推送数 / 接口失败次数 / 快照降级次数。
+    用 radar_metrics.json 的 last_heartbeat_date 防同日重复发送。
+    """
+    today = beijing_now().strftime("%Y-%m-%d")
+    m = load_metrics()
+    if m.get("last_heartbeat_date") == today:
+        if log_fn:
+            log_fn("[心跳] 今日已发过，跳过")
+        return False, "already_sent"
+
+    # 各线当日推送数（从 push_log 按 lane 聚合）
+    by_lane = {}
+    try:
+        if os.path.exists(PUSH_LOG_FILE):
+            with open(PUSH_LOG_FILE, encoding="utf-8") as f:
+                for line in f:
+                    try:
+                        rec = json.loads(line)
+                    except Exception:
+                        continue
+                    if _rec_date_beijing(rec) != today:
+                        continue
+                    lane = rec.get("lane") or ("main" if not rec.get("lane") else "unknown")
+                    by_lane[lane] = by_lane.get(lane, 0) + 1
+    except Exception:
+        pass
+
+    body = (
+        f"新币雷达存活自检 · {today}\n\n"
+        f"当日各线推送：主线 {by_lane.get('main', 0)} / 早期 {by_lane.get('early_curve', 0)} / 放量 {by_lane.get('breakout', 0)}\n"
+        f"当日三线合计：{sum(by_lane.values())}\n"
+        f"接口失败次数：{int(m.get('api_fail', 0))}\n"
+        f"快照降级次数：{int(m.get('snapshot_degraded', 0))}\n"
+        f"备通道启用：{'是' if PUSHPLUS_TOKEN else '否'}\n"
+        f"（收到这条说明云端定时任务是活的。）"
+    )
+    if dry:
+        if log_fn:
+            log_fn("[心跳 dry] " + body.replace("\n", " | "))
+        return True, "dry"
+    ok, ch, why = push_notify("新币雷达·每日心跳", body, log_fn or log, priority=None, lane="heartbeat")
+    if ok:
+        m["last_heartbeat_date"] = today
+        save_metrics(m)
+    return ok, ch
+
+
 if __name__ == "__main__":
     main()

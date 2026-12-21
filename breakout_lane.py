@@ -52,6 +52,12 @@ VOL_RATIO = 5.0               # >= 过去 1h 基线中位数的 5 倍
 BASELINE_BUCKETS = 12         # 过去 1h = 12 个 5min 桶
 BREAKOUT_LOOKBACK = 3         # 检查最近 3 个桶（覆盖刚启动）
 PRICE_BREAKOUT = True         # 要求价格上破近 1h 高点（防放量出货假启动）
+# 趋势确认（2026-12-21 增强，宽松档避免误杀深V）：近 30min 价格不处于明显下跌。
+# 用当前触发价不低于近 6 桶(30min)最低收盘的 TREND_FLOOR_RATIO 倍判定；
+# 设 0.85 意为"跌破近30min低点15%以上才算下跌"，A18Vnt 无量横盘期不会被误杀。
+TREND_CONFIRM = True
+TREND_LOOKBACK_BUCKETS = 6    # 近 30min = 6 个 5min 桶
+TREND_FLOOR_RATIO = 0.85      # 触发价 < 近30min最低收盘×0.85 → 判下跌，跳过
 
 # 推送与去重：重复信号=资金反复确认，可信度更高；但要防同一波放量刷屏
 MAX_PUSH_PER_MINT_PER_DAY = 3  # 同一币一天最多推 3 次（用户规则）
@@ -133,10 +139,31 @@ def check_breakout(ohlcv):
             prior_high = max([high[b - k] for k in range(1, BASELINE_BUCKETS + 1)] or [0])
             if prior_high > 0 and close[b] < prior_high:
                 continue  # 放量但没上破近1h高点 → 疑似出货，跳过
+        # 趋势确认：近30min价格不处于明显下跌（宽松，避免误杀深V启动）
+        trend_ok = True
+        trend_floor = 0.0
+        if TREND_CONFIRM:
+            window = [close[k] for k in range(max(0, b - TREND_LOOKBACK_BUCKETS), b + 1)
+                      if close[k] is not None]
+            if window:
+                trend_floor = min(window) * TREND_FLOOR_RATIO
+                if close[b] < trend_floor:
+                    trend_ok = False
+                    continue  # 放量但价格仍在近30min低位深跌 → 疑似下跌反弹砸盘
+        # 量能比：当前量 / 触发前5min量（审计字段，便于对照回测）
+        prev_vol = vol[b - 1] if b - 1 >= 0 else 0.0
+        vol_liq_ratio = round(ratio, 2)  # 量能比=相对1h基线倍数，ratio 已算
         return True, {
             "bucket_idx": b, "vol_usd": round(vol[b], 2), "base_usd": round(base, 2),
             "ratio": round(ratio, 1), "price": close[b],
             "ts_sec": t0 + b * BUCKET_SEC,
+            # === 审计字段（2026-12-21 增强）===
+            "broke_1h_high": bool(PRICE_BREAKOUT and prior_high > 0 and close[b] >= prior_high),
+            "prior_high_usd": round(prior_high, 8) if PRICE_BREAKOUT else None,
+            "prev_bucket_vol_usd": round(prev_vol, 2),
+            "vol_liq_ratio": vol_liq_ratio,
+            "trend_ok": trend_ok,
+            "trend_floor_usd": round(trend_floor, 8),
         }
     return False, {"reason": "no_spike", "last_vol": round(vol[-1], 2)}
 
@@ -246,7 +273,12 @@ def main():
     rough = rough[:MAX_EXACT_CHECK]
     log(f"[粗筛] 近期放量候选 {len(rough)} 个：{[m[:8] for _, m in rough]}")
 
-    # 4. 精确确认 + 推送
+    # 4. 精确确认 + 推送（增强：全局日上限）
+    from radar import within_global_cap
+    if not within_global_cap(log):
+        log("[完成] 全局日上限已到，放量线本轮不推送")
+        save_json(WATCH_FILE, watch)
+        return
     pushed = 0
     for v1, mint in rough:
         if sent_today + pushed >= DAILY_PUSH_LIMIT or pushed >= MAX_PUSH_PER_RUN:
@@ -278,27 +310,38 @@ def main():
         gecko = tr.get("gecko") or {}
         px = detail["price"]
         ts_u9 = (datetime.fromtimestamp(detail["ts_sec"], timezone.utc) + timedelta(hours=9)).strftime("%m-%d %H:%M")
-        title = f"【放量突破·二次信号】{info.get('symbol') or '?'}"
+        title = f"放量突破·二次信号 · {info.get('symbol') or '?'}"
         old_rec = seen.get(mint)
         sig_count = (int(fnum(old_rec.get("count"), 0)) if isinstance(old_rec, dict)
                      and old_rec.get("day") == today else 0) + 1
+        # 已建池 / 待索引：DexScreener 有流动性数据视为已建池，否则待索引（不可兑）
+        pool_state = "已建池" if (dex and fnum(dex.get("liq_usd")) > 0) else "待索引"
+        verify_note = ("✅ 已建池（链上有流动性）" if pool_state == "已建池"
+                       else "⚠️ 待索引（链上池未确认，可能暂时无法成交，务必先去 App 搜 CA 核验）")
+        trend_note = ("近30min价格未明显下跌" if detail.get("trend_ok")
+                      else "近30min仍在下跌（趋势确认未过，谨慎）")
         desp = (
             f"**{info.get('symbol') or '?'}** · Solana · 放量突破\n\n"
             f"CA（欧易App链上兑换搜索）：\n`{mint}`\n\n"
             f"触发时刻 **{ts_u9}**（你时区）：5分钟成交 **${detail['vol_usd']:,.0f}**，"
-            f"是近1小时均量的 **{detail['ratio']:.0f}倍**，价格 **{px:.3g}** 上破近1小时高点。\n\n"
+            f"是近1小时均量的 **{detail['ratio']:.0f}倍**，价格 **{px:.3g}**"
+            + (" 上破近1小时高点" if detail.get("broke_1h_high") else "") + "。\n"
+            f"趋势确认：{trend_note}；量能比 {detail.get('vol_liq_ratio', detail['ratio'])}倍。\n\n"
             f"**当日第 {sig_count}/{MAX_PUSH_PER_MINT_PER_DAY} 次信号**：同一币反复放量=资金反复进场，可信度更高；一天最多推3次。\n\n"
+            f"可兑状态：**{verify_note}**\n"
             f"池子深度：DexScreener 流动性 ${fnum(dex.get('liq_usd')):,.0f} / 24h量 ${fnum(dex.get('vol24_usd')):,.0f}"
-            + (f"；GeckoTerminal 储备 ${fnum(gecko.get('reserve_usd')):,.0f}" if gecko else "") + "\n\n"
-            f"这是上市后的放量启动信号（早期线可能已推过一次），这是可下手的那一下。"
+            + (f"；GeckoTerminal 储备 ${fnum(gecko.get('reserve_usd')):,.0f}" if gecko else "") + "\n"
+            + ("> ⚠️ **可兑未完全确认**（仅单一链上源覆盖，请自己搜 CA 核验能否成交）\n" if (not dex or not gecko) else "") + "\n"
+            f"这是上市后的放量启动信号（早期线可能已推过一次）。"
             f"放量后也可能立刻砸盘，请自己在欧易 App 搜 CA 核验，小额试、自担风险。\n"
             f"[核验页](https://pumpdata.fun/check/{mint})"
         )
         if live:
-            from radar import send_serverchan
-            ok, why_push = send_serverchan(title, desp, log)
+            from radar import push_notify, audit_fields_for
+            ok, channel, why_push = push_notify(title, desp, log, priority="A", lane=LANE)
         else:
-            ok, why_push = True, "dry"
+            channel, why_push = "dry", "dry"
+            ok = True
         if not ok:
             log(f"[推送] 失败：{why_push}")
             break
@@ -311,13 +354,22 @@ def main():
             "signal_count_today": sig_count,
             "breakout_5m_vol_usd": detail["vol_usd"], "baseline_1h_usd": detail["base_usd"],
             "vol_ratio": detail["ratio"], "trigger_price_usd": px,
+            # === 审计字段（2026-12-21 增强）===
+            "broke_1h_high": detail.get("broke_1h_high"),
+            "prior_high_usd": detail.get("prior_high_usd"),
+            "vol_liq_ratio": detail.get("vol_liq_ratio"),
+            "trend_ok": detail.get("trend_ok"),
             "liquidity_usd_snap": dex.get("liq_usd"), "vol24_usd_snap": dex.get("vol24_usd"),
             "gecko_reserve_usd_snap": gecko.get("reserve_usd"),
+            "pool_state": pool_state,
             "verify_sources": {"dex": dex or None, "gecko": gecko or None, "unverified": bool(tr.get("unverified"))},
             "first_mcap_usd": info.get("first_mcap"),
-            "serverchan_pushed": bool(live),
+            "serverchan_pushed": bool(live and channel.startswith("serverchan")),
+            "push_channel": channel,
         }
         if live:
+            from radar import audit_fields_for
+            audit_fields_for(rec)
             append_push_log(rec)
         seen[mint] = {"day": today, "count": sig_count, "last": now}
         pushed += 1

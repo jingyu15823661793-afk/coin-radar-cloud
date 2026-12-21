@@ -71,10 +71,37 @@ def log(msg):
     print(f"[{ts}] {msg}", flush=True)
 
 
+# 网络容错（2026-12-21）：超时重试 + 单端点连续失败熔断 + 失败计数落盘。
+# 保守原则：不返回陈旧快照价格（旧价会让用户按错误价位判断收益），失败即抛异常让上层跳过。
+import time as _time
+_NET_FAIL_STREAK = {}          # 单进程内按端点累计连续失败，达阈值后本轮不再重复打点
+_NET_CIRCUIT_THRESHOLD = 3     # 同一端点连续失败 N 次后熔断本轮
+
 def get(url, timeout=20):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode("utf-8", "ignore"))
+    endpoint = url.split("?")[0]
+    if _NET_FAIL_STREAK.get(endpoint, 0) >= _NET_CIRCUIT_THRESHOLD:
+        raise RuntimeError(f"circuit_open:{endpoint}")
+    last_err = None
+    for attempt in range(3):   # 首次 + 2 次重试
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                data = json.loads(r.read().decode("utf-8", "ignore"))
+            _NET_FAIL_STREAK[endpoint] = 0
+            return data
+        except Exception as e:
+            last_err = e
+            if attempt < 2:
+                _time.sleep(0.6 * (attempt + 1))
+    _NET_FAIL_STREAK[endpoint] = _NET_FAIL_STREAK.get(endpoint, 0) + 1
+    try:
+        from radar import bump_metric
+        bump_metric("api_fail")
+        bump_metric("snapshot_degraded")
+    except Exception:
+        pass
+    log(f"[网络] 请求失败（已重试2次）：{endpoint} · {last_err}")
+    raise last_err
 
 
 def load_json(path, default):
@@ -388,7 +415,11 @@ def main():
         return
 
     # ---- live：推送（独立额度，文案只讲币本身，不谈卖出）----
-    from radar import send_serverchan
+    from radar import push_notify, within_global_cap, audit_fields_for
+    if not within_global_cap(log):
+        log("[完成] 全局日上限已到，早期线本轮不推送")
+        save_json(WATCH_FILE, watch)
+        return
     code_commit = os.environ.get("GITHUB_SHA", "") or ""
     run_id = os.environ.get("GITHUB_RUN_ID", "") or ""
     pushed = 0
@@ -406,7 +437,9 @@ def main():
         if gecko:
             depth_line += f"；GeckoTerminal 储备 ${fnum(gecko.get('reserve_usd')):,.0f}"
         if tr.get("unverified"):
-            depth_line += "（双源未覆盖，去 App 自己搜 CA 核验能否成交）"
+            depth_line += "\n> ⚠️ **可兑未完全确认**（双源均未覆盖，去 App 自己搜 CA 核验能否成交）"
+        elif not dex or not gecko:
+            depth_line += "\n> ⚠️ **可兑未完全确认**（仅单一链上源覆盖，请自己搜 CA 核验能否成交）"
         v0 = c.get("_first_bar_vol")
         vol_line = (f"首分钟成交 ${v0:,.0f}" if v0 is not None else "首分钟成交 数据缺失(限流)")
         desp = (
@@ -421,8 +454,9 @@ def main():
             f"这是 curve 早期、未毕业的币，波动极大、多数归零；请自己在欧易 App 搜 CA 核验，小额试、自担风险。\n"
             f"[核验页](https://pumpdata.fun/check/{mint})"
         )
-        ok, why = send_serverchan(title, desp, log)
+        ok, channel, why = push_notify(title, desp, log, priority="S", lane="early_curve")
         if ok:
+            pushed_channel = channel
             pushed += 1
             seen.add(mint)
             watch.pop(mint, None)
@@ -452,9 +486,11 @@ def main():
                     "early_buy_share": c.get("early_buy_share"),
                     "buyers_10s": c.get("buyers_10s"),
                 },
-                "serverchan_pushed": True,
+                "serverchan_pushed": pushed_channel.startswith("serverchan"),
+                "push_channel": pushed_channel,
                 "rules_version": RULES_VERSION,
             }
+            audit_fields_for(rec)
             append_push_log(rec)
             log(f"[推送] 已推早期币 {c.get('symbol')}（市值 ${mc:,.0f}）")
         else:

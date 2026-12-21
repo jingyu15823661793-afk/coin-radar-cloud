@@ -109,10 +109,37 @@ def log(msg):
     print(f"[{ts}] {msg}", flush=True)
 
 
+# 网络容错（2026-12-21）：超时重试 + 单端点连续失败熔断 + 失败计数落盘。
+# 保守原则：不返回陈旧快照价格（旧价会让用户按错误价位判断收益），失败即抛异常让上层跳过。
+import time as _time
+_NET_FAIL_STREAK = {}          # 单进程内按端点累计连续失败，达阈值后本轮不再重复打点
+_NET_CIRCUIT_THRESHOLD = 3     # 同一端点连续失败 N 次后熔断本轮
+
 def get(url, timeout=20):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode("utf-8", "ignore"))
+    endpoint = url.split("?")[0]
+    if _NET_FAIL_STREAK.get(endpoint, 0) >= _NET_CIRCUIT_THRESHOLD:
+        raise RuntimeError(f"circuit_open:{endpoint}")
+    last_err = None
+    for attempt in range(3):   # 首次 + 2 次重试
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                data = json.loads(r.read().decode("utf-8", "ignore"))
+            _NET_FAIL_STREAK[endpoint] = 0
+            return data
+        except Exception as e:
+            last_err = e
+            if attempt < 2:
+                _time.sleep(0.6 * (attempt + 1))
+    _NET_FAIL_STREAK[endpoint] = _NET_FAIL_STREAK.get(endpoint, 0) + 1
+    try:
+        from radar import bump_metric
+        bump_metric("api_fail")
+        bump_metric("snapshot_degraded")
+    except Exception:
+        pass
+    log(f"[网络] 请求失败（已重试2次）：{endpoint} · {last_err}")
+    raise last_err
 
 
 def load_json(path, default):
@@ -897,10 +924,11 @@ def main():
             log(f"[可兑DEX] 拦 {c.get('symbol')}：{why}")
             continue
         if info.get("unverified"):
-            log(f"[可兑DEX] {c.get('symbol')}：双源均未覆盖，按 fail-open 放行（推送会标注未交叉确认）")
-        else:
-            d = info.get("dex") or {}
-            log(f"[可兑DEX] {c.get('symbol')}：池 {d.get('pools')} 个 / 流动性 {fmt_money(d.get('liq_usd'))} / 24h量 {fmt_money(d.get('vol24_usd'))}")
+            # 主线收紧：双源均未覆盖 → 跳过（至少一源确认才推；早期/放量线仍 fail-open）
+            log(f"[可兑DEX] 拦 {c.get('symbol')}：双源均未覆盖（主线要求至少一源确认）")
+            continue
+        d = info.get("dex") or {}
+        log(f"[可兑DEX] {c.get('symbol')}：池 {d.get('pools')} 个 / 流动性 {fmt_money(d.get('liq_usd'))} / 24h量 {fmt_money(d.get('vol24_usd'))}")
         cross_checked.append(c)
     passed = cross_checked
     log(f"[可兑DEX] 独立交叉校验后通过 {len(passed)} 个")
@@ -954,8 +982,11 @@ def main():
             log("  （本轮无新信号，正常——宁缺毋滥）")
         return
 
-    # live：推送
-    from radar import send_serverchan
+    # live：推送（增强：主备通道 + 全局日上限 + B级标签）
+    from radar import push_notify, within_global_cap, audit_fields_for
+    if not within_global_cap(log):
+        log("[完成] 全局日上限已到，本轮不推送")
+        return
     pushed = 0
     for c in passed[:quota]:
         title = f"净流入信号 · {c.get('symbol') or '?'}"
@@ -976,6 +1007,9 @@ def main():
                      if dex else "- 池子深度：DexScreener 本轮未覆盖")
         if gecko:
             snap_line += f"；GeckoTerminal 储备 {fmt_money(gecko.get('reserve_usd'))}"
+        # 可兑分级标注：单源覆盖时醒目标注"未完全确认"
+        if not dex or not gecko:
+            snap_line += "\n> ⚠️ **可兑未完全确认**（仅单一链上源覆盖，请务必在欧易 App 搜 CA 核验能否成交）"
         desp = (
             f"**{c.get('symbol') or '?'}** · Solana\n\n"
             f"CA（欧易App链上兑换搜索）：\n`{c.get('mint')}`\n\n"
@@ -985,8 +1019,9 @@ def main():
             f"系统只选币、不交易；何时卖出由你自己判断。早期币多数归零，务必小额试、自担风险。\n"
             f"[核验页](https://pumpdata.fun/check/{c.get('mint')})"
         )
-        ok, why = send_serverchan(title, desp, log)
+        ok, channel, why = push_notify(title, desp, log, priority="B", lane="main")
         if ok:
+            bumped_channel = channel
             pushed += 1
             seen[c["mint"]] = now
             watch[c["mint"]] = {
@@ -1012,9 +1047,11 @@ def main():
                 "baseline_price_usd": base_p,
                 "baseline_source": "pumpdata_candles_first_close" if base_p else "pumpdata_quote_mcap_fallback",
                 "liquidity_usd_snap": (dex or {}).get("liq_usd"),
-                "serverchan_pushed": True,
+                "serverchan_pushed": bumped_channel.startswith("serverchan"),
+                "push_channel": bumped_channel,
                 "rules_version": RULES_VERSION,
             }
+            audit_fields_for(rec)
             append_push_log(rec)
             log(f"[推送] 已推 {c.get('symbol')}（基准 {fmt_money(base_cap)}）")
         else:
