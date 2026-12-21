@@ -32,7 +32,7 @@ WATCH_FILE = os.path.join(BASE_DIR, "early_watch.json")     # {mint: {symbol, fi
 SEEN_FILE = os.path.join(BASE_DIR, "early_seen.json")       # 已推过的 mint（去重）
 COUNT_FILE = os.path.join(BASE_DIR, "early_count.json")     # 独立每日额度
 PUSH_LOG_FILE = os.path.join(BASE_DIR, "push_log.jsonl")    # 与主线共用留痕（lane 字段区分）
-RULES_VERSION = "early_lane_v1"
+RULES_VERSION = "early_lane_v2_liquidity"
 
 LAUNCHES_URL = "https://pumpdata.fun/launches/since.json"
 PRICE_URL = "https://pumpdata.fun/price.json"
@@ -306,6 +306,29 @@ def main():
         if expired:
             log(f"[观察] 清理超时 {len(expired)} 个")
 
+    # 独立可兑双源校验（2026-12-21 补）：复用主线 DexScreener+GeckoTerminal，
+    # 拦掉"市值数字挂着、但池子没对手盘"的死盘（实测推送币池储备仅$2420、24h成交0~2笔）。
+    # 早期线市值门槛低，套主线门槛可能推量骤减——这是"能成交"与"够早期"的取舍，如实记录。
+    tradable_cands = []
+    liq_blocked = {}
+    for c in candidates:
+        try:
+            from trend_radar import tradability_check
+            block, why, info = tradability_check({"mint": c["mint"]})
+        except Exception as e:
+            log(f"[可兑] 校验模块异常：{type(e).__name__} {e}，按 fail-open 放行")
+            block, why, info = False, "", {}
+        c["_tradability"] = info
+        if block:
+            key = why.split("（")[0].strip()
+            liq_blocked[key] = liq_blocked.get(key, 0) + 1
+            continue
+        tradable_cands.append(c)
+    if liq_blocked:
+        log(f"[可兑] 流动性/成交不达标拦 {len(liq_blocked)} 类：{liq_blocked}")
+    candidates = tradable_cands
+    log(f"[可兑] 双源流动性校验后剩 {len(candidates)} 个（池≥$8k / 24h量≥$2万 / 储备≥$5k）")
+
     # 按市值从低到高排（更靠前的优先）
     candidates.sort(key=lambda c: fnum(c.get("_mcap_now"), 0))
     log(f"[候选] 回查后落在 ${MIN_MCAP_USD:,}~${MAX_MCAP_USD:,} 且仍上涨的 {len(candidates)} 个")
@@ -329,10 +352,20 @@ def main():
             continue
         mc = fnum(c.get("_mcap_now"), 0)
         title = f"【早期实验线】{c.get('symbol') or '?'}"
+        tr = c.get("_tradability") or {}
+        dex = tr.get("dex") or {}
+        gecko = tr.get("gecko") or {}
+        depth_line = (f"池子深度：DexScreener {dex.get('pools', '?')} 池 / 流动性 ${fnum(dex.get('liq_usd')):,.0f}"
+                      f" / 24h量 ${fnum(dex.get('vol24_usd')):,.0f}")
+        if gecko:
+            depth_line += f"；GeckoTerminal 储备 ${fnum(gecko.get('reserve_usd')):,.0f}"
+        if tr.get("unverified"):
+            depth_line += "（双源未覆盖，去 App 自己搜 CA 核验能否成交）"
         desp = (
             f"**{c.get('symbol') or '?'}** · Solana · 早期实验线\n\n"
             f"CA（欧易App链上兑换搜索）：\n`{mint}`\n\n"
-            f"当前市值 **${mc:,.0f}**（观察 {c.get('_age_min')} 分钟，从 ${fnum(c.get('first_mcap')):,.0f} 涨上来）\n\n"
+            f"当前市值 **${mc:,.0f}**（观察 {c.get('_age_min')} 分钟，从 ${fnum(c.get('first_mcap')):,.0f} 涨上来）\n"
+            f"{depth_line}\n\n"
             f"开局体检：DEV 发 {c.get('deployer_launches')} / 毕业 {c.get('deployer_graduations')}"
             f" · bundle {fnum(c.get('bundle_share')):.0%}"
             f" · 早期买入 {fnum(c.get('early_buy_share')):.0%}\n\n"
@@ -358,6 +391,10 @@ def main():
                 "baseline_mcap_usd": fnum(c.get("first_mcap"), 0),
                 "push_mcap_usd": mc,
                 "age_min_at_push": c.get("_age_min"),
+                "liquidity_usd_snap": (dex or {}).get("liq_usd"),
+                "vol24_usd_snap": (dex or {}).get("vol24_usd"),
+                "gecko_reserve_usd_snap": (gecko or {}).get("reserve_usd"),
+                "verify_sources": {"dex": dex or None, "gecko": gecko or None, "unverified": bool(tr.get("unverified"))},
                 "first_hour_filters": {
                     "dev_launches": c.get("deployer_launches"),
                     "dev_graduations": c.get("deployer_graduations"),
