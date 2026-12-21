@@ -113,6 +113,11 @@ jobs:
               ;;
           esac
 
+      - name: 刷量信号采集（只采集·不推送·不动任何规则）
+        continue-on-error: true
+        run: |
+          python wash_collector.py
+
       - name: 每日心跳自检（存活+当日推送/接口失败/快照降级统计）
         continue-on-error: true
         env:
@@ -139,7 +144,7 @@ jobs:
           git add heartbeat.json
           # push_log.jsonl：Server酱推送成功后由脚本 append-only 写入，随本步一起提交留痕。
           # 只暂存已有文件，避免 git add 因列表含不存在的文件整条失败。
-          for f in seen.json clock.json okx_seen.json watchlist.json trend_seen.json trend_count.json trend_watch.json trend_exited.json push_log.jsonl early_state.json early_watch.json early_seen.json early_count.json breakout_state.json breakout_watch.json breakout_seen.json breakout_count.json steady_state.json steady_watch.json steady_seen.json steady_count.json steady_rise_dry.jsonl radar_metrics.json pump_state.json pump_seen.json; do
+          for f in seen.json clock.json okx_seen.json watchlist.json trend_seen.json trend_count.json trend_watch.json trend_exited.json push_log.jsonl early_state.json early_watch.json early_seen.json early_count.json breakout_state.json breakout_watch.json breakout_seen.json breakout_count.json steady_state.json steady_watch.json steady_seen.json steady_count.json steady_rise_dry.jsonl radar_metrics.json pump_state.json pump_seen.json wash_state.json wash_samples.jsonl; do
             [ -f "$f" ] && git add "$f"
           done
           if ! git diff --cached --quiet; then
