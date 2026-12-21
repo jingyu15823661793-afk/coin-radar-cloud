@@ -36,8 +36,13 @@ WATCH_FILE = os.path.join(BASE_DIR, "breakout_watch.json")     # {mint:{symbol,f
 SEEN_FILE = os.path.join(BASE_DIR, "breakout_seen.json")       # {mint: last_push_ts} 冷却
 COUNT_FILE = os.path.join(BASE_DIR, "breakout_count.json")     # 独立每日额度
 
-RULES_VERSION = "breakout_v1_volume_spike"
+RULES_VERSION = "breakout_v2_prepush_gate"
 LANE = "breakout"
+
+# 推送前涨幅闸门（2026-12-22 加）：避免推在山顶。
+# 真实回测 6 条信号：推送前涨 1.5x→推后 6.6x；涨 25.8x→推后仅 1.16x。
+# 基准价=入池时市值/10亿（pump.fun 标准供应量）；超过 5x 视为第二/三波，不追。
+MAX_PREPUSH_X = 5.0
 
 # 监控池：保留上市后数小时（A18Vnt 上市 9h 才放量）
 WINDOW_HOURS = 12
@@ -309,6 +314,18 @@ def main():
         dex = tr.get("dex") or {}
         gecko = tr.get("gecko") or {}
         px = detail["price"]
+        # 推送前涨幅闸门：相对入池市值换算的单价，>5x 视为第二/三波，跳过
+        first_mc = fnum(info.get("first_mcap"), 0)
+        base_px = first_mc / 1e9 if first_mc > 0 else None
+        prepush_x = (px / base_px) if base_px and base_px > 0 else None
+        if prepush_x is not None and prepush_x > MAX_PREPUSH_X:
+            log(f"[闸门] {info.get('symbol') or mint[:10]} 推送前已涨 {prepush_x:.1f}x > {MAX_PREPUSH_X}x，跳过（追高空间不足）")
+            continue
+        if prepush_x is None:
+            log(f"[闸门] {info.get('symbol') or mint[:10]} 入池市值缺失，无法算推送前涨幅，fail-open放行并标注")
+        prepush_note = (f"推送前已涨 **{prepush_x:.1f}x**（相对入池价），属早期启动。"
+                        if prepush_x is not None else
+                        "⚠️ 推送前涨幅基线缺失，无法校验是否追高，谨慎。")
         ts_u9 = (datetime.fromtimestamp(detail["ts_sec"], timezone.utc) + timedelta(hours=9)).strftime("%m-%d %H:%M")
         title = f"放量突破·二次信号 · {info.get('symbol') or '?'}"
         old_rec = seen.get(mint)
@@ -326,7 +343,8 @@ def main():
             f"触发时刻 **{ts_u9}**（你时区）：5分钟成交 **${detail['vol_usd']:,.0f}**，"
             f"是近1小时均量的 **{detail['ratio']:.0f}倍**，价格 **{px:.3g}**"
             + (" 上破近1小时高点" if detail.get("broke_1h_high") else "") + "。\n"
-            f"趋势确认：{trend_note}；量能比 {detail.get('vol_liq_ratio', detail['ratio'])}倍。\n\n"
+            f"趋势确认：{trend_note}；量能比 {detail.get('vol_liq_ratio', detail['ratio'])}倍。\n"
+            f"{prepush_note}\n\n"
             f"**当日第 {sig_count}/{MAX_PUSH_PER_MINT_PER_DAY} 次信号**：同一币反复放量=资金反复进场，可信度更高；一天最多推3次。\n\n"
             f"可兑状态：**{verify_note}**\n"
             f"池子深度：DexScreener 流动性 ${fnum(dex.get('liq_usd')):,.0f} / 24h量 ${fnum(dex.get('vol24_usd')):,.0f}"
@@ -354,6 +372,10 @@ def main():
             "signal_count_today": sig_count,
             "breakout_5m_vol_usd": detail["vol_usd"], "baseline_1h_usd": detail["base_usd"],
             "vol_ratio": detail["ratio"], "trigger_price_usd": px,
+            # === 推送前涨幅闸门（2026-12-22）===
+            "prepush_x": round(prepush_x, 2) if prepush_x is not None else None,
+            "prepush_baseline_usd": round(base_px, 12) if base_px else None,
+            "prepush_gate": "pass" if prepush_x is not None else "fail_open_no_baseline",
             # === 审计字段（2026-12-21 增强）===
             "broke_1h_high": detail.get("broke_1h_high"),
             "prior_high_usd": detail.get("prior_high_usd"),

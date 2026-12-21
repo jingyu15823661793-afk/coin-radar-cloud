@@ -469,7 +469,12 @@ def main():
                 "lane": "early_curve",
                 "mint": mint,
                 "symbol_snapshot": c.get("symbol"),
-                "baseline_price_usd": None,
+                # 推送前涨幅（2026-12-22 加，便于日后回查“推前已涨多少”）
+                "prepush_x": (round(mc / fnum(c.get("first_mcap"), 0), 2)
+                              if fnum(c.get("first_mcap"), 0) > 0 else None),
+                "prepush_gate": "audit_only_early_lane",
+                "baseline_price_usd": (fnum(c.get("first_mcap"), 0) / 1e9
+                                       if fnum(c.get("first_mcap"), 0) > 0 else None),
                 "baseline_source": "early_watch_first_mcap",
                 "baseline_mcap_usd": fnum(c.get("first_mcap"), 0),
                 "push_mcap_usd": mc,
