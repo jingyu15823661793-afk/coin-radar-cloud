@@ -68,7 +68,7 @@ UA = "Mozilla/5.0 (compatible; CoinRadarTrend/1.0)"
 WINDOW = "6h"
 LANE = "new"
 LIMIT = 20
-DAILY_LIMIT = 2           # 每天最多推 2 条新币（用户：不要每天有，只要好的）
+DAILY_LIMIT = 10          # 每天最多推 10 条新币（2026-12-22 用户要求放开额度；仍受全局30条软上限约束）
 MAX_MCAP_USD = 1_000_000  # 超过 100 万市值不追（已涨太多）
 MIN_AGE_MIN = 0           # new 榜本身就是新币，不再额外卡年龄
 MAX_AGE_MIN = 360         # 超过 6 小时不算"新"
@@ -956,7 +956,7 @@ def main():
     # candles 免key 300次/天，设调用上限：最多检查 quota*3+1 个候选，避免打爆额度。
     entry_checked = []
     entry_calls = 0
-    entry_cap = quota * 3 + 1 if quota > 0 else 0
+    entry_cap = min(quota * 3 + 1, 10) if quota > 0 else 0   # 单轮承接检查≤10次，免key candles 300次/天不被打爆
     for c in passed:
         if len(entry_checked) >= quota or entry_calls >= entry_cap:
             break

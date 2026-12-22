@@ -37,6 +37,24 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: 首小时点火线（独立额度·早抓15min点火）
+        continue-on-error: true
+        env:
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          MODE: ${{ github.event.inputs.mode || 'normal' }}
+        run: |
+          case "$MODE" in
+            test|dry)
+              echo "=== 首小时点火线（试运行，不推送）==="
+              python ignition_lane.py --dry
+              ;;
+            *)
+              echo "=== 首小时点火线（实时）==="
+              python ignition_lane.py --live
+              ;;
+          esac
+
       - name: 净流入趋势信号（官方回测·只读不交易）
         continue-on-error: true
         env:
@@ -110,24 +128,6 @@ jobs:
             *)
               echo "=== 持续上涨线（实时，每日≤15条）==="
               python steady_rise_run.py --live
-              ;;
-          esac
-
-      - name: 首小时点火线（独立额度·早抓15min点火）
-        continue-on-error: true
-        env:
-          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
-          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
-          MODE: ${{ github.event.inputs.mode || 'normal' }}
-        run: |
-          case "$MODE" in
-            test|dry)
-              echo "=== 首小时点火线（试运行，不推送）==="
-              python ignition_lane.py --dry
-              ;;
-            *)
-              echo "=== 首小时点火线（实时）==="
-              python ignition_lane.py --live
               ;;
           esac
 
