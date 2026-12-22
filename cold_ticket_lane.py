@@ -55,11 +55,11 @@ DRY_LOOKUP = 30            # dry 每轮最多查 30 个详情
 LIVE_LOOKUP = 40           # live 每轮最多查 40 个详情
 
 # ---- 额度（独立；仅 --live 生效）----
-DAILY_CAP = 2
-MAX_PER_RUN = 1
+DAILY_CAP = 99999          # 2026-12-23 用户要求全部放开每日额度（原先 2）
+MAX_PER_RUN = 50           # 每轮可推条数（原先 1）
 EVAL_KEEP_DAYS = 5
 
-RULES_VERSION = "cold_ticket_v1_grad1_10h_cold_dev100_299"
+RULES_VERSION = "cold_ticket_v1_grad1_10h_cold_dev100_299_nocap"
 
 
 def bj_str(ts):
