@@ -12,7 +12,13 @@
     - 持续上涨线：池子只留 12 小时；放量线同样被 hard_filter 拦；
     → 慢磨币在毕业这一刻，系统没有任何一条线在看它。
 
-判据（用 12-11~12-20 全量 8,485 个毕业币 + 424 个仍在欧易可搜的幸存币校准）：
+v2（2026-12-23，用 30 天毕业币全样本 N=22,217 重新校准；基线 ≥2x 26.1% / ≥10x 6.93% / ≥100x 0.46%）：
+  硬门槛：非秒毕业 + 毕业耗时 >= 5 分钟 + 3 <= 前10秒买家 < 100
+          + bundle < 50% + 最大买家 < 50%（缺数据放行）+ DEV 历史发币 < 300 次
+    回测：n=4,560（152/天）→ ≥2x 46.4% / ≥10x 19.3%（879个）/ ≥100x 0.88%（40个）
+  打分（额度内排序）：买家 10~29 / bundle 10~50% / top 3~30% / 毕业 5分钟~10小时 / DEV 首次发币 加分
+    回测：按分取前 150 个（5条/天）≥2x 86.0% / ≥10x 56.7%（样本内拟合，线上会打折）
+v1（原版）判据（12-11~12-20 校准）：
   1. 毕业耗时 graduated_after_s >= 4 小时（14400s）
   2. 前10秒买家数 buyers_first_10s >= 10
   3. bundle 占比 < 0.60
@@ -45,25 +51,32 @@ STATE_FILE = os.path.join(BASE_DIR, "slow_grind_state.json")
 EVAL_FILE = os.path.join(BASE_DIR, "slow_grind_eval.json")
 SEEN_FILE = os.path.join(BASE_DIR, "slow_grind_seen.json")
 COUNT_FILE = os.path.join(BASE_DIR, "slow_grind_count.json")
+LOOKUP_FILE = os.path.join(BASE_DIR, "slow_grind_lookup.json")
 PUSH_LOG = os.path.join(BASE_DIR, "slow_grind_push_log.jsonl")
 DRY_LOG = os.path.join(BASE_DIR, "slow_grind_dry.jsonl")
 GRAD_URL = "https://pumpdata.fun/graduations/{day}.json"
 COIN_URL = "https://pumpdata.fun/coin?q={mint}"
 
-# ---- 判据参数（10天全量毕业币校准）----
-GRAD_S_MIN = 14400        # 毕业耗时 >= 4 小时
-BUYERS_MIN = 10           # 前10秒买家 >= 10
-BUNDLE_MAX = 0.60         # bundle < 60%
-TOP_MAX = 0.30            # 最大买家 < 30%
+# ---- 判据参数（slow_grind_v2，2026-12-23 用 30 天毕业币全样本 N=22,217 重标）----
+# 全样本基线：≥2x 26.1% / ≥10x 6.93% / ≥100x 0.46%
+# v2 硬门槛回测：n=4,560（152/天）→ ≥2x 46.4% / ≥10x 19.3%（879个） / ≥100x 0.88%（40个）
+GRAD_S_MIN = 300          # 毕业耗时 >= 5 分钟（1~5 分钟档 ≥10x 仅 1.1%，挡掉）
+BUYERS_MIN = 3            # 前10秒买家 >= 3（0~2 档 ≥10x 4.2%，低于基线）
+BUYERS_MAX = 100          # 前10秒买家 < 100（≥100 档 ≥10x 5.4% / ≥100x 0 个）
+BUNDLE_MAX = 0.50         # bundle < 50%（≥50% 档 ≥10x 3.8% / ≥100x 0.11%）
+TOP_MAX = 0.50            # 最大买家 < 50%（≥50% 档 ≥10x 2.2%；缺数据时不拦）
+DEV_MAX = 300             # DEV 历史发币 < 300 次（≥300 档 ≥10x 3.8% / ≥100x 0.13%）
 MCAP_MIN = 10000.0        # 毕业时市值下限（欧易基本可搜可兑）
 MCAP_MAX = 400000.0       # 毕业时市值上限（太贵不追）
+MAX_LOOKUP_PER_RUN = 60   # live 每轮最多查 60 个币详情（候选约 152/天，先按粗排取前排，避免 /coin 调用暴涨）
+LOOKUP_RETRY_SEC = 6 * 3600   # /coin 没索引到的币，6 小时后再试（防每轮重复打接口）
 
 # ---- 额度 ----
 DAILY_CAP = 5             # 本线每日上限（独立）
 MAX_PER_RUN = 2           # 每轮最多推 2 条
 EVAL_KEEP_DAYS = 5        # 已评估缓存保留天数
 
-RULES_VERSION = "slow_grind_v1_grad4h_buyers10_bundle60"
+RULES_VERSION = "slow_grind_v2_grad5m_buyers3_99_bundle50_top50_dev300"
 
 
 def bj_str(ts):
@@ -133,45 +146,57 @@ def fetch_day(day, cache):
 
 
 def passes_filter(r):
-    """5 条慢磨判据。缺关键字段按不通过处理。"""
+    """v2 判据（30 天毕业币全样本校准）。缺关键字段按不通过处理。"""
     if r.get("same_second"):
         return False
     gs = fnum(r.get("graduated_after_s"), -1)
     buy = fnum(r.get("buyers_first_10s"), -1)
     bun = r.get("bundle_supply_share")
     top = r.get("top_buyer_share")
-    if gs < GRAD_S_MIN or buy < BUYERS_MIN:
+    dev = fnum(r.get("deployer_launches_before"), 0)
+    if gs < GRAD_S_MIN or buy < BUYERS_MIN or buy >= BUYERS_MAX:
         return False
     if bun is None or fnum(bun, 1.0) >= BUNDLE_MAX:
         return False
     if top is not None and fnum(top, 0.0) >= TOP_MAX:
         return False
+    if dev >= DEV_MAX:
+        return False
     return True
 
 
 def score_candidate(c):
-    """排序分（启发式，只决定本线额度内谁先推，不参与是否入池的硬判定）。"""
+    """排序分（只决定本线额度内谁先推，不参与是否入池的硬判定）。
+    2026-12-23 按 30 天毕业币 ≥10x 分布重标：前10秒买家 10~29 / bundle 10~50% /
+    top 3~30% / 毕业 5 分钟~10 小时 / DEV 首次发币 优先。"""
     s = 0.0
     bun = c["bundle"]
     top = c["top"]
     buy = c["buyers"]
     gs = c["grad_s"]
-    if 0.08 <= bun <= 0.35:
-        s += 2.0
-    elif bun < BUNDLE_MAX:
-        s += 0.5
-    if top is not None and 0.03 <= top <= 0.15:
-        s += 2.0
-    elif top is not None and top < TOP_MAX:
-        s += 0.5
-    if 10 <= buy <= 40:
-        s += 1.5
-    elif buy <= 60:
-        s += 0.5
-    if gs >= 21600:      # >= 6h
+    dev = c.get("dev") or 0
+    if 10 <= buy < 30:
+        s += 3.0
+    elif 30 <= buy < 100:
         s += 1.0
-    if gs >= 86400:      # >= 24h
+    if 0.10 <= bun < 0.50:
+        s += 1.5
+    elif 0.05 <= bun < 0.10:
         s += 0.5
+    if top is not None and 0.03 <= top < 0.30:
+        s += 1.5
+    elif top is not None and top < 0.03:
+        s += 0.2
+    if 300 <= gs < 3600:      # 5~60 分钟
+        s += 2.5
+    elif 3600 <= gs < 36000:  # 1~10 小时
+        s += 2.5
+    elif gs >= 36000:
+        s += 0.5
+    if dev == 0:
+        s += 1.5
+    elif dev < 100:
+        s += 0.3
     mc = c.get("mcap") or 0
     if 0 < mc <= 80000:
         s += 1.0
@@ -195,12 +220,14 @@ def fetch_coin(mint):
 def main():
     live = "--live" in sys.argv
     mode = "live" if live else "dry"
-    log(f"=== 慢磨毕业线启动（{mode}）判据=毕业≥{GRAD_S_MIN//3600}h / 买家≥{BUYERS_MIN} / bundle<{BUNDLE_MAX} / top<{TOP_MAX} ===")
+    log(f"=== 慢磨毕业线启动（{mode}）判据=毕业≥{GRAD_S_MIN//60}min / {BUYERS_MIN}≤买家<{BUYERS_MAX} / "
+        f"bundle<{BUNDLE_MAX} / top<{TOP_MAX} / DEV<{DEV_MAX}次 rules={RULES_VERSION} ===")
 
     state = load_json(STATE_FILE, {})
     evaluated = load_json(EVAL_FILE, {})   # {mint: graduated_at}
     seen = load_json(SEEN_FILE, {})        # {mint: push_ts}
     cnt = load_json(COUNT_FILE, {})
+    lookup = load_json(LOOKUP_FILE, {})    # {mint: 上次查详情时间}（/coin 对新毕业币有 1~2 天索引延迟）
     now = now_ts()
     today = today_bj()
     sent_today = int(cnt.get(today, 0)) if cnt.get("date") == today else 0
@@ -217,7 +244,7 @@ def main():
         log(f"[归档] {d} 毕业 {len(rr)} 条")
         rows.extend(rr)
 
-    # 2) 过滤（未评估过、5 条判据）
+    # 2) 过滤（未评估过、v2 判据）
     fresh = []
     for r in rows:
         m = r.get("mint")
@@ -235,20 +262,32 @@ def main():
             "buyers": fnum(r.get("buyers_first_10s"), 0),
             "bundle": fnum(r.get("bundle_supply_share"), 1.0),
             "top": (None if r.get("top_buyer_share") is None else fnum(r.get("top_buyer_share"), None)),
+            "dev": fnum(r.get("deployer_launches_before"), 0),
         })
-    log(f"[初筛] 新毕业且过 5 条判据：{len(fresh)} 个")
+    log(f"[初筛] 新毕业且过 v2 判据：{len(fresh)} 个")
 
     pushed = 0
     if fresh:
         # 3) 查详情 / 报价 / 市值门槛
+        # 候选约 152/天，先按粗排分（grad/buyers/bundle/top/dev）排序，每轮只查前 N 个详情，
+        # 没查到的下轮继续（不标记已评估），避免 /coin 调用量暴涨被限流。
+        fresh.sort(key=lambda c: -score_candidate(c))
+        max_lookup = 20 if not live else MAX_LOOKUP_PER_RUN
         cands = []
         for i, c in enumerate(fresh):
-            if not live and i >= 20:   # dry 模式最多看 20 个，避免打太猛
+            if i >= max_lookup:
                 break
+            lt = fnum(lookup.get(c["mint"]), 0)
+            if lt and now - lt < LOOKUP_RETRY_SEC:
+                continue   # 6 小时内查过但还是没索引到，先跳过
             coin = fetch_coin(c["mint"])
             if coin is None:
-                continue   # 下轮再查，不标记已评估
+                lookup[c["mint"]] = now   # 记一次尝试（/coin 对新毕业币有 1~2 天索引延迟），6h 后再试
+                continue
             mc = fnum(coin.get("market_cap_usd_now"), 0)
+            if mc <= 0:
+                lookup[c["mint"]] = now   # 详情还没市值快照（/coin 索引延迟），6h 后再试
+                continue
             if mc < MCAP_MIN or mc > MCAP_MAX:
                 evaluated[c["mint"]] = c["grad_ts"]
                 continue
@@ -269,7 +308,8 @@ def main():
         for c in cands[:10]:
             top_txt = "缺失" if c["top"] is None else f"{c['top']:.2f}"
             log(f"  [候选] {c['symbol']} 分{c['score']} 毕业{c['grad_s']/3600:.1f}h 买家{c['buyers']:.0f} "
-                f"bundle{c['bundle']:.2f} top{top_txt} 市值{fmt_money(c['mcap'])} mcap5={fmt_money(c['mcap5'])}")
+                f"bundle{c['bundle']:.2f} top{top_txt} dev{c.get('dev', 0):.0f} 市值{fmt_money(c['mcap'])} "
+                f"mcap5={fmt_money(c['mcap5'])}")
 
         for c in cands:
             if pushed >= MAX_PER_RUN or (live and sent_today + pushed >= DAILY_CAP):
@@ -281,18 +321,21 @@ def main():
             pre_x = (mc / m5) if (m5 and m5 > 0) else None
             top_txt = "缺失" if c["top"] is None else f"{c['top']:.1%}"
             pre_txt = (f"，毕业时相对5分钟价 **{pre_x:.1f}x**" if pre_x else "")
+            grad_txt = (f"{c['grad_s']/3600:.1f} 小时（慢磨型）" if c["grad_s"] >= 3600
+                        else f"{c['grad_s']/60:.0f} 分钟（快速毕业档）")
             title = f"慢磨毕业 · {sym}"
             desp = (
                 f"**{sym}** · Solana · 慢磨毕业线（独立新线）\n\n"
                 f"CA（欧易App链上兑换搜索）：\n`{m}`\n\n"
                 f"刚毕业 **{bj_str(c['grad_ts'])}**（北京时间）\n"
-                f"- 毕业耗时：**{c['grad_s']/3600:.1f} 小时**（≥4h 慢磨型）\n"
+                f"- 毕业耗时：**{grad_txt}**\n"
                 f"- 前10秒买家：**{c['buyers']:.0f} 人**；bundle：**{c['bundle']:.1%}**；最大买家：**{top_txt}**\n"
+                f"- DEV 历史发币：**{c.get('dev', 0):.0f} 次**\n"
                 f"- 毕业时市值：**{fmt_money(mc)}**（出生5分钟市值 {fmt_money(m5) if m5 else '-' }"
                 + pre_txt + "）\n"
                 f"- 排序分：{c['score']}\n\n"
-                f"风险提示：这是“链上磨了很久才毕业、毕业后可能启动”的慢热信号（同类历史约 32% 仍在可搜，"
-                f"基线 4.5%），不是必涨；请先在欧易App核验能搜到、能成交，小额试，自担风险；买卖由你决定。\n\n"
+                f"风险提示：这是“链上磨过一阵才毕业、毕业后可能启动”的慢热信号（30天毕业币全样本 ≥10x 约 6.9%，"
+                f"本线口径约 19%），不是必涨；请先在欧易App核验能搜到、能成交，小额试，自担风险；买卖由你决定。\n\n"
                 f"👉 [点此打开欧易App·DEX兑换]({okx_app_link(m)})\n"
                 f"[链上核验页](https://pumpdata.fun/check/{m})"
             )
@@ -302,6 +345,7 @@ def main():
                 "push_time_bj": bj_str(now), "graduated_at_bj": bj_str(c["grad_ts"]),
                 "grad_hours": round(c["grad_s"] / 3600, 2),
                 "buyers10s": c["buyers"], "bundle_share": c["bundle"], "top_buyer_share": c["top"],
+                "dev_launches": c.get("dev", 0),
                 "mcap_usd": mc, "mcap5_usd": m5, "prepush_x": (round(pre_x, 2) if pre_x else None),
                 "score": c["score"], "mode": mode, "rules_version": RULES_VERSION,
             }
@@ -327,6 +371,8 @@ def main():
         evaluated = {m: ts for m, ts in evaluated.items() if fnum(ts, 0) >= cutoff}
         save_json(EVAL_FILE, evaluated)
         save_json(SEEN_FILE, seen)
+        lookup = {m: ts for m, ts in lookup.items() if now - fnum(ts, 0) < 3 * 86400}
+        save_json(LOOKUP_FILE, lookup)
         if pushed:
             save_json(COUNT_FILE, {"date": today, today: sent_today + pushed})
         state["last_run"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
