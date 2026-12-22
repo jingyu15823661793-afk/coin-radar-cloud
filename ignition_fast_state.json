@@ -1,18 +1,18 @@
 {
-  "since": 1797972744,
-  "last_run_utc": "2026-12-22T20:52:30.127970+00:00",
+  "since": 1797972862,
+  "last_run_utc": "2026-12-22T20:54:30.136647+00:00",
   "diag": {
-    "tick": 227,
-    "watch": 435,
-    "added": 0,
-    "dex_quotes": 435,
-    "pp_prices": 435,
-    "with_px": 15,
-    "fresh": 13,
-    "cands": 15,
-    "checked": 1,
+    "tick": 231,
+    "watch": 417,
+    "added": 15,
+    "dex_quotes": 408,
+    "pp_prices": 417,
+    "with_px": 13,
+    "fresh": 10,
+    "cands": 13,
+    "checked": 2,
     "conf_ok": 1,
-    "conf_block": 0,
+    "conf_block": 1,
     "gate_block": 0,
     "pushed": 1,
     "took_s": 3.5,
@@ -21,7 +21,7 @@
   },
   "candle_budget": {
     "date": "2026-12-23",
-    "n": 139
+    "n": 141
   },
-  "last_push_ts": 1797972750
+  "last_push_ts": 1797972870
 }
