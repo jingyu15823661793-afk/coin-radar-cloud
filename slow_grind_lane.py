@@ -56,6 +56,7 @@ PUSH_LOG = os.path.join(BASE_DIR, "slow_grind_push_log.jsonl")
 DRY_LOG = os.path.join(BASE_DIR, "slow_grind_dry.jsonl")
 GRAD_URL = "https://pumpdata.fun/graduations/{day}.json"
 COIN_URL = "https://pumpdata.fun/coin?q={mint}"
+DEX_URL = "https://api.dexscreener.com/tokens/v1/solana/"
 
 # ---- 判据参数（slow_grind_v2，2026-12-23 用 30 天毕业币全样本 N=22,217 重标）----
 # 全样本基线：≥2x 26.1% / ≥10x 6.93% / ≥100x 0.46%
@@ -76,7 +77,7 @@ DAILY_CAP = 99999         # 2026-12-23 用户要求全部放开每日额度（�
 MAX_PER_RUN = 50          # 每轮可推条数（原先 2）
 EVAL_KEEP_DAYS = 5        # 已评估缓存保留天数
 
-RULES_VERSION = "slow_grind_v2_grad5m_buyers3_99_bundle50_top50_dev300_nocap"
+RULES_VERSION = "slow_grind_v2_grad5m_buyers3_99_bundle50_top50_dev300_nocap_dex"
 
 
 def bj_str(ts):
@@ -206,6 +207,36 @@ def score_candidate(c):
     return round(s, 2)
 
 
+def fetch_dex(mints):
+    """DexScreener 批量报价（30 个/批），拿 symbol + 当前市值。
+    新毕业币 /coin 有 1~2 天索引延迟（刚毕业查不到），但 Dex 有 PumpSwap 池当天就能查到，
+    所以慢磨线改用 Dex 做市值/符号主来源，避免额度放开后还推不出去。"""
+    out = {}
+    for i in range(0, len(mints), 30):
+        chunk = mints[i:i + 30]
+        try:
+            arr = get(DEX_URL + ",".join(chunk), timeout=20)
+        except Exception as e:
+            log(f"[Dex] 批量失败 {type(e).__name__} {str(e)[:60]}")
+            continue
+        if isinstance(arr, dict):
+            arr = arr.get("pairs") or []
+        for p in arr or []:
+            base = (p.get("baseToken") or {}).get("address")
+            if base not in chunk:
+                continue
+            liq = fnum((p.get("liquidity") or {}).get("usd"), 0)
+            old = out.get(base)
+            if old is not None and old["liq"] >= liq:
+                continue
+            out[base] = {
+                "symbol": (p.get("baseToken") or {}).get("symbol"),
+                "mcap": fnum(p.get("marketCap") or p.get("fdv"), 0),
+                "liq": liq,
+            }
+    return out
+
+
 def fetch_coin(mint):
     """单币详情：symbol/name/mcap5/peak_day1/market_cap_usd_now。失败返回 None。"""
     try:
@@ -273,33 +304,49 @@ def main():
         # 没查到的下轮继续（不标记已评估），避免 /coin 调用量暴涨被限流。
         fresh.sort(key=lambda c: -score_candidate(c))
         max_lookup = 20 if not live else MAX_LOOKUP_PER_RUN
-        cands = []
-        for i, c in enumerate(fresh):
-            if i >= max_lookup:
-                break
+        batch = []
+        for c in fresh[:max_lookup]:
             lt = fnum(lookup.get(c["mint"]), 0)
             if lt and now - lt < LOOKUP_RETRY_SEC:
-                continue   # 6 小时内查过但还是没索引到，先跳过
-            coin = fetch_coin(c["mint"])
-            if coin is None:
-                lookup[c["mint"]] = now   # 记一次尝试（/coin 对新毕业币有 1~2 天索引延迟），6h 后再试
-                continue
-            mc = fnum(coin.get("market_cap_usd_now"), 0)
-            if mc <= 0:
-                lookup[c["mint"]] = now   # 详情还没市值快照（/coin 索引延迟），6h 后再试
-                continue
+                continue   # 6 小时内查过还是没报价，先跳过
+            batch.append(c)
+        dex = fetch_dex([c["mint"] for c in batch])
+        cands = []
+        for c in batch:
+            dx = dex.get(c["mint"])
+            if not dx or not dx.get("mcap"):
+                # Dex 没有该币的池子/报价（多半毕业后没成交）：记一次，6h 后再看（极端情况可走 /coin 兜底）
+                coin = None
+                if not dx:
+                    coin = fetch_coin(c["mint"])
+                    if coin is None:
+                        lookup[c["mint"]] = now
+                        continue
+                    mc = fnum(coin.get("market_cap_usd_now"), 0)
+                    if mc <= 0:
+                        lookup[c["mint"]] = now
+                        continue
+                    sym = coin.get("symbol") or coin.get("name")
+                    m5 = fnum(coin.get("market_cap_usd_at_5m"), 0) or None
+                    peak1 = fnum(coin.get("peak_day1_usd"), 0) or None
+                else:
+                    lookup[c["mint"]] = now
+                    continue
+            else:
+                mc = dx["mcap"]
+                sym = dx.get("symbol")
+                m5 = None
+                peak1 = None
             if mc < MCAP_MIN or mc > MCAP_MAX:
                 evaluated[c["mint"]] = c["grad_ts"]
                 continue
-            c["symbol"] = coin.get("symbol") or coin.get("name") or "?"
+            c["symbol"] = sym or (c["mint"][:4] + "…")
             c["mcap"] = mc
-            c["mcap5"] = fnum(coin.get("market_cap_usd_at_5m"), 0) or None
-            c["peak1"] = fnum(coin.get("peak_day1_usd"), 0) or None
+            c["mcap5"] = m5
+            c["peak1"] = peak1
             c["score"] = score_candidate(c)
             cands.append(c)
-            if live:
-                time.sleep(0.15)
-        log(f"[市值] 毕业市值在 ${MCAP_MIN:,.0f}~${MCAP_MAX:,.0f}：{len(cands)} 个")
+        log(f"[市值] 毕业市值在 ${MCAP_MIN:,.0f}~${MCAP_MAX:,.0f}：{len(cands)} 个（Dex报价 {len(dex)}/{len(batch)}）")
 
         # 4) 去重 + 排序 + 推送
         pushed_mints = recent_global_pushed(now)
