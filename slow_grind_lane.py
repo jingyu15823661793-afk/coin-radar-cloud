@@ -72,11 +72,11 @@ MAX_LOOKUP_PER_RUN = 60   # live 每轮最多查 60 个币详情（候选约 152
 LOOKUP_RETRY_SEC = 6 * 3600   # /coin 没索引到的币，6 小时后再试（防每轮重复打接口）
 
 # ---- 额度 ----
-DAILY_CAP = 5             # 本线每日上限（独立）
-MAX_PER_RUN = 2           # 每轮最多推 2 条
+DAILY_CAP = 99999         # 2026-12-23 用户要求全部放开每日额度（原先 5）
+MAX_PER_RUN = 50          # 每轮可推条数（原先 2）
 EVAL_KEEP_DAYS = 5        # 已评估缓存保留天数
 
-RULES_VERSION = "slow_grind_v2_grad5m_buyers3_99_bundle50_top50_dev300"
+RULES_VERSION = "slow_grind_v2_grad5m_buyers3_99_bundle50_top50_dev300_nocap"
 
 
 def bj_str(ts):
