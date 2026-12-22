@@ -1,0 +1,81 @@
+name: 点火快线 · 30秒级盯盘
+
+# 目的：突破 GitHub Actions 5 分钟 cron 上限，把“出生后急拉”的发现延迟压到 ≤30 秒。
+# 做法：一次 workflow run 内常驻循环约 5.5 小时，每 30 秒 tick 一轮（点火快线 ignition_fast.py）；
+#      长跑结束时自驱 dispatch 下一棒，同时保留每 5 分钟 schedule 作为看门狗/兜底接力。
+#      其它五条线仍由 radar.yml 每 5 分钟照旧跑，互不影响、状态文件互不重叠。
+on:
+  schedule:
+    - cron: '*/5 * * * *'   # 看门狗：快线挂了/交接空档时 5 分钟内自动拉起；快线在跑时自动排队等接棒
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: '本次运行分钟数（0=默认 335 分钟≈5.6小时）'
+        required: false
+        default: '0'
+      dry:
+        description: '1=只扫描打印不推送不写状态（测试用）'
+        required: false
+        default: '0'
+
+permissions:
+  contents: write
+
+# 同一时刻只允许一个快线 job（新触发的排队/替换等待中的那个，不会取消正在跑的长循环）
+concurrency:
+  group: coin-radar-ignition-fast
+  cancel-in-progress: false
+
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 352
+    steps:
+      - name: 拉取仓库代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 配置 git 身份
+        run: |
+          git config user.name "coin-radar-bot"
+          git config user.email "coin-radar-bot@users.noreply.github.com"
+
+      - name: 点火快线常驻循环（30秒一轮·每3分钟回写状态）
+        env:
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          IN_MINUTES: ${{ github.event.inputs.minutes || '0' }}
+          IN_DRY: ${{ github.event.inputs.dry || '0' }}
+        run: |
+          MIN="$IN_MINUTES"; [ -z "$MIN" ] && MIN=0
+          if [ "$MIN" = "0" ]; then MIN=335; fi
+          if [ "$IN_DRY" = "1" ]; then
+            echo "=== 点火快线（dry 测试 ${MIN} 分钟，不推送不写状态）==="
+            python -u ignition_fast.py --dry --loop --max-min "$MIN"
+          else
+            echo "=== 点火快线（LIVE ${MIN} 分钟）==="
+            python -u ignition_fast.py --live --loop --max-min "$MIN"
+          fi
+
+      - name: 交接下一棒（自驱接力 · 消除 5 分钟接棒空档）
+        if: always() && github.event.inputs.dry != '1'
+        env:
+          GH_TOKEN: ${{ secrets.SELF_TRIGGER_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "无 SELF_TRIGGER_TOKEN，靠 5 分钟 schedule 接力"
+            exit 0
+          fi
+          CODE=$(curl -s -o /dev/null -w "%{http_code}" -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/ignition_fast.yml/dispatches" \
+            -d '{"ref":"main"}')
+          echo "已触发下一棒 ignition_fast: HTTP $CODE"

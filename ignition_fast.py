@@ -1,0 +1,554 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+首小时点火快线（ignition fast lane）v1 —— 突破 5 分钟轮询的常驻 30 秒级盯盘
+==============================================================================
+背景：GitHub Actions cron 最小间隔 5 分钟、老流程一轮全跑完还要 4 分钟，
+      “出生后 1 分钟内急拉”的币（INSTAR 类）老节奏最快 5~9 分钟后才看到。
+      本文件在同一个 GitHub Actions job 里常驻循环（每次 job 最多约 5.5 小时），
+      每 30 秒一个 tick，抓急拉的延迟从“分钟级/5 分钟级”压到 ≤30 秒 + 推送即时；
+      新币入池（pumpdata launches 增量）每 70 秒拉一次，延迟 ≤70 秒。
+
+数据源（实测 2026-12-22 runner 上）：
+  - 新币流：pumpdata.fun/launches/since.json?check=1&since=<unix>（免 key，约 0.3s）
+  - 报价/K线：DexScreener 批量 /tokens/v1/solana/{mints}（30 个/批，300 req/min 限额，实测 10 连发全 200）
+  - 不再用 GeckoTerminal OHLCV 做高频（实测 15 连发 2 成功 13 个 429，限流太死）
+
+判据（与 ignition_lane v3 的 1 分钟急拉/3 根 1.5x 同口径，只是 30 秒采样自建 1m 伪 K 线）：
+  - 每 30 秒对 watch 池批量取价 → 自建 tick 序列 → 合成 1 分钟伪 K 线（含当前未收盘 bar，
+    不再等整根 K 线收盘，这就是“更早”）：
+      o=该分钟首个 tick 价, h/l=该分钟内高低, c=最新 tick 价, vol≈DexScreener m5 成交额/5
+  - 急拉快路径 check_burst：最近 6 根内单根阳线 收盘/昨收≥1.25、收在最高×0.90 上方、
+    单根量能≥max($100, 2%×市值)、现价≥信号收盘×0.90、推送前涨幅≤5x、入池市值 $1k~$200k
+  - 3 分钟路径 check_ignition：最近 3 根涨幅≥1.5x、≥2 根收涨、收在近 3 根最高×0.85、
+    量能中位≥max($100, 2%×市值)、推送前≤5x
+  - 起跑第一分钟（伪 K 线不足 2 根）允许相邻 30 秒 tick 直接判急拉（≥1.25x）
+
+独立资源（与老点火线共用额度/去重，避免重复推送）：
+  - 状态：ignition_fast_state.json(since) / ignition_fast_watch.json（压缩后 watch 池）
+          ignition_fast_heartbeat.json（给 5 分钟雷达兜底判断“快线还活着”）
+  - 共用：ignition_seen.json（24h 冷却）/ ignition_count.json（日上限 DAILY_CAP=8）
+          ignition_push_log.jsonl（推送留痕，observe_lane 会自动纳入 24h 观察）
+  - 不写老 push_log.jsonl、不占全局 30 条额度、不改其它五条线的任何规则/状态
+  - 不提交 radar_metrics.json（与 5 分钟雷达并写会冲突，由 5 分钟雷达统一维护）
+
+运行：
+  python ignition_fast.py --dry --loop --max-min 3    # 只看不推不写状态
+  python ignition_fast.py --live --loop --max-min 335 # 云端常驻（每 5 分钟 schedule 会自动接力）
+"""
+import argparse
+import datetime
+import json
+import os
+import subprocess
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, BASE_DIR)
+
+from early_lane import (log, load_json, save_json, fnum, now_ts,
+                        parse_launches, LAUNCHES_URL)
+from ignition_lane import (check_burst, check_ignition, fmt_money, bj_str, today_bj,
+                           MIN_ENTRY_MCAP, MAX_ENTRY_MCAP, MIN_LIQ_USD,
+                           PRESCREEN_M5_PCT, PRESCREEN_MIN_VOL_M5,
+                           DAILY_CAP, COOLDOWN_HOURS, LOOKBACK, RECENT_BARS_1M,
+                           BURST_MAX_AGE_SEC, BURST_RISE_X, BURST_NEAR_HIGH,
+                           MIN_VOL_ABS, VOL_MCAP_RATIO, MAX_PREPUSH_X)
+from radar import push_notify, okx_app_link
+
+STATE_FILE = os.path.join(BASE_DIR, "ignition_fast_state.json")
+WATCH_FILE = os.path.join(BASE_DIR, "ignition_fast_watch.json")
+HEARTBEAT_FILE = os.path.join(BASE_DIR, "ignition_fast_heartbeat.json")
+SEEN_FILE = os.path.join(BASE_DIR, "ignition_seen.json")
+COUNT_FILE = os.path.join(BASE_DIR, "ignition_count.json")
+PUSH_LOG = os.path.join(BASE_DIR, "ignition_push_log.jsonl")
+
+TICK_SEC = 30                 # 每 30 秒一个 tick（对齐 30 秒网格）
+LAUNCH_POLL_SEC = 70          # launches 增量轮询间隔（≈ 每分钟 0.86 次，躲开 pumpdata 免 key 日限额）
+LAUNCH_POLL_MAX = 300         # 被 429/402 限流时降到 5 分钟
+WATCH_MAX_AGE_MIN = 30        # 只在出生后 30 分钟内找（加速老点火线 v3 的 30 分钟）
+MAX_WATCH = 1200
+TICKS_KEEP_SEC = 45 * 60
+MAX_PER_TICK = 2              # 每个 tick 最多推 2 条（保持老点火线 MAX_PER_RUN=2 的体感）
+STATE_COMMIT_SEC = 180        # 每 3 分钟回写一次状态到 git
+DEX_URL = "https://api.dexscreener.com/tokens/v1/solana/"
+UA = "Mozilla/5.0 (compatible; CoinRadarIgnitionFast/1.0)"
+RULES_VERSION = "ignition_fast_v1_30s_ticks"
+COMMIT_FILES = ["ignition_fast_state.json", "ignition_fast_watch.json",
+                "ignition_fast_heartbeat.json", "ignition_seen.json",
+                "ignition_count.json", "ignition_push_log.jsonl"]
+
+
+def fget(url, timeout=15, retries=1):
+    """轻量 HTTP GET JSON（不带熔断：常驻 5 小时，单端点偶发失败不能永久熔断）。"""
+    last = None
+    for i in range(retries + 1):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read().decode("utf-8", "ignore"))
+        except urllib.error.HTTPError as e:
+            if 400 <= e.code < 500:
+                raise
+            last = e
+        except Exception as e:
+            last = e
+        time.sleep(0.4 * (i + 1))
+    raise last
+
+
+def parse_ts(v):
+    """created 字段可能是 ISO 字符串或 epoch 秒/毫秒。"""
+    if v is None or v == "":
+        return None
+    try:
+        s = str(v)
+        if isinstance(v, (int, float)) or s.replace(".", "", 1).isdigit():
+            x = float(v)
+            if x > 1e12:
+                x /= 1000.0
+            return x
+        return datetime.datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
+    except Exception:
+        return None
+
+
+def cooling(seen, mint, now):
+    ts = seen.get(mint)
+    if ts is None:
+        return False
+    try:
+        return (now - float(ts)) < COOLDOWN_HOURS * 3600
+    except (TypeError, ValueError):
+        return False
+
+
+def fetch_quotes_fast(mints, concurrency=5):
+    """DexScreener 批量报价（30 地址/批，5 并发）。返回 {mint: 报价dict}，同 mint 取流动性最高池。"""
+    out = {}
+    lock = threading.Lock()
+    chunks = [mints[i:i + 30] for i in range(0, len(mints), 30)]
+    sem = threading.Semaphore(concurrency)
+
+    def work(chunk):
+        with sem:
+            try:
+                d = fget(DEX_URL + ",".join(chunk), timeout=15, retries=1)
+            except Exception as e:
+                log(f"[快线·报价] 批量失败 {type(e).__name__} {str(e)[:60]}")
+                return
+        arr = d if isinstance(d, list) else ((d or {}).get("pairs") or [])
+        local = {}
+        for p in arr:
+            base = (p.get("baseToken") or {}).get("address")
+            if base not in chunk:
+                continue
+            liq = fnum((p.get("liquidity") or {}).get("usd"), 0)
+            old = local.get(base)
+            if old and old["liq"] >= liq:
+                continue
+            pc = p.get("priceChange") or {}
+            vol = p.get("volume") or {}
+            local[base] = {
+                "priceUsd": fnum(p.get("priceUsd"), 0),
+                "m5_chg": fnum(pc.get("m5"), 0), "h1_chg": fnum(pc.get("h1"), 0),
+                "m5_vol": fnum(vol.get("m5"), 0), "h1_vol": fnum(vol.get("h1"), 0),
+                "liq": liq, "fdv": fnum(p.get("fdv"), 0),
+                "pair": p.get("pairAddress"),
+                "symbol": (p.get("baseToken") or {}).get("symbol"),
+            }
+        with lock:
+            out.update(local)
+
+    ths = [threading.Thread(target=work, args=(c,), daemon=True) for c in chunks]
+    for t in ths:
+        t.start()
+    for t in ths:
+        t.join(timeout=25)
+    return out
+
+
+def build_bars(ticks):
+    """tick [ts, price, m5vol] → 1 分钟伪 K 线 [bucket_ts, o, h, l, c, est_1m_vol]（含当前未完成 bar）。"""
+    buckets = {}
+    for ts, px, m5v in ticks:
+        b = int(ts // 60 * 60)
+        row = buckets.get(b)
+        if row is None:
+            buckets[b] = [b, px, px, px, px, fnum(m5v, 0) / 5.0]
+        else:
+            if px > row[2]:
+                row[2] = px
+            if px < row[3]:
+                row[3] = px
+            row[4] = px
+            row[5] = fnum(m5v, 0) / 5.0
+    return [buckets[k] for k in sorted(buckets)]
+
+
+def detect(ticks, first_px, q):
+    """用 30 秒 tick 合成的 1m 伪 K 线跑老点火线 v3 的急拉/3 根判据。
+    返回 det dict（price_usd=最新 tick 价，signal_price_usd=信号价，res=burst_tick/3bar_tick）或 None。"""
+    if len(ticks) < 2 or first_px <= 0:
+        return None
+    last_px = ticks[-1][1]
+    if last_px <= 0:
+        return None
+    entry_mcap = last_px * 1e9
+    if entry_mcap < MIN_ENTRY_MCAP or entry_mcap > MAX_ENTRY_MCAP:
+        return None
+    prepush = last_px / first_px
+    if prepush > MAX_PREPUSH_X:
+        return None
+    det = None
+    res = None
+    bars = build_bars(ticks)
+    if len(bars) >= 2:
+        det = check_burst(bars)
+        if det:
+            res = "burst_tick"
+        elif len(bars) >= LOOKBACK + 1:
+            det = check_ignition(bars, lookback=LOOKBACK, recent_bars=RECENT_BARS_1M)
+            if det:
+                res = "3bar_tick"
+    if not det:
+        # 出生第一分钟（伪 K 线还不满 2 根）：相邻 30 秒 tick 直接判急拉
+        p_prev = ticks[-2][1]
+        if p_prev > 0 and last_px / p_prev >= BURST_RISE_X:
+            win = ticks[-6:]
+            hh = max(t[1] for t in win)
+            v = fnum(q.get("m5_vol"), 0) / 5.0
+            if last_px >= hh * BURST_NEAR_HIGH and \
+                    v >= max(MIN_VOL_ABS, VOL_MCAP_RATIO * entry_mcap):
+                det = {"ts_sec": ticks[-1][0], "price_usd": last_px, "signal_price_usd": p_prev,
+                       "prepush_x": round(prepush, 2), "rise_x": round(last_px / p_prev, 2),
+                       "up_bars": 1, "med_vol_usd": round(v, 2),
+                       "near_high": round(last_px / hh, 3) if hh else None,
+                       "base_px": first_px, "bars": len(bars), "kind": "burst"}
+                res = "burst_tick"
+    if not det:
+        return None
+    sig_ts = det.get("ts_sec") or ticks[-1][0]
+    max_age = BURST_MAX_AGE_SEC if res == "burst_tick" else 12 * 60
+    if ticks[-1][0] - sig_ts > max_age:
+        return None
+    sig_px = det.get("signal_price_usd") or det.get("price_usd") or last_px
+    if last_px < sig_px * 0.85:          # 已从信号价回吐 >15%，不追
+        return None
+    det["signal_price_usd"] = sig_px
+    det["price_usd"] = last_px
+    det["prepush_x"] = round(prepush, 2)
+    det["base_px"] = first_px
+    det["res"] = res
+    return det
+
+
+def pull_launches(ctx, now):
+    """pumpdata launches 增量入池。返回 (入池数, 错误状态码或 None)。"""
+    state = ctx["state"]
+    since = state.get("since")
+    url = LAUNCHES_URL + "?check=1" + ("&since=" + str(since) if since else "")
+    try:
+        data = fget(url, timeout=15, retries=1)
+    except urllib.error.HTTPError as e:
+        log(f"[快线·入池] HTTP {e.code}")
+        return 0, e.code
+    except Exception as e:
+        log(f"[快线·入池] 失败 {type(e).__name__} {str(e)[:80]}")
+        return 0, None
+    recs = parse_launches(data)
+    new_since = data.get("next_since") or data.get("since") or since
+    added = 0
+    seen, watch = ctx["seen"], ctx["watch"]
+    for r in recs:
+        m = r.get("mint")
+        if not m or m in watch or m in seen or cooling(seen, m, now):
+            continue
+        mc = fnum(r.get("market_cap_usd_now"), 0)
+        if mc < MIN_ENTRY_MCAP or mc > MAX_ENTRY_MCAP:
+            continue
+        ct = parse_ts(r.get("created")) or now
+        if now - ct > WATCH_MAX_AGE_MIN * 60:     # 重启回补时跳过已过观察期的老币
+            continue
+        watch[m] = {"symbol": r.get("symbol"), "first_ts": ct, "first_px": None,
+                    "first_mcap": mc, "miss": 0, "lowliq": 0}
+        added += 1
+    if new_since:
+        state["since"] = new_since
+    state["last_run_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    return added, None
+
+
+def _git(args, timeout=90):
+    try:
+        return subprocess.run(["git"] + args, cwd=BASE_DIR, capture_output=True,
+                              text=True, timeout=timeout)
+    except Exception as e:
+        log(f"[快线·git] {' '.join(args)} 异常：{e}")
+        return None
+
+
+def write_state(ctx):
+    save_json(STATE_FILE, ctx["state"])
+    save_json(WATCH_FILE, ctx["watch"])
+    save_json(SEEN_FILE, ctx["seen"])
+    save_json(COUNT_FILE, ctx["cnt"])
+    save_json(HEARTBEAT_FILE, {
+        "last_ts": int(time.time()),
+        "last_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "round": ctx["round"], "rules_version": RULES_VERSION,
+    })
+    try:
+        tmp = PUSH_LOG + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            f.write(ctx["push_log_text"])
+        os.replace(tmp, PUSH_LOG)
+    except Exception as e:
+        log(f"[快线·日志] 推送日志写入失败：{e}")
+
+
+def commit_push(ctx, msg):
+    """只提交快线自己的状态文件；radar_metrics.json 交给 5 分钟雷达。失败重试 + 冲突用内存态重放。"""
+    if not ctx.get("live"):
+        return False
+    write_state(ctx)
+    _git(["checkout", "--", "radar_metrics.json"])
+    files = [f for f in COMMIT_FILES if os.path.exists(os.path.join(BASE_DIR, f))]
+    _git(["add", "--"] + files)
+    dif = _git(["diff", "--cached", "--quiet"])
+    if dif is not None and dif.returncode == 0:
+        return True
+    _git(["commit", "-m", msg])
+    for _ in range(3):
+        _git(["fetch", "origin", "main", "-q"], timeout=90)
+        rb = _git(["rebase", "origin/main", "-q"])
+        if rb is not None and rb.returncode != 0:
+            _git(["rebase", "--abort"])
+            # 冲突（通常是别的 workflow 也动了同一状态文件）：以远程为准重置后用内存态重写再提交
+            _git(["reset", "--hard", "origin/main"])
+            write_state(ctx)
+            _git(["add", "--"] + files)
+            _git(["commit", "-m", msg])
+            continue
+        pu = _git(["push", "origin", "HEAD:main"], timeout=90)
+        if pu is not None and pu.returncode == 0:
+            return True
+        time.sleep(2)
+    log("[快线·git] 状态回写失败，下一轮再试")
+    return False
+
+
+def round_once(ctx, t0):
+    live = ctx["live"]
+    now = now_ts()
+    ctx["round"] += 1
+    added = 0
+    if t0 - ctx["last_launch_pull"] >= ctx["launch_interval"]:
+        ctx["last_launch_pull"] = t0
+        added, err = pull_launches(ctx, now)
+        if err in (402, 429):
+            ctx["launch_interval"] = min(LAUNCH_POLL_MAX, int(ctx["launch_interval"] * 2))
+            log(f"[快线·入池] pumpdata 限流 {err}，入池间隔降到 {ctx['launch_interval']}s")
+        elif err is None and ctx["launch_interval"] > LAUNCH_POLL_SEC:
+            ctx["launch_interval"] = LAUNCH_POLL_SEC
+
+    watch = ctx["watch"]
+    for m in list(watch.keys()):
+        if now - fnum(watch[m].get("first_ts"), now) > WATCH_MAX_AGE_MIN * 60:
+            watch.pop(m, None)
+            ctx["ticks"].pop(m, None)
+    while len(watch) > MAX_WATCH:
+        m = next(iter(watch))
+        watch.pop(m, None)
+        ctx["ticks"].pop(m, None)
+
+    mints = list(watch.keys())
+    if not mints:
+        log(f"[快线·tick{ctx['round']}] watch=0 入池+{added}")
+        return
+    quotes = fetch_quotes_fast(mints)
+    today = today_bj()
+    sent_today = int(ctx["cnt"].get(today, 0)) if ctx["cnt"].get("date") == today else 0
+    pushed = checked = cands = 0
+    for m in list(watch.keys()):
+        info = watch[m]
+        q = quotes.get(m)
+        if not q or q["priceUsd"] <= 0:
+            info["miss"] = int(info.get("miss", 0)) + 1
+            if info["miss"] >= 4:
+                watch.pop(m, None)
+                ctx["ticks"].pop(m, None)
+            continue
+        info["miss"] = 0
+        if q["liq"] < MIN_LIQ_USD:
+            info["lowliq"] = int(info.get("lowliq", 0)) + 1
+            if info["lowliq"] >= 2:
+                watch.pop(m, None)
+                ctx["ticks"].pop(m, None)
+            continue
+        info["lowliq"] = 0
+        if not info.get("first_px"):
+            info["first_px"] = q["priceUsd"]
+            info["first_seen_ts"] = now
+            if not info.get("first_mcap"):
+                info["first_mcap"] = q.get("fdv") or (q["priceUsd"] * 1e9)
+            if not info.get("first_ts"):
+                info["first_ts"] = now
+        arr = ctx["ticks"].setdefault(m, [])
+        if not arr or arr[-1][0] < now:
+            arr.append([now, q["priceUsd"], q["m5_vol"]])
+        if arr and arr[0][0] < now - TICKS_KEEP_SEC:
+            keep = max(1, TICKS_KEEP_SEC // TICK_SEC)
+            del arr[:max(0, len(arr) - keep)]
+        tick_chg = (q["priceUsd"] / arr[-2][1]) if len(arr) >= 2 and arr[-2][1] > 0 else 0
+        fast = ((q["m5_chg"] >= PRESCREEN_M5_PCT)
+                or (q["h1_chg"] >= 25 and q["m5_vol"] >= 100)
+                or tick_chg >= 1.10)
+        if not fast or q["m5_vol"] < PRESCREEN_MIN_VOL_M5:
+            continue
+        if cooling(ctx["seen"], m, now):
+            continue
+        cands += 1
+        det = detect(arr, info["first_px"], q)
+        if not det:
+            continue
+        checked += 1
+        if sent_today + pushed >= DAILY_CAP:
+            continue
+        if pushed >= MAX_PER_TICK:
+            break
+        res = det.get("res") or "burst_tick"
+        is_burst = res == "burst_tick"
+        sym = info.get("symbol") or q.get("symbol") or "?"
+        base_px = info["first_px"]
+        first_bj = bj_str(fnum(info.get("first_seen_ts") or info.get("first_ts"), now))
+        trig_bj = bj_str(det["ts_sec"])
+        sig_px = det.get("signal_price_usd") or det["price_usd"]
+        win_txt = "30–60秒" if is_burst else "最近3分钟"
+        rise_line = (f"- 急拉：**{det['rise_x']:.2f}x**（{win_txt}，现价≈区间高点×{det['near_high']:.2f}）\n"
+                     if is_burst else
+                     f"- 最近3分钟涨幅：**{det['rise_x']:.2f}x**（{det['up_bars']}/3 分钟收涨）\n")
+        if not live:
+            log(f"[快线·dry] {sym} [{res}] 价 ${det['price_usd']:.4g} rise {det['rise_x']}x "
+                f"prepush {det['prepush_x']}x mcap {fmt_money(det['price_usd'] * 1e9)}")
+            pushed += 1
+            continue
+        title = f"点火快报 · {sym}"
+        desp = (
+            f"**{sym}** · Solana · 首小时点火快线（30秒级盯盘·{'1分钟急拉' if is_burst else '3分钟急拉'}）\n\n"
+            f"CA（欧易App链上兑换搜索）：\n`{m}`\n\n"
+            f"触发时间 **{trig_bj}**（北京时间）\n"
+            + rise_line +
+            f"- 相对最早看到价：**{det['prepush_x']:.2f}x**（基准 ${base_px:.4g}，首次看到 {first_bj}）\n"
+            f"- 推送价（现价）：**${det['price_usd']:.4g}**\n"
+            f"- 信号价：${sig_px:.4g}（现价相对信号 {det['price_usd']/sig_px:.2f}x）\n"
+            f"- 量能：本分钟估算 **{fmt_money(det['med_vol_usd'])}**；5分钟成交：{fmt_money(q['m5_vol'])}；流动性：{fmt_money(q['liq'])}\n"
+            f"- 入池市值：{fmt_money(info.get('first_mcap'))}\n\n"
+            f"风险提示：这是“出生后几分钟内强势点火”的早期信号，越早假信号越多；"
+            f"请先在欧易App核验能搜到、能成交，小额试，自担风险；买卖由你决定。\n\n"
+            f"👉 [点此打开欧易App·DEX兑换]({okx_app_link(m)})\n"
+            f"[链上核验页](https://pumpdata.fun/check/{m})"
+        )
+        ok, ch, why = push_notify(title, desp, log, priority=None, lane="ignition")
+        if not ok:
+            log(f"[快线·推送失败] {sym} {why}")
+            continue
+        rec = {
+            "ts_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "ts_epoch": now, "lane": "ignition", "fast": True, "mint": m, "symbol": sym,
+            "push_time_bj": bj_str(now), "trigger_bucket_bj": trig_bj,
+            "price_usd": det["price_usd"], "prepush_x": det["prepush_x"],
+            "rise_x": det["rise_x"], "up_bars": det["up_bars"],
+            "med_vol_usd": det["med_vol_usd"], "liquidity_usd": q["liq"],
+            "first_mcap_usd": info.get("first_mcap"), "mode": "live",
+            "kline_res": res, "burst": is_burst,
+            "signal_price_usd": sig_px, "rules_version": RULES_VERSION,
+        }
+        line = json.dumps(rec, ensure_ascii=False) + "\n"
+        ctx["push_log_text"] += line
+        try:
+            with open(PUSH_LOG, "a", encoding="utf-8") as f:
+                f.write(line)
+        except Exception as e:
+            log(f"[快线·日志] 写入失败：{e}")
+        ctx["seen"][m] = now
+        watch.pop(m, None)
+        ctx["ticks"].pop(m, None)
+        sent_today += 1
+        ctx["cnt"] = {"date": today, today: sent_today}
+        ctx["dirty_push"] = True
+        pushed += 1
+        log(f"[快线·推送] {sym} [{res}] 价 ${det['price_usd']:.4g} prepush {det['prepush_x']}x "
+            f"rise {det['rise_x']}x mcap {fmt_money(det['price_usd'] * 1e9)} → 已发({ch})")
+    log(f"[快线·tick{ctx['round']}] watch={len(mints)} 报价={len(quotes)} 入池+{added} "
+        f"候选={cands} 触发={checked} 推={pushed} 耗时={time.time() - t0:.1f}s")
+
+
+def run(args):
+    live = bool(args.live) and not args.dry
+    ctx = {
+        "live": live,
+        "state": load_json(STATE_FILE, {}),
+        "watch": load_json(WATCH_FILE, {}),
+        "seen": load_json(SEEN_FILE, {}),
+        "cnt": load_json(COUNT_FILE, {}),
+        "ticks": {},
+        "push_log_text": "",
+        "round": 0,
+        "last_launch_pull": 0.0,
+        "launch_interval": LAUNCH_POLL_SEC,
+        "last_commit": time.time(),
+        "dirty_push": False,
+    }
+    try:
+        if os.path.exists(PUSH_LOG):
+            with open(PUSH_LOG, "r", encoding="utf-8") as f:
+                ctx["push_log_text"] = f.read()
+    except Exception:
+        pass
+    start = time.time()
+    deadline = start + float(args.max_min) * 60
+    log(f"=== 点火快线启动（{'LIVE' if live else 'DRY'} 每{TICK_SEC}s一轮 "
+        f"计划{args.max_min}分钟 判据=急拉1.25x/3根1.5x rules={RULES_VERSION}）===")
+    while True:
+        t0 = time.time()
+        try:
+            round_once(ctx, t0)
+        except Exception as e:
+            import traceback
+            log(f"[快线·异常] {type(e).__name__}: {e}")
+            traceback.print_exc()
+            time.sleep(2)
+        if live and (ctx.get("dirty_push") or time.time() - ctx["last_commit"] >= STATE_COMMIT_SEC):
+            ctx["dirty_push"] = False
+            commit_push(ctx, "chore: ignition fast state [skip ci]")
+            ctx["last_commit"] = time.time()
+        if args.once or time.time() >= deadline:
+            break
+        now = time.time()
+        nxt = (int(now) // TICK_SEC + 1) * TICK_SEC
+        sleep = nxt - now
+        if sleep > 0 and time.time() + sleep < deadline:
+            time.sleep(sleep)
+    log("[快线] 到达运行时长/单轮结束，收尾保存状态")
+    if live:
+        commit_push(ctx, "chore: ignition fast state [skip ci]")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--live", action="store_true", help="真实推送并回写状态")
+    ap.add_argument("--dry", action="store_true", help="只扫描打印，不推送不写盘")
+    ap.add_argument("--loop", action="store_true", help="循环模式（默认即循环）")
+    ap.add_argument("--once", action="store_true", help="只跑一轮就退出（测试用）")
+    ap.add_argument("--max-min", type=float, default=335.0, help="本次 job 最多运行分钟数")
+    args = ap.parse_args()
+    run(args)
+
+
+if __name__ == "__main__":
+    main()

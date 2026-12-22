@@ -37,23 +37,48 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: 首小时点火线（独立额度·早抓15min点火）
+      - name: 首小时点火线（心跳兜底：30秒快线在线时跳过）
         continue-on-error: true
         env:
           SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
           MODE: ${{ github.event.inputs.mode || 'normal' }}
+          GH_TOKEN: ${{ secrets.SELF_TRIGGER_TOKEN }}
         run: |
-          case "$MODE" in
-            test|dry)
-              echo "=== 首小时点火线（试运行，不推送）==="
-              python ignition_lane.py --dry
-              ;;
-            *)
-              echo "=== 首小时点火线（实时）==="
-              python ignition_lane.py --live
-              ;;
-          esac
+          # 点火线已升级为独立常驻快线（ignition_fast.yml，30 秒级 tick，突破 5 分钟轮询）。
+          # 这里只做兜底：仅当快线既无在跑 job、心跳也超过 15 分钟时，才用老 5 分钟逻辑补位，
+          # 避免双写 ignition_seen/count 造成重复推送或 git 冲突。
+          python - <<'PY'
+          import json, os, sys, subprocess, time, urllib.request
+          def fast_alive():
+              tok = os.environ.get("GH_TOKEN") or ""
+              repo = os.environ.get("GITHUB_REPOSITORY") or ""
+              if tok and repo:
+                  try:
+                      req = urllib.request.Request(
+                          "https://api.github.com/repos/%s/actions/workflows/ignition_fast.yml/runs?status=in_progress&per_page=1" % repo,
+                          headers={"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json", "User-Agent": "radar"})
+                      d = json.loads(urllib.request.urlopen(req, timeout=15).read())
+                      if int(d.get("total_count") or 0) > 0:
+                          return True, "workflow in_progress"
+                  except Exception:
+                      pass
+              try:
+                  hb = json.load(open("ignition_fast_heartbeat.json", encoding="utf-8"))
+                  age = time.time() - float(hb.get("last_ts") or 0)
+                  if age < 900:
+                      return True, "heartbeat_age=%ds" % int(age)
+              except Exception:
+                  pass
+              return False, "no_fast_heartbeat"
+          alive, why = fast_alive()
+          if alive:
+              print("[点火线] 30秒级快线在线（%s），本轮 5 分钟兜底跳过" % why)
+          else:
+              args = [sys.executable, "ignition_lane.py", "--dry" if os.environ.get("MODE", "normal") in ("test", "dry") else "--live"]
+              print("[点火线] 快线不在线（%s），老 5 分钟逻辑兜底：" % why, " ".join(args))
+              sys.exit(subprocess.call(args))
+          PY
 
       - name: 净流入趋势信号（官方回测·只读不交易）
         continue-on-error: true
@@ -154,6 +179,22 @@ jobs:
         run: |
           python wash_collector.py
 
+      - name: 24h连续观察采样（只读·不推送·不交易·验证推送后真实表现）
+        continue-on-error: true
+        env:
+          MODE: ${{ github.event.inputs.mode || 'normal' }}
+        run: |
+          case "$MODE" in
+            test|dry)
+              echo "=== 24h观察（试运行，不落盘）==="
+              python observe_lane.py --dry
+              ;;
+            *)
+              echo "=== 24h观察（采样落盘）==="
+              python observe_lane.py --live
+              ;;
+          esac
+
       - name: 每日心跳自检（存活+当日推送/接口失败/快照降级统计）
         continue-on-error: true
         env:
@@ -180,16 +221,22 @@ jobs:
           git add heartbeat.json
           # push_log.jsonl：Server酱推送成功后由脚本 append-only 写入，随本步一起提交留痕。
           # 只暂存已有文件，避免 git add 因列表含不存在的文件整条失败。
-          for f in seen.json clock.json okx_seen.json watchlist.json trend_seen.json trend_count.json trend_watch.json trend_exited.json push_log.jsonl early_state.json early_watch.json early_seen.json early_count.json breakout_state.json breakout_watch.json breakout_seen.json breakout_count.json steady_state.json steady_watch.json steady_seen.json steady_count.json steady_rise_dry.jsonl ignition_state.json ignition_watch.json ignition_seen.json ignition_count.json ignition_push_log.jsonl slow_grind_state.json slow_grind_eval.json slow_grind_seen.json slow_grind_count.json slow_grind_push_log.jsonl radar_metrics.json pump_state.json pump_seen.json wash_state.json wash_samples.jsonl; do
+          for f in seen.json clock.json okx_seen.json watchlist.json trend_seen.json trend_count.json trend_watch.json trend_exited.json push_log.jsonl early_state.json early_watch.json early_seen.json early_count.json breakout_state.json breakout_watch.json breakout_seen.json breakout_count.json steady_state.json steady_watch.json steady_seen.json steady_count.json steady_rise_dry.jsonl ignition_state.json ignition_watch.json ignition_seen.json ignition_count.json ignition_push_log.jsonl ignition_fast_state.json ignition_fast_watch.json ignition_fast_heartbeat.json slow_grind_state.json slow_grind_eval.json slow_grind_seen.json slow_grind_count.json slow_grind_push_log.jsonl radar_metrics.json pump_state.json pump_seen.json wash_state.json wash_samples.jsonl observe_state.json observe_samples.jsonl; do
             [ -f "$f" ] && git add "$f"
           done
           if ! git diff --cached --quiet; then
             git commit -m "chore: update radar state [skip ci]"
             # 先对齐云端最新提交：手动改过 main 会让直接 push 变成 non-fast-forward 被拒，
             # 导致状态/心跳一直回写不上去。rebase 后强制走 HEAD:main，push 失败则显式报错。
-            git fetch origin main
-            git rebase origin/main
-            git push origin HEAD:main || { echo "状态回写 push 失败"; exit 1; }
+            # push 可能和点火快线（独立 job，约每 3 分钟提交一次状态）撞车：fetch+rebase 重试 3 次。
+            PUSHED=0
+            for i in 1 2 3; do
+              git fetch origin main -q
+              git rebase origin/main -q || { git rebase --abort 2>/dev/null || true; sleep 2; continue; }
+              if git push origin HEAD:main; then PUSHED=1; break; fi
+              sleep 2
+            done
+            [ "$PUSHED" = "1" ] || { echo "状态回写 push 失败（已重试3次）"; exit 1; }
             echo "状态已保存"
           else
             echo "无状态变化"
