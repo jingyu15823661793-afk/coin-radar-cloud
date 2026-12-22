@@ -1,257 +1,4 @@
 {
-  "AXCUNWmymCKtnPDkXSxUUdoBwQDrfkLyKU9hKP5Tpump": {
-    "symbol": "balina ",
-    "first_ts": 1797974116,
-    "first_mcap": 1673.0,
-    "deployer_launches": 0,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.0554,
-    "buyers_10s": null,
-    "_mcap_now": 1674.0
-  },
-  "21Uif6gmSVUruvmCgFtefEZ5cb6HYCS75hxoYkXBpump": {
-    "symbol": "ZENII",
-    "first_ts": 1797974116,
-    "first_mcap": 3456.0,
-    "deployer_launches": 23,
-    "deployer_graduations": 3,
-    "bundle_share": 0,
-    "early_buy_share": 0.0003,
-    "buyers_10s": null,
-    "_mcap_now": 3301.0
-  },
-  "HEUA2y7dJ1WVzH2iFBD15CNTJPHcvBQbrQ7Q1gKLpump": {
-    "symbol": "spooder",
-    "first_ts": 1797974116,
-    "first_mcap": 1765.0,
-    "deployer_launches": 3,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.0288,
-    "buyers_10s": null,
-    "_mcap_now": 1765.0
-  },
-  "FWzGQr7YN3kV9CZZhQwEcMf5vRcXubwmsvLKXgnAiaD1": {
-    "symbol": "BTCC",
-    "first_ts": 1797974116,
-    "first_mcap": 3197.0,
-    "deployer_launches": 0,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.0,
-    "buyers_10s": null,
-    "_mcap_now": 3197.0
-  },
-  "3Je3MjC2YitcLgUtbSodkrCB26Dp7hc2iBreiMJnpump": {
-    "symbol": "BARNET",
-    "first_ts": 1797974116,
-    "first_mcap": 2583.0,
-    "deployer_launches": 0,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.081,
-    "buyers_10s": null,
-    "_mcap_now": 1720.0
-  },
-  "B7udP7ixsdU6fhUPbikxLfeF94cEPhja57rEQrCLpump": {
-    "symbol": "COLORZ",
-    "first_ts": 1797974116,
-    "first_mcap": 1986.0,
-    "deployer_launches": 0,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.1283,
-    "buyers_10s": null,
-    "_mcap_now": 1959.0
-  },
-  "5DxcbcJr39gvf7xuifMrUv2HJYDW87x75Kj54FN5pump": {
-    "symbol": "PSHR",
-    "first_ts": 1797974116,
-    "first_mcap": 3854.0,
-    "deployer_launches": 0,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.3357,
-    "buyers_10s": null,
-    "_mcap_now": 1681.0
-  },
-  "5ZcC7wrjKDGXzivGDGw8jQzM594UZmWxeCMgpzKxpump": {
-    "symbol": "BAHR",
-    "first_ts": 1797974116,
-    "first_mcap": 1679.0,
-    "deployer_launches": 0,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.0019,
-    "buyers_10s": null,
-    "_mcap_now": 1678.0
-  },
-  "FStGnp8UNJuCA7pMaF7BbiyzWnENnvA8AowKfZwSQBxL": {
-    "symbol": "X",
-    "first_ts": 1797974116,
-    "first_mcap": 3775.0,
-    "deployer_launches": 2,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.4047,
-    "buyers_10s": null,
-    "_mcap_now": 3768.0
-  },
-  "5bSFCaCSVs65R4VryMnLPWRADuvCqtyYRNh7CVdcpump": {
-    "symbol": "MAYHEM",
-    "first_ts": 1797974116,
-    "first_mcap": 758.0,
-    "deployer_launches": 55,
-    "deployer_graduations": 6,
-    "bundle_share": 0,
-    "early_buy_share": 0.0177,
-    "buyers_10s": null,
-    "_mcap_now": 5.0
-  },
-  "2q9gDqY1JjkcvuYvcM2HhFsmGS2R3dpSeLxunW9ppump": {
-    "symbol": "$WORKER",
-    "first_ts": 1797974116,
-    "first_mcap": 1998.0,
-    "deployer_launches": 0,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.0701,
-    "buyers_10s": null,
-    "_mcap_now": 1895.0
-  },
-  "5XeyRjQuzw778V9D9cAC5ZT94Gmt9mPTMt1zTbRapump": {
-    "symbol": "zANIME ",
-    "first_ts": 1797974116,
-    "first_mcap": 7625.0,
-    "deployer_launches": 27,
-    "deployer_graduations": 2,
-    "bundle_share": 0,
-    "early_buy_share": 0.0285,
-    "buyers_10s": null,
-    "_mcap_now": 8383.0
-  },
-  "7RTpBNuZ6viyNu2SyrEX9JoMEenPJGY5Fu44YmoJpump": {
-    "symbol": "$CLIFF ",
-    "first_ts": 1797974116,
-    "first_mcap": 2183.0,
-    "deployer_launches": 8,
-    "deployer_graduations": 1,
-    "bundle_share": 0,
-    "early_buy_share": 0.0039,
-    "buyers_10s": null,
-    "_mcap_now": 3617.0
-  },
-  "42YWA27eKM68esfht7ViwogcKFuc9ykAuVaSH75jpump": {
-    "symbol": "Spartacus",
-    "first_ts": 1797974116,
-    "first_mcap": 1896.0,
-    "deployer_launches": 0,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.2201,
-    "buyers_10s": null,
-    "_mcap_now": 1896.0
-  },
-  "JDeVmEnWadGHrHX5Ep8BvYqNMoCFpDWkJvsAZ2c2pump": {
-    "symbol": "Xmas Rave",
-    "first_ts": 1797974116,
-    "first_mcap": 4106.0,
-    "deployer_launches": 1,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.3899,
-    "buyers_10s": null,
-    "_mcap_now": 1695.0
-  },
-  "AgSuRyoufGLEDPXNsGYbajnMuWegY95qtuNzyGfTpump": {
-    "symbol": "VYBe",
-    "first_ts": 1797974116,
-    "first_mcap": 1563.0,
-    "deployer_launches": 0,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.0094,
-    "buyers_10s": null,
-    "_mcap_now": 586.0
-  },
-  "4uYTasbmwA9Jt31By53EWeu3rBibBDY3zArtgQNWETCH": {
-    "symbol": "BEDROCK",
-    "first_ts": 1797974116,
-    "first_mcap": 7190.0,
-    "deployer_launches": 0,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.653,
-    "buyers_10s": null,
-    "_mcap_now": 5985.0
-  },
-  "9vqswTzBnV8eB6L4QhGw86dDo5dBzTmAK9Cjd9s9pump": {
-    "symbol": "wind",
-    "first_ts": 1797974116,
-    "first_mcap": 1777.0,
-    "deployer_launches": 0,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.0117,
-    "buyers_10s": null,
-    "_mcap_now": 1.0
-  },
-  "39VRaVP9t5waYFhTGonBhRDQZrErRCCkeL6HfUUBpump": {
-    "symbol": "BAGENT",
-    "first_ts": 1797974116,
-    "first_mcap": 2789.0,
-    "deployer_launches": 0,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.3807,
-    "buyers_10s": null,
-    "_mcap_now": 1671.0
-  },
-  "X9429HGo9LLknRizXEWYriNBmB5RA7RAQtfhXRxpump": {
-    "symbol": "LUG",
-    "first_ts": 1797974116,
-    "first_mcap": 1681.0,
-    "deployer_launches": 4,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.006,
-    "buyers_10s": null,
-    "_mcap_now": 1674.0
-  },
-  "GnKX5UHSxU1SztBX5MGcoYpdRmQnMysYqAknYxUScu1B": {
-    "symbol": "ZCAT",
-    "first_ts": 1797974116,
-    "first_mcap": 3642.0,
-    "deployer_launches": 0,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0,
-    "buyers_10s": null,
-    "_mcap_now": 3634.0
-  },
-  "Aijhqt4VpdMromBBn9pnnWTxmnr6rndjCAx9KXHbJin5": {
-    "symbol": "X",
-    "first_ts": 1797974116,
-    "first_mcap": 4060.0,
-    "deployer_launches": 1,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0,
-    "buyers_10s": null,
-    "_mcap_now": 1717.0
-  },
-  "7kktzqPwo3beRxEQQLgobh2AvCPGhnRSmdrD7JdKpump": {
-    "symbol": "ORULAR",
-    "first_ts": 1797974116,
-    "first_mcap": 1910.0,
-    "deployer_launches": 0,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0,
-    "buyers_10s": null,
-    "_mcap_now": 1680.0
-  },
   "Bci2SL4jeyjTirMwy5hHyeNdQqG1n7nbRgAXuLVrETCH": {
     "symbol": "SATOSHI",
     "first_ts": 1797974415,
@@ -260,7 +7,8 @@
     "deployer_graduations": 0,
     "bundle_share": 0,
     "early_buy_share": 0.0623,
-    "buyers_10s": null
+    "buyers_10s": null,
+    "_mcap_now": 3232.0
   },
   "23WYuhm3qNahi17viyspowBBuUhjQ1E4F8m6eFTXpump": {
     "symbol": "CLAUDIAMAS",
@@ -270,7 +18,8 @@
     "deployer_graduations": 0,
     "bundle_share": 0,
     "early_buy_share": 0.0047,
-    "buyers_10s": null
+    "buyers_10s": null,
+    "_mcap_now": 1671.0
   },
   "3SY5kUvWHYh5G4myrAzsRNwEwv8XPQeKXw5VzPXcpump": {
     "symbol": "SNOWMAN",
@@ -280,7 +29,8 @@
     "deployer_graduations": 0,
     "bundle_share": 0,
     "early_buy_share": 0.3626,
-    "buyers_10s": null
+    "buyers_10s": null,
+    "_mcap_now": 26491.0
   },
   "6hmEvt6ZcUbkgu2VLiXKouhbRii7RUzWKdBdMVvMpump": {
     "symbol": "QUBIT",
@@ -290,7 +40,8 @@
     "deployer_graduations": 0,
     "bundle_share": 0,
     "early_buy_share": 0.0281,
-    "buyers_10s": null
+    "buyers_10s": null,
+    "_mcap_now": 2380.0
   },
   "45iCmp5LJ4Kb5vfxoPZRVMEM6akDq5Nd4uuhHCVqpump": {
     "symbol": "trust",
@@ -300,7 +51,8 @@
     "deployer_graduations": 0,
     "bundle_share": 0,
     "early_buy_share": 0.0201,
-    "buyers_10s": null
+    "buyers_10s": null,
+    "_mcap_now": 1735.0
   },
   "H9rW6wbn6GRyXj5v6pYXGbnENvuxQijFt74rEMp6pump": {
     "symbol": "CORTI",
@@ -310,7 +62,8 @@
     "deployer_graduations": 0,
     "bundle_share": 0,
     "early_buy_share": 0.0422,
-    "buyers_10s": null
+    "buyers_10s": null,
+    "_mcap_now": 1670.0
   },
   "6mFAZP8PRBdD9yctKqPXsQSW5ZeJ8sTGoCZu795Zpump": {
     "symbol": "WCE",
@@ -320,7 +73,8 @@
     "deployer_graduations": 0,
     "bundle_share": 0,
     "early_buy_share": 0.0011,
-    "buyers_10s": null
+    "buyers_10s": null,
+    "_mcap_now": 1672.0
   },
   "4FUwwjpfWDmbU77XFgnnj7pEVrxB48puJDzKnp6rAmMZ": {
     "symbol": "LINSA",
@@ -330,7 +84,8 @@
     "deployer_graduations": 0,
     "bundle_share": 0,
     "early_buy_share": 0.0371,
-    "buyers_10s": null
+    "buyers_10s": null,
+    "_mcap_now": 1791.0
   },
   "ARozSXUf2B4bEEp5yk8e9gbRjGNa5T2WyczWm2Wxpump": {
     "symbol": "TRUMPCOIN",
@@ -340,7 +95,8 @@
     "deployer_graduations": 0,
     "bundle_share": 0,
     "early_buy_share": 0.0001,
-    "buyers_10s": null
+    "buyers_10s": null,
+    "_mcap_now": 1669.0
   },
   "9ZHKpJCvQ2xHVyN5VUrwvzkX21DzgxFDpHGqcngPpump": {
     "symbol": "Today ",
@@ -350,7 +106,8 @@
     "deployer_graduations": 0,
     "bundle_share": 0,
     "early_buy_share": 0.0061,
-    "buyers_10s": null
+    "buyers_10s": null,
+    "_mcap_now": 1674.0
   },
   "ErHNWasRYKge6hoMB6g8YnKgCSydNWWrUQv1PAHspump": {
     "symbol": "Lemon",
@@ -360,7 +117,8 @@
     "deployer_graduations": 0,
     "bundle_share": 0,
     "early_buy_share": 0.0988,
-    "buyers_10s": null
+    "buyers_10s": null,
+    "_mcap_now": 2006.0
   },
   "DiWpiZM5rTGZxMa3AdcqqZaaKujmK2t49mWmWR6epump": {
     "symbol": "FREYA",
@@ -370,6 +128,197 @@
     "deployer_graduations": 1,
     "bundle_share": 0,
     "early_buy_share": 0.0147,
+    "buyers_10s": null,
+    "_mcap_now": 1528.0
+  },
+  "QhbnZmHLSApkkUrJDNzLET1vCFSpTEyCg1TiGXdpump": {
+    "symbol": "SANTAPEPE",
+    "first_ts": 1797974728,
+    "first_mcap": 1697.0,
+    "deployer_launches": 2,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0.0087,
+    "buyers_10s": null
+  },
+  "eKjq4u7vUGP6kbDhEvPYmR992BthMwwXVyRMPKzpump": {
+    "symbol": "GETSU",
+    "first_ts": 1797974728,
+    "first_mcap": 2535.0,
+    "deployer_launches": 1,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0.4172,
+    "buyers_10s": null
+  },
+  "DFpjighoNGanembjzaarTzW17cHJmq7qLx39DgdyKBA6": {
+    "symbol": "Capital",
+    "first_ts": 1797974728,
+    "first_mcap": 1682.0,
+    "deployer_launches": 0,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0.4414,
+    "buyers_10s": null
+  },
+  "6RZ5KWHgEzMcALxgVsm8kXaiaD8DJkLo5W3SFCbYpump": {
+    "symbol": "MITH",
+    "first_ts": 1797974728,
+    "first_mcap": 1971.0,
+    "deployer_launches": 0,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0.087,
+    "buyers_10s": null
+  },
+  "J5Lnw6mHyFqQ8wyD7pPYveSKhU6knjtRMyJkgeN9e771": {
+    "symbol": "Capital",
+    "first_ts": 1797974728,
+    "first_mcap": 7713.0,
+    "deployer_launches": 0,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0.441,
+    "buyers_10s": null
+  },
+  "EJcDjNZJcsHufzNRGcTtJaU6PDAyWeg5WzFfENxGpump": {
+    "symbol": "KIMCHIT",
+    "first_ts": 1797974728,
+    "first_mcap": 2067.0,
+    "deployer_launches": 0,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0.0358,
+    "buyers_10s": null
+  },
+  "7a1F9Ck6vCCGwz6yhsjnsK8Jqw5CitXzaQFvsGD2pump": {
+    "symbol": "$BRRR",
+    "first_ts": 1797974728,
+    "first_mcap": 1672.0,
+    "deployer_launches": 1,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0.0011,
+    "buyers_10s": null
+  },
+  "FAQyj5Ggrqz2RHZYXwvzJ9XZDNDpqLmdzXAwRcgZpump": {
+    "symbol": "CHIMP",
+    "first_ts": 1797974728,
+    "first_mcap": 2411.0,
+    "deployer_launches": 2,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0.0072,
+    "buyers_10s": null
+  },
+  "9nGgzuBX8ko3SQthYJ4E3hKsMxCBLgPjnuKLvryapump": {
+    "symbol": "WEIRDCAT",
+    "first_ts": 1797974728,
+    "first_mcap": 565.0,
+    "deployer_launches": 135,
+    "deployer_graduations": 13,
+    "bundle_share": 0,
+    "early_buy_share": 0.0031,
+    "buyers_10s": null
+  },
+  "FsX8UsNBxPpUgP36SvcT2vKCkT24dyxuSo6cLJprpump": {
+    "symbol": "QILO",
+    "first_ts": 1797974728,
+    "first_mcap": 1680.0,
+    "deployer_launches": 2,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0.0035,
+    "buyers_10s": null
+  },
+  "F2xeFYGCQYr1M8RFXzx5NpJtt9T7i4D5zs4ZXQQLpump": {
+    "symbol": "WOW",
+    "first_ts": 1797974728,
+    "first_mcap": 2085.0,
+    "deployer_launches": 0,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0.1503,
+    "buyers_10s": null
+  },
+  "83DCgvBQmxTdnXqoe7cRuG7kUMfSmXmY3VBZQEvMpump": {
+    "symbol": "Guardian ",
+    "first_ts": 1797974728,
+    "first_mcap": 1676.0,
+    "deployer_launches": 7,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0.0006,
+    "buyers_10s": null
+  },
+  "EexDoh3pcvHsKiUJaShwCD2oGZPaXRPtd9AYg3S8pump": {
+    "symbol": "wAIRC",
+    "first_ts": 1797974728,
+    "first_mcap": 1841.0,
+    "deployer_launches": 4,
+    "deployer_graduations": 1,
+    "bundle_share": 0,
+    "early_buy_share": 0.0715,
+    "buyers_10s": null
+  },
+  "GdxpALZa7DCwdSoT2o8qw5EefJkm5j87cN6YbuePpump": {
+    "symbol": "bh",
+    "first_ts": 1797974728,
+    "first_mcap": 1730.0,
+    "deployer_launches": 0,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0.0171,
+    "buyers_10s": null
+  },
+  "95sfc1ptU8Br52oPz2S4C7ajjxwAQXn2mLhiuU6FK7iX": {
+    "symbol": "LFG",
+    "first_ts": 1797974728,
+    "first_mcap": 2135.0,
+    "deployer_launches": 0,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0.1418,
+    "buyers_10s": null
+  },
+  "ADBp97A1FQPNAtUfmUfWn9ZQDJeuDt8Hcw7vpR6ipump": {
+    "symbol": "BABY GRINCH",
+    "first_ts": 1797974728,
+    "first_mcap": 1892.0,
+    "deployer_launches": 0,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0.1835,
+    "buyers_10s": null
+  },
+  "8mwuP6C23xcgYzW4XXaMwSq6hAdRN4xxYMiGcMgWpump": {
+    "symbol": "VAR",
+    "first_ts": 1797974728,
+    "first_mcap": 22182.0,
+    "deployer_launches": 0,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0,
+    "buyers_10s": null
+  },
+  "AQ4onp7ELKVMRLr9AnYCoRn4yRuAhryBoyzSwBpZpump": {
+    "symbol": "LMAO",
+    "first_ts": 1797974728,
+    "first_mcap": 1174.0,
+    "deployer_launches": 0,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0,
+    "buyers_10s": null
+  },
+  "6i9Q9V8ww6FU97D1Y8SoAufcWUyGM8QTvB6hk6Rspump": {
+    "symbol": "LURE",
+    "first_ts": 1797974728,
+    "first_mcap": 2681.0,
+    "deployer_launches": 0,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0,
     "buyers_10s": null
   }
 }
