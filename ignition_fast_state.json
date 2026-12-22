@@ -1,4 +1,19 @@
 {
-  "since": 1797954954,
-  "last_run_utc": "2026-12-22T15:56:00.466143+00:00"
+  "since": 1797955199,
+  "last_run_utc": "2026-12-22T16:00:01.688471+00:00",
+  "diag": {
+    "tick": 3,
+    "watch": 84,
+    "added": 0,
+    "dex_quotes": 76,
+    "pp_prices": 84,
+    "with_px": 6,
+    "fresh": 6,
+    "cands": 6,
+    "checked": 2,
+    "pushed": 2,
+    "took_s": 4.4,
+    "price_interval": 30,
+    "launch_interval": 70
+  }
 }
