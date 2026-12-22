@@ -36,7 +36,7 @@ WATCH_FILE = os.path.join(BASE_DIR, "breakout_watch.json")     # {mint:{symbol,f
 SEEN_FILE = os.path.join(BASE_DIR, "breakout_seen.json")       # {mint: last_push_ts} 冷却
 COUNT_FILE = os.path.join(BASE_DIR, "breakout_count.json")     # 独立每日额度
 
-RULES_VERSION = "breakout_v2_prepush_gate"
+RULES_VERSION = "breakout_v2_prepush_gate_nocap"
 LANE = "breakout"
 
 # 推送前涨幅闸门（2026-12-22 加）：避免推在山顶。
@@ -67,9 +67,9 @@ TREND_FLOOR_RATIO = 0.85      # 触发价 < 近30min最低收盘×0.85 → 判�
 # 推送与去重：重复信号=资金反复确认，可信度更高；但要防同一波放量刷屏
 MAX_PUSH_PER_MINT_PER_DAY = 3  # 同一币一天最多推 3 次（用户规则）
 MIN_GAP_MIN = 30              # 同币两次信号最小间隔 30 分钟（防同一波拆成多次）
-MAX_TOTAL_PER_DAY = 8         # 全局每日上限（容纳多币各推几次，仍防刷屏）
+MAX_TOTAL_PER_DAY = 99999      # 2026-12-23 用户要求全部放开每日额度（原先 8）
 DAILY_PUSH_LIMIT = MAX_TOTAL_PER_DAY
-MAX_PUSH_PER_RUN = 1
+MAX_PUSH_PER_RUN = 50          # 每轮可推条数（原先 1）
 MAX_EXACT_CHECK = 5           # 每轮最多拉 5 个 GeckoTerminal 精查（限流保护）
 GT_SLEEP = 0.6                # GeckoTerminal 每次调用间隔
 
