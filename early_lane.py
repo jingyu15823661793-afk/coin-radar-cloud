@@ -32,7 +32,7 @@ WATCH_FILE = os.path.join(BASE_DIR, "early_watch.json")     # {mint: {symbol, fi
 SEEN_FILE = os.path.join(BASE_DIR, "early_seen.json")       # 已推过的 mint（去重）
 COUNT_FILE = os.path.join(BASE_DIR, "early_count.json")     # 独立每日额度
 PUSH_LOG_FILE = os.path.join(BASE_DIR, "push_log.jsonl")    # 与主线共用留痕（lane 字段区分）
-RULES_VERSION = "early_lane_v4_tradability_floor"
+RULES_VERSION = "early_lane_v4_tradability_floor_nocap"
 
 # 成交量门槛（2026-12-21 加，真实数据 AUC=0.92）：candles 首根 vol_usd。
 # 112 毕业币分位：p10=$430 / p25=$1732 / 中位=$20414；
@@ -70,8 +70,8 @@ MAX_WATCH_MIN = 10             # 观察超过10分钟还没进区间 → 放弃�
 MAX_WATCH_LIST = 400           # 观察池上限，防状态膨胀
 
 # 推送额度（独立于主线的每日2条）
-DAILY_PUSH_LIMIT = 2
-MAX_PUSH_PER_RUN = 1
+DAILY_PUSH_LIMIT = 99999   # 2026-12-23 用户要求全部放开：不再限每日条数（原先 2）
+MAX_PUSH_PER_RUN = 50      # 每轮可推条数（原先 1）
 RECOOL_HOURS = 24              # 同币冷却
 
 
