@@ -1,8 +1,24 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-首小时点火快线（ignition fast lane）v1 —— 突破 5 分钟轮询的常驻 30 秒级盯盘
+首小时点火快线（ignition fast lane）v4 —— 突破 5 分钟轮询的常驻 30 秒级盯盘
 ==============================================================================
+v4（2026-12-23 00:3x 加入“1 秒 K 线复核”，用真实成交挡掉秒级插针/假急拉）：
+  ① 推送前用 pumpdata /candles 1 秒 K 线复核最近 150 秒：
+     - 近 60 秒链上真实成交额必须 ≥ $150（USD，真实成交，不是折算）；
+     - 现价必须 ≥ 近 90 秒最高价 × 0.78（没从高点塌回去 → RICK 那种 17 秒 19 倍插针后
+       跌回 36% 的直接被挡）；单币失败 3 分钟内不重复查，日限 200 次（免 key 300 次/天）。
+     - 拿不到 1 秒 K 线（限流/超预算）时退回严格口径：只认 DexScreener 5 分钟真实成交额，
+       不再用“20 秒内有成交”的折算量能放行。
+  ② 拉新币间隔 70s → 30s（新币入池延迟从 ≤70s + 一个 tick 压到 ≤30s + 一个 tick）。
+  ③ 日额度：快线独立按 12 条/天算（原与老线共用 8 条，30 秒级节奏 3 分钟就打光），
+     并加 60 秒最小推送间隔防瞬间刷屏。
+v3（2026-12-23 00:14 收紧，v2 中间版试用 8 分钟推 8 条半数回落后的修正）：
+  ① 现价必须高于“最早看到价”≥1.05x（低于首发的一律不追，挡死猫跳）；
+  ② 30 秒急拉：单 tick 涨幅≥1.30，且 60 秒（前 2 个 tick）涨幅≥1.35（挡单点针）；
+  ③ 量能优先用 DexScreener 真实 5 分钟成交额；仅 DexScreener 未收录/刚建池 0 成交额时，
+     才用 pumpdata “20 秒内有成交”折算，并在推送文案里如实标注；
+  ④ 每个 tick 最多推 1 条（30 秒一轮，避免 1 分钟刷屏打光日额度 8 条）。
 背景：GitHub Actions cron 最小间隔 5 分钟、老流程一轮全跑完还要 4 分钟，
       “出生后 1 分钟内急拉”的币（INSTAR 类）老节奏最快 5~9 分钟后才看到。
       本文件在同一个 GitHub Actions job 里常驻循环（每次 job 最多约 5.5 小时），
@@ -68,7 +84,7 @@ COUNT_FILE = os.path.join(BASE_DIR, "ignition_count.json")
 PUSH_LOG = os.path.join(BASE_DIR, "ignition_push_log.jsonl")
 
 TICK_SEC = 30                 # 每 30 秒一个 tick（对齐 30 秒网格）
-LAUNCH_POLL_SEC = 70          # launches 增量轮询间隔（≈ 每分钟 0.86 次，躲开 pumpdata 免 key 日限额）
+LAUNCH_POLL_SEC = 30          # launches 增量轮询间隔（与 tick 对齐，新币入池延迟 ≤30s；单次只 1 个请求）
 LAUNCH_POLL_MAX = 300         # 被 429/402 限流时降到 5 分钟
 WATCH_MAX_AGE_MIN = 30        # 只在出生后 30 分钟内找（加速老点火线 v3 的 30 分钟）
 MAX_WATCH = 1200
@@ -78,10 +94,20 @@ STATE_COMMIT_SEC = 180        # 每 3 分钟回写一次状态到 git
 PREPUSH_MIN_X = 1.05          # 现价必须已高于“最早看到价”（低于首发=死猫跳，不追）
 TICK_BURST_MIN_RISE = 1.30    # 30 秒 tick 急拉最低单 tick 涨幅（采样比 1m K 线细，门槛略提防噪）
 TICK_SUSTAIN_X = 1.35         # 60 秒（2 个 tick）持续涨幅下限，滤单根尖刺
+# v4 推送前 1 秒 K 线复核（用真实成交额 + 没塌回高点，挡秒级插针/死猫跳）
+CANDLE_URL = "https://pumpdata.fun/candles/{}.json?res=1s&from={}&to={}&limit=120"
+CONFIRM_LOOKBACK_SEC = 150    # 复核窗口：最近 150 秒 1 秒 K 线
+CONFIRM_VOL60_USD = 150.0     # 近 60 秒链上真实成交额下限（USD）
+CONFIRM_HOLD_RATIO = 0.78     # 现价 ≥ 近 90 秒最高价 × 0.78（没从高点塌回）
+CONFIRM_MAX_AGE_SEC = 25      # 最近一笔成交距今 ≤25 秒（还有人真在交易）
+CONFIRM_COOLDOWN_SEC = 180    # 同币复核没过 3 分钟内不重复查 K 线
+CANDLE_DAILY_BUDGET = 200     # 1 秒 K 线复核每天最多调用次数（免 key 300 次/天/IP，留余量）
+FAST_DAILY_CAP = 12           # 快线独立日额度（老点火线 DAILY_CAP=8 是 5 分钟节奏定的，不够 30 秒节奏用）
+MIN_PUSH_GAP_SEC = 60         # 两次推送最小间隔（防一个 tick 接一个 tick 刷屏）
 DEX_URL = "https://api.dexscreener.com/tokens/v1/solana/"
 PUMPDATA_PRICE_URL = "https://pumpdata.fun/price.json?mints="
 UA = "Mozilla/5.0 (compatible; CoinRadarIgnitionFast/1.0)"
-RULES_VERSION = "ignition_fast_v2_30s_pricejson"
+RULES_VERSION = "ignition_fast_v4_confirm1s"
 COMMIT_FILES = ["ignition_fast_state.json", "ignition_fast_watch.json",
                 "ignition_fast_heartbeat.json", "ignition_seen.json",
                 "ignition_count.json", "ignition_push_log.jsonl"]
@@ -245,6 +271,66 @@ def build_bars(ticks):
             row[4] = px
             row[5] = fnum(m5v, 0) / 5.0
     return [buckets[k] for k in sorted(buckets)]
+
+
+def confirm_1s(mint, now, ctx):
+    """v4 推送前复核：拉 pumpdata 1 秒 K 线（免费 300 次/天/IP），确认“真的在涨、真有人买”。
+    返回 (dict 或 None, err)；dict={"ok":bool,"vol60":USD,"hold":ratio,"age_s":秒,...}。
+    拿不到数据（限流/超预算/窗口内没成交）返回 (None, err)，由调用方走严格兜底。"""
+    cache = ctx.setdefault("cf_cache", {})
+    hit = cache.get(mint)
+    if hit and now - hit[0] < CONFIRM_COOLDOWN_SEC:
+        return hit[1], hit[2]
+    st = ctx["state"]
+    day = today_bj()
+    b = st.setdefault("candle_budget", {})
+    if b.get("date") != day:
+        b.clear()
+        b["date"] = day
+        b["n"] = 0
+    if int(b.get("n", 0)) >= CANDLE_DAILY_BUDGET:
+        cache[mint] = (now, None, "budget")
+        return None, "budget"
+    b["n"] = int(b.get("n", 0)) + 1
+    url = CANDLE_URL.format(mint, int(now - CONFIRM_LOOKBACK_SEC), int(now) + 3)
+    try:
+        d = fget(url, timeout=12, retries=1)
+    except urllib.error.HTTPError as e:
+        cache[mint] = (now, None, e.code)
+        return None, e.code
+    except Exception as e:
+        cache[mint] = (now, None, type(e).__name__)
+        return None, type(e).__name__
+    rows = d.get("candles") or []
+    sec = []
+    for r in rows:
+        try:
+            ts = float(r[0])
+            if ts > 1e11:
+                ts /= 1000.0
+            c = float(r[4]) if r[4] is not None else 0.0
+            hi = float(r[2]) if r[2] is not None else c
+            vol = float(r[6]) if len(r) > 6 and r[6] is not None else 0.0
+        except Exception:
+            continue
+        if c <= 0 or ts > now + 1:
+            continue
+        sec.append((ts, c, hi if hi > 0 else c, vol))
+    if not sec:
+        cache[mint] = (now, None, "empty")
+        return None, "empty"
+    last_ts, last_px, _, _ = sec[-1]
+    vol60 = sum(x[3] for x in sec if x[0] >= now - 60)
+    win90 = [x for x in sec if x[0] >= now - 90]
+    hi90 = max(x[2] for x in win90) if win90 else last_px
+    px_start = sec[0][1]
+    hold = last_px / hi90 if hi90 > 0 else 0.0
+    res = {"vol60": round(vol60, 1), "hold": round(hold, 3), "last_px": last_px,
+           "hi90": hi90, "age_s": round(max(0.0, now - last_ts), 1), "n": len(sec)}
+    res["ok"] = bool(vol60 >= CONFIRM_VOL60_USD and hold >= CONFIRM_HOLD_RATIO
+                     and last_px >= px_start * 0.95 and res["age_s"] <= CONFIRM_MAX_AGE_SEC)
+    cache[mint] = (now, res, None)
+    return res, None
 
 
 def detect(ticks, first_px):
@@ -455,6 +541,7 @@ def round_once(ctx, t0):
     sent_today = int(ctx["cnt"].get(today, 0)) if ctx["cnt"].get("date") == today else 0
     pushed = checked = cands = 0
     n_px = n_fresh = 0
+    conf_ok = conf_block = 0
     for m in list(watch.keys()):
         info = watch[m]
         q = quotes.get(m)
@@ -513,10 +600,26 @@ def round_once(ctx, t0):
         if not det:
             continue
         checked += 1
-        if sent_today + pushed >= DAILY_CAP:
+        if sent_today + pushed >= FAST_DAILY_CAP:
+            continue
+        if now - fnum(ctx["state"].get("last_push_ts"), 0) < MIN_PUSH_GAP_SEC:
             continue
         if pushed >= MAX_PER_TICK:
             break
+        # v4 推送前复核（1 秒 K 线真实成交）：挡秒级插针/假急拉；拿不到数据就退回“只认 Dex 真实成交额”
+        conf, cerr = confirm_1s(m, now, ctx)
+        if conf is None:
+            if q and m5v >= PRESCREEN_MIN_VOL_M5:
+                conf = {"ok": True, "vol60": None, "hold": None, "src": "dex_m5"}
+            else:
+                conf_block += 1
+                log(f"[快线·复核] {m} 无1秒K线( err={cerr} )且Dex无真实成交额 → 不推")
+                continue
+        if not conf.get("ok"):
+            conf_block += 1
+            log(f"[快线·复核] {m} 未过：近60秒成交=${conf.get('vol60')} 高点保持={conf.get('hold')} → 不推")
+            continue
+        conf_ok += 1
         res = det.get("res") or "burst_tick"
         is_burst = res == "burst_tick"
         sym = info.get("symbol") or (q or {}).get("symbol") or "?"
@@ -542,9 +645,14 @@ def round_once(ctx, t0):
             liq_txt = "流动性：DexScreener 未收录（pumpdata 链上刚有实时成交）"
         proxy_mode = not (q and m5v >= PRESCREEN_MIN_VOL_M5)
         if proxy_mode:
-            vol_line = "- 量能：链上实时成交活跃（最近 20 秒内有成交；DexScreener 暂无成交额，按成交活跃折算）\n"
+            vol_line = "- 量能：DexScreener 暂无成交额（新币刚建池），已用 1 秒 K 线复核真实成交\n"
         else:
             vol_line = f"- 量能：本分钟估算 **{fmt_money(det['med_vol_usd'])}**；5分钟成交：{fmt_money(m5v)}；"
+        if conf.get("vol60") is not None:
+            conf_line = (f"- 复核（1秒K线）：近60秒真实成交 **{fmt_money(conf['vol60'])}**，"
+                         f"现价≈近90秒最高×{conf['hold']:.2f}（没塌回），最近成交 {conf['age_s']:.0f} 秒前\n")
+        else:
+            conf_line = "- 复核：DexScreener 5分钟真实成交额达标（1秒K线暂不可用）\n"
         title = f"点火快报 · {sym}"
         desp = (
             f"**{sym}** · Solana · 首小时点火快线（30秒级盯盘·{'1分钟急拉' if is_burst else '3分钟急拉'}）\n\n"
@@ -554,7 +662,7 @@ def round_once(ctx, t0):
             f"- 相对最早看到价：**{det['prepush_x']:.2f}x**（基准 ${base_px:.4g}，首次看到 {first_bj}）\n"
             f"- 推送价（现价）：**${det['price_usd']:.4g}**\n"
             f"- 信号价：${sig_px:.4g}（现价相对信号 {det['price_usd']/sig_px:.2f}x）\n"
-            + vol_line + liq_txt + "\n" +
+            + vol_line + conf_line + liq_txt + "\n" +
             f"- 入池市值：{fmt_money(info.get('first_mcap'))}\n\n"
             f"风险提示：这是“出生后几分钟内强势点火”的早期信号，越早假信号越多；"
             f"请先在欧易App核验能搜到、能成交，小额试，自担风险；买卖由你决定。\n\n"
@@ -575,6 +683,8 @@ def round_once(ctx, t0):
             "med_vol_usd": det["med_vol_usd"], "liquidity_usd": liq or None,
             "first_mcap_usd": info.get("first_mcap"), "mode": "live",
             "kline_res": res, "burst": is_burst, "vol_proxy": proxy_mode,
+            "conf_vol60_usd": conf.get("vol60"), "conf_hold": conf.get("hold"),
+            "conf_src": conf.get("src") or "candle_1s",
             "signal_price_usd": sig_px, "rules_version": RULES_VERSION,
         }
         line = json.dumps(rec, ensure_ascii=False) + "\n"
@@ -584,6 +694,7 @@ def round_once(ctx, t0):
                 f.write(line)
         except Exception as e:
             log(f"[快线·日志] 写入失败：{e}")
+        ctx["state"]["last_push_ts"] = now
         ctx["seen"][m] = now
         watch.pop(m, None)
         ctx["ticks"].pop(m, None)
@@ -597,11 +708,13 @@ def round_once(ctx, t0):
     ctx["state"]["diag"] = {"tick": ctx["round"], "watch": len(mints), "added": added,
                             "dex_quotes": len(quotes), "pp_prices": len(prices),
                             "with_px": n_px, "fresh": n_fresh, "cands": cands,
-                            "checked": checked, "pushed": pushed, "took_s": round(took, 1),
+                            "checked": checked, "conf_ok": conf_ok, "conf_block": conf_block,
+                            "pushed": pushed, "took_s": round(took, 1),
                             "price_interval": ctx["price_interval"],
                             "launch_interval": ctx["launch_interval"]}
     log(f"[快线·tick{ctx['round']}] watch={len(mints)} dexscreener报价={len(quotes)} 实时价={len(prices)} "
-        f"有价={n_px} 活跃={n_fresh} 入池+{added} 候选={cands} 触发={checked} 推={pushed} "
+        f"有价={n_px} 活跃={n_fresh} 入池+{added} 候选={cands} 触发={checked} "
+        f"复核过={conf_ok} 复核挡={conf_block} 推={pushed} "
         f"耗时={took:.1f}s")
 
 
