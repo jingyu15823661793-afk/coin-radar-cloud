@@ -40,6 +40,7 @@ COUNT_FILE = os.path.join(BASE_DIR, "cold_ticket_count.json")
 PUSH_LOG = os.path.join(BASE_DIR, "cold_ticket_push_log.jsonl")
 GRAD_URL = "https://pumpdata.fun/graduations/{day}.json"
 COIN_URL = "https://pumpdata.fun/coin?q={mint}"
+DEX_URL = "https://api.dexscreener.com/tokens/v1/solana/"
 
 # ---- 判据参数（30 天毕业币全样本校准）----
 GRAD_S_MIN = 3600          # 毕业耗时 >= 1 小时
@@ -59,7 +60,7 @@ DAILY_CAP = 99999          # 2026-12-23 用户要求全部放开每日额度（�
 MAX_PER_RUN = 50           # 每轮可推条数（原先 1）
 EVAL_KEEP_DAYS = 5
 
-RULES_VERSION = "cold_ticket_v1_grad1_10h_cold_dev100_299_nocap"
+RULES_VERSION = "cold_ticket_v1_grad1_10h_cold_dev100_299_nocap_dex"
 
 
 def bj_str(ts):
@@ -122,6 +123,34 @@ def passes_filter(r):
     return cold
 
 
+def fetch_dex(mints):
+    """DexScreener 批量报价（30 个/批）：新毕业币 /coin 索引延迟 1~2 天，Dex 当天可查。"""
+    out = {}
+    for i in range(0, len(mints), 30):
+        chunk = mints[i:i + 30]
+        try:
+            arr = get(DEX_URL + ",".join(chunk), timeout=20)
+        except Exception as e:
+            log(f"[Dex] 批量失败 {type(e).__name__} {str(e)[:60]}")
+            continue
+        if isinstance(arr, dict):
+            arr = arr.get("pairs") or []
+        for p in arr or []:
+            base = (p.get("baseToken") or {}).get("address")
+            if base not in chunk:
+                continue
+            liq = fnum((p.get("liquidity") or {}).get("usd"), 0)
+            old = out.get(base)
+            if old is not None and old["liq"] >= liq:
+                continue
+            out[base] = {
+                "symbol": (p.get("baseToken") or {}).get("symbol"),
+                "mcap": fnum(p.get("marketCap") or p.get("fdv"), 0),
+                "liq": liq,
+            }
+    return out
+
+
 def fetch_coin(mint):
     try:
         d = get(COIN_URL.format(mint=mint), timeout=15)
@@ -181,23 +210,29 @@ def main():
         return
 
     max_lookup = LIVE_LOOKUP if live else DRY_LOOKUP
+    batch = fresh[:max_lookup]
+    dex = fetch_dex([c["mint"] for c in batch])
     cands = []
-    for i, c in enumerate(fresh):
-        if i >= max_lookup:
-            break
-        coin = fetch_coin(c["mint"])
-        if coin is None:
-            continue
-        mc = fnum(coin.get("market_cap_usd_now"), 0)
-        c["symbol"] = coin.get("symbol") or coin.get("name") or "?"
+    for c in batch:
+        dx = dex.get(c["mint"])
+        if dx and dx.get("mcap"):
+            mc = dx["mcap"]
+            c["symbol"] = dx.get("symbol") or (c["mint"][:4] + "…")
+            c["mcap5"] = None
+            c["peak1"] = None
+        else:
+            # Dex 没报价时用 /coin 兜底（少量候选，不会打爆）
+            coin = fetch_coin(c["mint"])
+            if coin is None:
+                continue
+            mc = fnum(coin.get("market_cap_usd_now"), 0)
+            c["symbol"] = coin.get("symbol") or coin.get("name") or "?"
+            c["mcap5"] = fnum(coin.get("market_cap_usd_at_5m"), 0) or None
+            c["peak1"] = fnum(coin.get("peak_day1_usd"), 0) or None
         c["mcap"] = mc
-        c["mcap5"] = fnum(coin.get("market_cap_usd_at_5m"), 0) or None
-        c["peak1"] = fnum(coin.get("peak_day1_usd"), 0) or None
-        c["in_mcap"] = bool(MCAP_MIN <= mc <= MCAP_MAX)
+        c["in_mcap"] = bool(mc > 0 and MCAP_MIN <= mc <= MCAP_MAX)
         cands.append(c)
-        if live:
-            import time
-            time.sleep(0.15)
+    log(f"[详情] 候选 {len(batch)} 个，Dex报价 {len(dex)} 个，有市值 {sum(1 for c in cands if c['mcap'] > 0)} 个")
 
     for c in cands[:DRY_LOOKUP]:
         b = "缺失" if c["bundle"] is None else f"{c['bundle']:.2%}"
