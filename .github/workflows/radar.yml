@@ -175,10 +175,23 @@ jobs:
               ;;
           esac
 
-      - name: 冷门票线（100x 冷门慢磨型·试运行只扫描不推送）
+      - name: 冷门票线（100x 冷门慢磨型·实时）
         continue-on-error: true
+        env:
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          MODE: ${{ github.event.inputs.mode || 'normal' }}
         run: |
-          python cold_ticket_lane.py --dry
+          case "$MODE" in
+            test|dry)
+              echo "=== 冷门票线（试运行，不推送）==="
+              python cold_ticket_lane.py --dry
+              ;;
+            *)
+              echo "=== 冷门票线（实时）==="
+              python cold_ticket_lane.py --live
+              ;;
+          esac
 
       - name: 刷量信号采集（只采集·不推送·不动任何规则）
         continue-on-error: true
