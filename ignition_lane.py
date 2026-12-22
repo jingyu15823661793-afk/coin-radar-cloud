@@ -97,8 +97,8 @@ PRESCREEN_MIN_VOL_M5 = 50.0
 MAX_GECKO_CHECK = 15      # 每轮最多精查 15 个（GeckoTerminal 限流）
 WATCH_MAX_AGE_MIN = 30    # 入池后最多留 30 分钟（v3: 45→30，只做出生前期）
 MAX_WATCH = 1800
-DAILY_CAP = 8
-MAX_PER_RUN = 2
+DAILY_CAP = 99999          # 2026-12-23 用户要求全部放开每日额度（原先 8）
+MAX_PER_RUN = 50           # 每轮可推条数（原先 2）
 COOLDOWN_HOURS = 24
 
 
