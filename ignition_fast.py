@@ -96,7 +96,7 @@ LAUNCH_POLL_MAX = 300         # 被 429/402 限流时降到 5 分钟
 WATCH_MAX_AGE_MIN = 30        # 只在出生后 30 分钟内找（加速老点火线 v3 的 30 分钟）
 MAX_WATCH = 1200
 TICKS_KEEP_SEC = 45 * 60
-MAX_PER_TICK = 1              # 每个 tick 最多推 1 条（30 秒一轮，避免 1 分钟内刷屏吃光日额度）
+MAX_PER_TICK = 10             # 2026-12-23 用户要求全部放开额度：每 tick 不再限 1 条（原先 1）
 STATE_COMMIT_SEC = 180        # 每 3 分钟回写一次状态到 git
 PREPUSH_MIN_X = 1.05          # 现价必须已高于“最早看到价”（低于首发=死猫跳，不追）
 TICK_BURST_MIN_RISE = 1.30    # 30 秒 tick 急拉最低单 tick 涨幅（采样比 1m K 线细，门槛略提防噪）
@@ -108,9 +108,9 @@ CONFIRM_VOL60_USD = 150.0     # 近 60 秒链上真实成交额下限（USD）
 CONFIRM_HOLD_RATIO = 0.78     # 现价 ≥ 近 90 秒最高价 × 0.78（没从高点塌回）
 CONFIRM_MAX_AGE_SEC = 25      # 最近一笔成交距今 ≤25 秒（还有人真在交易）
 CONFIRM_COOLDOWN_SEC = 180    # 同币复核没过 3 分钟内不重复查 K 线
-CANDLE_DAILY_BUDGET = 200     # 1 秒 K 线复核每天最多调用次数（免 key 300 次/天/IP，留余量）
-FAST_DAILY_CAP = 12           # 快线独立日额度（老点火线 DAILY_CAP=8 是 5 分钟节奏定的，不够 30 秒节奏用）
-MIN_PUSH_GAP_SEC = 60         # 两次推送最小间隔（防一个 tick 接一个 tick 刷屏）
+CANDLE_DAILY_BUDGET = 280     # 1 秒 K 线复核每天最多调用次数（免 key 上限 300 次/天/IP，留 20 次余量）
+FAST_DAILY_CAP = 99999        # 2026-12-23 用户要求全部放开每日额度（原先 12）
+MIN_PUSH_GAP_SEC = 0          # 2026-12-23 取消最小推送间隔（原先 60 秒）
 # v5 入池硬排除（2026-12-23，30 天毕业币全样本校准；字段缺失按放行处理）
 FAST_DEV_MAX = 300            # DEV 历史发币 >= 300 次不推（≥10x 率 3.8%）
 FAST_BUYERS_MIN = 3           # 前10秒买家 < 3 不推（0~2 档 ≥10x 率 4.2%）
@@ -120,7 +120,7 @@ FAST_TOP_MAX = 0.50           # 最大买家 >= 50% 不推（≥10x 率 2.2%）
 DEX_URL = "https://api.dexscreener.com/tokens/v1/solana/"
 PUMPDATA_PRICE_URL = "https://pumpdata.fun/price.json?mints="
 UA = "Mozilla/5.0 (compatible; CoinRadarIgnitionFast/1.0)"
-RULES_VERSION = "ignition_fast_v5_gate_dev300"
+RULES_VERSION = "ignition_fast_v6_gate_dev300_nocap"
 COMMIT_FILES = ["ignition_fast_state.json", "ignition_fast_watch.json",
                 "ignition_fast_heartbeat.json", "ignition_seen.json",
                 "ignition_count.json", "ignition_push_log.jsonl"]
