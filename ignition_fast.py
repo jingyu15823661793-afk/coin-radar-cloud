@@ -73,8 +73,11 @@ LAUNCH_POLL_MAX = 300         # 被 429/402 限流时降到 5 分钟
 WATCH_MAX_AGE_MIN = 30        # 只在出生后 30 分钟内找（加速老点火线 v3 的 30 分钟）
 MAX_WATCH = 1200
 TICKS_KEEP_SEC = 45 * 60
-MAX_PER_TICK = 2              # 每个 tick 最多推 2 条（保持老点火线 MAX_PER_RUN=2 的体感）
+MAX_PER_TICK = 1              # 每个 tick 最多推 1 条（30 秒一轮，避免 1 分钟内刷屏吃光日额度）
 STATE_COMMIT_SEC = 180        # 每 3 分钟回写一次状态到 git
+PREPUSH_MIN_X = 1.05          # 现价必须已高于“最早看到价”（低于首发=死猫跳，不追）
+TICK_BURST_MIN_RISE = 1.30    # 30 秒 tick 急拉最低单 tick 涨幅（采样比 1m K 线细，门槛略提防噪）
+TICK_SUSTAIN_X = 1.35         # 60 秒（2 个 tick）持续涨幅下限，滤单根尖刺
 DEX_URL = "https://api.dexscreener.com/tokens/v1/solana/"
 PUMPDATA_PRICE_URL = "https://pumpdata.fun/price.json?mints="
 UA = "Mozilla/5.0 (compatible; CoinRadarIgnitionFast/1.0)"
@@ -257,7 +260,7 @@ def detect(ticks, first_px):
     if entry_mcap < MIN_ENTRY_MCAP or entry_mcap > MAX_ENTRY_MCAP:
         return None
     prepush = last_px / first_px
-    if prepush > MAX_PREPUSH_X:
+    if prepush > MAX_PREPUSH_X or prepush < PREPUSH_MIN_X:
         return None
     det = None
     res = None
@@ -287,6 +290,13 @@ def detect(ticks, first_px):
                 res = "burst_tick"
     if not det:
         return None
+    # 30 秒 tick 急拉额外确认：单 tick 涨幅≥1.30，且 60 秒（前 2 个 tick）涨幅≥1.35，滤掉单点针/死猫跳
+    if res == "burst_tick":
+        if fnum(det.get("rise_x"), 0) < TICK_BURST_MIN_RISE:
+            return None
+        if len(ticks) >= 3 and fnum(ticks[-3][1], 0) > 0:
+            if last_px / ticks[-3][1] < TICK_SUSTAIN_X:
+                return None
     sig_ts = det.get("ts_sec") or ticks[-1][0]
     max_age = BURST_MAX_AGE_SEC if res == "burst_tick" else 12 * 60
     if ticks[-1][0] - sig_ts > max_age:
@@ -470,11 +480,12 @@ def round_once(ctx, t0):
         # （20 秒内这笔币确实成交过=有真实买盘；完全没成交的 tick 量能记 0，量能闸门自然拦掉）
         lt = fnum(pp.get("last_trade_ts"), 0)
         fresh = bool(lt and (now - lt) <= 20)
-        m5v = fnum((q or {}).get("m5_vol"), 0) if use_dex else 0
-        if use_dex and m5v >= PRESCREEN_MIN_VOL_M5:
+        m5v = fnum((q or {}).get("m5_vol"), 0)
+        if q and m5v >= PRESCREEN_MIN_VOL_M5:
+            # DexScreener 有真实成交额就用它（不管 liq 是否≥300；新币曲线早期 liq 常偏薄但成交额是真的）
             tick_vol = m5v
-        elif fresh:
-            # 代理量能：20 秒内有真实成交即视为有量，按 2×门槛折算（覆盖窗口内价格上涨；文案会如实标“折算”）
+        elif (q is None or m5v <= 0) and fresh:
+            # DexScreener 未收录/刚建池没成交额 → 用 pumpdata 20 秒内有成交折算（文案会如实标注）
             tick_vol = 10.0 * max(MIN_VOL_ABS, VOL_MCAP_RATIO * px * 1e9)
         else:
             tick_vol = 0.0
@@ -529,9 +540,9 @@ def round_once(ctx, t0):
             liq_txt = f"流动性：DexScreener 暂报 {fmt_money(q.get('liq'))}（新币曲线早期偏薄，以链上实时成交确认）"
         else:
             liq_txt = "流动性：DexScreener 未收录（pumpdata 链上刚有实时成交）"
-        proxy_mode = not (use_dex and m5v >= PRESCREEN_MIN_VOL_M5)
+        proxy_mode = not (q and m5v >= PRESCREEN_MIN_VOL_M5)
         if proxy_mode:
-            vol_line = "- 量能：链上实时成交活跃（最近 20 秒内有成交；DexScreener 未收录，暂无真实成交额）\n"
+            vol_line = "- 量能：链上实时成交活跃（最近 20 秒内有成交；DexScreener 暂无成交额，按成交活跃折算）\n"
         else:
             vol_line = f"- 量能：本分钟估算 **{fmt_money(det['med_vol_usd'])}**；5分钟成交：{fmt_money(m5v)}；"
         title = f"点火快报 · {sym}"
@@ -555,6 +566,7 @@ def round_once(ctx, t0):
             log(f"[快线·推送失败] {sym} {why}")
             continue
         rec = {
+            "push_channel": ch,
             "ts_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
             "ts_epoch": now, "lane": "ignition", "fast": True, "mint": m, "symbol": sym,
             "push_time_bj": bj_str(now), "trigger_bucket_bj": trig_bj,
