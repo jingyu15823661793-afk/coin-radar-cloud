@@ -175,6 +175,11 @@ jobs:
               ;;
           esac
 
+      - name: 冷门票线（100x 冷门慢磨型·试运行只扫描不推送）
+        continue-on-error: true
+        run: |
+          python cold_ticket_lane.py --dry
+
       - name: 刷量信号采集（只采集·不推送·不动任何规则）
         continue-on-error: true
         run: |
@@ -222,7 +227,7 @@ jobs:
           git add heartbeat.json
           # push_log.jsonl：Server酱推送成功后由脚本 append-only 写入，随本步一起提交留痕。
           # 只暂存已有文件，避免 git add 因列表含不存在的文件整条失败。
-          for f in seen.json clock.json okx_seen.json watchlist.json trend_seen.json trend_count.json trend_watch.json trend_exited.json push_log.jsonl early_state.json early_watch.json early_seen.json early_count.json breakout_state.json breakout_watch.json breakout_seen.json breakout_count.json steady_state.json steady_watch.json steady_seen.json steady_count.json steady_rise_dry.jsonl ignition_state.json ignition_watch.json ignition_seen.json ignition_count.json ignition_push_log.jsonl ignition_fast_state.json ignition_fast_watch.json ignition_fast_heartbeat.json slow_grind_state.json slow_grind_eval.json slow_grind_seen.json slow_grind_count.json slow_grind_push_log.jsonl radar_metrics.json pump_state.json pump_seen.json wash_state.json wash_samples.jsonl observe_state.json observe_samples.jsonl; do
+          for f in seen.json clock.json okx_seen.json watchlist.json trend_seen.json trend_count.json trend_watch.json trend_exited.json push_log.jsonl early_state.json early_watch.json early_seen.json early_count.json breakout_state.json breakout_watch.json breakout_seen.json breakout_count.json steady_state.json steady_watch.json steady_seen.json steady_count.json steady_rise_dry.jsonl ignition_state.json ignition_watch.json ignition_seen.json ignition_count.json ignition_push_log.jsonl ignition_fast_state.json ignition_fast_watch.json ignition_fast_heartbeat.json slow_grind_state.json slow_grind_eval.json slow_grind_seen.json slow_grind_count.json slow_grind_lookup.json slow_grind_push_log.jsonl cold_ticket_state.json cold_ticket_eval.json cold_ticket_seen.json cold_ticket_count.json cold_ticket_push_log.jsonl radar_metrics.json pump_state.json pump_seen.json wash_state.json wash_samples.jsonl observe_state.json observe_samples.jsonl; do
             [ -f "$f" ] && git add "$f"
           done
           if ! git diff --cached --quiet; then
