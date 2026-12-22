@@ -1,60 +1,4 @@
 {
-  "DEenhHGKmbKPvA6R7vX1oGT4XSjd8zHYGabBofG8pump": {
-    "symbol": "undefined",
-    "first_ts": 1797858915,
-    "first_mcap": 3151.0,
-    "deployer_launches": 0,
-    "bundle_share": null
-  },
-  "5GENRUKScjTRLhHVcpFMqSi9hLnz4SLGsAHKhJmfpump": {
-    "symbol": "ANFIELDB",
-    "first_ts": 1797858915,
-    "first_mcap": 2430.0,
-    "deployer_launches": 0,
-    "bundle_share": null
-  },
-  "4ZbQ2Q8fQCxf8BLnfTgKcwVsUoeNyas9VnzSsDjipump": {
-    "symbol": "MACHINA",
-    "first_ts": 1797858915,
-    "first_mcap": 8090.0,
-    "deployer_launches": 0,
-    "bundle_share": null
-  },
-  "5TTnUjHrXpFmocKFSfS4mW6XgsBzcFASK8rWnXKHpump": {
-    "symbol": "YOKAI",
-    "first_ts": 1797858915,
-    "first_mcap": 4381.0,
-    "deployer_launches": 215,
-    "bundle_share": null
-  },
-  "8DEQtyvavBRYBgRtEN8xPNEgeF9wUednnGcZv7jCpump": {
-    "symbol": "UPMAS",
-    "first_ts": 1797858915,
-    "first_mcap": 2251.0,
-    "deployer_launches": 0,
-    "bundle_share": null
-  },
-  "9BeXZfX8x4uXyNpt4pLKa6c8F1KUVAM5oVVSYSxaaqa9": {
-    "symbol": "CALLOUT",
-    "first_ts": 1797858915,
-    "first_mcap": 4365.0,
-    "deployer_launches": 11,
-    "bundle_share": null
-  },
-  "9YYQR4xhtY4FSi7mTiWUZWvwKBvKybYNpR43HSHPpump": {
-    "symbol": "SELBY",
-    "first_ts": 1797858915,
-    "first_mcap": 3029.0,
-    "deployer_launches": 0,
-    "bundle_share": null
-  },
-  "2d8AKZKgDircJJVxFpy5nTBgED9vTdvkvPhq1vFnpump": {
-    "symbol": "skulls.md",
-    "first_ts": 1797858915,
-    "first_mcap": 3371.0,
-    "deployer_launches": 216,
-    "bundle_share": null
-  },
   "GZ4sN7GpAdnUVjhj7togMCakYuP5XotUT9ypb3Y3pump": {
     "symbol": "DOOYET",
     "first_ts": 1797859218,
@@ -180,5 +124,26 @@
     "first_mcap": 3032.0,
     "deployer_launches": 2,
     "bundle_share": 0.022613
+  },
+  "FX88UENy9yn9mNGvWKtUDm2HRnGnvr8J6uhboRDvpump": {
+    "symbol": null,
+    "first_ts": 1797902116,
+    "first_mcap": 3040.0,
+    "deployer_launches": 0,
+    "bundle_share": 0.006656
+  },
+  "3DyNonU1kf4y9B9FGHEPXBfQniFNsZQrieLvtneBETCH": {
+    "symbol": null,
+    "first_ts": 1797902116,
+    "first_mcap": 3065.0,
+    "deployer_launches": 0,
+    "bundle_share": 0.050439
+  },
+  "EUFCRhM7FD6tQJWdvSURTNhwftJRHgH58QsEW27cpump": {
+    "symbol": null,
+    "first_ts": 1797902116,
+    "first_mcap": 3058.0,
+    "deployer_launches": 0,
+    "bundle_share": 0.018397
   }
 }
