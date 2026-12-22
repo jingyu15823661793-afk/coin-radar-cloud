@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-首小时点火快线（ignition fast lane）v4 —— 突破 5 分钟轮询的常驻 30 秒级盯盘
+首小时点火快线（ignition fast lane）v5 —— 突破 5 分钟轮询的常驻 30 秒级盯盘
 ==============================================================================
+v5（2026-12-23 02:3x，30 天毕业币全样本校准加“入池硬排除”）：
+  - DEV 历史发币 >= 300 次 → 不推（该档 ≥10x 仅 3.8%，全样本基线 6.93%）；
+  - 前10秒买家 < 3 或 >= 100 → 不推（0~2 档 4.2%，>=100 档 5.4% 且 0 个 100x）；
+  - bundle >= 50% → 不推（3.8%）；最大买家 top >= 50% → 不推（2.2%）。
+  - 注意：pumpdata /launches/since.json 里新币的 buyers_first_10s / bundle_supply_share
+    经常是 null，top_buyer_share 该接口不提供 → 这三项“有值才挡、缺值放行”，
+    目前真正每次都生效的是 DEV>=300 这一条。阈值集中在本文件 FAST_* 常量。
 v4（2026-12-23 00:3x 加入“1 秒 K 线复核”，用真实成交挡掉秒级插针/假急拉）：
   ① 推送前用 pumpdata /candles 1 秒 K 线复核最近 150 秒：
      - 近 60 秒链上真实成交额必须 ≥ $150（USD，真实成交，不是折算）；
@@ -104,10 +111,16 @@ CONFIRM_COOLDOWN_SEC = 180    # 同币复核没过 3 分钟内不重复查 K 线
 CANDLE_DAILY_BUDGET = 200     # 1 秒 K 线复核每天最多调用次数（免 key 300 次/天/IP，留余量）
 FAST_DAILY_CAP = 12           # 快线独立日额度（老点火线 DAILY_CAP=8 是 5 分钟节奏定的，不够 30 秒节奏用）
 MIN_PUSH_GAP_SEC = 60         # 两次推送最小间隔（防一个 tick 接一个 tick 刷屏）
+# v5 入池硬排除（2026-12-23，30 天毕业币全样本校准；字段缺失按放行处理）
+FAST_DEV_MAX = 300            # DEV 历史发币 >= 300 次不推（≥10x 率 3.8%）
+FAST_BUYERS_MIN = 3           # 前10秒买家 < 3 不推（0~2 档 ≥10x 率 4.2%）
+FAST_BUYERS_MAX = 100         # 前10秒买家 >= 100 不推（5.4% 且 0 个 100x）
+FAST_BUNDLE_MAX = 0.50        # bundle >= 50% 不推（≥10x 率 3.8%）
+FAST_TOP_MAX = 0.50           # 最大买家 >= 50% 不推（≥10x 率 2.2%）
 DEX_URL = "https://api.dexscreener.com/tokens/v1/solana/"
 PUMPDATA_PRICE_URL = "https://pumpdata.fun/price.json?mints="
 UA = "Mozilla/5.0 (compatible; CoinRadarIgnitionFast/1.0)"
-RULES_VERSION = "ignition_fast_v4_confirm1s"
+RULES_VERSION = "ignition_fast_v5_gate_dev300"
 COMMIT_FILES = ["ignition_fast_state.json", "ignition_fast_watch.json",
                 "ignition_fast_heartbeat.json", "ignition_seen.json",
                 "ignition_count.json", "ignition_push_log.jsonl"]
@@ -398,6 +411,24 @@ def detect(ticks, first_px):
     return det
 
 
+def fast_gate_ok(info):
+    """v5 入池硬排除（30 天毕业币校准）。字段缺失按放行处理。
+    DEV>=300 不推；前10秒买家 <3 或 >=100 不推；bundle>=50% 不推；top>=50% 不推。"""
+    dl = info.get("dev_launches")
+    if dl is not None and fnum(dl, 0) >= FAST_DEV_MAX:
+        return False
+    b10 = info.get("buyers10s")
+    if b10 is not None and (fnum(b10, 0) < FAST_BUYERS_MIN or fnum(b10, 0) >= FAST_BUYERS_MAX):
+        return False
+    bun = info.get("bundle")
+    if bun is not None and fnum(bun, 0) >= FAST_BUNDLE_MAX:
+        return False
+    top = info.get("top")
+    if top is not None and fnum(top, 0) >= FAST_TOP_MAX:
+        return False
+    return True
+
+
 def pull_launches(ctx, now):
     """pumpdata launches 增量入池。返回 (入池数, 错误状态码或 None)。"""
     state = ctx["state"]
@@ -413,7 +444,7 @@ def pull_launches(ctx, now):
         return 0, None
     recs = parse_launches(data)
     new_since = data.get("next_since") or data.get("since") or since
-    added = 0
+    added = gated = 0
     seen, watch = ctx["seen"], ctx["watch"]
     for r in recs:
         m = r.get("mint")
@@ -425,9 +456,21 @@ def pull_launches(ctx, now):
         ct = parse_ts(r.get("created")) or now
         if now - ct > WATCH_MAX_AGE_MIN * 60:     # 重启回补时跳过已过观察期的老币
             continue
-        watch[m] = {"symbol": r.get("symbol"), "first_ts": ct, "first_px": None,
-                    "first_mcap": mc, "miss": 0, "lowliq": 0}
+        devlh = r.get("deployer_launches_before")
+        b10 = r.get("buyers_first_10s")
+        bun = r.get("bundle_supply_share")
+        topb = r.get("top_buyer_share")
+        info = {"symbol": r.get("symbol"), "first_ts": ct, "first_px": None,
+                "first_mcap": mc, "miss": 0, "lowliq": 0,
+                "dev_launches": (int(fnum(devlh, 0)) if devlh is not None else None),
+                "buyers10s": b10, "bundle": bun, "top": topb}
+        if not fast_gate_ok(info):
+            gated += 1
+            continue
+        watch[m] = info
         added += 1
+    if gated:
+        log(f"[快线·入池] 硬排除挡掉 {gated} 个（DEV>=300 或 买家<3/>=100 或 bundle/top>=50%）")
     if new_since:
         state["since"] = new_since
     state["last_run_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
@@ -541,7 +584,7 @@ def round_once(ctx, t0):
     sent_today = int(ctx["cnt"].get(today, 0)) if ctx["cnt"].get("date") == today else 0
     pushed = checked = cands = 0
     n_px = n_fresh = 0
-    conf_ok = conf_block = 0
+    conf_ok = conf_block = gate_block = 0
     for m in list(watch.keys()):
         info = watch[m]
         q = quotes.get(m)
@@ -589,6 +632,9 @@ def round_once(ctx, t0):
                 or (h1_chg >= 25 and m5v >= 100)
                 or tick_chg >= 1.08)
         if not fast:
+            continue
+        if not fast_gate_ok(info):
+            gate_block += 1
             continue
         if cooling(ctx["seen"], m, now):
             continue
@@ -709,12 +755,13 @@ def round_once(ctx, t0):
                             "dex_quotes": len(quotes), "pp_prices": len(prices),
                             "with_px": n_px, "fresh": n_fresh, "cands": cands,
                             "checked": checked, "conf_ok": conf_ok, "conf_block": conf_block,
+                            "gate_block": gate_block,
                             "pushed": pushed, "took_s": round(took, 1),
                             "price_interval": ctx["price_interval"],
                             "launch_interval": ctx["launch_interval"]}
     log(f"[快线·tick{ctx['round']}] watch={len(mints)} dexscreener报价={len(quotes)} 实时价={len(prices)} "
         f"有价={n_px} 活跃={n_fresh} 入池+{added} 候选={cands} 触发={checked} "
-        f"复核过={conf_ok} 复核挡={conf_block} 推={pushed} "
+        f"复核过={conf_ok} 复核挡={conf_block} 硬排除挡={gate_block} 推={pushed} "
         f"耗时={took:.1f}s")
 
 
