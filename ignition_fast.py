@@ -449,14 +449,9 @@ def round_once(ctx, t0):
         info = watch[m]
         q = quotes.get(m)
         pp = prices.get(m) or {}
-        # 流动性：DexScreener 有报价时沿用老规则 liq≥$300；没被 DexScreener 收录的新币靠 pumpdata 实时成交确认
-        if q and q["liq"] < MIN_LIQ_USD:
-            info["lowliq"] = int(info.get("lowliq", 0)) + 1
-            if info["lowliq"] >= 2:
-                watch.pop(m, None)
-                ctx["ticks"].pop(m, None)
-            continue
-        info["lowliq"] = 0
+        # 新币前几分钟 DexScreener 流动性常显示 <$300 甚至还没收录（INSTAR 类出生 1 分钟拉盘时曲线真实储备才几十刀），
+        # 不能拿它当硬闸门：DexScreener 数据只在“流动性>=MIN_LIQ_USD”时采用，否则以 pumpdata 链上实时成交为准。
+        use_dex = bool(q and q.get("liq", 0) >= MIN_LIQ_USD)
         px = fnum(pp.get("price"), 0)
         if px <= 0:
             px = fnum((q or {}).get("priceUsd"), 0)
@@ -475,8 +470,8 @@ def round_once(ctx, t0):
         # （20 秒内这笔币确实成交过=有真实买盘；完全没成交的 tick 量能记 0，量能闸门自然拦掉）
         lt = fnum(pp.get("last_trade_ts"), 0)
         fresh = bool(lt and (now - lt) <= 20)
-        m5v = fnum((q or {}).get("m5_vol"), 0)
-        if q and m5v >= PRESCREEN_MIN_VOL_M5:
+        m5v = fnum((q or {}).get("m5_vol"), 0) if use_dex else 0
+        if use_dex and m5v >= PRESCREEN_MIN_VOL_M5:
             tick_vol = m5v
         elif fresh:
             # 代理量能：20 秒内有真实成交即视为有量，按 2×门槛折算（覆盖窗口内价格上涨；文案会如实标“折算”）
@@ -490,8 +485,8 @@ def round_once(ctx, t0):
             keep = max(1, TICKS_KEEP_SEC // TICK_SEC)
             del arr[:max(0, len(arr) - keep)]
         tick_chg = (px / arr[-2][1]) if len(arr) >= 2 and arr[-2][1] > 0 else 0
-        m5_chg = fnum((q or {}).get("m5_chg"), 0)
-        h1_chg = fnum((q or {}).get("h1_chg"), 0)
+        m5_chg = fnum((q or {}).get("m5_chg"), 0) if use_dex else 0
+        h1_chg = fnum((q or {}).get("h1_chg"), 0) if use_dex else 0
         fast = ((m5_chg >= PRESCREEN_M5_PCT)
                 or (h1_chg >= 25 and m5v >= 100)
                 or tick_chg >= 1.08)
@@ -527,10 +522,14 @@ def round_once(ctx, t0):
                 f"prepush {det['prepush_x']}x mcap {fmt_money(det['price_usd'] * 1e9)}")
             pushed += 1
             continue
-        liq = fnum((q or {}).get("liq"), 0)
-        liq_txt = (f"流动性：{fmt_money(liq)}" if q
-                   else "流动性：DexScreener 未收录，pumpdata 显示刚有链上成交")
-        proxy_mode = not (q and m5v >= PRESCREEN_MIN_VOL_M5)
+        liq = fnum((q or {}).get("liq"), 0) if use_dex else 0
+        if use_dex:
+            liq_txt = f"流动性：{fmt_money(liq)}"
+        elif q:
+            liq_txt = f"流动性：DexScreener 暂报 {fmt_money(q.get('liq'))}（新币曲线早期偏薄，以链上实时成交确认）"
+        else:
+            liq_txt = "流动性：DexScreener 未收录（pumpdata 链上刚有实时成交）"
+        proxy_mode = not (use_dex and m5v >= PRESCREEN_MIN_VOL_M5)
         if proxy_mode:
             vol_line = "- 量能：链上实时成交活跃（最近 20 秒内有成交；DexScreener 未收录，暂无真实成交额）\n"
         else:
@@ -582,9 +581,16 @@ def round_once(ctx, t0):
         pushed += 1
         log(f"[快线·推送] {sym} [{res}] 价 ${det['price_usd']:.4g} prepush {det['prepush_x']}x "
             f"rise {det['rise_x']}x mcap {fmt_money(det['price_usd'] * 1e9)} → 已发({ch})")
+    took = time.time() - t0
+    ctx["state"]["diag"] = {"tick": ctx["round"], "watch": len(mints), "added": added,
+                            "dex_quotes": len(quotes), "pp_prices": len(prices),
+                            "with_px": n_px, "fresh": n_fresh, "cands": cands,
+                            "checked": checked, "pushed": pushed, "took_s": round(took, 1),
+                            "price_interval": ctx["price_interval"],
+                            "launch_interval": ctx["launch_interval"]}
     log(f"[快线·tick{ctx['round']}] watch={len(mints)} dexscreener报价={len(quotes)} 实时价={len(prices)} "
         f"有价={n_px} 活跃={n_fresh} 入池+{added} 候选={cands} 触发={checked} 推={pushed} "
-        f"耗时={time.time() - t0:.1f}s")
+        f"耗时={took:.1f}s")
 
 
 def run(args):
