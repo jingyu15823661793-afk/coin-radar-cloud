@@ -1,0 +1,369 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+首小时点火线（ignition lane）—— 独立新线，不改动老四条线的任何规则/状态/额度。
+
+目的：比现有四条线更早抓到“出生后 15-20 分钟内就强势点火”的币（INSTAR 类比），
+      以及低起步市值（约 $2k）的快速启动币（BROK 类比）。
+
+判据（在 688 个历史币真实 1m K 线上做过 walk-forward 回测，只用 t 及之前数据）：
+  1. 至少有 LOOKBACK+1 根 5min K 线（≥20 分钟历史）
+  2. 最近 15min（3 个 5min 区间）涨幅 >= MIN_RISE_X（1.5x）
+  3. 最近 3 个区间里至少 2 根收涨
+  4. 当前收盘 >= 近 3 根最高价 * NEAR_HIGH_RATIO（0.85，仍在强势）
+  5. 窗口 5min 量能中位数 >= max($100, 2% * 市值)（相对门槛，兼容微市值）
+  6. 推送前涨幅（相对最早一根 5m 收）<= MAX_PREPUSH_X（5x）
+  7. 入池市值 $1,000 ~ $200,000
+  8. 粗筛要求 DexScreener 流动性 >= $300、近 5min 有成交
+
+独立资源：
+  - 状态：ignition_state.json / ignition_watch.json / ignition_seen.json / ignition_count.json
+  - 日志：ignition_push_log.jsonl（不写老 push_log.jsonl，不占全局 30 条额度）
+  - 日上限：IGN_DAILY_CAP（默认 8 条），同币 24h 只推一次
+"""
+import os
+import sys
+import json
+import time
+import statistics
+import datetime
+import urllib.parse
+import urllib.request
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, BASE_DIR)
+
+from early_lane import (log, get, load_json, save_json, fnum, now_ts,
+                        parse_launches, LAUNCHES_URL)
+from radar import push_notify, okx_app_link
+
+STATE_FILE = os.path.join(BASE_DIR, "ignition_state.json")
+WATCH_FILE = os.path.join(BASE_DIR, "ignition_watch.json")
+SEEN_FILE = os.path.join(BASE_DIR, "ignition_seen.json")
+COUNT_FILE = os.path.join(BASE_DIR, "ignition_count.json")
+PUSH_LOG = os.path.join(BASE_DIR, "ignition_push_log.jsonl")
+DRY_LOG = os.path.join(BASE_DIR, "ignition_dry.jsonl")
+DEX_TOKENS_URL = "https://api.dexscreener.com/tokens/v1/solana/"
+GT_OHLCV = ("https://api.geckoterminal.com/api/v2/networks/solana/pools/{pool}/ohlcv/minute"
+            "?aggregate=5&limit=100&currency=usd")
+
+# ---- 判据参数（与 _ign_backtest 校准结果一致）----
+LOOKBACK = 3              # 15min = 3 个 5min 区间
+MIN_RISE_X = 1.5          # 15min 涨幅 >= 1.5x
+MIN_UP_BARS = 2           # 3 个区间里至少 2 根收涨
+NEAR_HIGH_RATIO = 0.85    # 当前收盘 >= 近 3 根高点 * 0.85
+MIN_VOL_ABS = 100.0       # 5min 量能绝对下限（USD）
+VOL_MCAP_RATIO = 0.02     # 5min 量能中位 >= 2% * 市值
+MAX_PREPUSH_X = 5.0       # 推送前涨幅闸门
+RECENT_BARS_ONLY = 2      # 只认最近 2 根 5min 桶（防拿到旧数据补推）
+
+# ---- 池子与额度 ----
+MIN_ENTRY_MCAP = 1000.0
+MAX_ENTRY_MCAP = 200000.0
+MIN_LIQ_USD = 300.0       # 粗筛流动性下限（DexScreener）
+PRESCREEN_M5_PCT = 6.0    # 近 5min 涨幅 >= 6% 才进精查候选
+PRESCREEN_MIN_VOL_M5 = 50.0
+MAX_GECKO_CHECK = 15      # 每轮最多精查 15 个（GeckoTerminal 限流）
+WATCH_MAX_AGE_MIN = 45    # 入池后最多留 45 分钟
+MAX_WATCH = 1800
+DAILY_CAP = 8
+MAX_PER_RUN = 2
+COOLDOWN_HOURS = 24
+
+
+def fmt_money(v):
+    try:
+        v = float(v or 0)
+    except (TypeError, ValueError):
+        return "-"
+    if v >= 1e6:
+        return f"${v/1e6:.2f}M"
+    if v >= 1e3:
+        return f"${v/1e3:.1f}K"
+    return f"${v:,.0f}"
+
+
+def bj_str(ts):
+    return datetime.datetime.fromtimestamp(int(ts), datetime.timezone(datetime.timedelta(hours=8))).strftime("%m-%d %H:%M")
+
+
+def today_bj():
+    return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d")
+
+
+def _norm_bars(raw):
+    """Gecko OHLCV -> [[ts_sec,o,h,l,c,vol_usd],...] 升序，丢掉未收盘的当前桶。"""
+    out = []
+    now = time.time()
+    for r in raw or []:
+        try:
+            ts = int(r[0])
+            if ts > 10**12:
+                ts //= 1000
+            if ts + 300 > now:      # 当前未收盘的桶不要
+                continue
+            c = fnum(r[4], 0)
+            if c <= 0:
+                continue
+            out.append([ts, fnum(r[1], c), max(fnum(r[2], c), c),
+                        fnum(r[3], c), c, fnum(r[5], 0)])
+        except Exception:
+            continue
+    return sorted(out, key=lambda x: x[0])
+
+
+def check_ignition(bars):
+    """返回触发详情 dict 或 None。只认最近 RECENT_BARS_ONLY 根桶。"""
+    rows = sorted(bars, key=lambda x: x[0])
+    if len(rows) < LOOKBACK + 1:
+        return None
+    base_px = rows[0][4]
+    if base_px <= 0:
+        return None
+    start_b = max(LOOKBACK, len(rows) - RECENT_BARS_ONLY)
+    for b in range(start_b, len(rows)):
+        c = rows[b][4]
+        prev_c = rows[b - LOOKBACK][4]
+        if c <= 0 or prev_c <= 0:
+            continue
+        rise = c / prev_c
+        if rise < MIN_RISE_X:
+            continue
+        ups = sum(1 for j in range(b - LOOKBACK + 1, b + 1) if rows[j][4] > rows[j - 1][4])
+        if ups < MIN_UP_BARS:
+            continue
+        hh = max(rows[j][2] for j in range(b - LOOKBACK + 1, b + 1))
+        if c < hh * NEAR_HIGH_RATIO:
+            continue
+        vmed = statistics.median([rows[j][5] for j in range(b - LOOKBACK, b + 1)])
+        mcap_like = c * 1e9  # pump.fun 1B 供应；非 pump 只影响量能门槛，宁严不松
+        if vmed < max(MIN_VOL_ABS, VOL_MCAP_RATIO * mcap_like):
+            continue
+        prepush = c / base_px
+        if prepush > MAX_PREPUSH_X:
+            continue
+        return {
+            "ts_sec": rows[b][0], "price_usd": c, "prepush_x": round(prepush, 2),
+            "rise_x": round(rise, 2), "up_bars": ups, "med_vol_usd": round(vmed, 2),
+            "near_high": round(c / hh, 3) if hh else None, "base_px": base_px,
+            "bars": len(rows),
+        }
+    return None
+
+
+def fetch_dex_quotes(mints):
+    """批量取 DexScreener 行情，返回 {mint: {priceUsd, m5_chg, h1_chg, m5_vol, h1_vol, liq, fdv, pair}}"""
+    out = {}
+    for i in range(0, len(mints), 30):
+        chunk = mints[i:i + 30]
+        try:
+            d = get(DEX_TOKENS_URL + ",".join(chunk), timeout=25)
+            arr = d if isinstance(d, list) else (d.get("pairs") or [])
+        except Exception as e:
+            log(f"[粗筛] DexScreener 批量失败：{type(e).__name__} {str(e)[:60]}")
+            time.sleep(0.5)
+            continue
+        for p in arr:
+            base = (p.get("baseToken") or {}).get("address")
+            if base not in chunk:
+                continue
+            liq = fnum((p.get("liquidity") or {}).get("usd"), 0)
+            old = out.get(base)
+            if old and old.get("liq", 0) >= liq:
+                continue
+            pc = p.get("priceChange") or {}
+            vol = p.get("volume") or {}
+            out[base] = {
+                "priceUsd": fnum(p.get("priceUsd"), 0),
+                "m5_chg": fnum(pc.get("m5"), 0), "h1_chg": fnum(pc.get("h1"), 0),
+                "m5_vol": fnum(vol.get("m5"), 0), "h1_vol": fnum(vol.get("h1"), 0),
+                "liq": liq, "fdv": fnum(p.get("fdv"), 0),
+                "pair": p.get("pairAddress"), "symbol": (p.get("baseToken") or {}).get("symbol"),
+            }
+        time.sleep(0.25)
+    return out
+
+
+def fetch_gecko_bars(pool):
+    try:
+        d = get(GT_OHLCV.format(pool=pool), timeout=25)
+        raw = (d.get("data") or {}).get("attributes", {}).get("ohlcv_list") or []
+        return _norm_bars(raw)
+    except Exception as e:
+        log(f"[K线] {str(pool)[:10]} 拉取失败：{type(e).__name__}")
+        return []
+
+
+def append_jsonl(path, rec):
+    try:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except Exception as e:
+        log(f"[日志] 写入失败：{e}")
+
+
+def is_cooling(seen, mint, now):
+    ts = seen.get(mint)
+    if ts is None:
+        return False
+    try:
+        return (now - float(ts)) < COOLDOWN_HOURS * 3600
+    except (TypeError, ValueError):
+        return False
+
+
+def main():
+    live = "--live" in sys.argv
+    mode = "live" if live else "dry"
+    log(f"=== 首小时点火线启动（{mode}）判据=15min≥{MIN_RISE_X}x/近高{NEAR_HIGH_RATIO}/prepush≤{MAX_PREPUSH_X}x ===")
+
+    state = load_json(STATE_FILE, {})
+    watch = load_json(WATCH_FILE, {})
+    seen = load_json(SEEN_FILE, {})
+    cnt = load_json(COUNT_FILE, {})
+    now = now_ts()
+    today = today_bj()
+    sent_today = int(cnt.get(today, 0)) if cnt.get("date") == today else 0
+    quota = max(0, DAILY_CAP - sent_today)
+
+    # ---- 1. 增量入池 ----
+    since = state.get("since")
+    url = LAUNCHES_URL + "?check=1" + ("&since=" + str(since) if since else "")
+    new_since = since
+    try:
+        data = get(url, timeout=25)
+        recs = parse_launches(data)
+        new_since = data.get("next_since") or data.get("since") or since
+    except Exception as e:
+        log(f"[入池] 拉取失败：{type(e).__name__} {str(e)[:60]}")
+        recs = []
+    added = 0
+    for r in recs:
+        mint = r.get("mint")
+        if not mint or mint in watch or mint in seen:
+            continue
+        mc = fnum(r.get("market_cap_usd_now"), 0)
+        if mc < MIN_ENTRY_MCAP or mc > MAX_ENTRY_MCAP:
+            continue
+        watch[mint] = {
+            "symbol": r.get("symbol"), "first_ts": now, "first_mcap": mc,
+            "deployer_launches": r.get("deployer_launches_before"),
+            "bundle_share": r.get("bundle_supply_share"),
+            "early_buy_share": r.get("early_buy_share"),
+        }
+        added += 1
+    # 清理超龄 + 上限
+    for m in list(watch.keys()):
+        if (now - fnum(watch[m].get("first_ts"), now)) / 60 > WATCH_MAX_AGE_MIN:
+            watch.pop(m, None)
+    while len(watch) > MAX_WATCH:
+        watch.pop(next(iter(watch)))
+    log(f"[入池] 新入 {added} 个；监控池 {len(watch)} 个")
+
+    if not watch:
+        log("[完成] 池空，结束")
+        if live and new_since and new_since != since:
+            state["since"] = new_since
+            save_json(STATE_FILE, state)
+        return
+
+    # ---- 2. DexScreener 批量粗筛 ----
+    quotes = fetch_dex_quotes(list(watch.keys()))
+    cands = []
+    for m, info in watch.items():
+        q = quotes.get(m)
+        if not q:
+            continue
+        if q["liq"] < MIN_LIQ_USD:
+            continue
+        if not q["pair"]:
+            continue
+        if q["m5_vol"] < PRESCREEN_MIN_VOL_M5:
+            continue
+        fast = (q["m5_chg"] >= PRESCREEN_M5_PCT) or (q["h1_chg"] >= 25 and q["m5_vol"] >= 100)
+        if not fast:
+            continue
+        if is_cooling(seen, m, now):
+            continue
+        cands.append((q["m5_chg"], m, info, q))
+    cands.sort(key=lambda x: -x[0])
+    log(f"[粗筛] 命中 {len(cands)} 个（5min涨幅≥{PRESCREEN_M5_PCT}%）；精查前 {min(len(cands), MAX_GECKO_CHECK)} 个")
+
+    # ---- 3. Gecko 精查 + 推送 ----
+    pushed = 0
+    checked = 0
+    for _chg, m, info, q in cands:
+        if checked >= MAX_GECKO_CHECK:
+            break
+        if pushed >= MAX_PER_RUN or sent_today + pushed >= DAILY_CAP:
+            break
+        bars = fetch_gecko_bars(q["pair"])
+        checked += 1
+        time.sleep(0.35)
+        if len(bars) < LOOKBACK + 1:
+            continue
+        det = check_ignition(bars)
+        if not det:
+            continue
+        # 防止补推历史信号：触发桶必须是最近 ~10 分钟内
+        if now - det["ts_sec"] > 15 * 60:
+            continue
+        sym = info.get("symbol") or q.get("symbol") or "?"
+        base_px = det["base_px"]
+        trig_ts_bj = bj_str(det["ts_sec"])
+        first_ts_bj = bj_str(watch[m].get("first_ts") or now)
+        title = f"点火早报 · {sym}"
+        desp = (
+            f"**{sym}** · Solana · 首小时点火线（独立新线）\n\n"
+            f"CA（欧易App链上兑换搜索）：\n`{m}`\n\n"
+            f"触发桶 **{trig_ts_bj}**（北京时间）\n"
+            f"- 最近15min涨幅：**{det['rise_x']:.2f}x**（{det['up_bars']}/3 根收涨）\n"
+            f"- 相对最早5m价：**{det['prepush_x']:.2f}x**（最早 {first_ts_bj}，基准价 ${base_px:.3g}）\n"
+            f"- 触发价：**${det['price_usd']:.3g}**\n"
+            f"- 5min量能中位：**{fmt_money(det['med_vol_usd'])}**；流动性：{fmt_money(q['liq'])}\n"
+            f"- 入池市值：{fmt_money(info.get('first_mcap'))}\n\n"
+            f"风险提示：这是“出生后 15-20 分钟内强势点火”的早期信号，越早假信号越多；"
+            f"请先在欧易App核验能搜到、能成交，小额试，自担风险。\n\n"
+            f"👉 [点此打开欧易App·DEX兑换]({okx_app_link(m)})\n"
+            f"[链上核验页](https://pumpdata.fun/check/{m})"
+        )
+        rec = {
+            "ts_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "ts_epoch": now, "lane": "ignition", "mint": m, "symbol": sym,
+            "push_time_bj": bj_str(now), "trigger_bucket_bj": trig_ts_bj,
+            "price_usd": det["price_usd"], "prepush_x": det["prepush_x"],
+            "rise_x": det["rise_x"], "up_bars": det["up_bars"],
+            "med_vol_usd": det["med_vol_usd"], "liquidity_usd": q["liq"],
+            "first_mcap_usd": info.get("first_mcap"), "mode": mode,
+            "rules_version": "ignition_v1_15min_1.5x",
+        }
+        if not live:
+            log(f"[触发·dry] {sym} {trig_ts_bj} 价 ${det['price_usd']:.3g} 15m {det['rise_x']}x prepush {det['prepush_x']}x")
+            append_jsonl(DRY_LOG, rec)
+            continue
+        ok, channel, why = push_notify(title, desp, log, priority=None, lane="ignition")
+        if not ok:
+            log(f"[推送] 失败：{why}")
+            break
+        rec["push_channel"] = channel
+        append_jsonl(PUSH_LOG, rec)
+        seen[m] = now
+        watch.pop(m, None)
+        pushed += 1
+        log(f"[推送] {sym} {trig_ts_bj} 价 ${det['price_usd']:.3g} prepush {det['prepush_x']}x 15m {det['rise_x']}x → 已推")
+
+    # ---- 4. 状态落盘 ----
+    if live:
+        if pushed:
+            save_json(COUNT_FILE, {"date": today, today: sent_today + pushed})
+        if new_since and new_since != since:
+            state["since"] = new_since
+            state["last_run"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        save_json(STATE_FILE, state)
+        save_json(WATCH_FILE, watch)
+        save_json(SEEN_FILE, seen)
+    log(f"[完成] 精查 {checked} 个，推送 {pushed} 条（{mode}）")
+
+
+if __name__ == "__main__":
+    main()
