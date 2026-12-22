@@ -29,8 +29,8 @@ DRY_LOG = os.path.join(BASE, "steady_rise_dry.jsonl")
 GT_OHLCV = ("https://api.geckoterminal.com/api/v2/networks/solana/pools/{pool}/ohlcv/minute"
             "?aggregate=5&limit=100")
 MIN_MCAP, MAX_MCAP = 2000, 500000
-DAILY_CAP = 15             # 本线每日上限（用户 2026-12-22 要求从3提到15；全局日上限仍生效）
-MAX_PER_RUN = 2            # 每轮最多推 2 条（行情密集时不漏）
+DAILY_CAP = 99999          # 2026-12-23 用户要求全部放开每日额度（原先 15；全局日上限已同步关掉）
+MAX_PER_RUN = 50           # 每轮可推条数（原先 2）
 MIN_GAP_MIN = 30           # 同币冷却 30 分钟
 
 
