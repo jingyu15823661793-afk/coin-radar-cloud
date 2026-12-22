@@ -96,8 +96,8 @@ MAX_OWNER_PERCENT = 10.0
 MAX_TOP_HOLDER_PCT = 60.0
 
 # 推送额度
-DAILY_PUSH_LIMIT = 5
-MAX_PUSH_PER_RUN = 2
+DAILY_PUSH_LIMIT = 99999   # 2026-12-23 用户要求全部放开每日额度（原先 5）
+MAX_PUSH_PER_RUN = 50      # 每轮可推条数（原先 2）
 CONSECUTIVE_FAIL_ALERT = 6
 
 HTTP_TIMEOUT = 15
@@ -938,7 +938,7 @@ PUSH_LOG_FILE = os.path.join(BASE_DIR, "push_log.jsonl")
 # 主备通道：主 Server酱（已实现），备 PushPlus（本层新增）
 PUSHPLUS_TOKEN = (os.environ.get("PUSHPLUS_TOKEN") or "").strip()
 PRIMARY_FAIL_THRESHOLD = 2      # 主通道连续失败 N 次后切备（跨轮持久）
-GLOBAL_DAILY_CAP = 30           # 全局每日推送软上限（三线叠加；2026-12-22 从10提到30，配合持续上涨线扩容；0=不启用）
+GLOBAL_DAILY_CAP = 0            # 全局每日推送软上限；2026-12-23 用户要求全部放开（0=不启用）
 PRIORITY_TAG = {
     "S": "S级·极早期",          # 早期线
     "A": "A级·放量二次",        # 放量线
