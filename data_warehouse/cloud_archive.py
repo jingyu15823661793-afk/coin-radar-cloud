@@ -28,7 +28,7 @@ if KEY:
     H["x-api-key"] = KEY
 
 STOP = threading.Event()
-STAT = {"calls": 0, "coins": 0, "records": 0, "batches": 0, "http_err": 0, "net_err": 0}
+STAT = {"calls": 0, "coins": 0, "records": 0, "batches": 0, "http_err": 0, "net_err": 0, "http_codes": {}}
 
 
 def get(url, timeout=25):
@@ -40,6 +40,8 @@ def get(url, timeout=25):
         return json.loads(r.read().decode("utf-8", "ignore"))
     except urllib.error.HTTPError as e:
         STAT["http_err"] += 1
+        c = str(e.code)
+        STAT["http_codes"][c] = STAT["http_codes"].get(c, 0) + 1
         if e.code in (402, 429, 503):
             STOP.set()
         return {"_http": e.code, "_body": e.read(150).decode("utf-8", "replace")}
@@ -102,6 +104,14 @@ def main():
         ("graduations_yesterday", "https://pumpdata.fun/graduations/" +
          (datetime.datetime.now(CST) - datetime.timedelta(days=1)).strftime("%Y-%m-%d") + ".json"),
     ]
+    # 去重 URL（UTC 与北京时间的「今天/昨天」可能重合，避免浪费额度）
+    uniq_batches, seen_urls = [], set()
+    for kind, url in batches:
+        if url in seen_urls:
+            continue
+        seen_urls.add(url)
+        uniq_batches.append((kind, url))
+    batches = uniq_batches
     for kind, url in batches:
         d = get(url)
         if isinstance(d, dict) and "_http" not in d and "_err" not in d:
