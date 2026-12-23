@@ -1,7 +1,7 @@
 {
-  "label": "12-22 01:04 ~ 12-23 01:04（北京·全满24h）",
-  "start_ts": 1797872665,
-  "end_ts": 1797959065,
+  "label": "12-22 01:18 ~ 12-23 01:18（北京·全满24h）",
+  "start_ts": 1797873528,
+  "end_ts": 1797959928,
   "pushed": {
     "n": 0,
     "settled": 0,
@@ -16,81 +16,30 @@
     "peak_max": 0
   },
   "missed": {
-    "n": 31,
-    "settled": 31,
-    "win": 13,
-    "loss": 18,
-    "win_pct": 41.9,
-    "loss_pct": 58.1,
-    "net": -5,
-    "avg": -0.16,
-    "big10": 5,
+    "n": 8,
+    "settled": 8,
+    "win": 3,
+    "loss": 5,
+    "win_pct": 37.5,
+    "loss_pct": 62.5,
+    "net": -15,
+    "avg": -1.88,
+    "big10": 0,
     "big100": 0,
-    "peak_max": 24.5
+    "peak_max": 5.4
   },
-  "big3": 11,
-  "big10": 5,
+  "big3": 2,
+  "big10": 0,
   "big100": 0,
-  "reason_cnt": {
-    "未判": 4,
-    "毕业>24小时(僵尸盘)": 1
-  },
-  "top_missed": [
-    {
-      "mint": "2UAihUhWFJsmTUEVEwZ7W8p94mXAocMNyPZe7zUXpump",
-      "symbol": "GOD IS GOOD",
-      "pm": 24.51370233293134,
-      "mcap5": 1683.29,
-      "grad": 52631.0,
-      "dec": "推送",
-      "reasons": []
-    },
-    {
-      "mint": "HAwvrxPiDemTFuRW1xJoBQbVL1g3TqHa9iCzTcYpump",
-      "symbol": "GOD IS GOOD",
-      "pm": 22.978897430734058,
-      "mcap5": 1688.42,
-      "grad": 55949.0,
-      "dec": "推送",
-      "reasons": []
-    },
-    {
-      "mint": "JATQeqqxwK89HDjmKQESBXn3EDcJoiUGALoZiS4Rpump",
-      "symbol": "PUMPC",
-      "pm": 13.70789940357411,
-      "mcap5": 2701.09,
-      "grad": 5628.0,
-      "dec": "推送",
-      "reasons": []
-    },
-    {
-      "mint": "7UrcXy19mf5Z1qHbod4dovaZV2XNV4HVC3GPsP4rpump",
-      "symbol": "ZEREBLAST",
-      "pm": 11.386700830335998,
-      "mcap5": 4784.81,
-      "grad": 4968.0,
-      "dec": "推送",
-      "reasons": []
-    },
-    {
-      "mint": "4tmuFaVzRsvTPygS5UuJfi647yQDTXga8g39hDrtpump",
-      "symbol": "Christmas",
-      "pm": 10.954500839398637,
-      "mcap5": 1864.43,
-      "grad": 91637.0,
-      "dec": "不推送",
-      "reasons": [
-        "毕业>24小时(僵尸盘)"
-      ]
-    }
-  ],
+  "reason_cnt": {},
+  "top_missed": [],
   "archive": {
-    "runs": 0,
-    "coins": 0,
-    "records": 0,
-    "calls": 0,
-    "ptkey": false,
-    "limited": false
+    "runs": 1,
+    "coins": 34,
+    "records": 284,
+    "calls": 261,
+    "ptkey": true,
+    "limited": true
   },
   "coin_fix_calls": 120,
   "version": "v4.2-20261224"
