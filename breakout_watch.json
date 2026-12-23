@@ -1,18 +1,4 @@
 {
-  "9i7D5Kvkpw28EdcnQcB8TeGyFUejZWFLavdh62WYpump": {
-    "symbol": null,
-    "first_ts": 1797998436,
-    "first_mcap": 2919.0,
-    "deployer_launches": 0,
-    "bundle_share": 0.177464
-  },
-  "8igKwa3yjrMtspAFt6jMvAvnEU2QiHcoduUkFT4epump": {
-    "symbol": null,
-    "first_ts": 1797998436,
-    "first_mcap": 5527.0,
-    "deployer_launches": 0,
-    "bundle_share": 0.034713
-  },
   "C1qyL1Q6eDgiABxk2GVXHCzdHWbZqjXZZnQkqpCVpump": {
     "symbol": null,
     "first_ts": 1797999017,
@@ -488,5 +474,12 @@
     "first_mcap": 5047.0,
     "deployer_launches": 1,
     "bundle_share": 0.01
+  },
+  "A6ghipW2ukvJtLahVJU14q1UfYKVZL7Q9PW9Zz4Xpump": {
+    "symbol": null,
+    "first_ts": 1798041919,
+    "first_mcap": 2022.0,
+    "deployer_launches": 19,
+    "bundle_share": 0.168753
   }
 }
