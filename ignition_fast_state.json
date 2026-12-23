@@ -1,12 +1,12 @@
 {
-  "since": 1798010364,
-  "last_run_utc": "2026-12-23T07:19:30.237360+00:00",
+  "since": 1798010541,
+  "last_run_utc": "2026-12-23T07:22:30.210259+00:00",
   "diag": {
-    "tick": 139,
-    "watch": 301,
+    "tick": 145,
+    "watch": 298,
     "added": 6,
     "dex_quotes": 295,
-    "pp_prices": 301,
+    "pp_prices": 298,
     "with_px": 2,
     "fresh": 2,
     "cands": 2,
@@ -23,5 +23,5 @@
     "date": "2026-12-23",
     "n": 280
   },
-  "last_push_ts": 1798010370
+  "last_push_ts": 1798010550
 }
