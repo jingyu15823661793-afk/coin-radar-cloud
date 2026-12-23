@@ -1,114 +1,4 @@
 {
-  "B6XkJt5QgpaW7sRixgcEBEuC6DSw5cJEnx8jaNGbpump": {
-    "symbol": "KATANA",
-    "first_ts": 1798004415,
-    "first_mcap": 1667.0,
-    "deployer_launches": 0,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.0104,
-    "buyers_10s": null,
-    "_mcap_now": 1667.0
-  },
-  "BseKkRSQgx1i1MbjouLyu8hYbwEosrF4kPbMpjjenpvp": {
-    "symbol": "GOONCOIN",
-    "first_ts": 1798004415,
-    "first_mcap": 1645.0,
-    "deployer_launches": 0,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.0192,
-    "buyers_10s": null,
-    "_mcap_now": 1645.0
-  },
-  "HC4VpLJphaPqDXYo8KxGxrgPDrHzVQ5LCTqA1Xpupump": {
-    "symbol": "ZEPE",
-    "first_ts": 1798004415,
-    "first_mcap": 21965.0,
-    "deployer_launches": 0,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.3566,
-    "buyers_10s": null,
-    "_mcap_now": 26226.0
-  },
-  "6dFc6vE7Xt2STYdHqjbDT1PhtrhnB6oxYw9kKj8ypump": {
-    "symbol": "here",
-    "first_ts": 1798004415,
-    "first_mcap": 1698.0,
-    "deployer_launches": 0,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.085,
-    "buyers_10s": null,
-    "_mcap_now": 1643.0
-  },
-  "3moZRpAS9Buu27QbgGwiZWgpigJ6AyAJpS5qFrSN8kmq": {
-    "symbol": "PREHAMSTERKHV",
-    "first_ts": 1798004415,
-    "first_mcap": 1642.0,
-    "deployer_launches": 2,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.0,
-    "buyers_10s": null,
-    "_mcap_now": 1642.0
-  },
-  "FpqPk3Nyoq1cPF7n4tQGsLHJuPDRQxkVjDkw55Edpump": {
-    "symbol": "Flipto",
-    "first_ts": 1798004415,
-    "first_mcap": 1469.0,
-    "deployer_launches": 7,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.0038,
-    "buyers_10s": null,
-    "_mcap_now": 1436.0
-  },
-  "DJAcjVHF1iE38XZkR4AWxr2BkBKLiEfD6UpGa3u6ff7r": {
-    "symbol": "Astra6.3",
-    "first_ts": 1798004415,
-    "first_mcap": 1645.0,
-    "deployer_launches": 0,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.0035,
-    "buyers_10s": null,
-    "_mcap_now": 1634.0
-  },
-  "4zJ7jiTAzfgBxzMZM6eGsSRUzAuHNAV7jLTkLpMkpump": {
-    "symbol": "Financial ",
-    "first_ts": 1798004415,
-    "first_mcap": 1645.0,
-    "deployer_launches": 5,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.0035,
-    "buyers_10s": null,
-    "_mcap_now": 1636.0
-  },
-  "BgujTMfZ5nP1GKNdR93kRH7NyxaZRu9StyfQmo4vpump": {
-    "symbol": "ORD",
-    "first_ts": 1798004415,
-    "first_mcap": 1744.0,
-    "deployer_launches": 0,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0.0481,
-    "buyers_10s": null,
-    "_mcap_now": 1634.0
-  },
-  "REdYhwHNt5VjxNx4cti4w4RM9UxsKbjqPGSxe58pump": {
-    "symbol": "41858",
-    "first_ts": 1798004415,
-    "first_mcap": 13064.0,
-    "deployer_launches": 0,
-    "deployer_graduations": 0,
-    "bundle_share": 0,
-    "early_buy_share": 0,
-    "buyers_10s": null,
-    "_mcap_now": 1653.0
-  },
   "HZBFkdxrkTMa3WP3jNrVzNWg5RuuRCAhosTzjZYspump": {
     "symbol": "SANTA FORCE",
     "first_ts": 1798004714,
@@ -127,7 +17,8 @@
     "deployer_graduations": 30,
     "bundle_share": 0,
     "early_buy_share": 0.0394,
-    "buyers_10s": null
+    "buyers_10s": null,
+    "_mcap_now": 1.0
   },
   "2WYQUfF7ybDpeeCZzv8WYm3DahUVWcA9nntXjiq9pump": {
     "symbol": "Ibex",
@@ -137,7 +28,8 @@
     "deployer_graduations": 21,
     "bundle_share": 0,
     "early_buy_share": 0.4744,
-    "buyers_10s": null
+    "buyers_10s": null,
+    "_mcap_now": 1856.0
   },
   "tTFznMq4zQzWapJb99Uaaw8pTzZSeWvxBMMVTz1pump": {
     "symbol": "BIL",
@@ -147,7 +39,8 @@
     "deployer_graduations": 0,
     "bundle_share": 0,
     "early_buy_share": 0.0011,
-    "buyers_10s": null
+    "buyers_10s": null,
+    "_mcap_now": 1658.0
   },
   "HNkgBbXVR3cgVAfKS2y1vQqauS3bnDwKDyr1qxCapump": {
     "symbol": "RCPT",
@@ -157,7 +50,8 @@
     "deployer_graduations": 0,
     "bundle_share": 0,
     "early_buy_share": 0.0002,
-    "buyers_10s": null
+    "buyers_10s": null,
+    "_mcap_now": 1634.0
   },
   "J4GBSJFv18XTKWL9kr5N68zvBCp1VBe6wehC3iChpump": {
     "symbol": "fct_rn",
@@ -167,7 +61,8 @@
     "deployer_graduations": 1,
     "bundle_share": 0,
     "early_buy_share": 0.0602,
-    "buyers_10s": null
+    "buyers_10s": null,
+    "_mcap_now": 77.0
   },
   "FvGU3oT4H17y5bRHEyM96Fry317ffhDgKb7rgMowpump": {
     "symbol": "gooncoin",
@@ -177,7 +72,8 @@
     "deployer_graduations": 1,
     "bundle_share": 0,
     "early_buy_share": 0.0173,
-    "buyers_10s": null
+    "buyers_10s": null,
+    "_mcap_now": 1634.0
   },
   "4YsuyLZb4qWoq1eZGWuJQFa4XTccin5TLkkNwb3Xpump": {
     "symbol": "$FLY",
@@ -187,7 +83,8 @@
     "deployer_graduations": 0,
     "bundle_share": 0,
     "early_buy_share": 0.0455,
-    "buyers_10s": null
+    "buyers_10s": null,
+    "_mcap_now": 1634.0
   },
   "F1DVzEzRtdzNdGdCuGvLzZArgmnbMGYxdeZNWkGvpump": {
     "symbol": "FAROUK",
@@ -197,6 +94,77 @@
     "deployer_graduations": 0,
     "bundle_share": 0,
     "early_buy_share": 0,
+    "buyers_10s": null,
+    "_mcap_now": 1695.0
+  },
+  "5bbWLysDVXu95XjtDfsG94dyDPfMp5FWQuotm3Wgpump": {
+    "symbol": "LIQUITITTY",
+    "first_ts": 1798005018,
+    "first_mcap": 2773.0,
+    "deployer_launches": 0,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0.6489,
+    "buyers_10s": null
+  },
+  "57F7mENpbS6QNCCdt6Vdm698ea4Lr3Xy3yXdBqLspump": {
+    "symbol": "VLAT",
+    "first_ts": 1798005018,
+    "first_mcap": 13568.0,
+    "deployer_launches": 0,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0.6825,
+    "buyers_10s": null
+  },
+  "6v1NotD6LM2r5YYjuDNa9rSGwUDWfJi4hZvsUXUmpump": {
+    "symbol": "Grinch",
+    "first_ts": 1798005018,
+    "first_mcap": 1637.0,
+    "deployer_launches": 9,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0.001,
+    "buyers_10s": null
+  },
+  "FP9icW3eyaBVj7dwKpMJiQk2LcWN3b9wA2mRXT13pump": {
+    "symbol": "SANTA FORC",
+    "first_ts": 1798005018,
+    "first_mcap": 2262.0,
+    "deployer_launches": 0,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0.1669,
+    "buyers_10s": null
+  },
+  "8hHzDdY7H6mzjjqQ99qF4c2yioJcH3R6bZMxdNMipump": {
+    "symbol": "GCATS",
+    "first_ts": 1798005018,
+    "first_mcap": 18765.0,
+    "deployer_launches": 0,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0.3433,
+    "buyers_10s": null
+  },
+  "BzN7qTzGQ2C2S7Ah9hyEMc1kGAi4JFSeDWQFXtn6pump": {
+    "symbol": "Mcoin",
+    "first_ts": 1798005018,
+    "first_mcap": 1698.0,
+    "deployer_launches": 5,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0.0202,
+    "buyers_10s": null
+  },
+  "55o4c7kc8YZYhC7bWvgi8RBqKgTmngecnzvxksncpump": {
+    "symbol": "LONELEGEND",
+    "first_ts": 1798005018,
+    "first_mcap": 2413.0,
+    "deployer_launches": 0,
+    "deployer_graduations": 0,
+    "bundle_share": 0,
+    "early_buy_share": 0.3127,
     "buyers_10s": null
   }
 }
