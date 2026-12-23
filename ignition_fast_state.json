@@ -1,21 +1,21 @@
 {
-  "since": 1798031243,
-  "last_run_utc": "2026-12-23T13:07:30.258722+00:00",
+  "since": 1798031392,
+  "last_run_utc": "2026-12-23T13:10:00.339853+00:00",
   "diag": {
-    "tick": 165,
-    "watch": 307,
-    "added": 12,
-    "dex_quotes": 300,
-    "pp_prices": 307,
-    "with_px": 1,
-    "fresh": 1,
-    "cands": 1,
+    "tick": 170,
+    "watch": 317,
+    "added": 13,
+    "dex_quotes": 304,
+    "pp_prices": 317,
+    "with_px": 2,
+    "fresh": 2,
+    "cands": 2,
     "checked": 1,
     "conf_ok": 1,
     "conf_block": 0,
     "gate_block": 0,
     "pushed": 1,
-    "took_s": 4.1,
+    "took_s": 2.5,
     "price_interval": 30,
     "launch_interval": 30
   },
@@ -23,5 +23,5 @@
     "date": "2026-12-23",
     "n": 280
   },
-  "last_push_ts": 1798031250
+  "last_push_ts": 1798031400
 }
