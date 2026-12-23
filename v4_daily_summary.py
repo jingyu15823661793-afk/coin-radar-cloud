@@ -228,8 +228,8 @@ def main():
     big3 = [x for x in missed if x["pm"] >= 3]
     big10 = [x for x in missed if x["pm"] >= 10]
     big100 = [x for x in missed if x["pm"] >= 100]
-    reason_cnt = collections.Counter(";".join(x["reasons"]) or "未判" for x in big10)
-    top_missed = sorted(big10, key=lambda x: -x["pm"])[:10]
+    reason_cnt = collections.Counter(";".join(x["reasons"]) or "未判" for x in big3)
+    top_missed = sorted(big3, key=lambda x: -x["pm"])[:10]
 
     # 3) 存档账
     arch = [m for m in metas if start_ts - 86400 <= int(m.get("started_at") or 0) < end_ts + 86400]

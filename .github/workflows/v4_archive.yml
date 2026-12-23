@@ -1,4 +1,4 @@
-name: 新币雷达 · 云端只读存档（每日）
+name: 新币雷达 · 云端只读存档（每小时续采）
 
 # 用户 2026-12-24 同意：云端收集数据再存本地，供日后用真数据回测找原因找规律。
 # 本 workflow 完全独立：不推送、不交易、不登录 OKX、不修改任何现有推送脚本或状态文件。
@@ -7,7 +7,9 @@ name: 新币雷达 · 云端只读存档（每日）
 
 on:
   schedule:
-    - cron: '0 18 * * *'        # UTC 18:00 = 北京时间次日 02:00
+    # 每小时小批次滚动续采：PTKEY 有限流，一次跑 400 币只采到 34 币就停；
+    # 改为每小时 20 币 + 按 (mint, kind) 断点续采，全天覆盖近 24h 全部新币。
+    - cron: '10 * * * *'        # UTC 每小时 :10 = 北京时间每小时 :10
   workflow_dispatch:             # 可在 Actions 页面手动补跑
 
 permissions:
@@ -36,7 +38,7 @@ jobs:
         env:
           PTKEY: ${{ secrets.PTKEY }}
         run: |
-          python data_warehouse/cloud_archive.py 400
+          python data_warehouse/cloud_archive.py 20
 
       - name: 仅提交 archive 目录
         run: |

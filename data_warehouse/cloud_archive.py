@@ -78,7 +78,8 @@ def main():
     f_coins = os.path.join(OUT, "coins.jsonl")
     f_batch = os.path.join(OUT, "batch.jsonl")
     f_push = os.path.join(OUT, "push_logs.jsonl")
-    seen_coins = load_keys(f_coins, ("mint", "kind", "collected_at"))
+    # 按 (mint, kind) 去重：跨轮次断点续采，已采全的币直接跳过，不浪费额度
+    seen_coins = load_keys(f_coins, ("mint", "kind"))
     seen_batch = load_keys(f_batch, ("kind", "collected_at"))
     seen_push = load_keys(f_push, ("lane", "raw"))
     print(f"[云端存档] {DAY} | PTKEY={'已配置' if KEY else '未配置(只采公开接口)'} | 上限 {limit} 币", flush=True)
@@ -141,7 +142,19 @@ def main():
     cols = (d.get("columns") or []) if isinstance(d, dict) else []
     launches = [dict(zip(cols, a)) for a in (d.get("launches") or []) if a] if isinstance(d, dict) else []
     print(f"[云端存档] 近24h列表 {len(launches)} 币", flush=True)
-    todo = [r for r in launches if r.get("mint")][:limit]
+    CORE = ("launch_list", "coin", "launch", "check", "now", "similar", "candles", "holders")
+    todo, skipped = [], 0
+    for r in launches:
+        m = r.get("mint")
+        if not m:
+            continue
+        if all((m, k) in seen_coins for k in CORE):
+            skipped += 1
+            continue
+        todo.append(r)
+        if len(todo) >= limit:
+            break
+    print(f"[云端存档] 近24h列表 {len(launches)} 币 | 已采全 {skipped} | 本轮待采 {len(todo)}", flush=True)
     t0 = time.time()
     for i, r in enumerate(todo, 1):
         if STOP.is_set():
@@ -161,7 +174,7 @@ def main():
         ]
         # launch_list 只从已取得的列表里取该币行，不重复请求列表接口
         ts0 = int(time.time())
-        if append_rec(f_coins, seen_coins, ("mint", "kind", "collected_at"),
+        if append_rec(f_coins, seen_coins, ("mint", "kind"),
                       {"day": DAY, "mint": m, "kind": "launch_list", "collected_at": ts0, "payload": r}):
             STAT["records"] += 1
         for kind, url, need_sleep in tasks:
@@ -170,16 +183,16 @@ def main():
             payload = get(url)
             if isinstance(payload, dict) and "_http" not in payload and "_err" not in payload:
                 ts = int(time.time())
-                if append_rec(f_coins, seen_coins, ("mint", "kind", "collected_at"),
+                if append_rec(f_coins, seen_coins, ("mint", "kind"),
                               {"day": DAY, "mint": m, "kind": kind, "collected_at": ts, "payload": payload}):
                     STAT["records"] += 1
             if need_sleep:
-                time.sleep(0.12)
+                time.sleep(0.35)
         # 钱包分级（可选，额外一次调用）
         if not STOP.is_set() and cr:
             w = get(f"https://pumpdata.fun/wallets?addresses={cr}&mint={m}")
             if isinstance(w, dict) and "_http" not in w and "_err" not in w:
-                if append_rec(f_coins, seen_coins, ("mint", "kind", "collected_at"),
+                if append_rec(f_coins, seen_coins, ("mint", "kind"),
                               {"day": DAY, "mint": m, "kind": "wallets", "collected_at": int(time.time()), "payload": w}):
                     STAT["records"] += 1
         STAT["coins"] += 1
@@ -188,6 +201,7 @@ def main():
 
     meta = {"day": DAY, "started_at": started, "ended_at": int(time.time()),
             "ptkey": bool(KEY), "limit": limit, "launches_seen": len(launches),
+            "skipped_full": skipped, "todo": len(todo),
             "stopped_reason": "限流/额度" if STOP.is_set() else "正常完成", **STAT}
     with open(os.path.join(OUT, "run_meta.json"), "w", encoding="utf-8") as fp:
         json.dump(meta, fp, ensure_ascii=False, indent=2)
