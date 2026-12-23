@@ -26,6 +26,7 @@
 import os
 import sys
 import json
+import time
 import datetime
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -40,6 +41,7 @@ COUNT_FILE = os.path.join(BASE_DIR, "cold_ticket_count.json")
 PUSH_LOG = os.path.join(BASE_DIR, "cold_ticket_push_log.jsonl")
 GRAD_URL = "https://pumpdata.fun/graduations/{day}.json"
 COIN_URL = "https://pumpdata.fun/coin?q={mint}"
+LAUNCH_FREE_URL = "https://pumpdata.fun/free/launch/{mint}"
 DEX_URL = "https://api.dexscreener.com/tokens/v1/solana/"
 
 # ---- 判据参数（30 天毕业币全样本校准）----
@@ -60,7 +62,7 @@ DAILY_CAP = 99999          # 2026-12-23 用户要求全部放开每日额度（�
 MAX_PER_RUN = 50           # 每轮可推条数（原先 1）
 EVAL_KEEP_DAYS = 5
 
-RULES_VERSION = "cold_ticket_v1_grad1_10h_cold_dev100_299_nocap_dex"
+RULES_VERSION = "cold_ticket_v1_grad1_10h_cold_dev100_299_nocap_dex_devfree"
 
 
 def bj_str(ts):
@@ -104,23 +106,51 @@ def fetch_day(day, cache):
     return cache[day]
 
 
-def passes_filter(r):
-    """冷门票线判据。缺关键字段按不通过处理（bundle/top/buyers 至少一个满足才算冷门）。"""
+def passes_static(r):
+    """不依赖 DEV 的判据：非秒 + 毕业 1~10h + 冷门（bundle/top/buyers 至少一个满足）。"""
     if r.get("same_second"):
         return False
     gs = fnum(r.get("graduated_after_s"), -1)
-    dl = fnum(r.get("deployer_launches_before"), -1)
     if gs < GRAD_S_MIN or gs >= GRAD_S_MAX:
-        return False
-    if dl < DEV_MIN or dl >= DEV_MAX:
         return False
     buy = r.get("buyers_first_10s")
     bun = r.get("bundle_supply_share")
     top = r.get("top_buyer_share")
-    cold = ((bun is not None and fnum(bun, 1.0) < COLD_BUNDLE_MAX)
+    return ((bun is not None and fnum(bun, 1.0) < COLD_BUNDLE_MAX)
             or (top is not None and fnum(top, 1.0) < COLD_TOP_MAX)
             or (buy is not None and fnum(buy, 999) < COLD_BUYERS_MAX))
-    return cold
+
+
+def passes_filter(r):
+    """冷门票线判据（完整）。缺 DEV 按不通过处理，调用方应先补齐 DEV。"""
+    if not passes_static(r):
+        return False
+    dl = fnum(r.get("deployer_launches_before"), -1)
+    return DEV_MIN <= dl < DEV_MAX
+
+
+def fetch_dev_launches(mint):
+    """补 DEV 发币数。
+
+    graduations 接口的 deployer_launches_before 近两天大面积缺失（2026-12-22 72/749、12-23 27/219，
+    之前 12-20 及更早 100% 有值），导致冷门票线初筛恒为 0。
+    /free/launch/{mint} 免费返回 deployer.launches（发射时累计，含本次），减 1 对齐
+    deployer_launches_before（实测与 launches/since 回溯值 32/32 一致）。返回 None 表示没取到。
+    """
+    try:
+        time.sleep(0.4)  # 连续补数会触发 free 接口 429，稍微限速
+        d = get(LAUNCH_FREE_URL.format(mint=mint), timeout=15)
+    except Exception as e:
+        log(f"[DEV补数] {mint[:8]} 失败：{type(e).__name__}")
+        return None
+    dep = d.get("deployer") or {}
+    v = dep.get("launches")
+    if v is None:
+        return None
+    try:
+        return max(0, int(v) - 1)
+    except (TypeError, ValueError):
+        return None
 
 
 def fetch_dex(mints):
@@ -187,11 +217,25 @@ def main():
         rows.extend(rr)
 
     fresh = []
+    dev_filled = 0
+    dev_fail = 0
     for r in rows:
         m = r.get("mint")
         if not m or m in evaluated:
             continue
-        if not passes_filter(r):
+        if not passes_static(r):
+            if live:
+                evaluated[m] = fnum(r.get("graduated_at"), 0)
+            continue
+        dl = r.get("deployer_launches_before")
+        if dl is None:
+            dl = fetch_dev_launches(m)
+            if dl is None:
+                dev_fail += 1
+                continue  # 补不到 DEV：不写 eval，下一轮重试
+            dev_filled += 1
+        dl = fnum(dl, -1)
+        if dl < DEV_MIN or dl >= DEV_MAX:
             if live:
                 evaluated[m] = fnum(r.get("graduated_at"), 0)
             continue
@@ -202,8 +246,10 @@ def main():
             "buyers": (None if r.get("buyers_first_10s") is None else fnum(r.get("buyers_first_10s"), None)),
             "bundle": (None if r.get("bundle_supply_share") is None else fnum(r.get("bundle_supply_share"), None)),
             "top": (None if r.get("top_buyer_share") is None else fnum(r.get("top_buyer_share"), None)),
-            "dev": fnum(r.get("deployer_launches_before"), 0),
+            "dev": dl,
         })
+    if dev_filled or dev_fail:
+        log(f"[DEV补数] graduations 缺 deployer_launches_before，/free/launch 补到 {dev_filled} 个，失败 {dev_fail} 个")
     log(f"[初筛] 新毕业且过冷门票判据：{len(fresh)} 个")
     if not fresh:
         log("[完成] 本轮无候选")
