@@ -1,429 +1,4 @@
 {
-  "HQ7WFoiUqp3vF9yMKcHNuv73sSi5xDTKUvfarE1j7Sc3": {
-    "symbol": "MIBSH",
-    "first_ts": 1797980129,
-    "first_mcap": 13192.0
-  },
-  "9LA9tUBXLe3UHFcQpQrPr1Yu9gg1LJnmxPpiVjaLpump": {
-    "symbol": "ch",
-    "first_ts": 1797980129,
-    "first_mcap": 2009.0
-  },
-  "BiLQCvwY4YhBekNHvyqV1yrFhWxxu2YKm6LL5NBxpump": {
-    "symbol": "beans",
-    "first_ts": 1797980129,
-    "first_mcap": 0
-  },
-  "66HwF3qrgHAa1M2ZFHLMSaePSHfkBpZgg66HupYBpump": {
-    "symbol": "bnbc",
-    "first_ts": 1797980129,
-    "first_mcap": 4015.0
-  },
-  "CCEsjWzpWytAuvAXeskS159MwC4UNNnvAQAcKYEjpump": {
-    "symbol": "Ho Ho Ho",
-    "first_ts": 1797980129,
-    "first_mcap": 3841.0
-  },
-  "CRprUKTHN9PicMEP5mBYSU32vH4sYZBjp2DgzsZoETCH": {
-    "symbol": "ZANT",
-    "first_ts": 1797980129,
-    "first_mcap": 11914.0
-  },
-  "4aRdYWKDgRfYGHVByNDAbHUhPBjbZEkroB7yW53AC2so": {
-    "symbol": "TEST",
-    "first_ts": 1797980129,
-    "first_mcap": 3085.0
-  },
-  "FH9V93j6MtspMR4ufk4v1Dg9MuGpeSQKQGa7VEXa334y": {
-    "symbol": "$DVB",
-    "first_ts": 1797980129,
-    "first_mcap": 8570.0
-  },
-  "DfM64AbhaauHydARu9vbebs2jfQ3orEwEZiLsdwnpump": {
-    "symbol": "CHEKRD",
-    "first_ts": 1797980129,
-    "first_mcap": 0
-  },
-  "4F23nY8h7e4hz7gRk9YQsAeZSwgwcBLPDuhmYYm9pump": {
-    "symbol": "SEESAW",
-    "first_ts": 1797980129,
-    "first_mcap": 0
-  },
-  "5isGuuUUFNY2m6r1LWMgFJs4mk6JbmH9ENxhfYByXwsS": {
-    "symbol": "STPWCH",
-    "first_ts": 1797980129,
-    "first_mcap": 0
-  },
-  "3bojQFRbkZCAL7rh31QsyTGrLbnGQPbJRSUJR8AFBz4c": {
-    "symbol": "GAUGZ",
-    "first_ts": 1797980129,
-    "first_mcap": 0
-  },
-  "4q7zZxsqQwGaqQ9iJqgW2Xt8S1pnCuVhSzek8p7RpMsy": {
-    "symbol": "BXGLVZ",
-    "first_ts": 1797980129,
-    "first_mcap": 0
-  },
-  "7CS3xgT39LJg4jddFZ6o3jsVSFk1ERRmFcKGJ89SJqwN": {
-    "symbol": "WAYSCL",
-    "first_ts": 1797980129,
-    "first_mcap": 0
-  },
-  "85UKmp8JkkDLTKSmCy78EYwuvG76mnvS2vsQCZy9Sdss": {
-    "symbol": "DINGDL",
-    "first_ts": 1797980129,
-    "first_mcap": 0
-  },
-  "8om45C1C3Z7az9aEEDY8r7HF8sRNDym7GsRkmbYAMk5j": {
-    "symbol": "KOINZT",
-    "first_ts": 1797980129,
-    "first_mcap": 0
-  },
-  "94YrEem4sseSc3NEbrPu8PMvgKwwekxgCjfjqjz735AJ": {
-    "symbol": "METROM",
-    "first_ts": 1797980129,
-    "first_mcap": 0
-  },
-  "AV7hU7Akgk4tgdY88dgQuMEsTuqFHceGU8NWzoC4RUhC": {
-    "symbol": "CHESKO",
-    "first_ts": 1797980129,
-    "first_mcap": 0
-  },
-  "EVSpXhQZGyLDbwpkPEfiPUhEc23ojoHZw5qhABg8QpU1": {
-    "symbol": "KOINFL",
-    "first_ts": 1797980129,
-    "first_mcap": 0
-  },
-  "FdvXccYXSPfAZRbq47vPx2di6Gt4F9viy4qjbycjHgN1": {
-    "symbol": "NEWTNZ",
-    "first_ts": 1797980129,
-    "first_mcap": 0
-  },
-  "Hy9CJbYDcf3cUuHqkaijTu5RRegVyovdhnYn6rJXwkDA": {
-    "symbol": "ORANGZ",
-    "first_ts": 1797980129,
-    "first_mcap": 0
-  },
-  "m1fgXWXBcUJkeGT4FMN48qQiC3Qd8ARur3EqsFc1eNF": {
-    "symbol": "TUGROP",
-    "first_ts": 1797980129,
-    "first_mcap": 0
-  },
-  "CUFeoUfz29Awdkd3QK3yJiVnFeXgfxZQKAmpKM3YETCH": {
-    "symbol": "SCAT",
-    "first_ts": 1797980129,
-    "first_mcap": 3074.0
-  },
-  "8ocvJrgnL34qPREHbrJ9Hd7mqXWpUpHTNa6YSagYpump": {
-    "symbol": "zINU",
-    "first_ts": 1797980129,
-    "first_mcap": 3399.0
-  },
-  "GEmi57zkNnYjQ6QU52ssH1j7M1hTwVPZwGmwmn1Lpump": {
-    "symbol": "SCAT",
-    "first_ts": 1797980129,
-    "first_mcap": 3043.0
-  },
-  "62J7JCFQU8ecK6b8h6pxr8x6T6RKiizJ8rWg4BbK8KXN": {
-    "symbol": "zINU",
-    "first_ts": 1797980129,
-    "first_mcap": 3066.0
-  },
-  "3RrAhEj3g5NxiAyguUaQshKTffwSKTvuUvHzBZJCpump": {
-    "symbol": "TACHYON",
-    "first_ts": 1797980129,
-    "first_mcap": 3477.0
-  },
-  "8c3AQP2t3JF5xXsVikyqnRVnrYK6GtGwUEARPgoSpump": {
-    "symbol": "Note",
-    "first_ts": 1797980129,
-    "first_mcap": 3158.0
-  },
-  "AAd83vNu4DBACbmJ8XrxXCPdZrpxA9J8BLnkTQ9qpump": {
-    "symbol": "Tom",
-    "first_ts": 1797980129,
-    "first_mcap": 0
-  },
-  "DpsSKp1TvpGzYBMbfJYXSW7Ef4UQXMoGWpM76eWopump": {
-    "symbol": "spaghetti",
-    "first_ts": 1797980129,
-    "first_mcap": 2553.0
-  },
-  "CWT9eFjE6CkUF3LNmaGJBKJvTyXVhyTj39atFTcAETCH": {
-    "symbol": "ZANT",
-    "first_ts": 1797980129,
-    "first_mcap": 3059.0
-  },
-  "Acp4uytbsqcH7M9mdLY188iuaoXYJ1LJsLAZnc2Dpump": {
-    "symbol": "Normal",
-    "first_ts": 1797980129,
-    "first_mcap": 8841.0
-  },
-  "FLyuaQgUTCDuRNXyp95VDpMwH1jFVdKZfWQ29iZJpump": {
-    "symbol": "SCREM",
-    "first_ts": 1797980129,
-    "first_mcap": 3595.0
-  },
-  "CMcNb2YC6pjFzFEpbsS6wodhTdETVGXUsbcCgWrnpump": {
-    "symbol": "SANDI",
-    "first_ts": 1797980129,
-    "first_mcap": 9181.0
-  },
-  "DDqeYSfqFet5AjK9UiPxhCm6msKTDm3EDLwkeZVjpump": {
-    "symbol": "zANT",
-    "first_ts": 1797980129,
-    "first_mcap": 3139.0
-  },
-  "6CcMTxJkugKEjjAAqJ363UHkufKwxoKUNXzqhw1zExpT": {
-    "symbol": "ZSHIB",
-    "first_ts": 1797980129,
-    "first_mcap": 0
-  },
-  "4wYddy2WDF6fkBFXANUiXqQZbXpQQ88sDpUqy9fcx658": {
-    "symbol": "Normal",
-    "first_ts": 1797980129,
-    "first_mcap": 3102.0
-  },
-  "CXCq8mLBYbiCvzxMQ7KhSk14mmVmPxo7ScCCpwazETCH": {
-    "symbol": "ZCAT",
-    "first_ts": 1797980129,
-    "first_mcap": 3248.0
-  },
-  "9CH1qA2QdwzFBmDRowevvSJan33DiviaSmrJvXGTpump": {
-    "symbol": "Xmas Rave",
-    "first_ts": 1797980129,
-    "first_mcap": 20403.0
-  },
-  "C84QxDuozR3fsAg23J3aqrbL2CgHmahwPH7RqCpeTP5o": {
-    "symbol": "HXVYGH",
-    "first_ts": 1797980129,
-    "first_mcap": 2051.0
-  },
-  "4hY3apkvJHqrbV1kwzSgF2nYq78qWmQ3c785bXnjpump": {
-    "symbol": "CHIMP",
-    "first_ts": 1797980129,
-    "first_mcap": 3360.0
-  },
-  "3pKpVKCEqLJWJ5c9NkXihUweaUREFikPU29LiqwKpump": {
-    "symbol": "t",
-    "first_ts": 1797980129,
-    "first_mcap": 2585.0
-  },
-  "GNz3ikif8htZybbCrv6WQiR16TDCh348696Hmptwpump": {
-    "symbol": "ZGHOST",
-    "first_ts": 1797980129,
-    "first_mcap": 3065.0
-  },
-  "CLKzvjF1rE27k9XT6qRAEg2hnMkohMbPEYH1rByEpump": {
-    "symbol": "WAZB",
-    "first_ts": 1797980129,
-    "first_mcap": 3066.0
-  },
-  "CYyq3owRARDYyqZePVdMtW8xSo58zccrqD6JhS6YETCH": {
-    "symbol": "NOTE",
-    "first_ts": 1797980129,
-    "first_mcap": 3049.0
-  },
-  "7zbMeEEWy7qNX2ybBoLBo3RVJQeFFsSqU4RsgyQ4pump": {
-    "symbol": "bufo",
-    "first_ts": 1797980129,
-    "first_mcap": 9094.0
-  },
-  "CGfrDKJauvtuZNjYiVdWu9t6gJDxCEf2DUW3QELspump": {
-    "symbol": "Miles",
-    "first_ts": 1797980129,
-    "first_mcap": 5917.0
-  },
-  "DDu8dEgHL44kxkcCf6uH1jQdNzQGUYxW2vEoRJ56pump": {
-    "symbol": "SANDI",
-    "first_ts": 1797980129,
-    "first_mcap": 10947.0
-  },
-  "474ruWxmHUP21xGSdWLWuQcvLYjizdVUwVobCGq3pump": {
-    "symbol": "Fuku",
-    "first_ts": 1797980129,
-    "first_mcap": 2279.0
-  },
-  "6coBF65LYzRUr8rvaup6BX4qXmjZxpMdStFmAhUdpump": {
-    "symbol": "SXSN",
-    "first_ts": 1797980129,
-    "first_mcap": 2262.0
-  },
-  "Ann4ene6xRtKS3o8Vci6buWxPbirskbsQSAaSXxrpump": {
-    "symbol": "ZINC",
-    "first_ts": 1797980129,
-    "first_mcap": 3054.0
-  },
-  "9PzMHLQ7xm7AvRqRWxdQk1jt4R8Ez953pG8m3BUFGjCY": {
-    "symbol": "ZINC",
-    "first_ts": 1797980129,
-    "first_mcap": 0
-  },
-  "AuE7BSLg9WoYQjfdvcz8dhvfMzSgCRAfUZps3dSNpump": {
-    "symbol": "DICE",
-    "first_ts": 1797980129,
-    "first_mcap": 2679.0
-  },
-  "JB2vEvYSo7GLKfR3pxz24uAMbS1hKQPtKqq3VssRpump": {
-    "symbol": "ZECPAD",
-    "first_ts": 1797980129,
-    "first_mcap": 2045.0
-  },
-  "CeLBurRQCogZpYjjnj4d8sASgua5qXe7yPhhtoN3ETCH": {
-    "symbol": "NOTE",
-    "first_ts": 1797980129,
-    "first_mcap": 3351.0
-  },
-  "AQuhJPRHiHSDfA4ybKrEKTkAqZ94v6gXeBD7d3zipump": {
-    "symbol": "CALLER",
-    "first_ts": 1797980129,
-    "first_mcap": 3149.0
-  },
-  "44AvqhqyYRpEF57yif9aiXCA2oefRistDPV7ZxBnpump": {
-    "symbol": "SC",
-    "first_ts": 1797980129,
-    "first_mcap": 3283.0
-  },
-  "HkuaKhnT1q8DantXPbAFFVxg9TxarE42ecoXrnDdpump": {
-    "symbol": "$MFRG",
-    "first_ts": 1797980129,
-    "first_mcap": 3247.0
-  },
-  "CmJuJRLfAKrtE3Cf8g2xcbJt1wAuaaFpVT4oUd93pump": {
-    "symbol": "CALLER",
-    "first_ts": 1797980129,
-    "first_mcap": 4281.0
-  },
-  "GAMd5Wuz74ik1WHMS3u9bATxqyvaNAC3EgyXchvruHgU": {
-    "symbol": "CALLER",
-    "first_ts": 1797980129,
-    "first_mcap": 3474.0
-  },
-  "HiV4SqWjazTUvoJmdHfPwdR6yumSfx7sAsvRFFAKpump": {
-    "symbol": "ZANTA",
-    "first_ts": 1797980129,
-    "first_mcap": 3444.0
-  },
-  "C6RXMaftb9VV45Gss8RZ1bxpuhdaJgxLexQ2MJ7ypump": {
-    "symbol": "SC",
-    "first_ts": 1797980129,
-    "first_mcap": 2996.0
-  },
-  "2vCKD1EXbEoRzRAhuAu32GRnJaFGRUQCbZGsBFhwpump": {
-    "symbol": "Oprah",
-    "first_ts": 1797980129,
-    "first_mcap": 2488.0
-  },
-  "ErWnsrLqdUaMS9xZNasvWTYo9wi6WB4PWiRzCz7qpump": {
-    "symbol": "mayhm",
-    "first_ts": 1797980129,
-    "first_mcap": 10332.0
-  },
-  "4uJr6Dow3YpcF5iK8fFtaeYV1WRfYtN7FC9KkZ4dpump": {
-    "symbol": "ZINC",
-    "first_ts": 1797980129,
-    "first_mcap": 3180.0
-  },
-  "3fEQwg91HB94TPgUMtdc83zLBfrgJvGWKFwi1orkpump": {
-    "symbol": "Oprah",
-    "first_ts": 1797980129,
-    "first_mcap": 15146.0
-  },
-  "2hYiq4YUEyNrq95QV5V6qqo6ErWP6uQfDo3uDKM6ZNgf": {
-    "symbol": "QPM",
-    "first_ts": 1797980129,
-    "first_mcap": 0
-  },
-  "77AraHV7XkTjSt11C6ZkY7vfB79AYrExCvFqGA52pump": {
-    "symbol": "Fuku",
-    "first_ts": 1797980129,
-    "first_mcap": 2064.0
-  },
-  "9wYdALtCWcsvm71dzdDjqQ8sBEnMyenkkRkbvEjppump": {
-    "symbol": "SELECTIVE",
-    "first_ts": 1797980129,
-    "first_mcap": 3015.0
-  },
-  "GDGT4XDPGnz4HcTaHLyfFGkKaPa9G2byijTAdX6spump": {
-    "symbol": "PARROT",
-    "first_ts": 1797980129,
-    "first_mcap": 3317.0
-  },
-  "3QbqDwg7XrYJK1VKz3XJQgJdbJJcJcuzS2v7THjMpjLH": {
-    "symbol": "ZINU",
-    "first_ts": 1797980129,
-    "first_mcap": 3671.0
-  },
-  "J9dFHVF1pdFFgkhwXHPxL4H3UmupKvesfUrziedLpump": {
-    "symbol": "SIF",
-    "first_ts": 1797980129,
-    "first_mcap": 3310.0
-  },
-  "HDeJAXPbvNgFg3i1LE2DzUos33TAcWjWxMx6qBvjDBcJ": {
-    "symbol": "THALO",
-    "first_ts": 1797980129,
-    "first_mcap": 4328.0
-  },
-  "An2SrFpBtUkJ3AbYE9sky94yZDCVkErPJidxZMwjpump": {
-    "symbol": "Miles",
-    "first_ts": 1797980129,
-    "first_mcap": 7996.0
-  },
-  "FNc8PL4zApGK69mPfrxA6hubR56zaggPRQd4GDH2QwyW": {
-    "symbol": "URBO",
-    "first_ts": 1797980129,
-    "first_mcap": 2802.0
-  },
-  "52MYLyDhNt7s2VirxSk9SEP4PbwVYsSViNacWLZgpump": {
-    "symbol": "criminals",
-    "first_ts": 1797980129,
-    "first_mcap": 6997.0
-  },
-  "7pC5n568Z4FDVbxAuhCbxYBqNtNej1m95MLrE4Xupump": {
-    "symbol": "ZANT",
-    "first_ts": 1797980129,
-    "first_mcap": 3065.0
-  },
-  "6ASyGSB7hsCi9kYYWc8REipf6C4zaE1ZMqqbH9j2pump": {
-    "symbol": "dws",
-    "first_ts": 1797980129,
-    "first_mcap": 17076.0
-  },
-  "J1bdGokFv3ryndFagwjEz2JKYqKmBTFbCQdCHrTNpump": {
-    "symbol": "criminals",
-    "first_ts": 1797980129,
-    "first_mcap": 3349.0
-  },
-  "EECKMAsbHkm8a6dMwBhrGfkxteHy1dSj934iz5xBpump": {
-    "symbol": "34%",
-    "first_ts": 1797980129,
-    "first_mcap": 3569.0
-  },
-  "8HDnxU3mGp34cq2Fhtw56UigK42GK2pdufYfezftpump": {
-    "symbol": "$BABA",
-    "first_ts": 1797980129,
-    "first_mcap": 2403.0
-  },
-  "9QWoy134tpQdbRwBeQ2JxMzyu2ygdXrwrcshhbXVpump": {
-    "symbol": "sol",
-    "first_ts": 1797980129,
-    "first_mcap": 2914.0
-  },
-  "6xG1up8vXy1NsM3KKkPd1s1ZcXZ2FKbfMZg15nRPpump": {
-    "symbol": null,
-    "first_ts": 1797980129,
-    "first_mcap": 0
-  },
-  "85Pi2rgZsoZskbQGLzNab3GRLTn26DdtZYLXmaERpump": {
-    "symbol": null,
-    "first_ts": 1797980129,
-    "first_mcap": 0
-  },
-  "FBRjPU3FcwLUWeeA3ymvLt4BV7ktpDhPgNcAsGmLFthR": {
-    "symbol": null,
-    "first_ts": 1797980129,
-    "first_mcap": 0
-  },
   "296zNPUDBmvqKBmk4MqNf4T7Fi62Wobyb5frVpaCpump": {
     "symbol": "BUSTER",
     "first_ts": 1797980432,
@@ -39598,5 +39173,205 @@
     "symbol": null,
     "first_ts": 1798023321,
     "first_mcap": 0
+  },
+  "EBrU2FQ9Xq5VMyJZ81ZkerNL7RcJgJtL12w4Ywkupump": {
+    "symbol": "OOPS",
+    "first_ts": 1798023621,
+    "first_mcap": 3201.0
+  },
+  "BCGHmqj6kpu6pK27gQPhTmHLuVtueph5bq9C7V9Jpump": {
+    "symbol": "SJ",
+    "first_ts": 1798023621,
+    "first_mcap": 13058.0
+  },
+  "FQSXRJZQtta52R2ggKXZYcvs4D9EyqFLhdVe3S13pump": {
+    "symbol": "CHIMP",
+    "first_ts": 1798023621,
+    "first_mcap": 4673.0
+  },
+  "8DJgnmPCiiujX4qw9X2tdktsPXkFo1PGN2csK37YLaTp": {
+    "symbol": "Chip",
+    "first_ts": 1798023621,
+    "first_mcap": 3462.0
+  },
+  "GrcF8BZpLZ8wrSCeSaBmBGr5x9vFSuNF55Kad1e5pump": {
+    "symbol": "zANT",
+    "first_ts": 1798023621,
+    "first_mcap": 2211.0
+  },
+  "3bZeJrbCFDYftLzgehccBKhLQo9Pv8R7Qspih74nV44h": {
+    "symbol": "Chip",
+    "first_ts": 1798023621,
+    "first_mcap": 0
+  },
+  "5EpqWmeFeSsjirUnhDumu4fBdsMLtEn642gL5vCFDJW8": {
+    "symbol": "SpaceTree",
+    "first_ts": 1798023621,
+    "first_mcap": 0
+  },
+  "3eecH1fyfiqpBLrv79i5X3ZkGC2pVdfeMGnaUNQzt6pv": {
+    "symbol": "SpaceTree",
+    "first_ts": 1798023621,
+    "first_mcap": 0
+  },
+  "GdrZ3Gseo59QqqgZ1y9uXNBy7dRsoUUkTjCxDNCr6cmz": {
+    "symbol": "SpaceTree",
+    "first_ts": 1798023621,
+    "first_mcap": 0
+  },
+  "HMwNSvrp2hVqGUbHHj8EMNkM6kGqSNjbunNNKtQe7z8w": {
+    "symbol": "SpaceTree",
+    "first_ts": 1798023621,
+    "first_mcap": 0
+  },
+  "H9S3iZft1dq2zCTEXUPscJHpjTdTQp2bVgrC5BUmquUh": {
+    "symbol": "SpaceTree",
+    "first_ts": 1798023621,
+    "first_mcap": 0
+  },
+  "GmhzKdS6fbsTCNQ8YgGsYyiBSCeitBdpbAKHXV3Kpump": {
+    "symbol": "LMAO",
+    "first_ts": 1798023621,
+    "first_mcap": 2174.0
+  },
+  "EjcRR4gcdyYhoozCacUBnotaUr1ifcLg5r26j4nEeV4Z": {
+    "symbol": "GRIMREAPER",
+    "first_ts": 1798023621,
+    "first_mcap": 4474.0
+  },
+  "B2eDdJ6Lecc4fzQSRu6RYcxz2CGw7VWGpMErBeWwpump": {
+    "symbol": "DS",
+    "first_ts": 1798023621,
+    "first_mcap": 3471.0
+  },
+  "GJytJi39LyRSJoDWNiUsmxVzztZxK6sMxHaBK2nspump": {
+    "symbol": "Tori",
+    "first_ts": 1798023621,
+    "first_mcap": 6658.0
+  },
+  "EUiwyv7MVNKW8HbGWVytzX89UdMiXeQXB9KzMTm8pump": {
+    "symbol": "FHC",
+    "first_ts": 1798023621,
+    "first_mcap": 3443.0
+  },
+  "DHjwn4ddmwsQUSz3BTZ1ER3SPpuNT8pzY4ktBbAQpump": {
+    "symbol": "Tori",
+    "first_ts": 1798023621,
+    "first_mcap": 3076.0
+  },
+  "n4fEiJyH2F7n4AR6GtGUp6VazZSaFWtiz3c6XXTpump": {
+    "symbol": "USFF",
+    "first_ts": 1798023621,
+    "first_mcap": 22155.0
+  },
+  "EaiKw6e7Kj1YyhsJL5jJNuY4vVNDXUPNHQdR1ytQpump": {
+    "symbol": "CHILL CAT",
+    "first_ts": 1798023621,
+    "first_mcap": 2157.0
+  },
+  "9o9cJFQjgkMqbpFnxwGWDrQPAsULB4hKMSBkbuQcpump": {
+    "symbol": "FLOTUS",
+    "first_ts": 1798023621,
+    "first_mcap": 0
+  },
+  "CUnznZ27dEsMduTYM51pV7FNU93FeCDVQoGToTxxpump": {
+    "symbol": "$HIPER",
+    "first_ts": 1798023621,
+    "first_mcap": 8630.0
+  },
+  "FNqjJiFmwfDtERBMpEnHtXBoeJWoYrDeS8zEBAChpump": {
+    "symbol": "THAI",
+    "first_ts": 1798023621,
+    "first_mcap": 2540.0
+  },
+  "37sqJfTDyX1ub9CEDCxnhvZjYoZBRKpES7pehaZ7Mm8D": {
+    "symbol": "TIGERV",
+    "first_ts": 1798023621,
+    "first_mcap": 5314.0
+  },
+  "EJsnKjfMUWtvkih3d9JQttw2FafiLDFhSMUZtg9Gpump": {
+    "symbol": "BF",
+    "first_ts": 1798023621,
+    "first_mcap": 2969.0
+  },
+  "9txQSmycha9BtCKMGDWadqTH51GEa423fahkWwaH17fV": {
+    "symbol": "Mkmrchs",
+    "first_ts": 1798023621,
+    "first_mcap": 3417.0
+  },
+  "D6RBoA2M6efFUWXjRMjPTt81kG8FXaHoZX72594rtrEi": {
+    "symbol": "COW",
+    "first_ts": 1798023621,
+    "first_mcap": 4485.0
+  },
+  "G4T6S3upmBdMQ14ngKYxqVWyW16jrQA4CMj5ho4Sd5a5": {
+    "symbol": "ROCKETGA",
+    "first_ts": 1798023621,
+    "first_mcap": 2269.0
+  },
+  "7t3PitrsBmNwmsef3BzMjv6SEDh2rrvUDfEvAirCFN3D": {
+    "symbol": "TIGER",
+    "first_ts": 1798023621,
+    "first_mcap": 6976.0
+  },
+  "7p2Su72cLR55hWSySVZxakyCcB36sBiSJG78TFKKpump": {
+    "symbol": "wind",
+    "first_ts": 1798023621,
+    "first_mcap": 2643.0
+  },
+  "5bZy4FEqHPJyiao5jeVASictm2J8xVrhZZ7W84FetUHp": {
+    "symbol": "$HUXELOGLE",
+    "first_ts": 1798023621,
+    "first_mcap": 9350.0
+  },
+  "FhgjxMJiJZKNtFTTMGGt5G1e9z6roRrcCPinHuBNEar8": {
+    "symbol": "ROCKETCL",
+    "first_ts": 1798023621,
+    "first_mcap": 2212.0
+  },
+  "Fz1ejq4dUs2nZhicrYN1C4FiVNTduY2dvN6EjZHppump": {
+    "symbol": "Milei",
+    "first_ts": 1798023621,
+    "first_mcap": 7034.0
+  },
+  "C3jRZ8hPhxRssZt7LDmfojbF2C8edNMD1z8sdgyBKowE": {
+    "symbol": "HEDGEHOG",
+    "first_ts": 1798023621,
+    "first_mcap": 2898.0
+  },
+  "4S9Uwdfiwuf9AwkNULBydnT1sCshuQ8qWQt5VkNjpump": {
+    "symbol": "Ugliеs",
+    "first_ts": 1798023621,
+    "first_mcap": 6420.0
+  },
+  "626KivcDeeNPhDNU6LWSCNmVCkLCcu7esv9JSAN4Yu9W": {
+    "symbol": "DEER",
+    "first_ts": 1798023621,
+    "first_mcap": 2324.0
+  },
+  "G54uMc7tbk71AU5Y6DjHFcHWMnN1cia9viSY92r8pump": {
+    "symbol": "qGlow",
+    "first_ts": 1798023621,
+    "first_mcap": 2237.0
+  },
+  "3UG8C6Qs6CrDi7a6WvCHwGXEEgPVRCKETZwkPwijpump": {
+    "symbol": "QGLOW",
+    "first_ts": 1798023621,
+    "first_mcap": 2417.0
+  },
+  "51amDsbhayXLVBbA5NfuyGMMzK4y7xfNF3ftNStKpump": {
+    "symbol": "anon",
+    "first_ts": 1798023621,
+    "first_mcap": 3493.0
+  },
+  "7ySuxLkWzwFGD6Ru86EopeDBgGLahxqoWftyUuYx2iHe": {
+    "symbol": "Milei",
+    "first_ts": 1798023621,
+    "first_mcap": 2909.0
+  },
+  "8zE53MA6MoLJ2ysdJy8CHGHgCrK6fcRmJUqNWjjcpump": {
+    "symbol": "Maradona",
+    "first_ts": 1798023621,
+    "first_mcap": 2914.0
   }
 }
