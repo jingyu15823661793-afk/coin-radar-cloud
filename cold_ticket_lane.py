@@ -52,8 +52,8 @@ DEV_MAX = 300              # DEV 历史发币 < 300 次
 COLD_BUNDLE_MAX = 0.01     # bundle < 1%
 COLD_TOP_MAX = 0.01        # 最大买家 < 1%
 COLD_BUYERS_MAX = 3        # 前10秒买家 < 3 人
-MCAP_MIN = 3000.0          # 毕业时市值下限（待 dry 校准；$3k 以下太粉尘）
-MCAP_MAX = 150000.0        # 毕业时市值上限（待 dry 校准；太高体量翻不动）
+MCAP_MIN = 1000.0          # 2026-12-23 按回测校准：30 天冷门票里 ≥100x 的 14 个 mcap5 全在 $1.7k~$2k（中位 $1,987），原 $3k 下限把正主挡在门外
+MCAP_MAX = 20000.0         # 回测 ≥100x 无一个 mcap5 > $5k；上限从 $150k 收到 $20k
 DRY_LOOKUP = 30            # dry 每轮最多查 30 个详情
 LIVE_LOOKUP = 40           # live 每轮最多查 40 个详情
 
@@ -62,7 +62,7 @@ DAILY_CAP = 99999          # 2026-12-23 用户要求全部放开每日额度（�
 MAX_PER_RUN = 50           # 每轮可推条数（原先 1）
 EVAL_KEEP_DAYS = 5
 
-RULES_VERSION = "cold_ticket_v1_grad1_10h_cold_dev100_299_nocap_dex_devfree"
+RULES_VERSION = "cold_ticket_v1_grad1_10h_cold_dev100_299_nocap_dex_devfree_mcap1k_20k_cool"
 
 
 def bj_str(ts):
@@ -259,6 +259,7 @@ def main():
     batch = fresh[:max_lookup]
     dex = fetch_dex([c["mint"] for c in batch])
     cands = []
+    no_mcap = []
     for c in batch:
         dx = dex.get(c["mint"])
         if dx and dx.get("mcap"):
@@ -270,6 +271,7 @@ def main():
             # Dex 没报价时用 /coin 兜底（少量候选，不会打爆）
             coin = fetch_coin(c["mint"])
             if coin is None:
+                no_mcap.append(c["mint"])
                 continue
             mc = fnum(coin.get("market_cap_usd_now"), 0)
             c["symbol"] = coin.get("symbol") or coin.get("name") or "?"
@@ -278,7 +280,8 @@ def main():
         c["mcap"] = mc
         c["in_mcap"] = bool(mc > 0 and MCAP_MIN <= mc <= MCAP_MAX)
         cands.append(c)
-    log(f"[详情] 候选 {len(batch)} 个，Dex报价 {len(dex)} 个，有市值 {sum(1 for c in cands if c['mcap'] > 0)} 个")
+    log(f"[详情] 候选 {len(batch)} 个，Dex报价 {len(dex)} 个，有市值 {sum(1 for c in cands if c['mcap'] > 0)} 个"
+        f"（无市值 {len(no_mcap)} 个）")
 
     for c in cands[:DRY_LOOKUP]:
         b = "缺失" if c["bundle"] is None else f"{c['bundle']:.2%}"
@@ -292,6 +295,17 @@ def main():
         log(f"[完成] dry 模式只看不推：初筛 {len(fresh)} 个，查详情 {len(cands)} 个，"
             f"其中市值在 ${MCAP_MIN:,.0f}~${MCAP_MAX:,.0f} 内 {sum(1 for c in cands if c['in_mcap'])} 个")
         return
+
+    # live：查过但没市值 / 市值不在区间的也写 eval 冷却，
+    # 否则这批死币每 5 分钟被重查一遍（/free/launch + Dex），把免费接口打到 429。
+    for m in no_mcap:
+        evaluated[m] = now
+    for c in cands:
+        if not c["in_mcap"] and c["mint"] not in seen:
+            evaluated[c["mint"]] = now
+    cooled = len(no_mcap) + sum(1 for c in cands if not c["in_mcap"] and c["mint"] not in seen)
+    if cooled:
+        log(f"[冷却] 无市值/市值区间外 记入冷却 {cooled} 个（不再每轮重查）")
 
     from radar import push_notify, okx_app_link
     pushed = 0
