@@ -1,0 +1,68 @@
+name: 冷门票线 · 手动单跑
+
+# 只跑冷门票线这一条线，不触碰其他线（其他线由 radar.yml 每 5 分钟照常跑）。
+# 用法：Actions 页面 "Run workflow"，mode=dry 只看不推（默认），mode=live 真的推送并在跑完回写状态。
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'dry=只扫描不推送（默认），live=真实推送'
+        required: false
+        default: 'dry'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cold-ticket-once
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 拉取仓库代码
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 跑冷门票线
+        env:
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          MODE: ${{ github.event.inputs.mode || 'dry' }}
+        run: |
+          if [ "$MODE" = "live" ]; then
+            echo "=== 冷门票线（live） ==="
+            python cold_ticket_lane.py --live
+          else
+            echo "=== 冷门票线（dry） ==="
+            python cold_ticket_lane.py --dry
+          fi
+
+      - name: 回写状态（仅 live）
+        if: ${{ github.event.inputs.mode == 'live' }}
+        run: |
+          git config user.name "coin-radar-bot"
+          git config user.email "coin-radar-bot@users.noreply.github.com"
+          for f in cold_ticket_eval.json cold_ticket_seen.json cold_ticket_count.json cold_ticket_push_log.jsonl; do
+            [ -f "$f" ] && git add "$f"
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: cold ticket manual run state [skip ci]"
+            PUSHED=0
+            for i in 1 2 3; do
+              git fetch origin main -q
+              git rebase origin/main -q || { git rebase --abort 2>/dev/null || true; sleep 2; continue; }
+              if git push origin HEAD:main; then PUSHED=1; break; fi
+              sleep 2
+            done
+            [ "$PUSHED" = "1" ] || { echo "状态回写 push 失败（已重试3次）"; exit 1; }
+            echo "状态已保存"
+          else
+            echo "无状态变化"
+          fi
