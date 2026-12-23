@@ -152,7 +152,8 @@ def main():
     cols = (d.get("columns") or []) if isinstance(d, dict) else []
     launches = [dict(zip(cols, a)) for a in (d.get("launches") or []) if a] if isinstance(d, dict) else []
     print(f"[云端存档] 近24h列表 {len(launches)} 币", flush=True)
-    CORE = ("launch_list", "coin", "launch", "check", "now", "similar", "candles", "holders")
+    # 只用稳定接口判断「已采全」，避免 similar/holders 等部分币返回 404 卡住队列
+    CORE = ("launch_list", "coin", "launch", "check", "candles")
     todo, skipped = [], 0
     for r in launches:
         m = r.get("mint")
