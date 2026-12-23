@@ -1,11 +1,4 @@
 {
-  "5CTF7xd88DUjr3CTeUUjYSFTsM9zzCK6JD3B4Rdspump": {
-    "symbol": null,
-    "first_ts": 1797995718,
-    "first_mcap": 9318.0,
-    "deployer_launches": 0,
-    "bundle_share": 0.179316
-  },
   "C53L7SE24PkWhg2CUZY5iEzEzYzgcWXJQroXVD3ypump": {
     "symbol": null,
     "first_ts": 1797996033,
@@ -460,5 +453,12 @@
     "first_mcap": 4348.0,
     "deployer_launches": 0,
     "bundle_share": 0.497938
+  },
+  "8a4mxsgixs7ZUgxvhxo8e7n7siFxEFgF2B8U3QL2pump": {
+    "symbol": null,
+    "first_ts": 1798039229,
+    "first_mcap": 2669.0,
+    "deployer_launches": 2122,
+    "bundle_share": 0.644828
   }
 }
