@@ -28,6 +28,8 @@ concurrency:
 
 jobs:
   fast:
+    # 用户 2026-12-24 拍板：旧线停用，只用 v4.2；默认不跑，设仓库变量 V4_OLD_LANES_ENABLED=true 可回滚
+    if: ${{ vars.V4_OLD_LANES_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 352
     steps:

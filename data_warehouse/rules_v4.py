@@ -1,0 +1,152 @@
+# -*- coding: utf-8 -*-
+"""新币雷达 v4.2 规则单一真源（2026-12-24 用户拍板：旧线停用，云端只用这一套）
+
+今天定好的全部内容，一次性写清楚：
+  1. 交易所：只有欧易（OKX）。历史无「当时欧易能不能搜到」记录，故用 5分钟市值>=1万美元
+     作「欧易可搜代理」打标签，不硬卡（硬卡会漏掉 99/105 的百倍币），不登录 OKX、不交易。
+  2. 推送挡位：全开（快线/中间档/慢线全部放开，不设分数门槛、不设每日条数上限）。
+  3. 生死关（只拦客观致命风险）：非同秒买光(same_second==0) + 5分钟市值<=100万美元。
+  4. 实时全字段打分：v3 出生8组三目标概率分作底座 + 全部免费字段「有则加分、缺不扣不拦」，
+     付费字段一概不碰；分数用于排序/参考，不作为推送硬门槛（挡位全开）。
+  5. 今天新定的「涨跌筛亏关」（推送后决定要不要买，只用推送那一刻已知信息）：
+     A档主推：毕业耗时 300秒~86400秒（5分钟~24小时） 且 推送价<=22000U。
+     200~300秒为灰区：仍推送，但标「灰区·降仓/人工看」（兜住 sol、Gem 两个百倍币）。
+     缺毕业耗时：按「缺则不扣不拦」放行，标「缺毕业耗时·未判」。
+     说明：毕业耗时=graduated_at-created，推送正是由毕业触发，推送时已确定，零未来数据；
+     但只适用于「收到推送后买卖」，不适用于「出生时选币」。
+
+用户已于 2026-12-24 同意：本文件随 v4.2 一起上云端作唯一推送规则真源；不登录 OKX、不交易、不碰付费字段，Key 只走环境变量不落盘。
+"""
+import math
+
+VERSION = "v4.2-20261224"
+
+# 1) 生死关
+MAX_MCAP5 = 1_000_000.0
+
+# 2) 欧易可搜代理（只打标签，不硬卡）
+OKX_PROXY_MCAP5 = 10_000.0
+
+# 5) 涨跌筛亏关（A档）
+GRAD_MIN_S = 300.0            # 5分钟
+GRAD_MAX_S = 86_400.0         # 24小时
+GRAY_MIN_S = 200.0            # 200~300秒灰区，不砍死
+MAX_PUSH_PRICE = 22_000.0     # 推送价上限
+
+# 收益口径（每币10U、不加码不复利）
+STAKE_U = 10.0
+MILE_3X_U = 15.0   # >=3倍 +15U
+MILE_2X_U = 5.0    # 2~3倍 +5U
+MILE_LOSS_U = -10.0  # <2倍 -10U
+
+
+def f(v):
+    try:
+        if v is None or v == "": return None
+        x = float(v)
+        return None if math.isnan(x) else x
+    except Exception:
+        return None
+
+
+def gate_alive(mcap5, same_second):
+    """生死关：非同秒买光 + 有5分市值且<=100万；其余全放（挡位全开）。"""
+    m = f(mcap5)
+    return int(same_second or 0) == 0 and m is not None and m <= MAX_MCAP5
+
+
+def okx_proxy(mcap5):
+    """欧易可搜代理标签，不参与硬筛。"""
+    m = f(mcap5)
+    return m is not None and m >= OKX_PROXY_MCAP5
+
+
+def buy_filter(grad_s, mcap5):
+    """今天新定的涨跌筛亏A档。返回 (decision, gray, reasons)
+    decision: 'A档保留' / 'A档筛掉' / '缺数据放行'
+    gray: 是否落在 200~300秒灰区
+    """
+    g = f(grad_s); m = f(mcap5)
+    reasons = []
+    if g is None:
+        return "缺数据放行", False, ["缺毕业耗时·未判"]
+    if g < GRAY_MIN_S:
+        reasons.append("毕业<200秒(瞬拉出货)")
+    elif g < GRAD_MIN_S:
+        reasons.append("毕业200~300秒(灰区)")
+    elif g > GRAD_MAX_S:
+        reasons.append("毕业>24小时(僵尸盘)")
+    if m is not None and m > MAX_PUSH_PRICE:
+        reasons.append("推送价>2.2万(太贵)")
+    gray = (GRAY_MIN_S <= g < GRAD_MIN_S)
+    if gray:
+        return "灰区推送", True, reasons
+    return ("A档保留" if not reasons else "A档筛掉"), False, reasons
+
+
+# v4.2 全方位深挖后的精细排除层（零百倍误伤，104/104 全保）
+FINE_CUT_ENABLED = True
+GRAY_KEEP_LOW = (4000.0, 0.15)                 # 灰区白名单A：低价冷启动(sol类，百倍温床)
+GRAY_KEEP_TPL = (30000.0, 45000.0, 0.40, 0.70, 30.0)  # 灰区白名单B：模板盘例外(Gem类)
+HI_PRICE_LO, HI_PRICE_HI, HI_BUYERS = 15000.0, 22000.0, 45.0
+
+
+def fine_cut(grad_s, mcap5, bundle, buyers):
+    """在 A 档通过之后再精细排除两块「高亏、几乎无大牛」的角落。
+    ① 灰区200~300秒模板盘：除「低价冷启动」与「模板盘例外」白名单外全砍；
+    ② 推送价1.5万~2.2万 且 前10秒买家>=45：实测258币亏40.7%、0百倍。
+    只用推送那一刻已知字段；缺字段不硬砍。
+    """
+    if not FINE_CUT_ENABLED:
+        return False, []
+    g = f(grad_s); m = f(mcap5); b = f(bundle); n = f(buyers)
+    reasons = []
+    if g is not None and GRAY_MIN_S <= g < GRAD_MIN_S:
+        keep_low = (m is not None and b is not None and m < GRAY_KEEP_LOW[0] and b < GRAY_KEEP_LOW[1])
+        lo, hi, blo, bhi, min_n = GRAY_KEEP_TPL
+        keep_tpl = (m is not None and b is not None and n is not None and
+                    lo < m < hi and blo <= b <= bhi and n >= min_n)
+        if not (keep_low or keep_tpl):
+            reasons.append("灰区模板盘(200~300秒高亏)")
+    if (m is not None and HI_PRICE_LO <= m <= HI_PRICE_HI and
+            n is not None and n >= HI_BUYERS):
+        reasons.append("1.5~2.2万且买家>=45(接力弱)")
+    return len(reasons) > 0, reasons
+
+
+def push_decision(mcap5, same_second, grad_s, bundle=None, buyers=None):
+    """最终能不能推送：生死关 -> A档筛亏关 -> v4.2精细排除（挡位全开、分数不卡人）。"""
+    m = f(mcap5)
+    if not gate_alive(m, same_second):
+        if int(same_second or 0) == 1:
+            return "不推送", False, ["生死关·一秒买光"]
+        if m is None:
+            return "无数据", False, ["无5分市值数据·未参与回放"]
+        return "不推送", False, ["生死关·市值>100万"]
+    dec, gray, reasons = buy_filter(grad_s, m)
+    if dec == "A档筛掉":
+        return "不推送", False, reasons
+    cut, fine_reasons = fine_cut(grad_s, m, bundle, buyers)
+    if cut:
+        return "不推送", False, reasons + fine_reasons
+    return "推送", gray, reasons
+
+
+def pnl_of(peak_mult, entry_mult=None):
+    """里程碑止盈口径的10U收益。entry_mult=None 表示按推送价买；否则按抬高后的倍数买。"""
+    pm = f(peak_mult)
+    if pm is None: return None
+    if entry_mult is not None and entry_mult > 0:
+        pm = pm / entry_mult
+    if pm >= 3.0: return MILE_3X_U
+    if pm >= 2.0: return MILE_2X_U
+    return MILE_LOSS_U
+
+
+def peak_pnl_of(peak_mult, entry_mult=None):
+    """卖首日最高点口径的10U收益（开天眼上限，按定义不会亏）。"""
+    pm = f(peak_mult)
+    if pm is None: return None
+    if entry_mult is not None and entry_mult > 0:
+        pm = pm / entry_mult
+    return STAKE_U * (pm - 1.0)

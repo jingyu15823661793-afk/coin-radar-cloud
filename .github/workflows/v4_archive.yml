@@ -1,0 +1,59 @@
+name: 新币雷达 · 云端只读存档（每日）
+
+# 用户 2026-12-24 同意：云端收集数据再存本地，供日后用真数据回测找原因找规律。
+# 本 workflow 完全独立：不推送、不交易、不登录 OKX、不修改任何现有推送脚本或状态文件。
+# 只往 archive/YYYY-MM-DD/ 追加原始 JSON，并随本步提交回仓库。
+# Key 只从 GitHub Secrets 的 PTKEY 读取，绝不落盘。
+
+on:
+  schedule:
+    - cron: '0 18 * * *'        # UTC 18:00 = 北京时间次日 02:00
+  workflow_dispatch:             # 可在 Actions 页面手动补跑
+
+permissions:
+  contents: write
+
+concurrency:
+  group: v4-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: 拉取仓库代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 只读采集当天全币原始字段并落盘
+        env:
+          PTKEY: ${{ secrets.PTKEY }}
+        run: |
+          python data_warehouse/cloud_archive.py 400
+
+      - name: 仅提交 archive 目录
+        run: |
+          git config user.name "coin-radar-archive-bot"
+          git config user.email "coin-radar-archive-bot@users.noreply.github.com"
+          git add archive/
+          if git diff --cached --quiet; then
+            echo "无新存档数据"
+            exit 0
+          fi
+          git commit -m "chore: daily raw archive [skip ci]"
+          PUSHED=0
+          for i in 1 2 3; do
+            git fetch origin main -q
+            git rebase origin/main -q || { git rebase --abort 2>/dev/null || true; sleep 2; continue; }
+            if git push origin HEAD:main; then PUSHED=1; break; fi
+            sleep 2
+          done
+          [ "$PUSHED" = "1" ] || { echo "存档 push 失败（已重试3次）"; exit 1; }
+          echo "云端存档已保存"

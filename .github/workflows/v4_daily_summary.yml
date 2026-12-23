@@ -1,0 +1,62 @@
+name: 新币雷达 · 每日总结（满24h结算·推微信）
+
+# 用户 2026-12-24 要求：云端采集 + 云端总结，结果推到微信。
+# 每天北京时间 10:00（UTC 02:00）结算「至少满 24 小时」的滚动窗口，
+# 出三本账：推送账（赚/亏/净U）、漏单账（没推却大涨的币及卡点）、存档账（采集完整度），
+# 走线上已有 Server酱主通道 + PushPlus 备通道推微信，并把总结落盘到 archive/YYYY-MM-DD/。
+# 只读不推送新币、不交易、不登录 OKX、不碰付费字段；Key 只从 Secrets 读取。
+
+on:
+  schedule:
+    - cron: '0 2 * * *'          # UTC 02:00 = 北京时间 10:00
+  workflow_dispatch:             # 可手动补跑
+
+permissions:
+  contents: write
+
+concurrency:
+  group: v4-daily-summary
+  cancel-in-progress: false
+
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: 拉取仓库代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 结算满24h窗口并推微信
+        env:
+          PTKEY: ${{ secrets.PTKEY }}
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+        run: |
+          python v4_daily_summary.py --push
+
+      - name: 仅提交总结文件
+        run: |
+          git config user.name "coin-radar-summary-bot"
+          git config user.email "coin-radar-summary-bot@users.noreply.github.com"
+          git add archive/
+          if git diff --cached --quiet; then
+            echo "无新总结文件"
+            exit 0
+          fi
+          git commit -m "chore: daily v4 summary [skip ci]"
+          PUSHED=0
+          for i in 1 2 3; do
+            git fetch origin main -q
+            git rebase origin/main -q || { git rebase --abort 2>/dev/null || true; sleep 2; continue; }
+            if git push origin HEAD:main; then PUSHED=1; break; fi
+            sleep 2
+          done
+          [ "$PUSHED" = "1" ] || { echo "总结 push 失败（已重试3次）"; exit 1; }
+          echo "每日总结已保存"
