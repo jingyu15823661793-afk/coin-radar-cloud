@@ -1,15 +1,15 @@
 {
   "day": "2026-12-24",
-  "started_at": 1798045454,
-  "ended_at": 1798045458,
-  "ptkey": false,
+  "started_at": 1798046021,
+  "ended_at": 1798046184,
+  "ptkey": true,
   "limit": 400,
   "launches_seen": 500,
   "stopped_reason": "限流/额度",
-  "calls": 12,
-  "coins": 1,
-  "records": 2,
+  "calls": 261,
+  "coins": 34,
+  "records": 284,
   "batches": 10,
-  "http_err": 2,
+  "http_err": 18,
   "net_err": 0
 }
