@@ -1,7 +1,7 @@
 {
-  "label": "12-22 01:18 ~ 12-23 01:18（北京·全满24h）",
-  "start_ts": 1797873528,
-  "end_ts": 1797959928,
+  "label": "12-22 16:17 ~ 12-23 16:17（北京·全满24h）",
+  "start_ts": 1797927451,
+  "end_ts": 1798013851,
   "pushed": {
     "n": 0,
     "settled": 0,
@@ -16,30 +16,130 @@
     "peak_max": 0
   },
   "missed": {
-    "n": 8,
-    "settled": 8,
-    "win": 3,
-    "loss": 5,
-    "win_pct": 37.5,
-    "loss_pct": 62.5,
-    "net": -15,
-    "avg": -1.88,
-    "big10": 0,
-    "big100": 0,
-    "peak_max": 5.4
+    "n": 94,
+    "settled": 94,
+    "win": 50,
+    "loss": 44,
+    "win_pct": 53.2,
+    "loss_pct": 46.8,
+    "net": 180,
+    "avg": 1.91,
+    "big10": 10,
+    "big100": 1,
+    "peak_max": 177.6
   },
-  "big3": 2,
-  "big10": 0,
-  "big100": 0,
-  "reason_cnt": {},
-  "top_missed": [],
+  "big3": 37,
+  "big10": 10,
+  "big100": 1,
+  "reason_cnt": {
+    "未判": 25,
+    "毕业>24小时(僵尸盘)": 1,
+    "毕业<200秒(瞬拉出货);推送价>2.2万(太贵)": 2,
+    "生死关·一秒买光": 4,
+    "1.5~2.2万且买家>=45(接力弱)": 1,
+    "毕业200~300秒(灰区);推送价>2.2万(太贵)": 1,
+    "毕业200~300秒(灰区);推送价>2.2万(太贵);灰区模板盘(200~300秒高亏)": 2,
+    "毕业<200秒(瞬拉出货)": 1
+  },
+  "top_missed": [
+    {
+      "mint": "FmfvfVzs34gWQgCQ2w4qdP8ZBX9JvS3fPFJawJJJ6Ler",
+      "symbol": "Grinch",
+      "pm": 177.58400044334056,
+      "mcap5": 7939.72,
+      "grad": 1854.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "8ShoCSrBkevezVyJoSNHgX4N2t7BEhpz6uGRT4zJpump",
+      "symbol": "ZOGE",
+      "pm": 56.67369896050825,
+      "mcap5": 3582.52,
+      "grad": 364.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "83DJ7MgtxmKs9D7Vo4ZxVe7D8vzYKcPEF48jRFSGpump",
+      "symbol": "PILLY",
+      "pm": 42.36150018283279,
+      "mcap5": 4402.93,
+      "grad": 25711.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "Dbmn3X1QzYGbcC9q6TvYtaLwGCW4Pn3RhJX6eDsVpump",
+      "symbol": "Grinch",
+      "pm": 36.51889846722703,
+      "mcap5": 2325.85,
+      "grad": 8453.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "3V1ZMRpLFU335kUD32nnQTxyUoz26XpYsXcw4jngN1q2",
+      "symbol": "X-Grok",
+      "pm": 24.089400129339563,
+      "mcap5": 3850.33,
+      "grad": 4667.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "Hz6w7L3zb4JpUVmt5pe3QFwKkLx7AjDtySSCAtYn8iRe",
+      "symbol": "CR7",
+      "pm": 18.782198799431193,
+      "mcap5": 3684.92,
+      "grad": 1582.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "9K438vQ1fKELZ9Y5KtR9NvyQY5q6qoTxvDN2UEr7pump",
+      "symbol": "DAWAE",
+      "pm": 18.66089895832775,
+      "mcap5": 3730.54,
+      "grad": 20446.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "BANFfoQ4ByZx4gg6UxDECq4TU6QEFkgVtMYQZ2sPboot",
+      "symbol": "GENESIS",
+      "pm": 11.6993006993007,
+      "mcap5": 7011.29,
+      "grad": 6005.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "uJi4Sp98JQHmh3seihHrFA8Rh4ViKXuMnxgKjTapump",
+      "symbol": "SHIBMAS",
+      "pm": 11.06189890129562,
+      "mcap5": 2234.45,
+      "grad": 68568.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "78uJReTMLsY41kmn3iAsdQHy8An7WnvqWtZLjyMppump",
+      "symbol": "RTM",
+      "pm": 11.051600681528857,
+      "mcap5": 7242.54,
+      "grad": 1408.0,
+      "dec": "推送",
+      "reasons": []
+    }
+  ],
   "archive": {
     "runs": 1,
-    "coins": 34,
-    "records": 284,
-    "calls": 261,
-    "ptkey": true,
-    "limited": true
+    "coins": 9,
+    "records": 66,
+    "calls": 68,
+    "ptkey": false,
+    "limited": false
   },
   "coin_fix_calls": 120,
   "version": "v4.2-20261224"
