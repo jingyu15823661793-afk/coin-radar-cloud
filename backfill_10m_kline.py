@@ -4,8 +4,9 @@ Key 只从本地既有脚本读入内存，不打印、不写入任何输出文�
 """
 import csv, json, os, re, sys, time, urllib.request, urllib.error
 
+BASE = os.path.dirname(os.path.abspath(__file__)).replace('\\', '/') + '/'
 WORK = 'C:/Users/Administrator/WorkBuddy/2026-12-22-22-22-28/'
-BASE = 'E:/stage3cloud_push_v2/'
+LOCAL_DATA = 'E:/stage3cloud_push_v2/data_warehouse/'
 OUT = os.environ.get('OUT_PATH') or (BASE + 'data_warehouse/kline_10m_backfill.jsonl')
 SLEEP_S = 0.75   # ~0.65 次/秒，低于 1.3 次/秒 429 阈值
 
@@ -24,11 +25,16 @@ def load_keys():
     return ks
 
 def csv_path(fn):
-    for p in (BASE + 'data_warehouse/' + fn, WORK + fn):
+    for p in (BASE + 'data_warehouse/' + fn, LOCAL_DATA + fn, WORK + fn):
         if os.path.exists(p): return p
     return WORK + fn
 
 def targets():
+    # 云端优先读精简目标清单（mint -> [tag, created]），避免上传4.5MB全量毕业档
+    tp = BASE + 'data_warehouse/backfill_10m_targets.json'
+    if os.path.exists(tp):
+        d = json.load(open(tp, encoding='utf-8'))
+        return [(m, v[0], int(v[1])) for m, v in d.items()]
     mints = {}
     for fn, tag in (('新币雷达v4.2_10天周期_能推送逐币清单.csv', 'pushed5'),
                     ('新币雷达v4.2_10天周期_漏单大涨币清单.csv', 'missed5')):
@@ -37,7 +43,7 @@ def targets():
             if m and m not in mints:
                 mints[m] = tag
     created = {}
-    for l in open(BASE + 'data_warehouse/daily_graduations.jsonl', encoding='utf-8'):
+    for l in open(LOCAL_DATA + 'daily_graduations.jsonl', encoding='utf-8'):
         d = json.loads(l)
         cols = d.get('columns') or []
         for row in (d.get('graduations') or []):
