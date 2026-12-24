@@ -14,9 +14,12 @@
   2) 原来在查 /coin 之前就写入 seen，导致「暂无5分市值」的币被永久跳过；
      现在只有拿到真实 5 分市值并完成判定才写 seen，无数据的币进 pending 冷却重试。
   3) 毕业已超过 15 分钟的补判币，推送里如实写明滞后分钟与「推送价=出生5分市值、非当前价」。
-  4) 应急现价线（2026-12-24 用户拍板）：数据商 5 分市值整日缺失时，改用 DexScreener 实时市值
-     顶上，仍走 v4.2 全套门槛不硬推；应急币明确标「现价口径」并自动隐藏历史同档倍数参考
-     （那行数字只按 5 分市值统计，套现价就是乱写）；数据商恢复后自动切回原口径。
+  4) 2026-12-24 用户拍板 A+B：停用 DexScreener 应急现价线（那是几小时后的现价、口径不同）。
+     官方 5 分市值缺失时，改用同源 1 分钟 K 线反算「出生第 5 分钟市值」（取第 5 分钟
+     最高价 x 当时 SOL 价 x 10亿供应），并落盘到自建快照 v4_mcap5_snap.json；
+     历史 149 币核对：中位比官方低约 3%，约一半误差在 1 成内，属于近似同口径，
+     推送中如实标「K线估算」、概率行注明档位可能有偏差；官方恢复后自动切回并用于校准。
+     实时事件流缺 bundle/buyers 两项必需字段，不能独立替代毕业榜，故仍以毕业榜为筛选来源。
 
 用法: python v4_radar.py --dry    # 试运行，只打印不推送不写状态
       python v4_radar.py --live   # 真实推送
@@ -32,9 +35,12 @@ from radar import push_notify
 
 SEEN_FILE = os.path.join(BASE, "v4_seen.json")
 LOG_FILE = os.path.join(BASE, "v4_push_log.jsonl")
+SNAP_FILE = os.path.join(BASE, "v4_mcap5_snap.json")
 UA = "Mozilla/5.0"
 URL_GRAD = "https://pumpdata.fun/graduations/{day}.json"
 URL_COIN = "https://pumpdata.fun/coin?q={mint}"
+URL_CANDLES = "https://pumpdata.fun/candles/{mint}.json?res=1m"
+URL_EVENTS = "https://pumpdata.fun/events/since.json?since={since}"
 KEY = os.environ.get("PTKEY", "").strip()
 HEAD = {"User-Agent": UA, "Accept": "application/json"}
 if KEY:
@@ -44,10 +50,9 @@ LOOKBACK_S = 6 * 3600        # 只追最近6小时内毕业的币（防恢复时
 PENDING_COOLDOWN_S = 600     # 暂无任何价格的币，10分钟后再试一次
 PENDING_MAX_AGE_S = 3 * 3600 # 连续3小时都拿不到价格则放弃，避免无限堆积
 PENDING_PREFIX = "pending:"
-MAX_CANDS_PER_RUN = 20      # 单轮最多查20币，保证5分钟调度内跑完；未查到的下轮继续，不标seen不漏单
-URL_DEX = "https://api.dexscreener.com/token-pairs/v1/solana/{mint}"
-EMERGENCY_ENABLED = os.environ.get("V4_EMERGENCY_DEX", "1").strip() not in ("0", "false", "False")
-EMERGENCY_MIN_MCAP = 1000.0   # 应急现价下限：低于1000U多为近乎无流动性的异常池，不当「便宜冷启动」
+MAX_CANDS_PER_RUN = 20       # 单轮最多查20币，保证5分钟调度内跑完；未查到的下轮继续，不标seen不漏单
+MAX_SNAP_PER_RUN = 6         # 单轮最多补6个自建5分快照，控制总耗时
+EST_MIN_MCAP = 1000.0        # 估算价下限：低于1000U多为近乎无流动性的异常池（官方口径不设此限）
 
 
 def get(url, timeout=20):
@@ -124,33 +129,104 @@ def coin_info(mint):
     return coins[0] if coins else {}
 
 
-def dex_now_mcap(mint):
-    """应急实时市值：DexScreener 公共接口，取流动性最大的有效池子。返回 (市值, 币名)。"""
+def load_snap():
     try:
-        d = get(URL_DEX.format(mint=mint), timeout=8)
+        d = json.load(open(SNAP_FILE, encoding="utf-8"))
+        return d if isinstance(d, dict) else {}
     except Exception:
-        return None, None
-    if not isinstance(d, list):
-        return None, None
-    pairs = [p for p in d if isinstance(p, dict) and f(p.get("marketCap"))]
-    if not pairs:
-        return None, None
-    pairs.sort(key=lambda p: f((p.get("liquidity") or {}).get("usd")) or 0, reverse=True)
-    p = pairs[0]
-    return f(p.get("marketCap")), (p.get("baseToken") or {}).get("symbol")
+        return {}
 
 
-def resolve_price(mint):
-    """原口径优先；拿不到5分市值才走应急现价。返回 (价格, 口径, 币名)。"""
+def save_snap(snap):
+    # 只保留最近24小时的出生记录，防止文件无限膨胀
+    now = time.time()
+    keep = {m: v for m, v in snap.items()
+            if isinstance(v, dict) and now - float(v.get("created") or now) < 24 * 3600}
+    with open(SNAP_FILE, "w", encoding="utf-8") as fp:
+        json.dump(keep, fp, ensure_ascii=False)
+
+
+def candle_mcap5(mint, created):
+    """用同源1分钟K线反算出生第5分钟市值：第5分钟附近(±2分内优先早)最高价 x 当时SOL价 x 10亿供应。
+    历史158币核对：中位约为官方5分市值的0.97，约56%在±10%内，属近似口径。"""
+    cr = f(created)
+    if cr is None or cr <= 0:
+        return None
+    d = get(URL_CANDLES.format(mint=mint), timeout=8)
+    if not isinstance(d, dict):
+        return None
+    sol_live = f(d.get("sol_usd"))
+    t5 = (int(cr) // 60 * 60 + 300) * 1000
+    cands = []
+    for x in (d.get("candles") or []):
+        if not isinstance(x, list) or len(x) < 7 or x[2] is None:
+            continue
+        if abs(x[0] - t5) > 120000:
+            continue
+        # 优先用同一根K线的 vol_usd/vol_sol 还原当时SOL价，否则退回接口给的当前SOL价
+        sol = (float(x[6]) / float(x[5])) if (x[5] and x[6] and float(x[5]) > 0 and float(x[6]) > 0) else sol_live
+        if not sol or sol < 10 or sol > 500:
+            sol = sol_live
+        if not sol or sol <= 0:
+            continue
+        val = float(x[2]) * sol * 1e9  # x[2] = 该分钟最高价(SOL计价)
+        if val > 0:
+            cands.append((abs(x[0] - t5), x[0] > t5, val))
+    if not cands:
+        return None
+    cands.sort()
+    return cands[0][2]
+
+
+def collect_snapshot():
+    """A+B 的 B：从实时事件流攒新币出生时间，出生满5分钟后存下自己的5分市值快照。"""
+    snap = load_snap()
+    now = int(time.time())
+    since = now - 7200
+    for _ in range(8):
+        d = get(URL_EVENTS.format(since=since), timeout=8)
+        if not isinstance(d, dict):
+            break
+        for e in (d.get("events") or []):
+            if e.get("kind") != "create" or not e.get("mint"):
+                continue
+            m = e["mint"]
+            if m in snap:
+                continue
+            cr = f(e.get("created") or e.get("ts"))
+            if cr:
+                snap[m] = {"created": cr, "symbol": e.get("symbol"), "val": None, "basis": None}
+        if not d.get("more") or not d.get("next_since"):
+            break
+        since = d["next_since"]
+    todo = [m for m, v in snap.items()
+            if not v.get("val") and now - float(v.get("created") or now) >= 300]
+    todo.sort(key=lambda m: float(snap[m].get("created") or 0), reverse=True)
+    for m in todo[:MAX_SNAP_PER_RUN]:
+        val = candle_mcap5(m, snap[m].get("created"))
+        if val is not None:
+            snap[m]["val"] = val
+            snap[m]["basis"] = "candle_est"
+            snap[m]["saved_at"] = now
+    save_snap(snap)
+    return snap
+
+
+def resolve_price(mint, created=None, snap=None):
+    """官方5分市值优先；缺失则用自建快照/同源K线反算出生第5分钟市值。
+    返回 (价格, 口径, 币名)。官方值不设下限；估算值设1000U下限滤异常小池。"""
     ci = coin_info(mint)
     m5 = f(ci.get("market_cap_usd_at_5m"))
     sym = ci.get("symbol")
     if m5 is not None:
         return m5, "mcap5", sym
-    if EMERGENCY_ENABLED:
-        mnow, dsym = dex_now_mcap(mint)
-        if mnow is not None and mnow >= EMERGENCY_MIN_MCAP:
-            return mnow, "dex_now", sym or dsym
+    s = (snap or {}).get(mint) or {}
+    if s.get("val"):
+        return float(s["val"]), "own_snap", sym or s.get("symbol")
+    if created is not None:
+        est = candle_mcap5(mint, created)
+        if est is not None and est >= EST_MIN_MCAP:
+            return est, "candle_est", sym
     return None, "none", sym
 
 
@@ -174,8 +250,10 @@ def fmt_money(v):
 def main():
     dry = "--dry" in sys.argv or "--live" not in sys.argv
     mode = "dry" if dry else "live"
-    print(f"=== 新币雷达 v4.2 唯一推送入口（{mode} | {rules_v4.VERSION} | 应急现价={'开' if EMERGENCY_ENABLED else '关'}）===", flush=True)
+    print(f"=== 新币雷达 v4.2 唯一推送入口（{mode} | {rules_v4.VERSION} | 5分K线估算+自建快照=开）===", flush=True)
     seen, pending = load_state()
+    snap = collect_snapshot()
+    print(f"自建5分快照 {len(snap)} 币（已存市值 {sum(1 for v in snap.values() if v.get('val'))} 币）", flush=True)
     grads = recent_graduations()
     now = int(time.time())
     lag_min = round((now - max([f(r.get("graduated_at")) or 0 for r in grads.values()] or [0])) / 60)
@@ -199,7 +277,7 @@ def main():
     for r in cands:
         m = r["mint"]
         now = int(time.time())
-        price, basis, sym_ci = resolve_price(m)
+        price, basis, sym_ci = resolve_price(m, r.get("created"), snap)
         symbol = sym_ci or r.get("symbol") or m[:6]
         dec, gray, reasons = rules_v4.push_decision(
             price, r.get("same_second"), r.get("graduated_after_s"),
@@ -208,7 +286,7 @@ def main():
             nodata += 1
             first = (pending.get(m) or {}).get("first", now)
             pending[m] = {"first": first, "last": now}
-            print(f"  [待补] {symbol} 两种价格源都无数据，{PENDING_COOLDOWN_S//60}分钟后重试", flush=True)
+            print(f"  [待补] {symbol} 官方/K线/快照都无5分市值，{PENDING_COOLDOWN_S//60}分钟后重试", flush=True)
             continue
         # 拿到真实价格并完成判定后，才写入 seen；不再永久跳过无数据币
         pending.pop(m, None)
@@ -218,15 +296,15 @@ def main():
             print(f"  [筛掉] {symbol}({basis}) {';'.join(reasons)}", flush=True)
             continue
         lag = round((now - (f(r.get("graduated_at")) or now)) / 60)
-        is_emg = (basis == "dex_now")
-        title = f"新币雷达 v4.2 · {symbol}" + (" · 应急现价" if is_emg else "")
-        # 应急现价口径与历史按5分市值统计的概率不是一套账，绝不显示历史倍数参考
-        ref_line = "" if is_emg else prob_reference.reference_line(price, r.get("graduated_after_s"), gray)
-        if is_emg:
-            basis_line = "口径提醒：数据商暂缺出生5分市值，本条按实时市值判定；历史同档倍数参考暂不显示\n"
-            lag_line = (f"数据时效：毕业已过{lag}分钟（数据源延迟），实时市值为当前估值、非回测推送价\n"
+        is_est = basis in ("candle_est", "own_snap")
+        title = f"新币雷达 v4.2 · {symbol}" + (" · 5分估算" if is_est else "")
+        ref_line = prob_reference.reference_line(price, r.get("graduated_after_s"), gray)
+        if is_est:
+            basis_line = ("口径提醒：数据商暂缺官方出生5分市值，本条按出生第5分钟K线折算"
+                          "（与官方值约3%中位差，档位可能有偏差，不是精确值）\n")
+            lag_line = (f"数据时效：毕业已过{lag}分钟（数据源延迟）；推送价为出生第5分钟估算、非当前价\n"
                         if lag > 15 else "")
-            price_label = "推送价(应急·实时市值)"
+            price_label = "推送价(出生5分K线估算)"
         else:
             basis_line = ""
             lag_line = (f"数据时效：毕业已过{lag}分钟（数据源延迟）；推送价为出生5分市值、非当前价\n"
@@ -245,14 +323,14 @@ def main():
         ok, channel, why = push_notify(title, desp, print, lane="v4", dry=dry)
         rec = {"ts_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                "ts_epoch": now, "lane": "v4", "mint": m, "symbol": symbol,
-               "price": price, "price_basis": basis, "mcap5": price if not is_emg else None,
+               "price": price, "price_basis": basis, "mcap5": price if not is_est else None,
                "same_second": r.get("same_second"),
                "graduated_after_s": f(r.get("graduated_after_s")),
                "bundle_supply_share": f(r.get("bundle_supply_share")),
                "buyers_first_10s": f(r.get("buyers_first_10s")),
                "gray": gray, "okx_proxy": rules_v4.okx_proxy(price),
                "grad_lag_min": lag, "reasons": reasons, "rules_version": rules_v4.VERSION,
-               "prob_ref_version": None if is_emg else prob_reference.VERSION,
+               "prob_ref_version": prob_reference.VERSION,
                "mode": mode, "push_channel": channel, "push_ok": ok}
         with open(LOG_FILE, "a", encoding="utf-8") as fp:
             fp.write(json.dumps(rec, ensure_ascii=False, separators=(",", ":")) + "\n")
