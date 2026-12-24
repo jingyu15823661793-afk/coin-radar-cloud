@@ -260,6 +260,10 @@ def main():
     emg_n = sum(1 for x in pushed if x.get("price_basis") == "dex_now")
     if emg_n:
         lines.append(f"（其中应急现价口径 {emg_n} 币，与5分市值账本不同，未并入上面赚亏统计）")
+    emg_bad = sum(1 for x in pushed
+                  if x.get("price_basis") == "dex_now" and (x.get("price") or 0) < 1000)
+    if emg_bad:
+        lines.append(f"（另含应急上线初期 {emg_bad} 条低于1000U的异常小池推送，已剔除赚亏统计）")
     lines += [
         "",
         "**2. 漏单账（没推但涨了）**",
