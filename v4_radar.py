@@ -14,6 +14,9 @@
   2) 原来在查 /coin 之前就写入 seen，导致「暂无5分市值」的币被永久跳过；
      现在只有拿到真实 5 分市值并完成判定才写 seen，无数据的币进 pending 冷却重试。
   3) 毕业已超过 15 分钟的补判币，推送里如实写明滞后分钟与「推送价=出生5分市值、非当前价」。
+  4) 应急现价线（2026-12-24 用户拍板）：数据商 5 分市值整日缺失时，改用 DexScreener 实时市值
+     顶上，仍走 v4.2 全套门槛不硬推；应急币明确标「现价口径」并自动隐藏历史同档倍数参考
+     （那行数字只按 5 分市值统计，套现价就是乱写）；数据商恢复后自动切回原口径。
 
 用法: python v4_radar.py --dry    # 试运行，只打印不推送不写状态
       python v4_radar.py --live   # 真实推送
@@ -38,9 +41,11 @@ if KEY:
     HEAD["x-api-key"] = KEY
 
 LOOKBACK_S = 6 * 3600        # 只追最近6小时内毕业的币（防恢复时一次补几天老币、价格失真）
-PENDING_COOLDOWN_S = 600     # 暂无5分市值的币，10分钟后再试一次
-PENDING_MAX_AGE_S = 3 * 3600 # 连续3小时都拿不到5分市值则放弃，避免无限堆积
+PENDING_COOLDOWN_S = 600     # 暂无任何价格的币，10分钟后再试一次
+PENDING_MAX_AGE_S = 3 * 3600 # 连续3小时都拿不到价格则放弃，避免无限堆积
 PENDING_PREFIX = "pending:"
+URL_DEX = "https://api.dexscreener.com/token-pairs/v1/solana/{mint}"
+EMERGENCY_ENABLED = os.environ.get("V4_EMERGENCY_DEX", "1").strip() not in ("0", "false", "False")
 
 
 def get(url, timeout=20):
@@ -117,6 +122,36 @@ def coin_info(mint):
     return coins[0] if coins else {}
 
 
+def dex_now_mcap(mint):
+    """应急实时市值：DexScreener 公共接口，取流动性最大的有效池子。返回 (市值, 币名)。"""
+    try:
+        d = get(URL_DEX.format(mint=mint), timeout=12)
+    except Exception:
+        return None, None
+    if not isinstance(d, list):
+        return None, None
+    pairs = [p for p in d if isinstance(p, dict) and f(p.get("marketCap"))]
+    if not pairs:
+        return None, None
+    pairs.sort(key=lambda p: f((p.get("liquidity") or {}).get("usd")) or 0, reverse=True)
+    p = pairs[0]
+    return f(p.get("marketCap")), (p.get("baseToken") or {}).get("symbol")
+
+
+def resolve_price(mint):
+    """原口径优先；拿不到5分市值才走应急现价。返回 (价格, 口径, 币名)。"""
+    ci = coin_info(mint)
+    m5 = f(ci.get("market_cap_usd_at_5m"))
+    sym = ci.get("symbol")
+    if m5 is not None:
+        return m5, "mcap5", sym
+    if EMERGENCY_ENABLED:
+        mnow, dsym = dex_now_mcap(mint)
+        if mnow is not None:
+            return mnow, "dex_now", sym or dsym
+    return None, "none", sym
+
+
 def prefilter(r):
     """只按毕业耗时/捆绑/买家做粗筛，省 /coin 调用；最终判定仍走 push_decision。"""
     g = f(r.get("graduated_after_s"))
@@ -137,7 +172,7 @@ def fmt_money(v):
 def main():
     dry = "--dry" in sys.argv or "--live" not in sys.argv
     mode = "dry" if dry else "live"
-    print(f"=== 新币雷达 v4.2 唯一推送入口（{mode} | {rules_v4.VERSION}）===", flush=True)
+    print(f"=== 新币雷达 v4.2 唯一推送入口（{mode} | {rules_v4.VERSION} | 应急现价={'开' if EMERGENCY_ENABLED else '关'}）===", flush=True)
     seen, pending = load_state()
     grads = recent_graduations()
     now = int(time.time())
@@ -158,55 +193,65 @@ def main():
     for r in cands:
         m = r["mint"]
         now = int(time.time())
-        ci = coin_info(m)
-        mcap5 = f(ci.get("market_cap_usd_at_5m"))
-        symbol = ci.get("symbol") or r.get("symbol") or m[:6]
+        price, basis, sym_ci = resolve_price(m)
+        symbol = sym_ci or r.get("symbol") or m[:6]
         dec, gray, reasons = rules_v4.push_decision(
-            mcap5, r.get("same_second"), r.get("graduated_after_s"),
+            price, r.get("same_second"), r.get("graduated_after_s"),
             r.get("bundle_supply_share"), r.get("buyers_first_10s"))
         if dec == "无数据":
             nodata += 1
             first = (pending.get(m) or {}).get("first", now)
             pending[m] = {"first": first, "last": now}
-            print(f"  [待补] {symbol} 暂无5分市值数据，{PENDING_COOLDOWN_S//60}分钟后重试", flush=True)
+            print(f"  [待补] {symbol} 两种价格源都无数据，{PENDING_COOLDOWN_S//60}分钟后重试", flush=True)
             continue
-        # 拿到真实5分市值并完成判定后，才写入 seen；不再永久跳过无数据币
+        # 拿到真实价格并完成判定后，才写入 seen；不再永久跳过无数据币
         pending.pop(m, None)
         seen[m] = now
         if dec != "推送":
             dropped += 1
-            print(f"  [筛掉] {symbol} {';'.join(reasons)}", flush=True)
+            print(f"  [筛掉] {symbol}({basis}) {';'.join(reasons)}", flush=True)
             continue
         lag = round((now - (f(r.get("graduated_at")) or now)) / 60)
-        title = f"新币雷达 v4.2 · {symbol}"
-        ref_line = prob_reference.reference_line(mcap5, r.get("graduated_after_s"), gray)
-        lag_line = (f"数据时效：毕业已过{lag}分钟（数据源延迟）；推送价为出生5分市值、非当前价\n"
-                    if lag > 15 else "")
-        desp = (f"币名：{symbol}\n合约：{m}\n推送价(5分市值)：{fmt_money(mcap5)}\n"
+        is_emg = (basis == "dex_now")
+        title = f"新币雷达 v4.2 · {symbol}" + (" · 应急现价" if is_emg else "")
+        # 应急现价口径与历史按5分市值统计的概率不是一套账，绝不显示历史倍数参考
+        ref_line = "" if is_emg else prob_reference.reference_line(price, r.get("graduated_after_s"), gray)
+        if is_emg:
+            basis_line = "口径提醒：数据商暂缺出生5分市值，本条按实时市值判定；历史同档倍数参考暂不显示\n"
+            lag_line = (f"数据时效：毕业已过{lag}分钟（数据源延迟），实时市值为当前估值、非回测推送价\n"
+                        if lag > 15 else "")
+            price_label = "推送价(应急·实时市值)"
+        else:
+            basis_line = ""
+            lag_line = (f"数据时效：毕业已过{lag}分钟（数据源延迟）；推送价为出生5分市值、非当前价\n"
+                        if lag > 15 else "")
+            price_label = "推送价(5分市值)"
+        desp = (f"币名：{symbol}\n合约：{m}\n{price_label}：{fmt_money(price)}\n"
                 f"毕业耗时：{round(f(r.get('graduated_after_s')) or 0)}秒\n"
                 f"捆绑占比：{round(f(r.get('bundle_supply_share')) or 0, 4)}\n"
                 f"前10秒买家：{r.get('buyers_first_10s')}\n"
-                f"欧易可搜代理：{'是(>=1万U)' if rules_v4.okx_proxy(mcap5) else '否'}\n"
+                f"欧易可搜代理：{'是(>=1万U)' if rules_v4.okx_proxy(price) else '否'}\n"
                 f"灰区提醒：{'是·建议降仓/人工看' if gray else '否'}\n"
                 f"判定：{'; '.join(reasons) if reasons else 'A档主区间'}\n"
-                + lag_line
+                + basis_line + lag_line
                 + ((ref_line + "\n") if ref_line else "")
                 + f"规则：{rules_v4.VERSION}（挡位全开·每币10U由你自行决定）")
         ok, channel, why = push_notify(title, desp, print, lane="v4", dry=dry)
         rec = {"ts_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                "ts_epoch": now, "lane": "v4", "mint": m, "symbol": symbol,
-               "mcap5": mcap5, "same_second": r.get("same_second"),
+               "price": price, "price_basis": basis, "mcap5": price if not is_emg else None,
+               "same_second": r.get("same_second"),
                "graduated_after_s": f(r.get("graduated_after_s")),
                "bundle_supply_share": f(r.get("bundle_supply_share")),
                "buyers_first_10s": f(r.get("buyers_first_10s")),
-               "gray": gray, "okx_proxy": rules_v4.okx_proxy(mcap5),
+               "gray": gray, "okx_proxy": rules_v4.okx_proxy(price),
                "grad_lag_min": lag, "reasons": reasons, "rules_version": rules_v4.VERSION,
-               "prob_ref_version": prob_reference.VERSION,
+               "prob_ref_version": None if is_emg else prob_reference.VERSION,
                "mode": mode, "push_channel": channel, "push_ok": ok}
         with open(LOG_FILE, "a", encoding="utf-8") as fp:
             fp.write(json.dumps(rec, ensure_ascii=False, separators=(",", ":")) + "\n")
         pushed += 1
-        print(f"  [推送] {symbol} {fmt_money(mcap5)} 毕业{round(f(r.get('graduated_after_s')))}秒 "
+        print(f"  [推送] {symbol} {fmt_money(price)}({basis}) 毕业{round(f(r.get('graduated_after_s')))}秒 "
               f"滞后{lag}分 灰区={gray} 通道={channel}", flush=True)
     save_state(seen, pending)
     print(f"[完成] 扫描{len(grads)} 粗筛{len(cands)} 推送{pushed} 筛掉{dropped} 待补{nodata} | 模式={mode}", flush=True)
