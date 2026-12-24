@@ -1,0 +1,41 @@
+name: Backfill 10m klines (one-off)
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "币数上限，0=全部"
+        required: false
+        default: "0"
+      start:
+        description: "从第几个开始（断点用）"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Backfill raw 1m candles around birth
+        env:
+          PTKEY: ${{ secrets.PTKEY }}
+          PTKEY_POOL: ${{ secrets.PTKEY_POOL }}
+          START_IDX: ${{ inputs.start }}
+        run: python backfill_10m_kline.py ${{ inputs.limit }}
+      - name: Commit raw candles back to repo
+        run: |
+          if [ -s data_warehouse/kline_10m_backfill.jsonl ]; then
+            git config user.name "coin-radar-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add data_warehouse/kline_10m_backfill.jsonl
+            git commit -m "chore: backfill raw 1m birth candles (10m comparison)" || true
+            git push
+          fi
