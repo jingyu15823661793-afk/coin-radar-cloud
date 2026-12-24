@@ -4,13 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       limit:
-        description: "币数上限，0=全部"
+        description: "每轮币数上限"
         required: false
-        default: "0"
-      start:
-        description: "从第几个开始（断点用）"
-        required: false
-        default: "0"
+        default: "200"
 
 permissions:
   contents: write
@@ -24,18 +20,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Backfill raw 1m candles around birth
+      - name: Backfill raw 1m candles around birth (chunked with commits)
         env:
           PTKEY: ${{ secrets.PTKEY }}
           PTKEY_POOL: ${{ secrets.PTKEY_POOL }}
-          START_IDX: ${{ inputs.start }}
-        run: python backfill_10m_kline.py ${{ inputs.limit }}
-      - name: Commit raw candles back to repo
         run: |
-          if [ -s data_warehouse/kline_10m_backfill.jsonl ]; then
-            git config user.name "coin-radar-bot"
-            git config user.email "bot@users.noreply.github.com"
-            git add data_warehouse/kline_10m_backfill.jsonl
-            git commit -m "chore: backfill raw 1m birth candles (10m comparison)" || true
-            git push
-          fi
+          git config user.name "coin-radar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          F=data_warehouse/kline_10m_backfill.jsonl
+          for round in $(seq 1 20); do
+            before=$(wc -l < "$F" 2>/dev/null || echo 0)
+            python backfill_10m_kline.py ${{ inputs.limit }}
+            after=$(wc -l < "$F" 2>/dev/null || echo 0)
+            echo "ROUND $round before=$before after=$after"
+            if [ -s "$F" ]; then
+              git add "$F"
+              git commit -m "chore: backfill raw 1m birth candles (round $round)" || true
+              git pull --rebase --autostash || true
+              git push || true
+            fi
+            if [ "$after" -le "$before" ]; then echo "STOP_NO_PROGRESS"; break; fi
+          done
