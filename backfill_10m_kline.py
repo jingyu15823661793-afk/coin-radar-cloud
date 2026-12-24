@@ -95,9 +95,9 @@ def main():
                         if ra > 300: return
                         continue
                     print(f'  429 at {i} retryAfter {ra:.0f}s ({body[:120]})', flush=True)
-                    if ra > 45:
+                    if ra > 8:
                         print('COOLDOWN_STOP_WILL_RESUME', flush=True); return
-                    time.sleep(max(3, min(ra or 5, 30)))
+                    time.sleep(max(2, min(ra or 3, 8)))
                 else:
                     print(f'  HTTP {e.code} at {i}', flush=True); time.sleep(2)
             except Exception as e:
