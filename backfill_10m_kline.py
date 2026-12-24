@@ -69,16 +69,17 @@ def main():
     if limit:
         todo = todo[:limit]
     print(f'keys={len(keys)} 目标 {len(done)} 已存 / {len(todo)} 待采', flush=True)
-    H = {'x-api-key': keys[0], 'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'}
+    ki = 0
+    H = {'x-api-key': keys[ki], 'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'}
     ok = 0; empty = 0; fail = 0
     t_start = time.time()
     for i, (m, tag, t0) in enumerate(todo):
         u = f'https://pumpdata.fun/candles/{m}.json?res=1m&from={t0-60}&to={t0+900}&limit=25'
         got = None
-        for attempt in range(4):
+        for attempt in range(len(keys) + 1):
             try:
                 req = urllib.request.Request(u, headers=H)
-                d = json.loads(urllib.request.urlopen(req, timeout=20).read().decode('utf-8', 'ignore'))
+                d = json.loads(urllib.request.urlopen(req, timeout=15).read().decode('utf-8', 'ignore'))
                 got = d
                 break
             except urllib.error.HTTPError as e:
@@ -87,19 +88,24 @@ def main():
                     ra = 0
                     try: ra = int(json.loads(body).get('retryAfterMs', 0)) / 1000
                     except Exception: pass
-                    wait = max(5, min(ra if ra > 0 else 10 * (attempt + 1), 90))
-                    print(f'  429 at {i} wait {wait:.0f}s ({body[:120]})', flush=True)
-                    if ra and ra > 300:
-                        print('LONG_COOLDOWN_ABORT', round(ra), flush=True); return
-                    time.sleep(wait)
+                    if len(keys) > 1:
+                        ki = (ki + 1) % len(keys)
+                        H['x-api-key'] = keys[ki]
+                        print(f'  429 at {i} switch key -> #{ki} (retryAfter {ra:.0f}s)', flush=True)
+                        if ra > 300: return
+                        continue
+                    print(f'  429 at {i} retryAfter {ra:.0f}s ({body[:120]})', flush=True)
+                    if ra > 45:
+                        print('COOLDOWN_STOP_WILL_RESUME', flush=True); return
+                    time.sleep(max(3, min(ra or 5, 30)))
                 else:
                     print(f'  HTTP {e.code} at {i}', flush=True); time.sleep(2)
             except Exception as e:
                 print(f'  ERR at {i}: {str(e)[:80]}', flush=True); time.sleep(2)
         if got is None:
             fail += 1
-            if fail >= 12:
-                print('TOO_MANY_FAILS_ABORT', flush=True); return
+            if fail >= 5:
+                print('TOO_MANY_FAILS_STOP_WILL_RESUME', flush=True); return
             continue
         bars = got.get('candles') or []
         rec = {'mint': m, 'tag': tag, 'created': t0, 'res': got.get('res'),
