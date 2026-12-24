@@ -118,7 +118,7 @@ def recent_graduations(window_s=LOOKBACK_S):
 
 
 def coin_info(mint):
-    d = get(URL_COIN.format(mint=mint))
+    d = get(URL_COIN.format(mint=mint), timeout=8)
     coins = (d.get("coins") or []) if isinstance(d, dict) else []
     return coins[0] if coins else {}
 
