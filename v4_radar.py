@@ -17,6 +17,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(BASE, "data_warehouse"))
 sys.path.insert(0, BASE)
 import rules_v4
+import prob_reference
 from radar import push_notify
 
 SEEN_FILE = os.path.join(BASE, "v4_seen.json")
@@ -132,6 +133,7 @@ def main():
             continue
         now = int(time.time())
         title = f"新币雷达 v4.2 · {symbol}"
+        ref_line = prob_reference.reference_line(mcap5, r.get("graduated_after_s"), gray)
         desp = (f"币名：{symbol}\n合约：{m}\n推送价(5分市值)：{fmt_money(mcap5)}\n"
                 f"毕业耗时：{round(f(r.get('graduated_after_s')) or 0)}秒\n"
                 f"捆绑占比：{round(f(r.get('bundle_supply_share')) or 0, 4)}\n"
@@ -139,7 +141,8 @@ def main():
                 f"欧易可搜代理：{'是(>=1万U)' if rules_v4.okx_proxy(mcap5) else '否'}\n"
                 f"灰区提醒：{'是·建议降仓/人工看' if gray else '否'}\n"
                 f"判定：{'; '.join(reasons) if reasons else 'A档主区间'}\n"
-                f"规则：{rules_v4.VERSION}（挡位全开·每币10U由你自行决定）")
+                + ((ref_line + "\n") if ref_line else "")
+                + f"规则：{rules_v4.VERSION}（挡位全开·每币10U由你自行决定）")
         ok, channel, why = push_notify(title, desp, print, lane="v4", dry=dry)
         rec = {"ts_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                "ts_epoch": now, "lane": "v4", "mint": m, "symbol": symbol,
@@ -149,6 +152,7 @@ def main():
                "buyers_first_10s": f(r.get("buyers_first_10s")),
                "gray": gray, "okx_proxy": rules_v4.okx_proxy(mcap5),
                "reasons": reasons, "rules_version": rules_v4.VERSION,
+               "prob_ref_version": prob_reference.VERSION,
                "mode": mode, "push_channel": channel, "push_ok": ok}
         with open(LOG_FILE, "a", encoding="utf-8") as fp:
             fp.write(json.dumps(rec, ensure_ascii=False, separators=(",", ":")) + "\n")
