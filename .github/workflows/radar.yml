@@ -298,7 +298,7 @@ jobs:
 
       - name: 自驱循环 - 排下一次扫描
         if: always()
-        timeout-minutes: 3
+        timeout-minutes: 6
         env:
           GH_TOKEN: ${{ secrets.SELF_TRIGGER_TOKEN }}
         run: |
