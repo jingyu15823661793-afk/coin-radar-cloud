@@ -31,6 +31,7 @@ CST = datetime.timezone(datetime.timedelta(hours=8))
 UTC = datetime.timezone.utc
 ARCHIVE = os.path.join(ROOT, "archive")
 V4_LOG = os.path.join(ROOT, "v4_push_log.jsonl")
+STATUS_FILE = os.path.join(ROOT, "v4_radar_status.json")
 EST_BASES = ("dex_now", "candle_est", "own_snap")  # 非官方5分市值口径，不与官方账本混算
 KEY = os.environ.get("PTKEY", "").strip()
 HEAD = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
@@ -125,6 +126,46 @@ def load_archive():
             except Exception:
                 pass
     return coin_rows, grads, metas
+
+
+def table_health(start_ts, end_ts):
+    """数据源体检：读雷达最近一次状态；过期则现场查一次 tables_as_of。返回 (文案, 字典)。"""
+    st = None
+    if os.path.exists(STATUS_FILE):
+        try:
+            d = json.load(open(STATUS_FILE, encoding="utf-8"))
+            if int(d.get("checked_at") or 0) >= start_ts - 3600:
+                st = d
+        except Exception:
+            pass
+    if st is None:
+        d = get("https://pumpdata.fun/launches/since.json", timeout=8)
+        asof = (d.get("tables_as_of") or "") if isinstance(d, dict) else ""
+        lag = None
+        if asof:
+            try:
+                ts = datetime.datetime.strptime(asof, "%Y-%m-%dT%H:%M:%SZ").replace(
+                    tzinfo=UTC).timestamp()
+                lag = round(max(0, int(time.time() - ts)) / 60)
+            except Exception:
+                pass
+        st = {"tables_as_of": asof, "lag_min": lag, "paused": (lag is None or lag > 120),
+              "reason": "数据商出生5分市值账滞后超过120分钟，暂停推送" if (lag is None or lag > 120) else ""}
+    bj = ""
+    if st.get("tables_as_of"):
+        try:
+            t = datetime.datetime.strptime(st["tables_as_of"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
+            bj = t.astimezone(CST).strftime("%m-%d %H:%M")
+        except Exception:
+            pass
+    lag = st.get("lag_min")
+    lag_s = f"{lag} 分钟" if lag is not None else "未知"
+    if st.get("paused"):
+        line = (f"出生5分市值账更新到 {bj or '未知'}（落后 {lag_s}），"
+                f"真价未到：本窗口自动暂停推送、只存数据，不拿估算价顶（恢复后自动开推）")
+    else:
+        line = f"出生5分市值账更新到 {bj or '未知'}（落后 {lag_s}），真价正常，推送照常"
+    return line, st
 
 
 def stat(rows):
@@ -247,6 +288,9 @@ def main():
         "limited": any("限流" in str(m.get("stopped_reason") or "") for m in arch),
     }
 
+    health_line, health = table_health(start_ts, end_ts)
+    print("数据源体检：", health_line, flush=True)
+
     # 生成微信文案（Server酱 Markdown，控制长度）
     lines = [
         f"### 新币雷达 v4.2 · 每日总结",
@@ -281,6 +325,9 @@ def main():
         f"云端跑 {arch_sum['runs']} 次，采 {arch_sum['coins']} 币 / {arch_sum['records']} 条原始记录"
         f"，{'已撞限流（部分币未采全）' if arch_sum['limited'] else '未撞限流'}，PTKEY={'有' if arch_sum['ptkey'] else '未配置'}",
         "",
+        "**4. 数据源体检**",
+        health_line,
+        "",
         f"规则 {rules_v4.VERSION} · 每币10U、里程碑止盈 · 本消息每日自动结算，不影响推送",
     ]
     desp = "\n".join(lines)
@@ -293,6 +340,7 @@ def main():
                "pushed": ps, "missed": ms, "big3": len(big3), "big10": len(big10),
                "big100": len(big100), "reason_cnt": dict(reason_cnt),
                "top_missed": top_missed, "archive": arch_sum,
+               "table_health": health, "table_health_line": health_line,
                "coin_fix_calls": FIXED, "version": rules_v4.VERSION}
     with open(os.path.join(out_dir, "daily_summary.json"), "w", encoding="utf-8") as fp:
         json.dump(summary, fp, ensure_ascii=False, indent=2)
