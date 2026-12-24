@@ -177,6 +177,10 @@ def main():
                     continue
                 if start_ts <= int(ts) < end_ts:
                     mcap5, pm, sym, dead1 = coin_outcome(d.get("mint"))
+                    # 应急现价口径与「按5分市值算」的历史账本不是一套账，不混算赚亏
+                    if d.get("price_basis") == "dex_now":
+                        pm = None
+                        mcap5 = None
                     pushed.append({**d, "pm": pm, "mcap5_out": mcap5,
                                    "symbol": d.get("symbol") or sym or "未记录"})
     ps = stat(pushed)
@@ -253,6 +257,9 @@ def main():
     ]
     if ps["settled"] == 0:
         lines.append("（本窗口尚无 v4.2 推送记录或结局未出，等下一轮补结算）")
+    emg_n = sum(1 for x in pushed if x.get("price_basis") == "dex_now")
+    if emg_n:
+        lines.append(f"（其中应急现价口径 {emg_n} 币，与5分市值账本不同，未并入上面赚亏统计）")
     lines += [
         "",
         "**2. 漏单账（没推但涨了）**",
