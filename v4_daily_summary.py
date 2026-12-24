@@ -31,6 +31,7 @@ CST = datetime.timezone(datetime.timedelta(hours=8))
 UTC = datetime.timezone.utc
 ARCHIVE = os.path.join(ROOT, "archive")
 V4_LOG = os.path.join(ROOT, "v4_push_log.jsonl")
+EST_BASES = ("dex_now", "candle_est", "own_snap")  # 非官方5分市值口径，不与官方账本混算
 KEY = os.environ.get("PTKEY", "").strip()
 HEAD = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
 if KEY:
@@ -177,8 +178,8 @@ def main():
                     continue
                 if start_ts <= int(ts) < end_ts:
                     mcap5, pm, sym, dead1 = coin_outcome(d.get("mint"))
-                    # 应急现价口径与「按5分市值算」的历史账本不是一套账，不混算赚亏
-                    if d.get("price_basis") == "dex_now":
+                    # 非官方5分市值口径（应急现价/K线估算/自建快照）不并入官方账本赚亏
+                    if d.get("price_basis") in EST_BASES:
                         pm = None
                         mcap5 = None
                     pushed.append({**d, "pm": pm, "mcap5_out": mcap5,
@@ -257,9 +258,9 @@ def main():
     ]
     if ps["settled"] == 0:
         lines.append("（本窗口尚无 v4.2 推送记录或结局未出，等下一轮补结算）")
-    emg_n = sum(1 for x in pushed if x.get("price_basis") == "dex_now")
+    emg_n = sum(1 for x in pushed if x.get("price_basis") in EST_BASES)
     if emg_n:
-        lines.append(f"（其中应急现价口径 {emg_n} 币，与5分市值账本不同，未并入上面赚亏统计）")
+        lines.append(f"（其中非官方5分市值口径 {emg_n} 币：应急现价/K线估算，与官方账本不同，未并入上面赚亏统计）")
     emg_bad = sum(1 for x in pushed
                   if x.get("price_basis") == "dex_now" and (x.get("price") or 0) < 1000)
     if emg_bad:
