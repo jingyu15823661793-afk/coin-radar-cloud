@@ -8,6 +8,13 @@
 推送挡位全开、不按分数卡人、不设每日上限；只有欧易（5分市值>=1万打可搜标签，不硬卡）。
 只读免费接口，不登录 OKX、不交易、不碰付费字段。
 
+2026-12-24 修漏单（数据源毕业榜滞后 30~70 分钟时的两个 bug，不动任何筛选门槛）：
+  1) 不再用「最近15分钟毕业」死窗口，改「增量翻榜」：毕业榜上最近 LOOKBACK_S 内
+     新出现、尚未处理过的币，一律按 v4.2 原门槛判定；配合去重不重推。
+  2) 原来在查 /coin 之前就写入 seen，导致「暂无5分市值」的币被永久跳过；
+     现在只有拿到真实 5 分市值并完成判定才写 seen，无数据的币进 pending 冷却重试。
+  3) 毕业已超过 15 分钟的补判币，推送里如实写明滞后分钟与「推送价=出生5分市值、非当前价」。
+
 用法: python v4_radar.py --dry    # 试运行，只打印不推送不写状态
       python v4_radar.py --live   # 真实推送
 """
@@ -30,6 +37,11 @@ HEAD = {"User-Agent": UA, "Accept": "application/json"}
 if KEY:
     HEAD["x-api-key"] = KEY
 
+LOOKBACK_S = 6 * 3600        # 只追最近6小时内毕业的币（防恢复时一次补几天老币、价格失真）
+PENDING_COOLDOWN_S = 600     # 暂无5分市值的币，10分钟后再试一次
+PENDING_MAX_AGE_S = 3 * 3600 # 连续3小时都拿不到5分市值则放弃，避免无限堆积
+PENDING_PREFIX = "pending:"
+
 
 def get(url, timeout=20):
     try:
@@ -47,21 +59,39 @@ def f(v):
     return rules_v4.f(v)
 
 
-def load_seen():
+def load_state():
+    """返回 (已完成判定的 seen, 待补5分市值的 pending)。兼容旧版纯 mint->时间戳 文件。"""
+    seen, pending = {}, {}
     try:
         d = json.load(open(SEEN_FILE, encoding="utf-8"))
-        return {k: v for k, v in d.items() if time.time() - float(v) < 7 * 86400}
     except Exception:
-        return {}
+        return seen, pending
+    now = time.time()
+    for k, v in d.items():
+        if not k.startswith(PENDING_PREFIX):
+            if isinstance(v, (int, float)) and now - float(v) < 7 * 86400:
+                seen[k] = float(v)
+            continue
+        if isinstance(v, dict):
+            first = float(v.get("first") or now)
+            last = float(v.get("last") or first)
+        else:
+            first = last = float(v)
+        if now - first < PENDING_MAX_AGE_S:
+            pending[k[len(PENDING_PREFIX):]] = {"first": first, "last": last}
+    return seen, pending
 
 
-def save_seen(seen):
+def save_state(seen, pending):
+    d = dict(seen)
+    for m, v in pending.items():
+        d[PENDING_PREFIX + m] = v
     with open(SEEN_FILE, "w", encoding="utf-8") as fp:
-        json.dump(seen, fp, ensure_ascii=False)
+        json.dump(d, fp, ensure_ascii=False)
 
 
-def recent_graduations(window_s=900):
-    """取当天+昨天毕业榜里最近 window_s 秒内毕业的币（跨 UTC 日不漏）。"""
+def recent_graduations(window_s=LOOKBACK_S):
+    """取当天+昨天毕业榜里最近 window_s 秒内毕业的币（跨 UTC 日不漏；不再卡15分钟死窗口）。"""
     now = int(time.time())
     out = {}
     for delta in (0, 1):
@@ -108,16 +138,26 @@ def main():
     dry = "--dry" in sys.argv or "--live" not in sys.argv
     mode = "dry" if dry else "live"
     print(f"=== 新币雷达 v4.2 唯一推送入口（{mode} | {rules_v4.VERSION}）===", flush=True)
-    seen = load_seen()
+    seen, pending = load_state()
     grads = recent_graduations()
-    print(f"最近15分钟毕业 {len(grads)} 币", flush=True)
-    cands = [r for m, r in grads.items() if m not in seen and prefilter(r)]
-    print(f"粗筛后待查市值 {len(cands)} 币", flush=True)
+    now = int(time.time())
+    lag_min = round((now - max([f(r.get("graduated_at")) or 0 for r in grads.values()] or [0])) / 60)
+    print(f"最近{LOOKBACK_S//3600}小时毕业榜 {len(grads)} 币（榜上最新毕业距今约{lag_min}分钟）", flush=True)
+    cands = []
+    for m, r in grads.items():
+        if m in seen or not prefilter(r):
+            continue
+        p = pending.get(m)
+        if p and now - float(p["last"]) < PENDING_COOLDOWN_S:
+            continue
+        cands.append(r)
+    print(f"粗筛后待查市值 {len(cands)} 币（待补重试 {len(pending)} 币）", flush=True)
     pushed = 0
     dropped = 0
+    nodata = 0
     for r in cands:
         m = r["mint"]
-        seen[m] = int(time.time())
+        now = int(time.time())
         ci = coin_info(m)
         mcap5 = f(ci.get("market_cap_usd_at_5m"))
         symbol = ci.get("symbol") or r.get("symbol") or m[:6]
@@ -125,15 +165,23 @@ def main():
             mcap5, r.get("same_second"), r.get("graduated_after_s"),
             r.get("bundle_supply_share"), r.get("buyers_first_10s"))
         if dec == "无数据":
-            print(f"  [跳过] {symbol} 无5分市值数据", flush=True)
+            nodata += 1
+            first = (pending.get(m) or {}).get("first", now)
+            pending[m] = {"first": first, "last": now}
+            print(f"  [待补] {symbol} 暂无5分市值数据，{PENDING_COOLDOWN_S//60}分钟后重试", flush=True)
             continue
+        # 拿到真实5分市值并完成判定后，才写入 seen；不再永久跳过无数据币
+        pending.pop(m, None)
+        seen[m] = now
         if dec != "推送":
             dropped += 1
             print(f"  [筛掉] {symbol} {';'.join(reasons)}", flush=True)
             continue
-        now = int(time.time())
+        lag = round((now - (f(r.get("graduated_at")) or now)) / 60)
         title = f"新币雷达 v4.2 · {symbol}"
         ref_line = prob_reference.reference_line(mcap5, r.get("graduated_after_s"), gray)
+        lag_line = (f"数据时效：毕业已过{lag}分钟（数据源延迟）；推送价为出生5分市值、非当前价\n"
+                    if lag > 15 else "")
         desp = (f"币名：{symbol}\n合约：{m}\n推送价(5分市值)：{fmt_money(mcap5)}\n"
                 f"毕业耗时：{round(f(r.get('graduated_after_s')) or 0)}秒\n"
                 f"捆绑占比：{round(f(r.get('bundle_supply_share')) or 0, 4)}\n"
@@ -141,6 +189,7 @@ def main():
                 f"欧易可搜代理：{'是(>=1万U)' if rules_v4.okx_proxy(mcap5) else '否'}\n"
                 f"灰区提醒：{'是·建议降仓/人工看' if gray else '否'}\n"
                 f"判定：{'; '.join(reasons) if reasons else 'A档主区间'}\n"
+                + lag_line
                 + ((ref_line + "\n") if ref_line else "")
                 + f"规则：{rules_v4.VERSION}（挡位全开·每币10U由你自行决定）")
         ok, channel, why = push_notify(title, desp, print, lane="v4", dry=dry)
@@ -151,16 +200,16 @@ def main():
                "bundle_supply_share": f(r.get("bundle_supply_share")),
                "buyers_first_10s": f(r.get("buyers_first_10s")),
                "gray": gray, "okx_proxy": rules_v4.okx_proxy(mcap5),
-               "reasons": reasons, "rules_version": rules_v4.VERSION,
+               "grad_lag_min": lag, "reasons": reasons, "rules_version": rules_v4.VERSION,
                "prob_ref_version": prob_reference.VERSION,
                "mode": mode, "push_channel": channel, "push_ok": ok}
         with open(LOG_FILE, "a", encoding="utf-8") as fp:
             fp.write(json.dumps(rec, ensure_ascii=False, separators=(",", ":")) + "\n")
         pushed += 1
         print(f"  [推送] {symbol} {fmt_money(mcap5)} 毕业{round(f(r.get('graduated_after_s')))}秒 "
-              f"灰区={gray} 通道={channel}", flush=True)
-    save_seen(seen)
-    print(f"[完成] 扫描{len(grads)} 粗筛{len(cands)} 推送{pushed} 筛掉{dropped} | 模式={mode}", flush=True)
+              f"滞后{lag}分 灰区={gray} 通道={channel}", flush=True)
+    save_state(seen, pending)
+    print(f"[完成] 扫描{len(grads)} 粗筛{len(cands)} 推送{pushed} 筛掉{dropped} 待补{nodata} | 模式={mode}", flush=True)
 
 
 if __name__ == "__main__":
