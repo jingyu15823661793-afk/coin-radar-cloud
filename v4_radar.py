@@ -47,6 +47,7 @@ PENDING_PREFIX = "pending:"
 MAX_CANDS_PER_RUN = 20      # 单轮最多查20币，保证5分钟调度内跑完；未查到的下轮继续，不标seen不漏单
 URL_DEX = "https://api.dexscreener.com/token-pairs/v1/solana/{mint}"
 EMERGENCY_ENABLED = os.environ.get("V4_EMERGENCY_DEX", "1").strip() not in ("0", "false", "False")
+EMERGENCY_MIN_MCAP = 1000.0   # 应急现价下限：低于1000U多为近乎无流动性的异常池，不当「便宜冷启动」
 
 
 def get(url, timeout=20):
@@ -148,7 +149,7 @@ def resolve_price(mint):
         return m5, "mcap5", sym
     if EMERGENCY_ENABLED:
         mnow, dsym = dex_now_mcap(mint)
-        if mnow is not None:
+        if mnow is not None and mnow >= EMERGENCY_MIN_MCAP:
             return mnow, "dex_now", sym or dsym
     return None, "none", sym
 
