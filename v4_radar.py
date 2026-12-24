@@ -20,6 +20,11 @@
      历史 149 币核对：中位比官方低约 3%，约一半误差在 1 成内，属于近似同口径，
      推送中如实标「K线估算」、概率行注明档位可能有偏差；官方恢复后自动切回并用于校准。
      实时事件流缺 bundle/buyers 两项必需字段，不能独立替代毕业榜，故仍以毕业榜为筛选来源。
+  5) 2026-12-24 18:14 用户拍板升级「真价关卡」（解决数据商 coins 表停更导致拿估算价推死池）：
+     每次开跑先查数据商「出生5分市值」那本账更新到几点（tables_as_of）；
+     落后超过 TABLE_FRESH_S 就只存数据、不推送，并在日报写明原因；账一追上自动恢复推送。
+     同时彻底停用「K线估算/自建快照」顶替推送（只保留存档），绝不拿不可成交的估算价硬套规则。
+     推送条数仍全开（用户开会员后无每日上限），不登录 OKX、不交易、不碰付费。
 
 用法: python v4_radar.py --dry    # 试运行，只打印不推送不写状态
       python v4_radar.py --live   # 真实推送
@@ -36,6 +41,7 @@ from radar import push_notify
 SEEN_FILE = os.path.join(BASE, "v4_seen.json")
 LOG_FILE = os.path.join(BASE, "v4_push_log.jsonl")
 SNAP_FILE = os.path.join(BASE, "v4_mcap5_snap.json")
+STATUS_FILE = os.path.join(BASE, "v4_radar_status.json")
 UA = "Mozilla/5.0"
 URL_GRAD = "https://pumpdata.fun/graduations/{day}.json"
 URL_COIN = "https://pumpdata.fun/coin?q={mint}"
@@ -52,7 +58,31 @@ PENDING_MAX_AGE_S = 3 * 3600 # 连续3小时都拿不到价格则放弃，避免
 PENDING_PREFIX = "pending:"
 MAX_CANDS_PER_RUN = 20       # 单轮最多查20币，保证5分钟调度内跑完；未查到的下轮继续，不标seen不漏单
 MAX_SNAP_PER_RUN = 6         # 单轮最多补6个自建5分快照，控制总耗时
-EST_MIN_MCAP = 1000.0        # 估算价下限：低于1000U多为近乎无流动性的异常池（官方口径不设此限）
+EST_MIN_MCAP = 1000.0        # 仅用于存档快照的下限；估算价已不再用于推送
+TABLE_FRESH_S = 2 * 3600     # 真价账允许的最大滞后：超过则暂停推送、只存不推
+
+def save_status(info):
+    """落盘数据源体检状态，供日报读取「今天为什么没推」。"""
+    try:
+        with open(STATUS_FILE, "w", encoding="utf-8") as fp:
+            json.dump(info, fp, ensure_ascii=False)
+    except Exception as e:
+        print(f"  [状态写入失败] {e}", flush=True)
+
+
+def table_freshness():
+    """查数据商 coins 账的更新时间。返回 (可用, tables_as_of原文, 落后分钟)。"""
+    d = get("https://pumpdata.fun/launches/since.json", timeout=10)
+    asof = (d.get("tables_as_of") or "") if isinstance(d, dict) else ""
+    if not asof:
+        return False, "", None
+    try:
+        ts = datetime.datetime.strptime(asof, "%Y-%m-%dT%H:%M:%SZ").replace(
+            tzinfo=datetime.timezone.utc).timestamp()
+        lag_s = max(0, int(time.time() - ts))
+        return lag_s <= TABLE_FRESH_S, asof, round(lag_s / 60)
+    except Exception:
+        return False, asof, None
 
 
 def get(url, timeout=20):
@@ -213,21 +243,11 @@ def collect_snapshot():
 
 
 def resolve_price(mint, created=None, snap=None):
-    """官方5分市值优先；缺失则用自建快照/同源K线反算出生第5分钟市值。
-    返回 (价格, 口径, 币名)。官方值不设下限；估算值设1000U下限滤异常小池。"""
+    """只认官方出生5分市值；拿不到就返回无价、不推送。
+    自建快照/K线估算仍按原逻辑只用于存档（collect_snapshot），绝不再顶替推送价。"""
     ci = coin_info(mint)
     m5 = f(ci.get("market_cap_usd_at_5m"))
-    sym = ci.get("symbol")
-    if m5 is not None:
-        return m5, "mcap5", sym
-    s = (snap or {}).get(mint) or {}
-    if s.get("val"):
-        return float(s["val"]), "own_snap", sym or s.get("symbol")
-    if created is not None:
-        est = candle_mcap5(mint, created)
-        if est is not None and est >= EST_MIN_MCAP:
-            return est, "candle_est", sym
-    return None, "none", sym
+    return m5, ("mcap5" if m5 is not None else "none"), ci.get("symbol")
 
 
 def prefilter(r):
@@ -250,10 +270,24 @@ def fmt_money(v):
 def main():
     dry = "--dry" in sys.argv or "--live" not in sys.argv
     mode = "dry" if dry else "live"
-    print(f"=== 新币雷达 v4.2 唯一推送入口（{mode} | {rules_v4.VERSION} | 5分K线估算+自建快照=开）===", flush=True)
+    print(f"=== 新币雷达 v4.2 唯一推送入口（{mode} | {rules_v4.VERSION} | 真价关卡=开·估算不推送）===", flush=True)
     seen, pending = load_state()
     snap = collect_snapshot()
-    print(f"自建5分快照 {len(snap)} 币（已存市值 {sum(1 for v in snap.values() if v.get('val'))} 币）", flush=True)
+    print(f"自建5分快照 {len(snap)} 币（已存市值 {sum(1 for v in snap.values() if v.get('val'))} 币，仅存档）", flush=True)
+    fresh, asof, lag_tbl = table_freshness()
+    if not fresh:
+        reason = (f"数据商出生5分市值账停在 {asof or '未知'}（落后 {lag_tbl if lag_tbl is not None else '?'} 分钟，"
+                  f"阈值 {TABLE_FRESH_S//60} 分钟），按真价关卡只存不推")
+        print(f"[暂停推送] {reason}", flush=True)
+        save_status({"checked_at": int(time.time()), "tables_as_of": asof,
+                     "lag_min": lag_tbl, "fresh": False, "paused": True,
+                     "reason": reason, "mode": mode})
+        save_state(seen, pending)
+        return
+    print(f"[真价关卡] 通过：账更新到 {asof}（落后 {lag_tbl} 分钟）", flush=True)
+    save_status({"checked_at": int(time.time()), "tables_as_of": asof,
+                 "lag_min": lag_tbl, "fresh": True, "paused": False,
+                 "reason": "", "mode": mode})
     grads = recent_graduations()
     now = int(time.time())
     lag_min = round((now - max([f(r.get("graduated_at")) or 0 for r in grads.values()] or [0])) / 60)
@@ -286,7 +320,7 @@ def main():
             nodata += 1
             first = (pending.get(m) or {}).get("first", now)
             pending[m] = {"first": first, "last": now}
-            print(f"  [待补] {symbol} 官方/K线/快照都无5分市值，{PENDING_COOLDOWN_S//60}分钟后重试", flush=True)
+            print(f"  [待补] {symbol} 官方尚无出生5分市值，{PENDING_COOLDOWN_S//60}分钟后重试（不拿估算价顶）", flush=True)
             continue
         # 拿到真实价格并完成判定后，才写入 seen；不再永久跳过无数据币
         pending.pop(m, None)
@@ -296,8 +330,8 @@ def main():
             print(f"  [筛掉] {symbol}({basis}) {';'.join(reasons)}", flush=True)
             continue
         lag = round((now - (f(r.get("graduated_at")) or now)) / 60)
-        is_est = basis in ("candle_est", "own_snap")
-        title = f"新币雷达 v4.2 · {symbol}" + (" · 5分估算" if is_est else "")
+        is_est = False
+        title = f"新币雷达 v4.2 · {symbol}"
         ref_line = prob_reference.reference_line(price, r.get("graduated_after_s"), gray)
         if is_est:
             basis_line = ("口径提醒：数据商暂缺官方出生5分市值，本条按出生第5分钟K线折算"
