@@ -207,6 +207,7 @@ jobs:
 
       - name: 新币雷达 v4.2 唯一推送入口（挡位全开·规则单一真源 rules_v4.py）
         continue-on-error: true
+        timeout-minutes: 4
         env:
           SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
