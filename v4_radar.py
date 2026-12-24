@@ -44,6 +44,7 @@ LOOKBACK_S = 6 * 3600        # 只追最近6小时内毕业的币（防恢复时
 PENDING_COOLDOWN_S = 600     # 暂无任何价格的币，10分钟后再试一次
 PENDING_MAX_AGE_S = 3 * 3600 # 连续3小时都拿不到价格则放弃，避免无限堆积
 PENDING_PREFIX = "pending:"
+MAX_CANDS_PER_RUN = 20      # 单轮最多查20币，保证5分钟调度内跑完；未查到的下轮继续，不标seen不漏单
 URL_DEX = "https://api.dexscreener.com/token-pairs/v1/solana/{mint}"
 EMERGENCY_ENABLED = os.environ.get("V4_EMERGENCY_DEX", "1").strip() not in ("0", "false", "False")
 
@@ -125,7 +126,7 @@ def coin_info(mint):
 def dex_now_mcap(mint):
     """应急实时市值：DexScreener 公共接口，取流动性最大的有效池子。返回 (市值, 币名)。"""
     try:
-        d = get(URL_DEX.format(mint=mint), timeout=12)
+        d = get(URL_DEX.format(mint=mint), timeout=8)
     except Exception:
         return None, None
     if not isinstance(d, list):
@@ -186,7 +187,11 @@ def main():
         if p and now - float(p["last"]) < PENDING_COOLDOWN_S:
             continue
         cands.append(r)
-    print(f"粗筛后待查市值 {len(cands)} 币（待补重试 {len(pending)} 币）", flush=True)
+    # 优先处理最新毕业的币；本轮处理不完的留到下一轮（不写seen、不漏单）
+    cands.sort(key=lambda r: f(r.get("graduated_at")) or 0, reverse=True)
+    total_cands = len(cands)
+    cands = cands[:MAX_CANDS_PER_RUN]
+    print(f"粗筛后待查市值 {total_cands} 币，本轮查 {len(cands)} 币（待补重试 {len(pending)} 币）", flush=True)
     pushed = 0
     dropped = 0
     nodata = 0
