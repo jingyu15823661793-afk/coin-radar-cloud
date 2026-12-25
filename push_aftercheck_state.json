@@ -20,19 +20,19 @@
  "AboDsez8LSwnmfJrESrL3aLzpVg7w3a4oFC5MzACpump": {
   "ts_epoch": 1798214213,
   "alerted": false,
-  "checked_at": 1798216295,
+  "checked_at": 1798216610,
   "reason": ""
  },
  "E4K47jEdaXj8y2APXhpPVbJAbMv3LpqBTo2dfKmopump": {
   "ts_epoch": 1798215433,
   "alerted": false,
-  "checked_at": 1798216295,
+  "checked_at": 1798216610,
   "reason": ""
  },
  "2uVX6ZdfciGSKoR7XsRtLq2jaRnR6qk4YPdVdwxfpump": {
   "ts_epoch": 1798216007,
-  "alerted": false,
-  "checked_at": 1798216295,
-  "reason": ""
+  "alerted": true,
+  "checked_at": 1798216610,
+  "reason": "crash"
  }
 }
