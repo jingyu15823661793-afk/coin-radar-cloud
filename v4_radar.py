@@ -304,12 +304,19 @@ def resolve_price(mint, created=None, snap=None, self_map=None):
 
 
 def self_grad_ready():
-    """自记毕业名单是否在线（最近20分钟跑过且记到毕业事件）。"""
+    """自记毕业名单是否在线：最近20分钟跑过 + 处于正式模式 + 记录文件非空。
+    毕业事件是间歇性的，空轮(this_run_ok=0)不代表任务离线，
+    绝不能因此退回慢一小时的数据商毕业榜。"""
     try:
         st = json.load(open(SELF_GRAD_STATUS, encoding="utf-8"))
         age = time.time() - float(st.get("checked_at") or 0)
-        if age <= SELF_GRAD_ALIVE_S and int(st.get("this_run_ok") or 0) > 0:
-            return True
+        if age > SELF_GRAD_ALIVE_S:
+            return False
+        if str(st.get("mode") or "") != "live_self_grad":
+            return False
+        if not os.path.exists(SELF_GRAD_FILE) or os.path.getsize(SELF_GRAD_FILE) <= 0:
+            return False
+        return True
     except Exception:
         pass
     return False
