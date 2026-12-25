@@ -317,7 +317,9 @@ def alive_check(mint, mcap5_self):
     if mcap is None or mcap <= 0:
         if thin_sol is not None and thin_sol < 10.0:
             return False, "池子已塌(%.1f SOL)" % thin_sol
-        return False, "实时定不出价"
+        # 只有明确测到池子<10 SOL 才算「确认塌了」；接口暂时没给出价不能当死币划掉，
+        # 否则会把 Niche 这类仍活着、后来翻倍的币永久写进 seen 漏掉。
+        return None, "实时暂定不出价（下轮重试，不硬推也不划掉）"
     ratio = mcap / mcap5_self if mcap5_self else 1.0
     if ratio < ALIVE_RATIO_MIN:
         return False, "现价$%.0f只剩自记价%.0f%%" % (mcap, ratio * 100)
