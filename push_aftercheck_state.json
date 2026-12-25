@@ -61,9 +61,9 @@
  },
  "bABacwVAsBv7c8quGXZ7dRkFXcaymDUkARCTK3Ypump": {
   "ts_epoch": 1798219900,
-  "alerted": false,
-  "checked_at": 1798221400,
-  "reason": ""
+  "alerted": true,
+  "checked_at": 1798221713,
+  "reason": "crash"
  },
  "4xDzp8ytVianfctxJ9hUVQnpmvxkePGmHTe1PqAxpump": {
   "ts_epoch": 1798221090,
