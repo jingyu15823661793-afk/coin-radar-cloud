@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""自己实时记「哪些币毕业了 + 规则5字段」——对照期只记录、不推送、不动线上规则。
+"""自己实时记「哪些币毕业了 + 规则5字段」——2026-12-25 21:15 起作为正式毕业名单来源。
 
 5 个规则字段全部来自 pumpdata 实时接口（与毕业榜同源同口径，只是不走滞后表）：
   /events/since.json 的 graduation 事件 -> created, graduated_after_s, same_second, symbol, ts
@@ -145,7 +145,7 @@ def main():
             'reasons': reasons,
             'recorded_at': int(time.time()),
             'day': day,
-            'mode': 'shadow_compare_only',
+            'mode': 'live_self_grad',
         }
         os.makedirs(os.path.dirname(OUT), exist_ok=True)
         with open(OUT, 'a', encoding='utf-8') as f:
@@ -158,8 +158,8 @@ def main():
     st = {
         'checked_at': int(time.time()),
         'checked_cn': datetime.datetime.fromtimestamp(int(time.time()), TZ).strftime('%Y-%m-%d %H:%M:%S'),
-        'mode': 'shadow_compare_only',
-        'note': '对照期：自记毕业事件+5字段，只记录不推送',
+        'mode': 'live_self_grad',
+        'note': '正式毕业名单：自记实时毕业事件+5字段，不再等数据商小时补表',
         'new_grad_events': len(grad_events),
         'this_run_ok': ok, 'this_run_err': err,
         'would_push_this_run': would_push,
