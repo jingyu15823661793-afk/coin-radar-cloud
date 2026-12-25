@@ -1,7 +1,7 @@
 {
   "day": "2026-12-25",
-  "started_at": 1798203625,
-  "ended_at": 1798203681,
+  "started_at": 1798204223,
+  "ended_at": 1798204278,
   "key_pool_size": 8,
   "limit": 30,
   "budget": 70,
@@ -11,13 +11,13 @@
   "stopped_reason": "达到调用预算",
   "calls": 68,
   "coins": 9,
-  "records": 61,
+  "records": 63,
   "batches": 9,
-  "http_err": 6,
+  "http_err": 4,
   "net_err": 0,
   "rate_hits": 0,
   "key_rotations": 0,
   "http_codes": {
-    "404": 6
+    "404": 4
   }
 }
