@@ -59,7 +59,12 @@ PENDING_PREFIX = "pending:"
 MAX_CANDS_PER_RUN = 20       # 单轮最多查20币，保证5分钟调度内跑完；未查到的下轮继续，不标seen不漏单
 MAX_SNAP_PER_RUN = 6         # 单轮最多补6个自建5分快照，控制总耗时
 EST_MIN_MCAP = 1000.0        # 仅用于存档快照的下限；估算价已不再用于推送
-TABLE_FRESH_S = 2 * 3600     # 真价账允许的最大滞后：超过则暂停推送、只存不推
+TABLE_FRESH_S = 2 * 3600     # 数据商真价账允许的最大滞后；自记价上线后由自记接管、不再因此停推
+# 2026-12-25 20:30 用户拍板：出生第5分真价改由自己当场记录（低价保护1000刀），规则一字不改
+SELF_MCAP5_STATUS = os.path.join(BASE, "self_mcap5_status.json")
+SELF_MCAP5_FILE = os.path.join(BASE, "data_warehouse/self_mcap5.jsonl")
+SELF_MCAP5_MIN = 1000.0
+SELF_MCAP5_ALIVE_S = 20 * 60  # 自记任务超过20分钟没跑就视为离线，退回原真价关卡
 
 def save_status(info):
     """落盘数据源体检状态，供日报读取「今天为什么没推」。"""
@@ -83,6 +88,46 @@ def table_freshness():
         return lag_s <= TABLE_FRESH_S, asof, round(lag_s / 60)
     except Exception:
         return False, asof, None
+
+
+def self_mcap5_ready():
+    """自记第5分真价是否在线：最近20分钟跑过且抄到过有效价。"""
+    try:
+        st = json.load(open(SELF_MCAP5_STATUS, encoding="utf-8"))
+        age = time.time() - float(st.get("checked_at") or 0)
+        if age <= SELF_MCAP5_ALIVE_S and (
+                int(st.get("this_run_ok") or 0) > 0 or int(st.get("recorded_today") or 0) > 0):
+            return True, st
+    except Exception:
+        pass
+    return False, None
+
+
+def load_self_mcap5():
+    """读近24小时自记的有效第5分真价：mint -> (mcap5_usd, age_s)。"""
+    out = {}
+    now = time.time()
+    if not os.path.exists(SELF_MCAP5_FILE):
+        return out
+    try:
+        for line in open(SELF_MCAP5_FILE, encoding="utf-8"):
+            try:
+                r = json.loads(line)
+            except Exception:
+                continue
+            if r.get("gate") != "ok":
+                continue
+            if now - float(r.get("recorded_at") or 0) > 24 * 3600:
+                continue
+            v = f(r.get("mcap5_usd"))
+            if v is None or v < SELF_MCAP5_MIN:
+                continue
+            m = r.get("mint")
+            if m:
+                out[m] = (v, int(r.get("age_s") or 0))
+    except Exception as e:
+        print(f"  [自记价读取失败] {e}", flush=True)
+    return out
 
 
 def get(url, timeout=20):
@@ -242,9 +287,14 @@ def collect_snapshot():
     return snap
 
 
-def resolve_price(mint, created=None, snap=None):
-    """只认官方出生5分市值；拿不到就返回无价、不推送。
-    自建快照/K线估算仍按原逻辑只用于存档（collect_snapshot），绝不再顶替推送价。"""
+def resolve_price(mint, created=None, snap=None, self_map=None):
+    """正式价源=自己当场记的出生第5分真价（>=1000刀）；没有就无价、不推送。
+    绝不回落到估算价或数据商落后账。自记离线时才用回官方 market_cap_usd_at_5m。"""
+    if self_map is not None:
+        hit = self_map.get(mint)
+        if hit:
+            return hit[0], "self_mcap5", None
+        return None, "none", None
     ci = coin_info(mint)
     m5 = f(ci.get("market_cap_usd_at_5m"))
     return m5, ("mcap5" if m5 is not None else "none"), ci.get("symbol")
@@ -270,24 +320,36 @@ def fmt_money(v):
 def main():
     dry = "--dry" in sys.argv or "--live" not in sys.argv
     mode = "dry" if dry else "live"
-    print(f"=== 新币雷达 v4.2 唯一推送入口（{mode} | {rules_v4.VERSION} | 真价关卡=开·估算不推送）===", flush=True)
+    print(f"=== 新币雷达 v4.2 唯一推送入口（{mode} | {rules_v4.VERSION} | 价源=自记第5分真价·估算不推送）===", flush=True)
     seen, pending = load_state()
     snap = collect_snapshot()
     print(f"自建5分快照 {len(snap)} 币（已存市值 {sum(1 for v in snap.values() if v.get('val'))} 币，仅存档）", flush=True)
     fresh, asof, lag_tbl = table_freshness()
-    if not fresh:
+    self_ok, self_st = self_mcap5_ready()
+    self_map = load_self_mcap5() if self_ok else None
+    if not fresh and not self_ok:
         reason = (f"数据商出生5分市值账停在 {asof or '未知'}（落后 {lag_tbl if lag_tbl is not None else '?'} 分钟，"
-                  f"阈值 {TABLE_FRESH_S//60} 分钟），按真价关卡只存不推")
+                  f"阈值 {TABLE_FRESH_S//60} 分钟），且自记价离线，按真价关卡只存不推")
         print(f"[暂停推送] {reason}", flush=True)
         save_status({"checked_at": int(time.time()), "tables_as_of": asof,
                      "lag_min": lag_tbl, "fresh": False, "paused": True,
-                     "reason": reason, "mode": mode})
+                     "price_source": "none", "reason": reason, "mode": mode})
         save_state(seen, pending)
         return
-    print(f"[真价关卡] 通过：账更新到 {asof}（落后 {lag_tbl} 分钟）", flush=True)
+    if self_ok:
+        note = "" if fresh else "数据商补账滞后，已由自记第5分真价接管"
+        print(f"[价源] 自记第5分真价生效：近24小时 {len(self_map)} 币有效价（最低{SELF_MCAP5_MIN:.0f}刀）；"
+              f"数据商账 {asof or '未知'}（落后 {lag_tbl} 分钟）", flush=True)
+        psrc = "self_mcap5"
+    else:
+        note = ""
+        print(f"[真价关卡] 自记离线，回退官方：账更新到 {asof}（落后 {lag_tbl} 分钟）", flush=True)
+        psrc = "official_mcap5"
     save_status({"checked_at": int(time.time()), "tables_as_of": asof,
-                 "lag_min": lag_tbl, "fresh": True, "paused": False,
-                 "reason": "", "mode": mode})
+                 "lag_min": lag_tbl, "fresh": fresh, "paused": False,
+                 "price_source": psrc, "self_mcap5_min": SELF_MCAP5_MIN if self_ok else None,
+                 "self_mcap5_count": len(self_map) if self_map else 0,
+                 "reason": note, "mode": mode})
     grads = recent_graduations()
     now = int(time.time())
     lag_min = round((now - max([f(r.get("graduated_at")) or 0 for r in grads.values()] or [0])) / 60)
@@ -311,7 +373,7 @@ def main():
     for r in cands:
         m = r["mint"]
         now = int(time.time())
-        price, basis, sym_ci = resolve_price(m, r.get("created"), snap)
+        price, basis, sym_ci = resolve_price(m, r.get("created"), snap, self_map)
         symbol = sym_ci or r.get("symbol") or m[:6]
         dec, gray, reasons = rules_v4.push_decision(
             price, r.get("same_second"), r.get("graduated_after_s"),
@@ -320,7 +382,7 @@ def main():
             nodata += 1
             first = (pending.get(m) or {}).get("first", now)
             pending[m] = {"first": first, "last": now}
-            print(f"  [待补] {symbol} 官方尚无出生5分市值，{PENDING_COOLDOWN_S//60}分钟后重试（不拿估算价顶）", flush=True)
+            print(f"  [待补] {symbol} 尚无自记出生5分真价(或不足{SELF_MCAP5_MIN:.0f}刀)，{PENDING_COOLDOWN_S//60}分钟后重试（不拿估算价顶）", flush=True)
             continue
         # 拿到真实价格并完成判定后，才写入 seen；不再永久跳过无数据币
         pending.pop(m, None)
@@ -339,6 +401,11 @@ def main():
             lag_line = (f"数据时效：毕业已过{lag}分钟（数据源延迟）；推送价为出生第5分钟估算、非当前价\n"
                         if lag > 15 else "")
             price_label = "推送价(出生5分K线估算)"
+        elif basis == "self_mcap5":
+            basis_line = "价源：本币出生第5分真价由我们自己当场记录存档（不等数据商补账；不足1000刀按薄池不推）\n"
+            lag_line = (f"数据时效：毕业已过{lag}分钟（数据源延迟）；推送价为出生5分自记真价、非当前价\n"
+                        if lag > 15 else "")
+            price_label = "推送价(出生5分自记真价)"
         else:
             basis_line = ""
             lag_line = (f"数据时效：毕业已过{lag}分钟（数据源延迟）；推送价为出生5分市值、非当前价\n"
