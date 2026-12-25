@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""自己当场记「出生第5分钟真价」——对照期只记录、绝不推送、绝不改任何判定。
+"""自己当场记「出生第5分钟真价」——2026-12-25 20:30 用户拍板正式作为推送价源。
+低于 MIN_VALID_MCAP5（1000 刀）按薄池不记有效价；规则判定仍只走 rules_v4.py。
 
 原理：
   1) /launches/since.json?since=... 实时给新币（只慢不到1分钟），按 next_since 翻页不重不漏；
@@ -23,6 +24,7 @@ TZ = datetime.timezone(datetime.timedelta(hours=8))
 
 WIN_LO = 300.0   # 出生满5分钟才开始记
 WIN_HI = 480.0   # 超过8分钟不再记（不能拿太晚的价冒充第5分）
+MIN_VALID_MCAP5 = 1000.0   # 用户拍板的低价保护：不到1000刀按薄池不算有效价、不推
 PENDING_TTL = 7200
 MAX_NOW_CALLS = 220
 TIME_BUDGET_S = 100
@@ -122,8 +124,8 @@ def main():
             'thin_market_cap_usd': n.get('thin_market_cap_usd'),
             'price_source': n.get('price_source'),
             'last_trade': n.get('last_trade'),
-            'gate': 'ok' if (mcap is not None and float(mcap) > 0) else 'thin',
-            'mode': 'shadow_compare_only',
+            'gate': 'ok' if (mcap is not None and float(mcap) >= MIN_VALID_MCAP5) else 'thin',
+            'mode': 'live_self_mcap5',
         }
         os.makedirs(os.path.dirname(OUT), exist_ok=True)
         with open(OUT, 'a', encoding='utf-8') as f:
@@ -146,8 +148,9 @@ def main():
         'checked_at': now,
         'checked_cn': datetime.datetime.fromtimestamp(now, TZ).strftime('%Y-%m-%d %H:%M:%S'),
         'day': today_cn(),
-        'mode': 'shadow_compare_only',
-        'note': '对照期：只自记出生第5分真价，不参与推送、不改线上规则',
+        'mode': 'live_self_mcap5',
+        'min_valid_mcap5_usd': MIN_VALID_MCAP5,
+        'note': '正式价源：自记出生第5分真价；低于1000刀按薄池不推，规则仍只走 rules_v4.py',
         'new_launches': new_launches,
         'this_run_ok': ok,
         'this_run_thin': thin,
