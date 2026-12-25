@@ -303,6 +303,27 @@ def resolve_price(mint, created=None, snap=None, self_map=None):
     return m5, ("mcap5" if m5 is not None else "none"), ci.get("symbol")
 
 
+ALIVE_RATIO_MIN = 0.70  # 推前活着检查：现价跌破自记5分价70%就不推（10天回测：挡36%砸穿、仅误杀6%的≥3倍大牛）
+
+
+def alive_check(mint, mcap5_self):
+    """推前活着检查：现价/自记5分价 < 70% 或池子塌成薄池就挡掉。
+    返回 (True,说明) 通过；(False,原因) 确认已塌；(None,原因) 查询失败、留给下轮重试。"""
+    d = get("https://pumpdata.fun/now/%s.json" % mint, timeout=12)
+    if not isinstance(d, dict):
+        return None, "实时价查询失败"
+    mcap = f(d.get("market_cap_usd"))
+    thin_sol = f(d.get("thin_market_cap_sol"))
+    if mcap is None or mcap <= 0:
+        if thin_sol is not None and thin_sol < 10.0:
+            return False, "池子已塌(%.1f SOL)" % thin_sol
+        return False, "实时定不出价"
+    ratio = mcap / mcap5_self if mcap5_self else 1.0
+    if ratio < ALIVE_RATIO_MIN:
+        return False, "现价$%.0f只剩自记价%.0f%%" % (mcap, ratio * 100)
+    return True, "活着(现价/自记价=%.0f%%)" % (ratio * 100)
+
+
 def self_grad_ready():
     """自记毕业名单是否在线：最近20分钟跑过 + 处于正式模式 + 记录文件非空。
     毕业事件是间歇性的，空轮(this_run_ok=0)不代表任务离线，
@@ -394,7 +415,7 @@ def main():
         save_state(seen, pending)
         return
     if self_ok:
-        note = "" if fresh else "数据商补账滞后，已由自记第5分真价接管"
+        note = ("" if fresh else "数据商补账滞后，已由自记第5分真价接管") + "；推前活着检查=开(现价<自记价70%或塌池不推)"
         print(f"[价源] 自记第5分真价生效：近24小时 {len(self_map)} 币有效价（最低{SELF_MCAP5_MIN:.0f}刀）；"
               f"数据商账 {asof or '未知'}（落后 {lag_tbl} 分钟）", flush=True)
         psrc = "self_mcap5"
@@ -450,6 +471,18 @@ def main():
             dropped += 1
             print(f"  [筛掉] {symbol}({basis}) {';'.join(reasons)}", flush=True)
             continue
+        if basis == "self_mcap5":
+            alive, why_alive = alive_check(m, price)
+            if alive is None:
+                seen.pop(m, None)
+                pending[m] = {"first": (pending.get(m) or {}).get("first", now), "last": now}
+                nodata += 1
+                print(f"  [待补] {symbol} {why_alive}，下轮重试（不硬推）", flush=True)
+                continue
+            if not alive:
+                dropped += 1
+                print(f"  [推前挡掉] {symbol} {why_alive}（自记价{fmt_money(price)}，按推前活着检查不推）", flush=True)
+                continue
         lag = round((now - (f(r.get("graduated_at")) or now)) / 60)
         is_est = False
         title = f"新币雷达 v4.2 · {symbol}"
