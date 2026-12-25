@@ -514,6 +514,7 @@ def main():
                 f"判定：{'; '.join(reasons) if reasons else 'A档主区间'}\n"
                 + basis_line + lag_line
                 + ((ref_line + "\n") if ref_line else "")
+                + "操作提醒（每币10U）：先等2分钟看站不站稳；涨到2倍先卖回10块本金；跌破7成立刻撤（仅提醒，不改筛选）。\n"
                 + f"规则：{rules_v4.VERSION}（挡位全开·每币10U由你自行决定）")
         ok, channel, why = push_notify(title, desp, print, lane="v4", dry=dry)
         rec = {"ts_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
