@@ -1,0 +1,59 @@
+name: 新币雷达 · 推后1/2/3/5分钟快查提醒
+
+# 用户 2026-12-26 拍板①：把「已塌别买」提醒从约5分钟提前到1~2分钟。
+# 只复查已推币，不改 v4.2 任何筛选规则、不多推也不少推、每币最多发一次提醒。
+# 与 radar.yml 的 2~40 分钟常规复查共享 push_aftercheck_state.json 去重。
+on:
+  schedule:
+    - cron: '*/1 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coin-radar-fastcheck
+  cancel-in-progress: false
+
+jobs:
+  fastcheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: 拉取仓库代码
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 推后1/2/3/5分钟快查（塌池立刻发提醒）
+        continue-on-error: true
+        env:
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          PTKEY: ${{ secrets.PTKEY }}
+        run: python push_aftercheck.py --fast
+
+      - name: 回写快查状态与样本
+        run: |
+          git config user.name "coin-radar-bot"
+          git config user.email "coin-radar-bot@users.noreply.github.com"
+          for f in push_fastcheck_state.json push_aftercheck_state.json data_warehouse/push_fastcheck.jsonl; do
+            [ -f "$f" ] && git add "$f"
+          done
+          if git diff --cached --quiet; then
+            echo "无状态变化"
+            exit 0
+          fi
+          git commit -m "chore: fastcheck state [skip ci]"
+          PUSHED=0
+          for i in 1 2 3; do
+            git fetch origin main -q
+            git rebase origin/main -q || { git rebase --abort 2>/dev/null || true; sleep 1; continue; }
+            if git push origin HEAD:main; then PUSHED=1; break; fi
+            sleep 1
+          done
+          [ "$PUSHED" = "1" ] || { echo "快查状态回写 push 失败（已重试3次）"; exit 1; }
+          echo "快查状态已保存"
