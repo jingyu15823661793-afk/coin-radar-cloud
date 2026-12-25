@@ -128,8 +128,8 @@
  },
  "4iudtLUKkSez5NXExwGxUdHwSx8tv8KXtjhFLr45pump": {
   "ts_epoch": 1798234636,
-  "alerted": false,
-  "checked_at": 1798235237,
-  "reason": ""
+  "alerted": true,
+  "checked_at": 1798235539,
+  "reason": "crash"
  }
 }
