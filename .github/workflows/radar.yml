@@ -213,6 +213,14 @@ jobs:
         run: |
           python self_mcap5_recorder.py
 
+      - name: 自记出生第5分K线真价（旁跑对照·不改正式价源·不推币）
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          PTKEY: ${{ secrets.PTKEY }}
+        run: |
+          python self_mcap5_p5_compare.py
+
       - name: 自记毕业名单与5字段（正式来源·不等数据商小时补表）
         continue-on-error: true
         timeout-minutes: 3
@@ -309,7 +317,7 @@ jobs:
           for f in seen.json clock.json okx_seen.json watchlist.json trend_seen.json trend_count.json trend_watch.json trend_exited.json push_log.jsonl early_state.json early_watch.json early_seen.json early_count.json breakout_state.json breakout_watch.json breakout_seen.json breakout_count.json steady_state.json steady_watch.json steady_seen.json steady_count.json steady_rise_dry.jsonl ignition_state.json ignition_watch.json ignition_seen.json ignition_count.json ignition_push_log.jsonl ignition_fast_state.json ignition_fast_watch.json ignition_fast_heartbeat.json slow_grind_state.json slow_grind_eval.json slow_grind_seen.json slow_grind_count.json slow_grind_lookup.json slow_grind_push_log.jsonl cold_ticket_state.json cold_ticket_eval.json cold_ticket_seen.json cold_ticket_count.json cold_ticket_push_log.jsonl radar_metrics.json pump_state.json pump_seen.json wash_state.json wash_samples.jsonl observe_state.json observe_samples.jsonl; do
             [ -f "$f" ] && git add "$f"
           done
-          for f in v4_push_log.jsonl v4_seen.json v4_mcap5_snap.json v4_radar_status.json self_mcap5_state.json self_mcap5_status.json data_warehouse/self_mcap5.jsonl self_grad_state.json self_grad_status.json data_warehouse/self_grad.jsonl push_aftercheck_state.json data_warehouse/push_aftercheck.jsonl; do
+          for f in v4_push_log.jsonl v4_seen.json v4_mcap5_snap.json v4_radar_status.json self_mcap5_state.json self_mcap5_status.json data_warehouse/self_mcap5.jsonl self_mcap5_p5_compare_state.json self_mcap5_p5_compare_status.json data_warehouse/self_mcap5_p5_compare.jsonl self_grad_state.json self_grad_status.json data_warehouse/self_grad.jsonl push_aftercheck_state.json data_warehouse/push_aftercheck.jsonl; do
             [ -f "$f" ] && git add "$f"
           done
           if ! git diff --cached --quiet; then
