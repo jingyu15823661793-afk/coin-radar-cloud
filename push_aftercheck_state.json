@@ -1,0 +1,14 @@
+{
+ "2HUUFR4R6nmY8PTwcnYrERgGuPfT4kFWjSFhNgLgpump": {
+  "ts_epoch": 1798204593,
+  "alerted": true,
+  "checked_at": 1798206104,
+  "reason": "thin_pool"
+ },
+ "7Qaza867qrzUj6aaw4z73PLjjyjqFNmMm6kDuy1epump": {
+  "ts_epoch": 1798205791,
+  "alerted": true,
+  "checked_at": 1798206104,
+  "reason": "crash"
+ }
+}
