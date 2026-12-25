@@ -65,6 +65,9 @@ SELF_MCAP5_STATUS = os.path.join(BASE, "self_mcap5_status.json")
 SELF_MCAP5_FILE = os.path.join(BASE, "data_warehouse/self_mcap5.jsonl")
 SELF_MCAP5_MIN = 1000.0
 SELF_MCAP5_ALIVE_S = 20 * 60  # 自记任务超过20分钟没跑就视为离线，退回原真价关卡
+SELF_GRAD_STATUS = os.path.join(BASE, "self_grad_status.json")
+SELF_GRAD_FILE = os.path.join(BASE, "data_warehouse/self_grad.jsonl")
+SELF_GRAD_ALIVE_S = 20 * 60   # 自记毕业任务离线时回退官方毕业榜
 
 def save_status(info):
     """落盘数据源体检状态，供日报读取「今天为什么没推」。"""
@@ -300,6 +303,53 @@ def resolve_price(mint, created=None, snap=None, self_map=None):
     return m5, ("mcap5" if m5 is not None else "none"), ci.get("symbol")
 
 
+def self_grad_ready():
+    """自记毕业名单是否在线（最近20分钟跑过且记到毕业事件）。"""
+    try:
+        st = json.load(open(SELF_GRAD_STATUS, encoding="utf-8"))
+        age = time.time() - float(st.get("checked_at") or 0)
+        if age <= SELF_GRAD_ALIVE_S and int(st.get("this_run_ok") or 0) > 0:
+            return True
+    except Exception:
+        pass
+    return False
+
+
+def load_self_graduations(window_s=LOOKBACK_S):
+    """读自己实时记的毕业名单，结构与 recent_graduations() 一致，不再等数据商小时补表。"""
+    now = time.time()
+    out = {}
+    if not os.path.exists(SELF_GRAD_FILE):
+        return out
+    try:
+        for line in open(SELF_GRAD_FILE, encoding="utf-8"):
+            try:
+                r = json.loads(line)
+            except Exception:
+                continue
+            m = r.get("mint")
+            ga = f(r.get("graduated_at"))
+            if not m or ga is None or not (0 <= now - ga <= window_s):
+                continue
+            row = {
+                "mint": m,
+                "created": f(r.get("created")),
+                "graduated_at": ga,
+                "graduated_after_s": f(r.get("graduated_after_s")),
+                "same_second": r.get("same_second"),
+                "buyers_first_10s": f(r.get("buyers_first_10s")),
+                "bundle_supply_share": f(r.get("bundle_supply_share")),
+                "symbol": r.get("symbol"),
+                "_rec": float(r.get("recorded_at") or 0),
+            }
+            prev = out.get(m)
+            if prev is None or row["_rec"] >= prev["_rec"]:
+                out[m] = row
+    except Exception as e:
+        print(f"  [自记毕业读取失败] {e}", flush=True)
+    return out
+
+
 def prefilter(r):
     """只按毕业耗时/捆绑/买家做粗筛，省 /coin 调用；最终判定仍走 push_decision。"""
     g = f(r.get("graduated_after_s"))
@@ -345,15 +395,17 @@ def main():
         note = ""
         print(f"[真价关卡] 自记离线，回退官方：账更新到 {asof}（落后 {lag_tbl} 分钟）", flush=True)
         psrc = "official_mcap5"
+    sg_ok = self_grad_ready()
     save_status({"checked_at": int(time.time()), "tables_as_of": asof,
                  "lag_min": lag_tbl, "fresh": fresh, "paused": False,
-                 "price_source": psrc, "self_mcap5_min": SELF_MCAP5_MIN if self_ok else None,
+                 "price_source": psrc, "grad_source": "self_grad" if sg_ok else "official_graduations",
+                 "self_mcap5_min": SELF_MCAP5_MIN if self_ok else None,
                  "self_mcap5_count": len(self_map) if self_map else 0,
                  "reason": note, "mode": mode})
-    grads = recent_graduations()
+    grads = load_self_graduations() if sg_ok else recent_graduations()
     now = int(time.time())
     lag_min = round((now - max([f(r.get("graduated_at")) or 0 for r in grads.values()] or [0])) / 60)
-    print(f"最近{LOOKBACK_S//3600}小时毕业榜 {len(grads)} 币（榜上最新毕业距今约{lag_min}分钟）", flush=True)
+    print(f"最近{LOOKBACK_S//3600}小时毕业名单({'自记实时' if sg_ok else '官方榜'}) {len(grads)} 币（最新毕业距今约{lag_min}分钟）", flush=True)
     cands = []
     for m, r in grads.items():
         if m in seen or not prefilter(r):
