@@ -82,5 +82,12 @@
   "alerted": false,
   "checked_at": 1798224436,
   "reason": ""
+ },
+ "71uUYVKisj4wLdhrpAeuJXyMQi9ZhPug62xqFcK8pump": {
+  "ts_epoch": 1798224434,
+  "alerted": true,
+  "checked_at": 1798224692,
+  "reason": "crash",
+  "from": "fastcheck"
  }
 }
