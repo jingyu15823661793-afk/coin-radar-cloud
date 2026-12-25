@@ -1,0 +1,155 @@
+{
+  "label": "12-23 16:33 ~ 12-24 16:33（北京·全满24h）",
+  "start_ts": 1798014809,
+  "end_ts": 1798101209,
+  "pushed": {
+    "n": 49,
+    "settled": 0,
+    "win": 0,
+    "loss": 0,
+    "win_pct": 0,
+    "loss_pct": 0,
+    "net": 0,
+    "avg": 0,
+    "big10": 0,
+    "big100": 0,
+    "peak_max": 0
+  },
+  "missed": {
+    "n": 59,
+    "settled": 59,
+    "win": 26,
+    "loss": 33,
+    "win_pct": 44.1,
+    "loss_pct": 55.9,
+    "net": 0,
+    "avg": 0.0,
+    "big10": 6,
+    "big100": 1,
+    "peak_max": 127.4
+  },
+  "big3": 20,
+  "big10": 6,
+  "big100": 1,
+  "reason_cnt": {
+    "毕业>24小时(僵尸盘)": 3,
+    "未判": 14,
+    "毕业<200秒(瞬拉出货);推送价>2.2万(太贵)": 1,
+    "毕业200~300秒(灰区);灰区模板盘(200~300秒高亏)": 1,
+    "毕业200~300秒(灰区)": 1
+  },
+  "top_missed": [
+    {
+      "mint": "FHB1dNFbYc8VozQnCGigvnDUCeiU9wq1NvA2rGUsKNYr",
+      "symbol": "SI",
+      "pm": 127.41450166172318,
+      "mcap5": 1678.98,
+      "grad": 30576.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "H6Gp2qSKfucxUx9A1uNXnhjXdCnvypYThL17d9Ss7gVG",
+      "symbol": "XPAY",
+      "pm": 93.75159740571704,
+      "mcap5": 1665.2,
+      "grad": 2043.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "EmLqVo8jafr9BmREaSoLbotBcSPeP5rAppr8izmQpump",
+      "symbol": "$LA BEAST",
+      "pm": 82.67112377612158,
+      "mcap5": 136.86,
+      "grad": 1359.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "J9X5cufgseBxWvf7azNF6nPxiJNggeWtTvcywjY7pump",
+      "symbol": "CROWD",
+      "pm": 39.137201202313456,
+      "mcap5": 2807.92,
+      "grad": 80730.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "FGDs6n2bUhsMibSsbCGv32WK7tK9VsDyu5WrXzbZpump",
+      "symbol": "MRBEAST",
+      "pm": 34.91679911372103,
+      "mcap5": 2762.11,
+      "grad": 1270.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "47Sj18LjCne8Nu6ZjfcMgVqZ5728Qtc39RXYzSkpdWUJ",
+      "symbol": "OCTOPUS",
+      "pm": 12.088601294176206,
+      "mcap5": 301.35,
+      "grad": 797.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "3NA5LpiR1GVsDtSh2NZHTZhW2iNR41BXsJJ3f4NTpump",
+      "symbol": "UNZIP",
+      "pm": 7.952900086329606,
+      "mcap5": 13425.29,
+      "grad": 435.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "HviAoMkzo8KMLGoZbT5kLAmBD74nxyUGai2M2cEpump",
+      "symbol": "TRIG",
+      "pm": 6.9573298272873965,
+      "mcap5": 167.33,
+      "grad": 963.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "2YgT8CbgY2W7i5bH4Chpq2Vn1QDWBzTjBABXqsMapump",
+      "symbol": "🌙 BUCK",
+      "pm": 6.338515773298383,
+      "mcap5": 110.63,
+      "grad": 696.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "9AzueFsKGUH2GofW5DApxq3Vob8TUGYPyjUatR84pump",
+      "symbol": "Silbón",
+      "pm": 6.2917020320535215,
+      "mcap5": 2002.9,
+      "grad": 1401980.0,
+      "dec": "不推送",
+      "reasons": [
+        "毕业>24小时(僵尸盘)"
+      ]
+    }
+  ],
+  "archive": {
+    "runs": 2,
+    "coins": 16,
+    "records": 103,
+    "calls": 136,
+    "ptkey": false,
+    "limited": false
+  },
+  "table_health": {
+    "checked_at": 1798187426,
+    "tables_as_of": "2026-12-24T22:42:32Z",
+    "lag_min": 588,
+    "fresh": false,
+    "paused": true,
+    "reason": "数据商出生5分市值账停在 2026-12-24T22:42:32Z（落后 588 分钟，阈值 120 分钟），按真价关卡只存不推",
+    "mode": "live"
+  },
+  "table_health_line": "出生5分市值账更新到 12-25 06:42（落后 588 分钟），真价未到：本窗口自动暂停推送、只存数据，不拿估算价顶（恢复后自动开推）",
+  "coin_fix_calls": 120,
+  "version": "v4.2-20261224"
+}
