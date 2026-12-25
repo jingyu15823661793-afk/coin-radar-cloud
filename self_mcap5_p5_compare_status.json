@@ -1,18 +1,18 @@
 {
- "checked_at": 1798226226,
- "checked_cn": "2026-12-26 03:17:06",
+ "checked_at": 1798226525,
+ "checked_cn": "2026-12-26 03:22:05",
  "day": "2026-12-26",
  "mode": "shadow_compare_only",
  "is_formal_price_source": false,
  "note": "旁跑对照：从出生第5分K线取真价，与正式自记价并列记录；不改正式价源、不推币",
- "candidates": 10,
+ "candidates": 2,
  "this_run_ok": 0,
- "this_run_thin": 10,
+ "this_run_thin": 2,
  "this_run_err": 0,
  "today_ok": 0,
  "today_err": 0,
  "rate_limited_this_run": false,
  "matched_with_formal": 0,
  "median_abs_diff_pct": null,
- "elapsed_s": 2.2
+ "elapsed_s": 0.6
 }
