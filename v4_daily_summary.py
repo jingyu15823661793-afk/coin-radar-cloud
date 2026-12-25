@@ -163,6 +163,9 @@ def table_health(start_ts, end_ts):
     if st.get("paused"):
         line = (f"出生5分市值账更新到 {bj or '未知'}（落后 {lag_s}），"
                 f"真价未到：本窗口自动暂停推送、只存数据，不拿估算价顶（恢复后自动开推）")
+    elif st.get("price_source") == "self_mcap5":
+        line = (f"价源=自记第5分真价（近24小时有效 {st.get('self_mcap5_count', '?')} 币，不足1000刀不推）；"
+                f"数据商慢账停在 {bj or '未知'}（落后 {lag_s}），不影响推送")
     else:
         line = f"出生5分市值账更新到 {bj or '未知'}（落后 {lag_s}），真价正常，推送照常"
     return line, st
