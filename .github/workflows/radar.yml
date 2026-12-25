@@ -236,8 +236,11 @@ jobs:
               python v4_radar.py --dry
               ;;
             *)
-              echo "=== 新币雷达 v4.2（实时，唯一推送线）==="
-              python v4_radar.py --live
+              # 2026-12-25 21:45 用户拍板：自记价上线后连推2币全废，先暂停真实推送查因。
+              # 只改成 --dry（不推微信、不碰 rules_v4.py），自记价/自记毕业/复核提醒照常运行。
+              # 查清恢复时把下面这一行改回 python v4_radar.py --live 即可。
+              echo "=== 新币雷达 v4.2（暂停真实推送·仅试运行查因）==="
+              python v4_radar.py --dry
               ;;
           esac
 
