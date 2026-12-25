@@ -213,7 +213,7 @@ jobs:
         run: |
           python self_mcap5_recorder.py
 
-      - name: 自记毕业名单与5字段（对照期·只记录不推送）
+      - name: 自记毕业名单与5字段（正式来源·不等数据商小时补表）
         continue-on-error: true
         timeout-minutes: 3
         env:
