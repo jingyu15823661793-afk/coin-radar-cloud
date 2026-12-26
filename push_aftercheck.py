@@ -4,7 +4,9 @@
 - 常规（radar.yml 每5分钟）：检查最近 2~40 分钟推送过的币；
 - --fast（push_fastcheck.yml 每1分钟）：推后 1/2/3/5 分钟各查一次，一塌就尽早发提醒。
 判定一致：塌成薄池（<10 SOL 且定不出正式市值）或市值跌破推送价的 35%，
-立刻补发一条「已塌别买」提醒（每个币只发一次；两模式共享去重）。
+立刻补发一条「已塌别买」提醒（每个币只发一次）。
+用户 2026-12-26 拍板 A：两模式各写各的状态文件（常规 push_aftercheck_state.json、
+快查 push_fastcheck_state.json），只读对方状态去重，避免两个定时任务同时回写同一文件撞车。
 每次复查结果落盘 data_warehouse/push_aftercheck*.jsonl，供攒样本判断要不要加硬门槛。
 """
 import datetime
@@ -69,6 +71,7 @@ def main():
         if d.get("mode") == "live" and d.get("push_ok") and (d.get("price") or 0) > 0:
             rows.append(d)
     state = load_json(STATE, {})
+    fast_state = load_json(FAST_STATE, {})  # 只读快查状态去重，不写快查文件
     now = int(time.time())
     # 清理24小时前的状态，避免文件无限增长
     state = {k: v for k, v in state.items() if now - int(v.get("ts_epoch") or 0) < 24 * 3600}
@@ -82,7 +85,7 @@ def main():
             age = now - ts
             if not mint or not (MIN_AGE_S <= age <= MAX_AGE_S):
                 continue
-            if state.get(mint, {}).get("alerted"):
+            if state.get(mint, {}).get("alerted") or fast_state.get(mint, {}).get("alerted"):
                 continue
             try:
                 d = get_now(mint)
@@ -166,12 +169,12 @@ def load_push_rows():
 
 
 def fast_main():
-    """推后 1/2/3/5 分钟各查一次，一塌立刻提醒；与常规复查共享去重，不重复发。"""
+    """推后 1/2/3/5 分钟各查一次，一塌立刻提醒；只读常规状态去重，只写自己的快查状态。"""
     rows = load_push_rows()
     fst = load_json(FAST_STATE, {})
     now = int(time.time())
     fst = {k: v for k, v in fst.items() if now - int(v.get("ts_epoch") or 0) < 24 * 3600}
-    st = load_json(STATE, {})
+    st = load_json(STATE, {})  # 只读常规状态去重，绝不写 push_aftercheck_state.json
     checked = alerted = errs = 0
     os.makedirs(os.path.dirname(FAST_SAMPLES), exist_ok=True)
     fout = open(FAST_SAMPLES, "a", encoding="utf-8")
@@ -222,11 +225,6 @@ def fast_main():
                 if not DRY:
                     item["alerted"] = True
                     item["reason"] = rec["reason"]
-                    st2 = load_json(STATE, {})
-                    st2[mint] = {"ts_epoch": ts, "alerted": True, "checked_at": now,
-                                 "reason": rec["reason"], "from": "fastcheck"}
-                    save_json(STATE, st2)
-                    st = st2
                 alerted += 1
                 why = ("池子已塌成 %.2f SOL，官方给不出可成交价" % float(thin_sol)) if is_thin else (
                     "现价约 $%.0f，只剩推送价的 %.0f%%" % (float(mcap), (ratio or 0) * 100))
