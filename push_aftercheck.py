@@ -228,7 +228,7 @@ def fast_main():
                 alerted += 1
                 why = ("池子已塌成 %.2f SOL，官方给不出可成交价" % float(thin_sol)) if is_thin else (
                     "现价约 $%.0f，只剩推送价的 %.0f%%" % (float(mcap), (ratio or 0) * 100))
-                send_alert(r, mint, ts, push_p, why, last_trade, "推后%d分钟快查" % point)
+                send_alert(r, mint, ts, push_p, why, last_trade, "推后%d分钟快查" % (point // 60))
             else:
                 print("[fastcheck] 正常 %s @%ds ratio=%s" % (mint[:8], point, rec["ratio"]), flush=True)
     finally:
