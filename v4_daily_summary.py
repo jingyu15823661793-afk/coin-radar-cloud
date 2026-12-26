@@ -397,7 +397,7 @@ def main():
         "**5. 云端体检**",
         cloud_line,
         "",
-        f"规则 {rules_v4.VERSION} · 每币10U、里程碑止盈 · 本消息每日自动结算，不影响推送",
+        f"规则 {rules_v4.VERSION} · 实盘每笔5U（历史累计按当时10U里程碑止盈对照） · 本消息每日自动结算，不影响推送",
     ]
     desp = "\n".join(lines)
     print("\n" + desp, flush=True)
