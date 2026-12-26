@@ -15,11 +15,18 @@
      说明：毕业耗时=graduated_at-created，推送正是由毕业触发，推送时已确定，零未来数据；
      但只适用于「收到推送后买卖」，不适用于「出生时选币」。
 
+  6. 2026-12-26 用户拍板（小本金稳字优先，宁可漏大牛也要少亏）：
+     账户总本金仅 20U，单笔实投 5U；在 A 档之后再叠一道事前硬筛：
+     推送价<=8000U 且 毕业耗时<=7200秒(2小时)，缺毕业耗时也拦。
+     10天551币实测：该档真路径胜率 69.3%->83.8%、跌破7成 31.4%->21.8%、
+     最长连亏 5->4 笔、每笔均赚 +0.73U->+1.46U；代价是漏掉 226 个>=3倍、42 个>=10倍。
+     历史里程碑常量 STAKE_U=10 保留给旧账本对比，USER_STAKE_U=5 为当前实盘下注口径。
+
 用户已于 2026-12-24 同意：本文件随 v4.2 一起上云端作唯一推送规则真源；不登录 OKX、不交易、不碰付费字段，Key 只走环境变量不落盘。
 """
 import math
 
-VERSION = "v4.2-20261224"
+VERSION = "v4.3-20261226"
 
 # 1) 生死关
 MAX_MCAP5 = 1_000_000.0
@@ -33,9 +40,16 @@ GRAD_MAX_S = 86_400.0         # 24小时
 GRAY_MIN_S = 200.0            # 200~300秒灰区，不砍死
 MAX_PUSH_PRICE = 22_000.0     # 推送价上限
 
-# 收益口径（每币10U、不加码不复利）
+# 小本金硬筛（2026-12-26 用户拍板：所有放行币必须同时满足，事前字段可判）
+HARD_SCREEN_ENABLED = True
+HARD_MAX_PUSH_PRICE = 8_000.0    # 第5分推送价 ≤8千U
+HARD_MAX_GRAD_S = 7_200.0        # 毕业耗时 ≤2小时
+
+# 收益口径：STAKE_U 等为历史10U里程碑账本常量（保留以便对照）；
+# USER_STAKE_U 为 2026-12-26 起用户实盘单笔下注（20U总本金）。
 STAKE_U = 10.0
-MILE_3X_U = 15.0   # >=3倍 +15U
+USER_STAKE_U = 5.0
+MILE_3X_U = 15.0   # >=3倍 +15U（历史10U口径）
 MILE_2X_U = 5.0    # 2~3倍 +5U
 MILE_LOSS_U = -10.0  # <2倍 -10U
 
@@ -114,8 +128,25 @@ def fine_cut(grad_s, mcap5, bundle, buyers):
     return len(reasons) > 0, reasons
 
 
+def small_cap_gate(grad_s, mcap5):
+    """2026-12-26 小本金硬筛：推送价<=8千 且 毕业<=2小时，缺毕业耗时也拦。
+    只用事前已知字段；宁可漏大牛也要少亏。
+    """
+    if not HARD_SCREEN_ENABLED:
+        return False, []
+    g = f(grad_s); m = f(mcap5)
+    reasons = []
+    if m is None or m > HARD_MAX_PUSH_PRICE:
+        reasons.append("小本金硬筛·推送价>8千(或无价)")
+    if g is None or g <= 0:
+        reasons.append("小本金硬筛·缺毕业耗时")
+    elif g > HARD_MAX_GRAD_S:
+        reasons.append("小本金硬筛·毕业>2小时")
+    return len(reasons) > 0, reasons
+
+
 def push_decision(mcap5, same_second, grad_s, bundle=None, buyers=None):
-    """最终能不能推送：生死关 -> A档筛亏关 -> v4.2精细排除（挡位全开、分数不卡人）。"""
+    """最终能不能推送：生死关 -> A档筛亏关 -> v4.2精细排除 -> 小本金硬筛。"""
     m = f(mcap5)
     if not gate_alive(m, same_second):
         if int(same_second or 0) == 1:
@@ -129,6 +160,9 @@ def push_decision(mcap5, same_second, grad_s, bundle=None, buyers=None):
     cut, fine_reasons = fine_cut(grad_s, m, bundle, buyers)
     if cut:
         return "不推送", False, reasons + fine_reasons
+    hard, hard_reasons = small_cap_gate(grad_s, m)
+    if hard:
+        return "不推送", False, reasons + hard_reasons
     return "推送", gray, reasons
 
 
