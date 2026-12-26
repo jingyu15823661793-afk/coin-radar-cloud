@@ -308,6 +308,8 @@ jobs:
         run: |
           git config user.name "coin-radar-bot"
           git config user.email "coin-radar-bot@users.noreply.github.com"
+          # 用户 2026-12-26 拍板 B：回写前先过滤疑似密钥内容，防 GitHub Push Protection(GH013) 挡掉整个状态提交
+          python sanitize_state.py --main
           echo "{\"last_run\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}" > heartbeat.json
           # 逐个 add 存在的文件：git add 只要列表里有不存在的文件就整条失败、一个都不暂存，
           # 导致 diff --cached 永远为空、状态/心跳再也不回写。heartbeat 必定存在，先单独 add。
