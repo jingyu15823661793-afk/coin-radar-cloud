@@ -516,7 +516,7 @@ def main():
                 + basis_line + lag_line
                 + ((ref_line + "\n") if ref_line else "")
                 + "操作提醒（每笔5U·总本金20U）：一天最多接4笔，别加码别补仓；跌破7成或收到『已塌别买』提醒立刻走。\n"
-                + f"规则：{rules_v4.VERSION}（小本金硬筛：价≤8千且毕业≤2小时；宁可漏大牛也要少亏）")
+                + f"规则：{rules_v4.VERSION}（小本金硬筛：价≤8千、毕业≤2小时、前10秒买家≥5；宁可漏大牛也要少亏）")
         ok, channel, why = push_notify(title, desp, print, lane="v4", dry=dry)
         rec = {"ts_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                "ts_epoch": now, "lane": "v4", "mint": m, "symbol": symbol,
