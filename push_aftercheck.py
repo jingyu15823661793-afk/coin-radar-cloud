@@ -169,7 +169,9 @@ def load_push_rows():
 
 
 def fast_main():
-    """推后 1/2/3/5 分钟各查一次，一塌立刻提醒；只读常规状态去重，只写自己的快查状态。"""
+    """推后 1/2/3/5 分钟各查一次，一塌立刻提醒；只读常规状态去重，只写自己的快查状态。
+    一次调用补齐当前年龄之前所有未查时间点，保证每2分钟自驱或主轮5分钟兜底都不漏点。
+    """
     rows = load_push_rows()
     fst = load_json(FAST_STATE, {})
     now = int(time.time())
@@ -189,48 +191,48 @@ def fast_main():
                 continue
             item = fst.setdefault(mint, {"ts_epoch": ts, "done": [], "alerted": False})
             done = [int(x) for x in (item.get("done") or [])]
-            point = next((p for p in FAST_POINTS if p <= age and p not in done), None)
-            if point is None:
-                continue
-            try:
-                d = get_now(mint)
-            except Exception as e:
-                errs += 1
-                print("[fastcheck] 查询失败 %s: %s" % (mint[:8], str(e)[:60]), flush=True)
-                continue
-            checked += 1
-            push_p = float(r.get("price") or 0)
-            mcap = d.get("market_cap_usd")
-            thin_sol = d.get("thin_market_cap_sol")
-            last_trade = d.get("last_trade")
-            ratio = (float(mcap) / push_p) if mcap is not None else None
-            is_thin = (mcap is None and thin_sol is not None and float(thin_sol) < 10.0)
-            is_crash = (ratio is not None and ratio < CRASH_RATIO)
-            bad = is_thin or is_crash
-            rec = {
-                "checked_at": now, "mint": mint, "symbol": r.get("symbol"),
-                "push_ts": ts, "push_price": push_p, "point_s": point, "age_s": age,
-                "now_mcap": mcap, "thin_sol": thin_sol,
-                "ratio": round(ratio, 3) if ratio is not None else None,
-                "last_trade": last_trade, "bad": bad,
-                "reason": "thin_pool" if is_thin else ("crash" if is_crash else ""),
-            }
-            if not DRY:
-                fout.write(json.dumps(rec, ensure_ascii=False) + "\n")
-                fout.flush()
-                done.append(point)
-                item["done"] = sorted(done)
-                item["checked_at"] = now
-            if bad:
+            pending = [p for p in FAST_POINTS if p <= age and p not in done]
+            for point in pending:
+                try:
+                    d = get_now(mint)
+                except Exception as e:
+                    errs += 1
+                    print("[fastcheck] 查询失败 %s: %s" % (mint[:8], str(e)[:60]), flush=True)
+                    break  # 遇限流/故障不连续追查后续点，下一轮再补
+                checked += 1
+                push_p = float(r.get("price") or 0)
+                mcap = d.get("market_cap_usd")
+                thin_sol = d.get("thin_market_cap_sol")
+                last_trade = d.get("last_trade")
+                ratio = (float(mcap) / push_p) if mcap is not None else None
+                is_thin = (mcap is None and thin_sol is not None and float(thin_sol) < 10.0)
+                is_crash = (ratio is not None and ratio < CRASH_RATIO)
+                bad = is_thin or is_crash
+                rec = {
+                    "checked_at": now, "mint": mint, "symbol": r.get("symbol"),
+                    "push_ts": ts, "push_price": push_p, "point_s": point, "age_s": age,
+                    "now_mcap": mcap, "thin_sol": thin_sol,
+                    "ratio": round(ratio, 3) if ratio is not None else None,
+                    "last_trade": last_trade, "bad": bad,
+                    "reason": "thin_pool" if is_thin else ("crash" if is_crash else ""),
+                }
                 if not DRY:
-                    item["alerted"] = True
-                    item["reason"] = rec["reason"]
-                alerted += 1
-                why = ("池子已塌成 %.2f SOL，官方给不出可成交价" % float(thin_sol)) if is_thin else (
-                    "现价约 $%.0f，只剩推送价的 %.0f%%" % (float(mcap), (ratio or 0) * 100))
-                send_alert(r, mint, ts, push_p, why, last_trade, "推后%d分钟快查" % (point // 60))
-            else:
-                print("[fastcheck] 正常 %s @%ds ratio=%s" % (mint[:8], point, rec["ratio"]), flush=True)
+                    fout.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                    fout.flush()
+                    done.append(point)
+                    item["done"] = sorted(done)
+                    item["checked_at"] = now
+                if bad:
+                    if not DRY:
+                        item["alerted"] = True
+                        item["reason"] = rec["reason"]
+                    alerted += 1
+                    why = ("池子已塌成 %.2f SOL，官方给不出可成交价" % float(thin_sol)) if is_thin else (
+                        "现价约 $%.0f，只剩推送价的 %.0f%%" % (float(mcap), (ratio or 0) * 100))
+                    send_alert(r, mint, ts, push_p, why, last_trade, "推后%d分钟快查" % (point // 60))
+                    break
+                else:
+                    print("[fastcheck] 正常 %s @%ds ratio=%s" % (mint[:8], point, rec["ratio"]), flush=True)
     finally:
         fout.close()
     save_json(FAST_STATE, fst)
