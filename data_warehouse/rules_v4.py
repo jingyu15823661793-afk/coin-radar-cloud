@@ -22,11 +22,17 @@
      最长连亏 5->4 笔、每笔均赚 +0.73U->+1.46U；代价是漏掉 226 个>=3倍、42 个>=10倍。
      历史里程碑常量 STAKE_U=10 保留给旧账本对比，USER_STAKE_U=5 为当前实盘下注口径。
 
+  7. 2026-12-26 用户马上实盘充钱，再叠一道「前10秒买家>=5」（缺也拦）：
+     10天已存真价、扣往返3%+每笔0.2U后：179币78.8% -> 162币83.3%，
+     净赚几乎不变(+1206.2U -> +1202.5U)，最长连亏 4->2 笔，本金最大回撤 14.9U->5.5U；
+     前后5天分别 82.3%/84.3%，稳定。相对v4.3少接17币（其中12个后来峰值>=3倍，
+     但10分钟内未兑现、10分钟末反而亏）。不采用小额止盈刷胜率（会把总赚砍掉九成）。
+
 用户已于 2026-12-24 同意：本文件随 v4.2 一起上云端作唯一推送规则真源；不登录 OKX、不交易、不碰付费字段，Key 只走环境变量不落盘。
 """
 import math
 
-VERSION = "v4.3-20261226"
+VERSION = "v4.4-20261226"
 
 # 1) 生死关
 MAX_MCAP5 = 1_000_000.0
@@ -44,6 +50,7 @@ MAX_PUSH_PRICE = 22_000.0     # 推送价上限
 HARD_SCREEN_ENABLED = True
 HARD_MAX_PUSH_PRICE = 8_000.0    # 第5分推送价 ≤8千U
 HARD_MAX_GRAD_S = 7_200.0        # 毕业耗时 ≤2小时
+HARD_MIN_BUYERS = 5.0            # 前10秒买家 ≥5 人（10天真价实测：胜率78.8%->83.3%，连亏4->2，回撤14.9->5.5U）
 
 # 收益口径：STAKE_U 等为历史10U里程碑账本常量（保留以便对照）；
 # USER_STAKE_U 为 2026-12-26 起用户实盘单笔下注（20U总本金）。
@@ -128,13 +135,13 @@ def fine_cut(grad_s, mcap5, bundle, buyers):
     return len(reasons) > 0, reasons
 
 
-def small_cap_gate(grad_s, mcap5):
-    """2026-12-26 小本金硬筛：推送价<=8千 且 毕业<=2小时，缺毕业耗时也拦。
+def small_cap_gate(grad_s, mcap5, buyers=None):
+    """2026-12-26 小本金硬筛：推送价<=8千 且 毕业<=2小时 且 前10秒买家>=5，缺项也拦。
     只用事前已知字段；宁可漏大牛也要少亏。
     """
     if not HARD_SCREEN_ENABLED:
         return False, []
-    g = f(grad_s); m = f(mcap5)
+    g = f(grad_s); m = f(mcap5); b = f(buyers)
     reasons = []
     if m is None or m > HARD_MAX_PUSH_PRICE:
         reasons.append("小本金硬筛·推送价>8千(或无价)")
@@ -142,6 +149,8 @@ def small_cap_gate(grad_s, mcap5):
         reasons.append("小本金硬筛·缺毕业耗时")
     elif g > HARD_MAX_GRAD_S:
         reasons.append("小本金硬筛·毕业>2小时")
+    if b is None or b < HARD_MIN_BUYERS:
+        reasons.append("小本金硬筛·前10秒买家<5(或缺买家数)")
     return len(reasons) > 0, reasons
 
 
@@ -160,7 +169,7 @@ def push_decision(mcap5, same_second, grad_s, bundle=None, buyers=None):
     cut, fine_reasons = fine_cut(grad_s, m, bundle, buyers)
     if cut:
         return "不推送", False, reasons + fine_reasons
-    hard, hard_reasons = small_cap_gate(grad_s, m)
+    hard, hard_reasons = small_cap_gate(grad_s, m, buyers)
     if hard:
         return "不推送", False, reasons + hard_reasons
     return "推送", gray, reasons
