@@ -144,7 +144,7 @@ def send_alert(r, mint, ts, push_p, why, last_trade, tag):
             "原推送时间：%s（北京），推送价 $%.0f（出生第5分自记真价）\n"
             "复核结果：%s\n"
             "最后一笔成交：%s\n\n"
-            "按每币10U记 −10U；本条为事后风险提醒（%s），不改任何筛选规则。" % (
+            "按每笔5U记 −5U；本条为事后风险提醒（%s），不改任何筛选规则。" % (
                 r.get("symbol") or mint[:6], mint[:8], bj, push_p, why, last_trade or "无", tag))
     if DRY:
         print("[aftercheck][DRY] 会发提醒: %s %s" % (r.get("symbol"), why), flush=True)
