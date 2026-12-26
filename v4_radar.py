@@ -383,7 +383,8 @@ def load_self_graduations(window_s=LOOKBACK_S):
 def prefilter(r):
     """只按毕业耗时/捆绑/买家做粗筛，省 /coin 调用；最终判定仍走 push_decision。"""
     g = f(r.get("graduated_after_s"))
-    if g is None or g < rules_v4.GRAY_MIN_S or g > rules_v4.GRAD_MAX_S:
+    g_hi = rules_v4.HARD_MAX_GRAD_S if rules_v4.HARD_SCREEN_ENABLED else rules_v4.GRAD_MAX_S
+    if g is None or g < rules_v4.GRAY_MIN_S or g > g_hi:
         return False
     if int(r.get("same_second") or 0) == 1:
         return False
@@ -514,8 +515,8 @@ def main():
                 f"判定：{'; '.join(reasons) if reasons else 'A档主区间'}\n"
                 + basis_line + lag_line
                 + ((ref_line + "\n") if ref_line else "")
-                + "操作提醒（每币10U）：先等2分钟看站不站稳；涨到2倍先卖回10块本金；跌破7成立刻撤（仅提醒，不改筛选）。\n"
-                + f"规则：{rules_v4.VERSION}（挡位全开·每币10U由你自行决定）")
+                + "操作提醒（每笔5U·总本金20U）：一天最多接4笔，别加码别补仓；跌破7成或收到『已塌别买』提醒立刻走。\n"
+                + f"规则：{rules_v4.VERSION}（小本金硬筛：价≤8千且毕业≤2小时；宁可漏大牛也要少亏）")
         ok, channel, why = push_notify(title, desp, print, lane="v4", dry=dry)
         rec = {"ts_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                "ts_epoch": now, "lane": "v4", "mint": m, "symbol": symbol,
