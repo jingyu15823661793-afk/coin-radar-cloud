@@ -1,7 +1,7 @@
 {
   "day": "2026-12-27",
-  "started_at": 1798323641,
-  "ended_at": 1798323698,
+  "started_at": 1798324242,
+  "ended_at": 1798324297,
   "key_pool_size": 8,
   "limit": 30,
   "budget": 70,
@@ -15,12 +15,12 @@
   "batches": 9,
   "http_err": 26,
   "net_err": 0,
-  "rate_hits": 3,
-  "key_rotations": 3,
+  "rate_hits": 2,
+  "key_rotations": 2,
   "http_codes": {
     "404": 1,
     "402": 1,
-    "401": 22,
-    "429": 2
+    "401": 23,
+    "429": 1
   }
 }
