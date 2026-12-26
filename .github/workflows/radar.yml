@@ -304,6 +304,36 @@ jobs:
           daily_heartbeat(print, dry=dry)
           PY
 
+      - name: 每日自动体检总结（北京时间10:00~14:00由稳定主轮触发一次·避开GitHub定时削峰）
+        if: ${{ github.event.inputs.mode != 'test' && github.event.inputs.mode != 'dry' }}
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ secrets.SELF_TRIGGER_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os, datetime, urllib.request
+          tok = os.environ.get("GH_TOKEN") or ""
+          if not tok:
+              print("[每日总结] 无自驱令牌，跳过")
+              raise SystemExit(0)
+          bj = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
+          # 每天北京时间 10:00~14:00 窗口内由每5分钟主轮触发一次，由总结脚本按当日去重，不重复推微信
+          if not (10 <= bj.hour < 14):
+              print("[每日总结] 未到触发窗口（当前北京 %s）" % bj.strftime("%H:%M"))
+              raise SystemExit(0)
+          flag = os.path.join("archive", bj.strftime("%Y-%m-%d"), "daily_summary.json")
+          if os.path.exists(flag):
+              print("[每日总结] 今日已结算，跳过")
+              raise SystemExit(0)
+          req = urllib.request.Request(
+              "https://api.github.com/repos/%s/actions/workflows/v4_daily_summary.yml/dispatches" % os.environ["GITHUB_REPOSITORY"],
+              data=b'{"ref":"main"}', method="POST",
+              headers={"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json", "User-Agent": "radar"})
+          r = urllib.request.urlopen(req, timeout=20)
+          print("[每日总结] 触发 HTTP", r.status)
+          PY
+
       - name: 保存去重记录并保持仓库活跃
         run: |
           git config user.name "coin-radar-bot"
