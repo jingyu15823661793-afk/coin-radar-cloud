@@ -171,6 +171,61 @@ def table_health(start_ts, end_ts):
     return line, st
 
 
+def cloud_health():
+    """云端自身体检：主轮回写、自记价心跳、推后快查活动与塌池提醒数。返回 (文案, 字典)。"""
+    now = time.time()
+
+    def rd(fn):
+        try:
+            return json.load(open(os.path.join(ROOT, fn), encoding="utf-8"))
+        except Exception:
+            return None
+
+    def jl(fn):
+        try:
+            return [json.loads(l) for l in open(os.path.join(ROOT, fn), encoding="utf-8") if l.strip()]
+        except Exception:
+            return []
+
+    def age_min(ts):
+        try:
+            return max(0, int((now - float(ts)) / 60))
+        except Exception:
+            return None
+
+    hb = rd("heartbeat.json") or {}
+    hb_ts = None
+    if hb.get("last_run"):
+        try:
+            hb_ts = datetime.datetime.strptime(hb["last_run"], "%Y-%m-%dT%H:%M:%SZ").replace(
+                tzinfo=UTC).timestamp()
+        except Exception:
+            pass
+    hb_age = age_min(hb_ts)
+    m5 = rd("self_mcap5_status.json") or {}
+    m5_age = age_min(m5.get("checked_at"))
+    fs = rd("push_fastcheck_state.json") or {}
+    fs_ages = [age_min(v.get("checked_at")) for v in fs.values() if isinstance(v, dict) and v.get("checked_at")]
+    fs_age = min([a for a in fs_ages if a is not None], default=None)
+
+    def recent(fn):
+        return [r for r in jl(fn) if now - int(r.get("checked_at") or 0) < 24 * 3600]
+
+    fast_24 = recent("data_warehouse/push_fastcheck.jsonl")
+    ac_24 = recent("data_warehouse/push_aftercheck.jsonl")
+    alerts = sum(1 for r in fast_24 + ac_24 if r.get("bad"))
+    ok_main = hb_age is not None and hb_age <= 30
+    ok_m5 = m5_age is not None and m5_age <= 30
+    ok_fast = fs_age is not None and fs_age <= 10
+    line = (f"主轮回写{'正常' if ok_main else '异常'}（{hb_age if hb_age is not None else '?'}分钟前）·"
+            f"自记价{'正常' if ok_m5 else '异常'}（{m5_age if m5_age is not None else '?'}分钟前）·"
+            f"推后快查{'在线' if ok_fast else '待查'}（{fs_age if fs_age is not None else '?'}分钟前），"
+            f"近24h复查 {len(fast_24) + len(ac_24)} 次、塌池提醒 {alerts} 条")
+    return line, {"ok_main": ok_main, "ok_m5": ok_m5, "ok_fast": ok_fast,
+                  "hb_age": hb_age, "m5_age": m5_age, "fast_age": fs_age,
+                  "checks_24h": len(fast_24) + len(ac_24), "alerts_24h": alerts}
+
+
 def stat(rows):
     n = len(rows)
     pms = [r["pm"] for r in rows if r.get("pm") is not None]
@@ -198,6 +253,12 @@ def main():
         if a == "--span-hours" and i + 1 < len(sys.argv):
             span_h = int(sys.argv[i + 1])
     now = time.time()
+    today_cn = datetime.datetime.now(CST).strftime("%Y-%m-%d")
+    done_flag = os.path.join(ARCHIVE, today_cn, "daily_summary.json")
+    # 去重：主轮触发 + GitHub 定时兜底可能同时来，同一天只推一次微信
+    if not dry and os.path.exists(done_flag) and "--force" not in sys.argv:
+        print(f"[每日总结] 今日 {today_cn} 已推送过，跳过（--force 可重推）", flush=True)
+        return
     end_ts = int(now - end_h * 3600)
     start_ts = int(end_ts - span_h * 3600)
     fmt = lambda ts: datetime.datetime.fromtimestamp(ts, CST).strftime("%m-%d %H:%M")
@@ -293,6 +354,8 @@ def main():
 
     health_line, health = table_health(start_ts, end_ts)
     print("数据源体检：", health_line, flush=True)
+    cloud_line, cloud_h = cloud_health()
+    print("云端体检：", cloud_line, flush=True)
 
     # 生成微信文案（Server酱 Markdown，控制长度）
     lines = [
@@ -331,12 +394,15 @@ def main():
         "**4. 数据源体检**",
         health_line,
         "",
+        "**5. 云端体检**",
+        cloud_line,
+        "",
         f"规则 {rules_v4.VERSION} · 每币10U、里程碑止盈 · 本消息每日自动结算，不影响推送",
     ]
     desp = "\n".join(lines)
     print("\n" + desp, flush=True)
 
-    out_day = datetime.datetime.now(CST).strftime("%Y-%m-%d")
+    out_day = today_cn
     out_dir = os.path.join(ARCHIVE, out_day)
     os.makedirs(out_dir, exist_ok=True)
     summary = {"label": label, "start_ts": start_ts, "end_ts": end_ts,
@@ -344,6 +410,7 @@ def main():
                "big100": len(big100), "reason_cnt": dict(reason_cnt),
                "top_missed": top_missed, "archive": arch_sum,
                "table_health": health, "table_health_line": health_line,
+               "cloud_health": cloud_h, "cloud_health_line": cloud_line,
                "coin_fix_calls": FIXED, "version": rules_v4.VERSION}
     with open(os.path.join(out_dir, "daily_summary.json"), "w", encoding="utf-8") as fp:
         json.dump(summary, fp, ensure_ascii=False, indent=2)
