@@ -27,5 +27,14 @@
   ],
   "alerted": false,
   "checked_at": 1798269395
+ },
+ "6pJAsFqhRee4CMphFyUyQGXzpbLky496Aeh7saeMpoLy": {
+  "ts_epoch": 1798306328,
+  "done": [
+   60
+  ],
+  "alerted": true,
+  "checked_at": 1798306477,
+  "reason": "crash"
  }
 }
