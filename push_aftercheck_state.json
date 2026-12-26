@@ -1,16 +1,4 @@
 {
- "1ZrVYBpu17LWZA94F4hxdbQXh9ktN1DgwwkbR23pump": {
-  "ts_epoch": 1798235849,
-  "alerted": false,
-  "checked_at": 1798238238,
-  "reason": ""
- },
- "C66SGREsBHo6DiUNWVFv3QzhmqkemYMRDqrGZY9upump": {
-  "ts_epoch": 1798235851,
-  "alerted": true,
-  "checked_at": 1798236431,
-  "reason": "thin_pool"
- },
  "CUtf7meaW56SNxEC6B4LfmdmRyMwkTZ7hszXhWdDpump": {
   "ts_epoch": 1798239434,
   "alerted": true,
