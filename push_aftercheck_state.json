@@ -28,5 +28,11 @@
   "alerted": false,
   "checked_at": 1798370191,
   "reason": ""
+ },
+ "989s2fuJT5GdUKGPcQ1q14RHRMJr3QKoHCXuW4Kcpump": {
+  "ts_epoch": 1798383410,
+  "alerted": true,
+  "checked_at": 1798383702,
+  "reason": "thin_pool"
  }
 }
