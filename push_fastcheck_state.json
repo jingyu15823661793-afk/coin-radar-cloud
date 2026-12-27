@@ -63,9 +63,11 @@
   "ts_epoch": 1798383410,
   "done": [
    60,
-   120
+   120,
+   180
   ],
-  "alerted": false,
-  "checked_at": 1798383533
+  "alerted": true,
+  "checked_at": 1798383651,
+  "reason": "thin_pool"
  }
 }
