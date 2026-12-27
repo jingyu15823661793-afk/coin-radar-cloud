@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""新币雷达 v4.2 规则单一真源（2026-12-24 用户拍板：旧线停用，云端只用这一套）
+"""新币雷达 v4.6 规则单一真源（2026-12-27 用户拍板：旧线停用，云端只用这一套）
 
 今天定好的全部内容，一次性写清楚：
   1. 交易所：只有欧易（OKX）。历史无「当时欧易能不能搜到」记录，故用 5分钟市值>=1万美元
@@ -35,11 +35,24 @@
      v4.5(毕业<=30分) 胜率84.6%、每笔均+4.52U、连亏2、10/10天赚钱、最差一天+18.1U、净+470.6U。
      代价：接单数 162->104，漏掉部分后来大涨的慢毕业币；毕业<=15分样本仅40且出现9/10天，不采用。
 
+  9. 2026-12-27 用户拍板升 v4.6（按 A 档，实盘 3 笔全塌后纠偏）：
+     把 v4.5 的三道关反过来改——事前专挑「低捆绑、冷启动、慢毕业」，
+     不碰「高捆绑+头10秒一堆人秒冲+快毕业」的砸盘盘：
+     推送价<=8000U 且 毕业 300秒~86400秒(5分钟~24小时) 且
+     捆绑占比<=0.20 且 头10秒买家<=20人（缺项也拦）。
+     依据：12-27 全天 133 个有自记真价的毕业币，v4.5 放行 14 币 0 涨、
+     13 币跌超7成(92.9%)；新关按 A 档今天中 3 币、抓到 ELFP 1.92 倍，
+     今天 5 个好币(18.1x/15.4x/4.55x/3.68x/1.92x)的捆绑全部<=0.34、
+     头10秒买家 1~19 人。E盘 5803 老币大样本同向：v4.5 这类 69.3% 塌池、
+     中位只剩 2.4%；低捆绑+少买家降到 39.3% 塌池、中位 32.7%。
+     同时如实留痕：v4.5 依据的「10天104笔84.6%胜率」来源清单 1527 币中
+     1341 币(88%)是「后来涨过一倍」才收进去的，属幸存者偏差，不能证明规则有效。
+
 用户已于 2026-12-24 同意：本文件随 v4.2 一起上云端作唯一推送规则真源；不登录 OKX、不交易、不碰付费字段，Key 只走环境变量不落盘。
 """
 import math
 
-VERSION = "v4.5-20261226"
+VERSION = "v4.6-20261227"
 
 # 1) 生死关
 MAX_MCAP5 = 1_000_000.0
@@ -53,11 +66,13 @@ GRAD_MAX_S = 86_400.0         # 24小时
 GRAY_MIN_S = 200.0            # 200~300秒灰区，不砍死
 MAX_PUSH_PRICE = 22_000.0     # 推送价上限
 
-# 小本金硬筛（2026-12-26 用户拍板：所有放行币必须同时满足，事前字段可判）
+# 小本金硬筛（2026-12-27 v4.6 用户拍板按 A：所有放行币必须同时满足，事前字段可判）
 HARD_SCREEN_ENABLED = True
-HARD_MAX_PUSH_PRICE = 8_000.0    # 第5分推送价 ≤8千U
-HARD_MAX_GRAD_S = 1_800.0        # 毕业耗时 ≤30分钟（v4.5 收紧，原2小时）
-HARD_MIN_BUYERS = 5.0            # 前10秒买家 ≥5 人（10天真价实测：胜率78.8%->83.3%，连亏4->2，回撤14.9->5.5U）
+HARD_MAX_PUSH_PRICE = 8_000.0    # 第5分推送价 ≤8千U（A档不变）
+HARD_MIN_GRAD_S = 300.0          # 毕业耗时 ≥5分钟（v4.6 新增下限，防瞬拉出货）
+HARD_MAX_GRAD_S = 86_400.0       # 毕业耗时 ≤24小时（v4.6 从30分钟放宽，慢毕业才出大牛）
+HARD_MAX_BUNDLE = 0.20           # 捆绑占比 ≤0.20（v4.6 新增，挡一伙人捆货砸盘）
+HARD_MAX_BUYERS = 20.0           # 前10秒买家 ≤20人（v4.6 把 v4.5 的≥5反过来，挡机器人秒冲）
 
 # 收益口径：STAKE_U 等为历史10U里程碑账本常量（保留以便对照）；
 # USER_STAKE_U 为 2026-12-26 起用户实盘单笔下注（20U总本金）。
@@ -142,27 +157,32 @@ def fine_cut(grad_s, mcap5, bundle, buyers):
     return len(reasons) > 0, reasons
 
 
-def small_cap_gate(grad_s, mcap5, buyers=None):
-    """2026-12-26 小本金硬筛：推送价<=8千 且 毕业<=30分钟 且 前10秒买家>=5，缺项也拦。
+def small_cap_gate(grad_s, mcap5, bundle=None, buyers=None):
+    """2026-12-27 v4.6 小本金硬筛：推送价<=8千 且 毕业5分钟~24小时 且
+    捆绑占比<=0.20 且 头10秒买家<=20人，缺项也拦。
     只用事前已知字段；宁可漏大牛也要少亏。
     """
     if not HARD_SCREEN_ENABLED:
         return False, []
-    g = f(grad_s); m = f(mcap5); b = f(buyers)
+    g = f(grad_s); m = f(mcap5); bu = f(bundle); b = f(buyers)
     reasons = []
     if m is None or m > HARD_MAX_PUSH_PRICE:
-        reasons.append("小本金硬筛·推送价>8千(或无价)")
+        reasons.append("v4.6硬筛·推送价>8千(或无价)")
     if g is None or g <= 0:
-        reasons.append("小本金硬筛·缺毕业耗时")
+        reasons.append("v4.6硬筛·缺毕业耗时")
+    elif g < HARD_MIN_GRAD_S:
+        reasons.append("v4.6硬筛·毕业<5分钟(瞬拉出货)")
     elif g > HARD_MAX_GRAD_S:
-        reasons.append("小本金硬筛·毕业>30分钟")
-    if b is None or b < HARD_MIN_BUYERS:
-        reasons.append("小本金硬筛·前10秒买家<5(或缺买家数)")
+        reasons.append("v4.6硬筛·毕业>24小时")
+    if bu is None or bu > HARD_MAX_BUNDLE:
+        reasons.append("v4.6硬筛·捆绑占比>0.20(或缺捆绑)")
+    if b is None or b > HARD_MAX_BUYERS:
+        reasons.append("v4.6硬筛·前10秒买家>20人(或缺买家数)")
     return len(reasons) > 0, reasons
 
 
 def push_decision(mcap5, same_second, grad_s, bundle=None, buyers=None):
-    """最终能不能推送：生死关 -> A档筛亏关 -> v4.2精细排除 -> 小本金硬筛。"""
+    """最终能不能推送：生死关 -> A档筛亏关 -> v4.2精细排除 -> v4.6小本金硬筛。"""
     m = f(mcap5)
     if not gate_alive(m, same_second):
         if int(same_second or 0) == 1:
@@ -176,7 +196,7 @@ def push_decision(mcap5, same_second, grad_s, bundle=None, buyers=None):
     cut, fine_reasons = fine_cut(grad_s, m, bundle, buyers)
     if cut:
         return "不推送", False, reasons + fine_reasons
-    hard, hard_reasons = small_cap_gate(grad_s, m, buyers)
+    hard, hard_reasons = small_cap_gate(grad_s, m, bundle, buyers)
     if hard:
         return "不推送", False, reasons + hard_reasons
     return "推送", gray, reasons
