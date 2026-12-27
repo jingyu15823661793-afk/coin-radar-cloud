@@ -1,0 +1,107 @@
+{
+  "label": "12-25 10:02 ~ 12-26 10:02（北京·全满24h）",
+  "start_ts": 1798164159,
+  "end_ts": 1798250559,
+  "pushed": {
+    "n": 39,
+    "settled": 0,
+    "win": 0,
+    "loss": 0,
+    "win_pct": 0,
+    "loss_pct": 0,
+    "net": 0,
+    "avg": 0,
+    "big10": 0,
+    "big100": 0,
+    "peak_max": 0
+  },
+  "missed": {
+    "n": 4,
+    "settled": 4,
+    "win": 3,
+    "loss": 1,
+    "win_pct": 75.0,
+    "loss_pct": 25.0,
+    "net": 35,
+    "avg": 8.75,
+    "big10": 3,
+    "big100": 0,
+    "peak_max": 39.5
+  },
+  "big3": 3,
+  "big10": 3,
+  "big100": 0,
+  "reason_cnt": {
+    "小本金硬筛·毕业>30分钟": 3
+  },
+  "top_missed": [
+    {
+      "mint": "DEdJ25rgZBuhgE68K7nGxe4XtxEMr2qAkGW6qp78pump",
+      "symbol": "$FLOYD",
+      "pm": 39.522199301808946,
+      "mcap5": 1260.4,
+      "grad": 41114.0,
+      "dec": "不推送",
+      "reasons": [
+        "小本金硬筛·毕业>30分钟"
+      ]
+    },
+    {
+      "mint": "eHAgd6ciXQYXERV4wMbAFR5QbN3HSPWfv5CuisDpump",
+      "symbol": "3DPrint",
+      "pm": 22.322295847294903,
+      "mcap5": 531.22,
+      "grad": 36131.0,
+      "dec": "不推送",
+      "reasons": [
+        "小本金硬筛·毕业>30分钟"
+      ]
+    },
+    {
+      "mint": "EdmG3WCwvJB6emHUd9HJUpcbLw5v2ctsnbFRkdDjKTJm",
+      "symbol": "Claude AI",
+      "pm": 20.826701678745067,
+      "mcap5": 1744.16,
+      "grad": 21258.0,
+      "dec": "不推送",
+      "reasons": [
+        "小本金硬筛·毕业>30分钟"
+      ]
+    }
+  ],
+  "archive": {
+    "runs": 4,
+    "coins": 34,
+    "records": 227,
+    "calls": 272,
+    "ptkey": false,
+    "limited": false
+  },
+  "table_health": {
+    "checked_at": 1798336632,
+    "tables_as_of": "2026-12-26T00:39:11Z",
+    "lag_min": 1518,
+    "fresh": false,
+    "paused": false,
+    "price_source": "self_mcap5",
+    "grad_source": "self_grad",
+    "self_mcap5_min": 1000.0,
+    "self_mcap5_count": 18692,
+    "reason": "数据商补账滞后，已由自记第5分真价接管；推前活着检查=开(现价<自记价70%或塌池不推)",
+    "mode": "live"
+  },
+  "table_health_line": "价源=自记第5分真价（近24小时有效 18692 币，不足1000刀不推）；数据商慢账停在 12-26 08:39（落后 1518 分钟），不影响推送",
+  "cloud_health": {
+    "ok_main": true,
+    "ok_m5": true,
+    "ok_fast": false,
+    "hb_age": 5,
+    "m5_age": 7,
+    "fast_age": 216,
+    "checks_24h": 92,
+    "alerts_24h": 7
+  },
+  "cloud_health_line": "主轮回写正常（5分钟前）·自记价正常（7分钟前）·推后快查待查（216分钟前），近24h复查 92 次、塌池提醒 7 条",
+  "coin_fix_calls": 120,
+  "version": "v4.5-20261226"
+}
