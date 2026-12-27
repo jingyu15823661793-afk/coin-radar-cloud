@@ -52,7 +52,7 @@ HEAD = {"User-Agent": UA, "Accept": "application/json"}
 if KEY:
     HEAD["x-api-key"] = KEY
 
-LOOKBACK_S = 6 * 3600        # 只追最近6小时内毕业的币（防恢复时一次补几天老币、价格失真）
+LOOKBACK_S = 24 * 3600       # v4.6：毕业上限放宽到24小时，扫描窗口同步覆盖24小时
 PENDING_COOLDOWN_S = 600     # 暂无任何价格的币，10分钟后再试一次
 PENDING_MAX_AGE_S = 3 * 3600 # 连续3小时都拿不到价格则放弃，避免无限堆积
 PENDING_PREFIX = "pending:"
@@ -381,11 +381,20 @@ def load_self_graduations(window_s=LOOKBACK_S):
 
 
 def prefilter(r):
-    """只按毕业耗时/捆绑/买家做粗筛，省 /coin 调用；最终判定仍走 push_decision。"""
+    """v4.6 粗筛：只按毕业耗时/捆绑/买家/同秒做粗筛，省 /now 调用；最终判定仍走 push_decision。"""
     g = f(r.get("graduated_after_s"))
-    g_hi = rules_v4.HARD_MAX_GRAD_S if rules_v4.HARD_SCREEN_ENABLED else rules_v4.GRAD_MAX_S
-    if g is None or g < rules_v4.GRAY_MIN_S or g > g_hi:
-        return False
+    bu = f(r.get("bundle_supply_share"))
+    b = f(r.get("buyers_first_10s"))
+    if rules_v4.HARD_SCREEN_ENABLED:
+        if g is None or g < rules_v4.HARD_MIN_GRAD_S or g > rules_v4.HARD_MAX_GRAD_S:
+            return False
+        if bu is None or bu > rules_v4.HARD_MAX_BUNDLE:
+            return False
+        if b is None or b > rules_v4.HARD_MAX_BUYERS:
+            return False
+    else:
+        if g is None or g < rules_v4.GRAY_MIN_S or g > rules_v4.GRAD_MAX_S:
+            return False
     if int(r.get("same_second") or 0) == 1:
         return False
     return True
@@ -401,7 +410,7 @@ def fmt_money(v):
 def main():
     dry = "--dry" in sys.argv or "--live" not in sys.argv
     mode = "dry" if dry else "live"
-    print(f"=== 新币雷达 v4.2 唯一推送入口（{mode} | {rules_v4.VERSION} | 价源=自记第5分真价·估算不推送）===", flush=True)
+    print(f"=== 新币雷达 v4.6 唯一推送入口（{mode} | {rules_v4.VERSION} | 价源=自记第5分真价·估算不推送）===", flush=True)
     seen, pending = load_state()
     snap = collect_snapshot()
     print(f"自建5分快照 {len(snap)} 币（已存市值 {sum(1 for v in snap.values() if v.get('val'))} 币，仅存档）", flush=True)
@@ -488,7 +497,7 @@ def main():
                 continue
         lag = round((now - (f(r.get("graduated_at")) or now)) / 60)
         is_est = False
-        title = f"新币雷达 v4.2 · {symbol}"
+        title = f"新币雷达 v4.6 · {symbol}"
         ref_line = prob_reference.reference_line(price, r.get("graduated_after_s"), gray)
         if is_est:
             basis_line = ("口径提醒：数据商暂缺官方出生5分市值，本条按出生第5分钟K线折算"
@@ -516,7 +525,7 @@ def main():
                 + basis_line + lag_line
                 + ((ref_line + "\n") if ref_line else "")
                 + "操作提醒（每笔5U·总本金20U）：一天最多接4笔，别加码别补仓；跌破7成或收到『已塌别买』提醒立刻走。\n"
-                + f"规则：{rules_v4.VERSION}（小本金硬筛：价≤8千、毕业≤30分钟、前10秒买家≥5；宁可漏大牛也要少亏）")
+                + f"规则：{rules_v4.VERSION}（小本金硬筛：价≤8千、毕业5分钟~24小时、捆绑≤0.20、前10秒买家≤20人；宁可漏大牛也要少亏）")
         ok, channel, why = push_notify(title, desp, print, lane="v4", dry=dry)
         rec = {"ts_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                "ts_epoch": now, "lane": "v4", "mint": m, "symbol": symbol,
