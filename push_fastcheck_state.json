@@ -2188,17 +2188,21 @@
  "6XPeoUN9URv91W9ozUh1UZZ6UZFU8kD8K3L6FU9dpump": {
   "ts_epoch": 1798501642,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798501752
+  "checked_at": 1798501875
  },
  "5DjNiKRQpAZrFeiGb7mPq2Rkm5ZDUNrQg7P8PJQSpump": {
   "ts_epoch": 1798501644,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798501752
+  "checked_at": 1798501875
  }
 }
