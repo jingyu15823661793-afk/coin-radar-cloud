@@ -656,27 +656,30 @@
   "ts_epoch": 1798483709,
   "done": [
    60,
-   120
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798483873
+  "checked_at": 1798484002
  },
  "Gd4z3pVcCriNDpGm3xdTG52MTBKvyFCnfBBJqNYPpump": {
   "ts_epoch": 1798483710,
   "done": [
    60,
-   120
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798483873
+  "checked_at": 1798484002
  },
  "hLJ6VjghVkswKktpTb1g5oeg5ndTc5mR3xRptJysUqp": {
   "ts_epoch": 1798483712,
   "done": [
    60,
-   120
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798483873
+  "checked_at": 1798484002
  }
 }
