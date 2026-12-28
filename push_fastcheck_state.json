@@ -1574,5 +1574,23 @@
   "alerted": true,
   "checked_at": 1798494674,
   "reason": "crash"
+ },
+ "8eRiuXa1sRwyA7jER4BiLSca6XPdg9rnqvGwWHLCpump": {
+  "ts_epoch": 1798494765,
+  "done": [
+   60,
+   120
+  ],
+  "alerted": false,
+  "checked_at": 1798494909
+ },
+ "CSHu3t1RqC61snCRUoi744aZ3611e3SomVLQVpFFpump": {
+  "ts_epoch": 1798494767,
+  "done": [
+   60
+  ],
+  "alerted": true,
+  "checked_at": 1798494909,
+  "reason": "thin_pool"
  }
 }
