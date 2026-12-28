@@ -1,15 +1,15 @@
 {
- "checked_at": 1798483423,
- "checked_cn": "2026-12-29 02:43:43",
+ "checked_at": 1798483712,
+ "checked_cn": "2026-12-29 02:48:32",
  "version": "v5.1-20261229",
  "day": "2026-12-29",
  "mode": "live",
  "paused": false,
  "tables_as_of": "2026-12-28T04:31:26Z",
- "lag_min": 852,
+ "lag_min": 857,
  "price_source": "self_mcap5",
  "grad_source": "v5_observe",
- "self_mcap5_count": 28056,
+ "self_mcap5_count": 28172,
  "reason": "新系统 v5.1：5分记价→10分热度门(持有人≥30)合格即推；推后1h/6h/24h跟踪",
  "rules": {
   "min_mcap5": 1000.0,
@@ -17,21 +17,21 @@
   "min_holders10": 30
  },
  "this_run": {
-  "new_watch": 202,
-  "slot_tasks": 400,
+  "new_watch": 187,
+  "slot_tasks": 433,
   "fetch_err": 0,
-  "judged": 193,
-  "passed": 0,
-  "pushed": 0,
+  "judged": 224,
+  "passed": 3,
+  "pushed": 3,
   "follow_due": 0,
   "follow_done": 0
  },
  "today": {
-  "judged": 1634,
-  "passed": 12,
-  "pushed": 12
+  "judged": 1858,
+  "passed": 15,
+  "pushed": 15
  },
- "watch_size": 1137,
- "follow_size": 12,
- "elapsed_s": 65.6
+ "watch_size": 1072,
+ "follow_size": 15,
+ "elapsed_s": 59.3
 }
