@@ -998,17 +998,21 @@
  "224dMzoWsPmV5rgZnjJQZaY9LxihVQvq2PN4ppvq3byi": {
   "ts_epoch": 1798487844,
   "done": [
-   60
+   60,
+   120
   ],
-  "alerted": false,
-  "checked_at": 1798487956
+  "alerted": true,
+  "checked_at": 1798488061,
+  "reason": "crash"
  },
  "9JL4ES7ptDc9GFkuXxHuyreTMGvdBgZDyANuk9vPpump": {
   "ts_epoch": 1798487846,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798487956
+  "checked_at": 1798488061
  }
 }
