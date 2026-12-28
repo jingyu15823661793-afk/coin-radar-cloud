@@ -1651,18 +1651,21 @@
   "ts_epoch": 1798495988,
   "done": [
    60,
-   120
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798496112
+  "checked_at": 1798496256
  },
  "FDpxSsoTeMiS7NbbXj85tcbrKoGqSMoXywwT65JDpump": {
   "ts_epoch": 1798495990,
   "done": [
    60,
-   120
+   120,
+   180
   ],
-  "alerted": false,
-  "checked_at": 1798496112
+  "alerted": true,
+  "checked_at": 1798496256,
+  "reason": "crash"
  }
 }
