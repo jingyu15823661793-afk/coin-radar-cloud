@@ -66,7 +66,7 @@ URL_LAUNCHES = "https://pumpdata.fun/launches/since.json?since={since}&price=1"
 URL_NOW = "https://pumpdata.fun/now/{mint}.json"
 URL_COIN = "https://pumpdata.fun/coin?q={mint}"
 
-KEY = (os.environ.get("PTKEY") or "").strip()
+KEY = (os.environ.get("PDK") or os.environ.get("PTKEY") or "").strip()  # 优先用与旁路采样同源的 PDK（PUMPDATA_KEY，可读 volume/holders 全字段）
 HEAD = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
 if KEY:
     HEAD["x-api-key"] = KEY
@@ -277,7 +277,7 @@ def snap_of(n, age):
         "prog": f(n.get("curve_progress")),
         "v2s": f(vol.get("two_sided_volume_share")),
         "liq_sol": f(n.get("liquidity_sol")),
-        "holders": n.get("holders"),
+        "holders": n.get("holders") if isinstance(n.get("holders"), (int, float)) else None,
         "window": vol.get("window"),
     }
 
