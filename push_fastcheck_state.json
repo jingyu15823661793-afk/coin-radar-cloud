@@ -748,29 +748,33 @@
   "done": [
    60,
    120,
-   180
+   180,
+   300
   ],
   "alerted": false,
-  "checked_at": 1798485070
+  "checked_at": 1798485198
  },
  "9wQUpF1M7iwRbq2hJ8aFRbT3p9drPr8udFByNEVmpump": {
   "ts_epoch": 1798484882,
   "done": [
    60,
    120,
-   180
+   180,
+   300
   ],
-  "alerted": false,
-  "checked_at": 1798485070
+  "alerted": true,
+  "checked_at": 1798485198,
+  "reason": "crash"
  },
  "BSMyiTYGt7QUqaJ7vrRjYuXtQxdeRJqVi1yeoBSqpump": {
   "ts_epoch": 1798484884,
   "done": [
    60,
    120,
-   180
+   180,
+   300
   ],
   "alerted": false,
-  "checked_at": 1798485070
+  "checked_at": 1798485198
  }
 }
