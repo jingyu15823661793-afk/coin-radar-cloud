@@ -26,7 +26,7 @@
  "2Q8iv73uaYzwYa9zuDtK7KmfSdfdWxyb32AVWx1ppump": {
   "ts_epoch": 1798470745,
   "alerted": false,
-  "checked_at": 1798472837,
+  "checked_at": 1798473123,
   "reason": ""
  },
  "EbDi1wcehcyZ6tXiUjjUt2hiuG9urSmFzBrBtwr9pump": {
@@ -34,5 +34,11 @@
   "alerted": true,
   "checked_at": 1798472837,
   "reason": "crash"
+ },
+ "2H96rbt2fc6A1tjX4V2VY9CeMg6uKr9Ykd8MkdGEpump": {
+  "ts_epoch": 1798472835,
+  "alerted": false,
+  "checked_at": 1798473123,
+  "reason": ""
  }
 }
