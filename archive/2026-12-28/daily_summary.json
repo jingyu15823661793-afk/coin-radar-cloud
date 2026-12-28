@@ -1,0 +1,186 @@
+{
+  "label": "12-26 10:03 ~ 12-27 10:03（北京·全满24h）",
+  "start_ts": 1798250585,
+  "end_ts": 1798336985,
+  "pushed": {
+    "n": 14,
+    "settled": 4,
+    "win": 4,
+    "loss": 0,
+    "win_pct": 100.0,
+    "loss_pct": 0.0,
+    "net": 60,
+    "avg": 15.0,
+    "big10": 3,
+    "big100": 0,
+    "peak_max": 27.0
+  },
+  "missed": {
+    "n": 19,
+    "settled": 19,
+    "win": 12,
+    "loss": 7,
+    "win_pct": 63.2,
+    "loss_pct": 36.8,
+    "net": 100,
+    "avg": 5.26,
+    "big10": 5,
+    "big100": 1,
+    "peak_max": 100.2
+  },
+  "big3": 11,
+  "big10": 5,
+  "big100": 1,
+  "reason_cnt": {
+    "v4.6硬筛·推送价>8千(或无价);v4.6硬筛·捆绑占比>0.20(或缺捆绑);v4.6硬筛·前10秒买家>20人(或缺买家数)": 1,
+    "毕业<200秒(瞬拉出货);推送价>2.2万(太贵)": 2,
+    "毕业200~300秒(灰区);v4.6硬筛·毕业<5分钟(瞬拉出货)": 1,
+    "v4.6硬筛·推送价>8千(或无价);v4.6硬筛·捆绑占比>0.20(或缺捆绑)": 1,
+    "毕业>24小时(僵尸盘)": 2,
+    "未判": 4
+  },
+  "top_missed": [
+    {
+      "mint": "6RtcUQvNzEZWxvgX7xUeqmjWRCiPANdsQ2Dpzf5KELxq",
+      "symbol": "GOAT",
+      "pm": 100.21536144578313,
+      "mcap5": 6.64,
+      "grad": 58844.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "6n5mAVcf2uaSSoFQD5zKeVt4DwsbWtHkJS5zoHrdpump",
+      "symbol": "MMACOIN",
+      "pm": 45.886231217417965,
+      "mcap5": 32.61,
+      "grad": 1790.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "F8pXWqwKSu8aK1Y6ArLEYfcY8qb5LvF7Btg1FmAEpump",
+      "symbol": "Purrcy",
+      "pm": 31.742201949252927,
+      "mcap5": 1924.84,
+      "grad": 7385.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "6p8TrLrJPbJEdLk2rmBi3AcwvynD9rA3PoTDVbV1pump",
+      "symbol": "SOL7",
+      "pm": 24.24261149919398,
+      "mcap5": 37.22,
+      "grad": 2991.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "HdWX4gTrJ3jyg9VKdULMg3YnVXYzbtdcnsGj5B6Rpump",
+      "symbol": "BAILZO",
+      "pm": 10.222100127012226,
+      "mcap5": 26099.85,
+      "grad": 89.0,
+      "dec": "不推送",
+      "reasons": [
+        "毕业<200秒(瞬拉出货)",
+        "推送价>2.2万(太贵)"
+      ]
+    },
+    {
+      "mint": "5f5rS8uNmeNPY1VP6qmN7D4wTQy68Lvm4Lf3iZJppump",
+      "symbol": "MERRYXMAS",
+      "pm": 5.786700074474228,
+      "mcap5": 16730.62,
+      "grad": 20720.0,
+      "dec": "不推送",
+      "reasons": [
+        "v4.6硬筛·推送价>8千(或无价)",
+        "v4.6硬筛·捆绑占比>0.20(或缺捆绑)",
+        "v4.6硬筛·前10秒买家>20人(或缺买家数)"
+      ]
+    },
+    {
+      "mint": "BkoBFAQVE1jGaceximbprgUg4ZRDHtKvBkEHA669pump",
+      "symbol": "qSOL",
+      "pm": 5.255399202714083,
+      "mcap5": 2054.47,
+      "grad": 1371119.0,
+      "dec": "不推送",
+      "reasons": [
+        "毕业>24小时(僵尸盘)"
+      ]
+    },
+    {
+      "mint": "3tnu38UxLbdz5y9sZrBeWTSDZYMRqDjpfkucV4VPpump",
+      "symbol": "QRAT",
+      "pm": 5.110601001669449,
+      "mcap5": 1581.36,
+      "grad": 1237763.0,
+      "dec": "不推送",
+      "reasons": [
+        "毕业>24小时(僵尸盘)"
+      ]
+    },
+    {
+      "mint": "FiUTovx4j9LNrduKgXatoGRer5Tne1gH61prUZpRpump",
+      "symbol": "1M XMAS",
+      "pm": 4.507200283504543,
+      "mcap5": 15576.47,
+      "grad": 34530.0,
+      "dec": "不推送",
+      "reasons": [
+        "v4.6硬筛·推送价>8千(或无价)",
+        "v4.6硬筛·捆绑占比>0.20(或缺捆绑)"
+      ]
+    },
+    {
+      "mint": "w9M5tFsaNwLVaMQYBZSoTpo3vKHAvyv8tybAdcqpump",
+      "symbol": "Wfi",
+      "pm": 3.3431808984216915,
+      "mcap5": 24.71,
+      "grad": 286.0,
+      "dec": "不推送",
+      "reasons": [
+        "毕业200~300秒(灰区)",
+        "v4.6硬筛·毕业<5分钟(瞬拉出货)"
+      ]
+    }
+  ],
+  "archive": {
+    "runs": 4,
+    "coins": 34,
+    "records": 204,
+    "calls": 272,
+    "ptkey": false,
+    "limited": false
+  },
+  "table_health": {
+    "checked_at": 1798423008,
+    "tables_as_of": "2026-12-27T02:34:45Z",
+    "lag_min": 1402,
+    "fresh": false,
+    "paused": false,
+    "price_source": "self_mcap5",
+    "grad_source": "self_grad",
+    "self_mcap5_min": 1000.0,
+    "self_mcap5_count": 18988,
+    "reason": "数据商补账滞后，已由自记第5分真价接管；推前活着检查=开(现价<自记价70%或塌池不推)",
+    "mode": "live"
+  },
+  "table_health_line": "价源=自记第5分真价（近24小时有效 18988 币，不足1000刀不推）；数据商慢账停在 12-27 10:34（落后 1402 分钟），不影响推送",
+  "cloud_health": {
+    "ok_main": true,
+    "ok_m5": true,
+    "ok_fast": false,
+    "hb_age": 6,
+    "m5_age": 7,
+    "fast_age": 376,
+    "checks_24h": 48,
+    "alerts_24h": 2
+  },
+  "cloud_health_line": "主轮回写正常（6分钟前）·自记价正常（7分钟前）·推后快查待查（376分钟前），近24h复查 48 次、塌池提醒 2 条",
+  "coin_fix_calls": 120,
+  "version": "v4.6-20261227"
+}
