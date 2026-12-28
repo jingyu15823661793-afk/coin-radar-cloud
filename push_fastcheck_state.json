@@ -1710,18 +1710,22 @@
  "25EVR4dAifK4iJxgnHFyq8xFY2K5NKE98E2yCnuppump": {
   "ts_epoch": 1798496851,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798496950
+  "checked_at": 1798497074
  },
  "CkHr1JEKgfpKur9WGnsDECKGr68CT6gYZU2LjSzwpump": {
   "ts_epoch": 1798496853,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798496950
+  "checked_at": 1798497074
  },
  "FZz9JnRxrnCezDLb68znkdWijhmdqyAz2f6Y49pDpump": {
   "ts_epoch": 1798496855,
