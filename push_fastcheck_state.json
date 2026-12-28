@@ -1639,9 +1639,11 @@
  "FPXaSwbSXYtBNeHvVmGjgSxHeU9jL7tBgvd8qC4Kpump": {
   "ts_epoch": 1798495654,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798495751
+  "checked_at": 1798495880
  }
 }
