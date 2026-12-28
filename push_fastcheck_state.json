@@ -2159,27 +2159,30 @@
   "ts_epoch": 1798501346,
   "done": [
    60,
-   120
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798501516
+  "checked_at": 1798501633
  },
  "9DDvbd1QAcUffPKKKJ57odPSWGpn4xgd6LwjEw85pump": {
   "ts_epoch": 1798501348,
   "done": [
    60,
-   120
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798501516
+  "checked_at": 1798501633
  },
  "E19DZtabZz5JFXXT56MEeVtHhfjiPeEoPK9mQiQSpump": {
   "ts_epoch": 1798501349,
   "done": [
    60,
-   120
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798501516
+  "checked_at": 1798501633
  }
 }
