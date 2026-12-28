@@ -229,24 +229,23 @@ jobs:
         run: |
           python self_grad_recorder.py
 
-      - name: 新币雷达 v5 唯一推送入口（5分记价→10分主判→15分复核·10分市值≤5000U·规则见 v5_radar.py 顶部）
+      - name: 新币雷达 v4.7 唯一推送入口（挡位全开·规则单一真源 rules_v4.py）
         continue-on-error: true
         timeout-minutes: 4
         env:
           SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
           PTKEY: ${{ secrets.PTKEY }}
-          PDK: ${{ secrets.PUMPDATA_KEY }}
           MODE: ${{ github.event.inputs.mode || 'normal' }}
         run: |
           case "$MODE" in
             test|dry)
-              echo "=== 新币雷达 v5（试运行，不推送）==="
-              python v5_radar.py --dry
+              echo "=== 新币雷达 v4.7（试运行，不推送）==="
+              python v4_radar.py --dry
               ;;
             *)
-              echo "=== 新币雷达 v5（实时，唯一推送线）==="
-              python v5_radar.py --live
+              echo "=== 新币雷达 v4.7（实时，唯一推送线）==="
+              python v4_radar.py --live
               ;;
           esac
 
