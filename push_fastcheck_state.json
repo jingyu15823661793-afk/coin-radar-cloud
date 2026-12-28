@@ -1671,10 +1671,12 @@
  "HF9q2my2WfM7HP8k7s2sX8fGrgcQvjbrsqCTZCW4pump": {
   "ts_epoch": 1798496247,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798496355
+  "checked_at": 1798496474
  },
  "D3FeUwhnXEfMmsoppnbxeB79t3udXrM4juhVzZpfpump": {
   "ts_epoch": 1798496249,
