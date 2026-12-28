@@ -1321,26 +1321,32 @@
  "7i1zS1tVEzwFcgQffpaP1E3wFmHiYSQkRqwT4Ufhpump": {
   "ts_epoch": 1798491797,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798491915
+  "checked_at": 1798492035
  },
  "7S7gMwPN7gaHjTbd1KiJ3vcKYk8AYvbVnfsfBmfDpump": {
   "ts_epoch": 1798491799,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798491915
+  "checked_at": 1798492035
  },
  "8kK9ThLMPqmmEXV45RLXH7iPeXwR8WNfLHWgw3yypump": {
   "ts_epoch": 1798491801,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798491915
+  "checked_at": 1798492035
  },
  "DpQrkHkBVDALW53x8R4SaDpYTwLWmGZ8sHRWFkwcTtdg": {
   "ts_epoch": 1798491803,
