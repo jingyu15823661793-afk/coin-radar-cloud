@@ -1191,5 +1191,24 @@
   ],
   "alerted": false,
   "checked_at": 1798490232
+ },
+ "GBSN8SG6VbxzMFVF1nEu1dfwVfVVQTtTUVdrJWFapump": {
+  "ts_epoch": 1798490261,
+  "done": [
+   60,
+   120,
+   180
+  ],
+  "alerted": false,
+  "checked_at": 1798490479
+ },
+ "HCp2QQWpgk2hKv6yyDfHoYUGVtyvXB6jzRNRPJCwpump": {
+  "ts_epoch": 1798490262,
+  "done": [
+   60
+  ],
+  "alerted": true,
+  "checked_at": 1798490479,
+  "reason": "crash"
  }
 }
