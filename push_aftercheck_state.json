@@ -440,13 +440,13 @@
  "95EEUZZWwruz8UjwJPf3TUosWr5vcHEDRN8Q62MApump": {
   "ts_epoch": 1798485160,
   "alerted": false,
-  "checked_at": 1798487238,
+  "checked_at": 1798487555,
   "reason": ""
  },
  "7EbQAerwkvRtRy6fYpjwbVQaHcByY5L1a8WGqevqpump": {
   "ts_epoch": 1798485162,
   "alerted": false,
-  "checked_at": 1798487238,
+  "checked_at": 1798487555,
   "reason": ""
  },
  "7G3j2xZ7rNGgZeHvoTTgpN6yFZNaUPaGzpre25gPpump": {
@@ -463,9 +463,9 @@
  },
  "2ACwMfiyq2DkieRqGx5E3aa56bFT4QhSFa7SSy81pump": {
   "ts_epoch": 1798485440,
-  "alerted": false,
-  "checked_at": 1798487238,
-  "reason": ""
+  "alerted": true,
+  "checked_at": 1798487555,
+  "reason": "crash"
  },
  "4mguiKrYm1dYh6r6e2zbmi2sRDy4aBN5v5WZTt3Cpump": {
   "ts_epoch": 1798485758,
@@ -494,13 +494,13 @@
  "7ATTRezUhs61ha2Tsknk7trayHD4HR3zA6HK7KZGpump": {
   "ts_epoch": 1798486058,
   "alerted": false,
-  "checked_at": 1798487238,
+  "checked_at": 1798487555,
   "reason": ""
  },
  "JCeg6MbyU5HxA86zg4Uc53BUTh6UKNyqeeoy98Popump": {
   "ts_epoch": 1798486354,
   "alerted": false,
-  "checked_at": 1798487238,
+  "checked_at": 1798487555,
   "reason": ""
  },
  "FcVYNHupif8uJhesik8KNT3GJkhw7XqKnr3ufhaWpump": {
@@ -518,7 +518,7 @@
  "RwzMMjY7m22ftnGNqKE9qoJT2kRv9dQTGVy6jzypump": {
   "ts_epoch": 1798486644,
   "alerted": false,
-  "checked_at": 1798487238,
+  "checked_at": 1798487555,
   "reason": ""
  },
  "Ama3rTeEXAvgctp6c2bMwrGzu2LPqJk6AFwU5teWpump": {
@@ -530,31 +530,37 @@
  "54EPWkC82SwYdcjwaHP4Bt5JZ3S6kftnpQLTmtcUpump": {
   "ts_epoch": 1798486650,
   "alerted": false,
-  "checked_at": 1798487238,
+  "checked_at": 1798487555,
   "reason": ""
  },
  "8Pm76xQ49QZJLmFeLtQkpbicnwHvjb9LkKr4acgdpump": {
   "ts_epoch": 1798486652,
   "alerted": false,
-  "checked_at": 1798487238,
+  "checked_at": 1798487555,
   "reason": ""
  },
  "4fxTrimkiRmuG2Hz6zeSSw8H1PHGgLcEyFgHPz6epump": {
   "ts_epoch": 1798486654,
   "alerted": false,
-  "checked_at": 1798487238,
+  "checked_at": 1798487555,
   "reason": ""
  },
  "A3UNUhTT8U7aiqtgKRvSxYi879q4TwvchWtvcyEfpump": {
   "ts_epoch": 1798486964,
   "alerted": false,
-  "checked_at": 1798487238,
+  "checked_at": 1798487555,
   "reason": ""
  },
  "HjzdUHnQUUraEbq7ur4cJovobKpgoo52dMoJz6K4pump": {
   "ts_epoch": 1798486966,
   "alerted": false,
-  "checked_at": 1798487238,
+  "checked_at": 1798487555,
+  "reason": ""
+ },
+ "B1gRAZNzae5TGR5Sej9rtc3H7V5eQrjetMFNkXqQpump": {
+  "ts_epoch": 1798487237,
+  "alerted": false,
+  "checked_at": 1798487555,
   "reason": ""
  }
 }
