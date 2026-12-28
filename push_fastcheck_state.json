@@ -851,25 +851,31 @@
  "6NoodZAZMNnRQdXnsRrGT9N56Drb4Wmho8fv47kzpump": {
   "ts_epoch": 1798486055,
   "done": [
-   60
+   60,
+   120
   ],
-  "alerted": false,
-  "checked_at": 1798486149
+  "alerted": true,
+  "checked_at": 1798486270,
+  "reason": "crash"
  },
  "4A8NLrbz5rK5sUqtqumS5uzddPxRvKaecMkQuHwKpump": {
   "ts_epoch": 1798486056,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798486149
+  "checked_at": 1798486270
  },
  "7ATTRezUhs61ha2Tsknk7trayHD4HR3zA6HK7KZGpump": {
   "ts_epoch": 1798486058,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798486149
+  "checked_at": 1798486270
  }
 }
