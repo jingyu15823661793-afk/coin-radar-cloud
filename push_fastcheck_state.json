@@ -987,9 +987,11 @@
  "B1gRAZNzae5TGR5Sej9rtc3H7V5eQrjetMFNkXqQpump": {
   "ts_epoch": 1798487237,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798487348
+  "checked_at": 1798487475
  }
 }
