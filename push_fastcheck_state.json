@@ -800,25 +800,31 @@
  "7G3j2xZ7rNGgZeHvoTTgpN6yFZNaUPaGzpre25gPpump": {
   "ts_epoch": 1798485437,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798485549
+  "checked_at": 1798485673
  },
  "9dZpWRPkPzZS3CmymxV6kGuQtScL2oyEv4zaGXcCpump": {
   "ts_epoch": 1798485438,
   "done": [
-   60
+   60,
+   120
   ],
-  "alerted": false,
-  "checked_at": 1798485549
+  "alerted": true,
+  "checked_at": 1798485673,
+  "reason": "thin_pool"
  },
  "2ACwMfiyq2DkieRqGx5E3aa56bFT4QhSFa7SSy81pump": {
   "ts_epoch": 1798485440,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798485549
+  "checked_at": 1798485673
  }
 }
