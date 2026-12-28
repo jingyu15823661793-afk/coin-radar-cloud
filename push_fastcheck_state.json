@@ -1365,10 +1365,11 @@
   "done": [
    60,
    120,
-   180
+   180,
+   300
   ],
   "alerted": false,
-  "checked_at": 1798492275
+  "checked_at": 1798492394
  },
  "DTDcPsiqTvpsTjt3hTJkXXT3iTJQwi5ouVnh8nKSsdTK": {
   "ts_epoch": 1798492095,
@@ -1384,18 +1385,21 @@
   "ts_epoch": 1798492097,
   "done": [
    60,
-   120
+   120,
+   180
   ],
-  "alerted": false,
-  "checked_at": 1798492275
+  "alerted": true,
+  "checked_at": 1798492394,
+  "reason": "crash"
  },
  "GS9M6t7wkd6XyqWQr1WQdL8K5QCaosdQ6BmviTNJpump": {
   "ts_epoch": 1798492099,
   "done": [
    60,
-   120
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798492275
+  "checked_at": 1798492394
  }
 }
