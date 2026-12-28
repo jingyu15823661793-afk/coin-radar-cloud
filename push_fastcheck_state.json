@@ -1780,9 +1780,11 @@
  "7hvPBjiUSugy7uLToXnqyMYjzNo5KqDg5mBCz2Zzpump": {
   "ts_epoch": 1798497457,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798497555
+  "checked_at": 1798497673
  }
 }
