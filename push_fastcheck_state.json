@@ -1232,5 +1232,25 @@
   "alerted": true,
   "checked_at": 1798490829,
   "reason": "crash"
+ },
+ "F2BTP6TL24jE1A1kDDga4FWMt5iq47bq1CNn37Fppump": {
+  "ts_epoch": 1798490876,
+  "done": [
+   60,
+   120,
+   180
+  ],
+  "alerted": false,
+  "checked_at": 1798491074
+ },
+ "7esEpVU6AYgFRgAqcoyp6fCexbiPoaYGcKDUT8pNyemn": {
+  "ts_epoch": 1798490878,
+  "done": [
+   60,
+   120,
+   180
+  ],
+  "alerted": false,
+  "checked_at": 1798491074
  }
 }
