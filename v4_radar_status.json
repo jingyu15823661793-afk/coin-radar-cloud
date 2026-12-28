@@ -1,1 +1,37 @@
-{"checked_at": 1798481253, "tables_as_of": "2026-12-28T04:31:26Z", "lag_min": 816, "fresh": false, "paused": false, "price_source": "self_mcap5", "grad_source": "self_grad", "self_mcap5_min": 1000.0, "self_mcap5_count": 17590, "reason": "数据商补账滞后，已由自记第5分真价接管；推前活着检查=开(现价<自记价70%或塌池不推)", "mode": "live"}
+{
+ "checked_at": 1798481563,
+ "checked_cn": "2026-12-29 02:12:43",
+ "version": "v5.1-20261229",
+ "day": "2026-12-29",
+ "mode": "live",
+ "paused": false,
+ "tables_as_of": "2026-12-28T04:31:26Z",
+ "lag_min": 821,
+ "price_source": "self_mcap5",
+ "grad_source": "v5_observe",
+ "self_mcap5_count": 27966,
+ "reason": "新系统 v5.1：5分记价→10分热度门(持有人≥30)合格即推；推后1h/6h/24h跟踪",
+ "rules": {
+  "min_mcap5": 1000.0,
+  "min_mcap10": 1000.0,
+  "min_holders10": 30
+ },
+ "this_run": {
+  "new_watch": 882,
+  "slot_tasks": 484,
+  "fetch_err": 0,
+  "judged": 256,
+  "passed": 2,
+  "pushed": 2,
+  "follow_due": 0,
+  "follow_done": 0
+ },
+ "today": {
+  "judged": 256,
+  "passed": 2,
+  "pushed": 2
+ },
+ "watch_size": 882,
+ "follow_size": 2,
+ "elapsed_s": 23.4
+}
