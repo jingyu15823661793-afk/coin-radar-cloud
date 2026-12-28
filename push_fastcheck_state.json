@@ -68,9 +68,11 @@
  "2H96rbt2fc6A1tjX4V2VY9CeMg6uKr9Ykd8MkdGEpump": {
   "ts_epoch": 1798472835,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798472949
+  "checked_at": 1798473071
  }
 }
