@@ -605,10 +605,12 @@
   "done": [
    60,
    120,
-   180
+   180,
+   300
   ],
-  "alerted": false,
-  "checked_at": 1798483031
+  "alerted": true,
+  "checked_at": 1798483155,
+  "reason": "crash"
  },
  "7KysZqgjfDH59Geihwj6a58np4bVMD8S5J4Vk7NBpump": {
   "ts_epoch": 1798482850,
@@ -623,9 +625,11 @@
   "ts_epoch": 1798482852,
   "done": [
    60,
-   120
+   120,
+   180,
+   300
   ],
   "alerted": false,
-  "checked_at": 1798483031
+  "checked_at": 1798483155
  }
 }
