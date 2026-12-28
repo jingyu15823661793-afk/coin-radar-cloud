@@ -78,9 +78,11 @@
  "ae8bphzLTfTEn12fEczFkNSjoXx8Dfjv7LKEFhzpump": {
   "ts_epoch": 1798474046,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798474161
+  "checked_at": 1798474275
  }
 }
