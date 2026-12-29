@@ -1,5 +1,5 @@
 {
- "cursor": 1798578388,
+ "cursor": 1798578768,
  "pending": {
   "DV3v9bpBrtfQ5KbLcsGZjCf942SKidxdhFeAernRpump": {
    "mint": "DV3v9bpBrtfQ5KbLcsGZjCf942SKidxdhFeAernRpump",
@@ -9,7 +9,8 @@
    "same_second": false,
    "symbol": "2027",
    "name": "Live Until 2027",
-   "added": 1798578498
+   "added": 1798578498,
+   "retry": 1
   },
   "9RaUyksNUAzc69qAHVc8rx6xX1WVbgPeoj4CaTpppump": {
    "mint": "9RaUyksNUAzc69qAHVc8rx6xX1WVbgPeoj4CaTpppump",
@@ -19,7 +20,48 @@
    "same_second": false,
    "symbol": "Solz",
    "name": "SOLz",
-   "added": 1798578498
+   "added": 1798578498,
+   "retry": 1
+  },
+  "8uJPBSaXhVc4dHwN2GCSv4s5guHfNTdg6x3WnPHfsFBk": {
+   "mint": "8uJPBSaXhVc4dHwN2GCSv4s5guHfNTdg6x3WnPHfsFBk",
+   "created": 1798574509,
+   "ts": 1798578643,
+   "grad": 4134,
+   "same_second": false,
+   "symbol": "ETCHD",
+   "name": "Etchd",
+   "added": 1798578826
+  },
+  "GkBK4D1JevFqfBxGUAxcbS346FikhsRke5iwT4ZARMf": {
+   "mint": "GkBK4D1JevFqfBxGUAxcbS346FikhsRke5iwT4ZARMf",
+   "created": 1798575405,
+   "ts": 1798578645,
+   "grad": 3240,
+   "same_second": false,
+   "symbol": "VR",
+   "name": "Vexigle Raccoon",
+   "added": 1798578826
+  },
+  "9rYDpHx7DjTAGMryAJgaYKhVPjbqtgXyute3Me6Apump": {
+   "mint": "9rYDpHx7DjTAGMryAJgaYKhVPjbqtgXyute3Me6Apump",
+   "created": 1798578345,
+   "ts": 1798578655,
+   "grad": 310,
+   "same_second": false,
+   "symbol": "SCOUT",
+   "name": "scoutcoin",
+   "added": 1798578826
+  },
+  "2v958o5EnotDQd9DfZWdoWrQ1ZDRSpxrkQSE2sqkpump": {
+   "mint": "2v958o5EnotDQd9DfZWdoWrQ1ZDRSpxrkQSE2sqkpump",
+   "created": 1798578306,
+   "ts": 1798578700,
+   "grad": 394,
+   "same_second": false,
+   "symbol": "SPACEWALK",
+   "name": "NASA Spacewalk",
+   "added": 1798578826
   }
  },
  "seen": {
@@ -130,8 +172,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 250,
-  "slow": 93,
+  "events": 260,
+  "slow": 97,
   "hits": 0,
   "hits_list": []
  },
