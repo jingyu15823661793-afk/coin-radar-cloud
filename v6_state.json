@@ -1,5 +1,5 @@
 {
- "cursor": 1798560145,
+ "cursor": 1798560417,
  "pending": {
   "B7zK9M8fQnQPCcaaSUeA6M4zR3yHGPLjjU2acDhkpump": {
    "mint": "B7zK9M8fQnQPCcaaSUeA6M4zR3yHGPLjjU2acDhkpump",
@@ -9,27 +9,18 @@
    "same_second": false,
    "symbol": "$FCASTRO",
    "name": "Further castro ",
-   "added": 1798560224
+   "added": 1798560224,
+   "retry": 1
   },
-  "52BASw1LZCdp3CX3J6Pjt7QfomHjMSNNQ8ixU8o2pump": {
-   "mint": "52BASw1LZCdp3CX3J6Pjt7QfomHjMSNNQ8ixU8o2pump",
-   "created": 1798559497,
-   "ts": 1798560107,
-   "grad": 610,
+  "HFcrkV9aXC6Zt5Ei8pF1FDmjrTBYFRJrzA5ahwU6pump": {
+   "mint": "HFcrkV9aXC6Zt5Ei8pF1FDmjrTBYFRJrzA5ahwU6pump",
+   "created": 1798560020,
+   "ts": 1798560417,
+   "grad": 397,
    "same_second": false,
-   "symbol": "VI",
-   "name": "VI",
-   "added": 1798560224
-  },
-  "CRhBb9KKS72qvZA6rmeARCrcUfZgHTapQBV4UxeHpump": {
-   "mint": "CRhBb9KKS72qvZA6rmeARCrcUfZgHTapQBV4UxeHpump",
-   "created": 1798552175,
-   "ts": 1798560145,
-   "grad": 7970,
-   "same_second": false,
-   "symbol": "ベル",
-   "name": "Bell",
-   "added": 1798560224
+   "symbol": "ICI",
+   "name": "Infinite Capital Injection",
+   "added": 1798560465
   }
  },
  "seen": {
@@ -45,12 +36,14 @@
   "3Dh8qJ6Rwau9ETPnbbfGyEwz2fjGDLv2Sxpr5LpETR7x": 1798559293,
   "31rU7XgLawCyqVf21Za3epsUhBceTYiNprPzaYVhB9UL": 1798560224,
   "GMhQvL18eusUK5steJta34Jt2TNAT86X1uPgPHUCqEiH": 1798560224,
-  "4FH8aSt6vWwVLv5VWd7pEKL487PxBbh98B1dTHFupump": 1798560224
+  "4FH8aSt6vWwVLv5VWd7pEKL487PxBbh98B1dTHFupump": 1798560224,
+  "52BASw1LZCdp3CX3J6Pjt7QfomHjMSNNQ8ixU8o2pump": 1798560465,
+  "CRhBb9KKS72qvZA6rmeARCrcUfZgHTapQBV4UxeHpump": 1798560465
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 4,
-  "slow": 3,
+  "events": 6,
+  "slow": 4,
   "hits": 0,
   "hits_list": []
  }
