@@ -1,6 +1,27 @@
 {
- "cursor": 1798588050,
- "pending": {},
+ "cursor": 1798588354,
+ "pending": {
+  "7METQZWR3Tdr5YPVd8womXqeLd6jyCosKK9Ry5apRPZe": {
+   "mint": "7METQZWR3Tdr5YPVd8womXqeLd6jyCosKK9Ry5apRPZe",
+   "created": 1798507518,
+   "ts": 1798588086,
+   "grad": 80568,
+   "same_second": false,
+   "symbol": "cshhrm",
+   "name": "cash harmonica chillz",
+   "added": 1798588388
+  },
+  "9L9PXib18595acYmqkWiYAg8vMsJSCC4hVcDkJJo4vk1": {
+   "mint": "9L9PXib18595acYmqkWiYAg8vMsJSCC4hVcDkJJo4vk1",
+   "created": 1798587795,
+   "ts": 1798588290,
+   "grad": 495,
+   "same_second": false,
+   "symbol": "RIBBIT",
+   "name": "siren gill",
+   "added": 1798588388
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -154,8 +175,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 409,
-  "slow": 136,
+  "events": 414,
+  "slow": 138,
   "hits": 0,
   "hits_list": []
  },
