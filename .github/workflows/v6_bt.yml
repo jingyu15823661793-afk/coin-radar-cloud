@@ -41,6 +41,7 @@ jobs:
         env:
           PTKEY: ${{ secrets.PTKEY }}
           PTKEY_POOL: ${{ secrets.PTKEY_POOL }}
+          PDK: ${{ secrets.PUMPDATA_KEY }}
           THRESHOLD: ${{ github.event.inputs.threshold }}
           PER: ${{ github.event.inputs.per_slice }}
           WORKERS: ${{ github.event.inputs.workers }}
