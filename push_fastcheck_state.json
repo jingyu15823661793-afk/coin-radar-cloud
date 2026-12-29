@@ -3380,19 +3380,22 @@
   "done": [
    60,
    120,
-   180
+   180,
+   300
   ],
-  "alerted": false,
-  "checked_at": 1798536694
+  "alerted": true,
+  "checked_at": 1798536791,
+  "reason": "crash"
  },
  "4mrZVDp5tVx7ZzH5UjSrBFi6QGtCTuTUS4j16NZHpump": {
   "ts_epoch": 1798536450,
   "done": [
    60,
    120,
-   180
+   180,
+   300
   ],
   "alerted": false,
-  "checked_at": 1798536694
+  "checked_at": 1798536791
  }
 }
