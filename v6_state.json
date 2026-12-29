@@ -1,5 +1,5 @@
 {
- "cursor": 1798571277,
+ "cursor": 1798572138,
  "pending": {
   "2oKo2MqEoL2aTELaozyieW1NFNgGM9pMjKoPH3Xspump": {
    "mint": "2oKo2MqEoL2aTELaozyieW1NFNgGM9pMjKoPH3Xspump",
@@ -10,7 +10,27 @@
    "symbol": "1B",
    "name": "1B or he dies",
    "added": 1798571726,
-   "retry": 1
+   "retry": 2
+  },
+  "AkPrnr24NoPaskfFmx8eVYH4M6A78h8XM6oRWCXEpump": {
+   "mint": "AkPrnr24NoPaskfFmx8eVYH4M6A78h8XM6oRWCXEpump",
+   "created": 1798571430,
+   "ts": 1798572115,
+   "grad": 685,
+   "same_second": false,
+   "symbol": "DCHIMP",
+   "name": "Don’t chimp out",
+   "added": 1798572233
+  },
+  "F3PWGvhWwqMwA6LvWFiNr7uB5swXCw4n1ijLiZMupump": {
+   "mint": "F3PWGvhWwqMwA6LvWFiNr7uB5swXCw4n1ijLiZMupump",
+   "created": 1798571703,
+   "ts": 1798572138,
+   "grad": 435,
+   "same_second": false,
+   "symbol": "CCM",
+   "name": "Creator Capital Markets",
+   "added": 1798572233
   }
  },
  "seen": {
@@ -85,8 +105,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 150,
-  "slow": 56,
+  "events": 156,
+  "slow": 58,
   "hits": 0,
   "hits_list": []
  },
