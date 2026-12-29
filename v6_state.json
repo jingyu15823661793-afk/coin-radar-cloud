@@ -1,17 +1,6 @@
 {
- "cursor": 1798565566,
+ "cursor": 1798565903,
  "pending": {
-  "6QY9DzUaNi4n3ZzCTZnyyWFsi653bUFjEz1cjmirpump": {
-   "mint": "6QY9DzUaNi4n3ZzCTZnyyWFsi653bUFjEz1cjmirpump",
-   "created": 1798564433,
-   "ts": 1798564811,
-   "grad": 378,
-   "same_second": false,
-   "symbol": "OTTER",
-   "name": "OTTERPRENEUR",
-   "added": 1798564982,
-   "retry": 2
-  },
   "8Hcay6mhScbm1p9Cu6tH5pcChTy2QAK8hYSPpHoppump": {
    "mint": "8Hcay6mhScbm1p9Cu6tH5pcChTy2QAK8hYSPpHoppump",
    "created": 1798563869,
@@ -20,7 +9,28 @@
    "same_second": false,
    "symbol": "OTTER",
    "name": "OTTERPRENEUR",
-   "added": 1798565626
+   "added": 1798565626,
+   "retry": 1
+  },
+  "Bjex8JxoeS5JKmPwGLEHPj7pCviE98NkLtwM1mn1pump": {
+   "mint": "Bjex8JxoeS5JKmPwGLEHPj7pCviE98NkLtwM1mn1pump",
+   "created": 1798565306,
+   "ts": 1798565665,
+   "grad": 359,
+   "same_second": false,
+   "symbol": "AI",
+   "name": "Alien Inu",
+   "added": 1798565923
+  },
+  "2PGNjvFW82WaC5yD33NPoThMfr3SGSVUyuuoEnD2pump": {
+   "mint": "2PGNjvFW82WaC5yD33NPoThMfr3SGSVUyuuoEnD2pump",
+   "created": 1798565357,
+   "ts": 1798565815,
+   "grad": 458,
+   "same_second": false,
+   "symbol": "1B",
+   "name": "1 Billion mcap before 2027",
+   "added": 1798565923
   }
  },
  "seen": {
@@ -66,12 +76,13 @@
   "2KtenF49necSnDyULFrV5nNJz8CB5fmaq61zRLUfhzVn": 1798565287,
   "7EbQAerwkvRtRy6fYpjwbVQaHcByY5L1a8WGqevqpump": 1798565287,
   "HNNCGfwRFWKi8J5UjwZxdcEWr2GuW9ZWLZ1WAqe7pump": 1798565287,
-  "9Buup4dRm1Z6vBtrkwYPrmhbxtM4kND6LPGGA1Yupump": 1798565626
+  "9Buup4dRm1Z6vBtrkwYPrmhbxtM4kND6LPGGA1Yupump": 1798565626,
+  "6QY9DzUaNi4n3ZzCTZnyyWFsi653bUFjEz1cjmirpump": 1798565923
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 65,
-  "slow": 32,
+  "events": 72,
+  "slow": 34,
   "hits": 0,
   "hits_list": []
  },
