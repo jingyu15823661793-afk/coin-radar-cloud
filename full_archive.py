@@ -106,6 +106,12 @@ def http_json(url, B, tries=4):
                 ra = float(e.headers.get("Retry-After") or 0)
             except Exception:
                 pass
+            if e.code in (401, 402, 403):
+                if k and len([x for x in _KEYS if x not in _BAD]) > 1:
+                    with _LOCK:
+                        _BAD.add(k)
+                    continue
+                return None
             if e.code in (429, 503):
                 if ra > 120 and k and len([x for x in _KEYS if x not in _BAD]) > 1:
                     with _LOCK:
@@ -114,7 +120,7 @@ def http_json(url, B, tries=4):
                 wait = min(max(ra or 2.0, 1.0), 20.0)
                 time.sleep(wait)
                 continue
-            if e.code in (400, 401, 402, 403, 404):
+            if e.code in (400, 404):
                 return None
             time.sleep(1.0)
         except Exception:
