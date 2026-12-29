@@ -1,28 +1,6 @@
 {
- "cursor": 1798583818,
+ "cursor": 1798584147,
  "pending": {
-  "FXV1LdpTyKVXejfhsdPhv68z3CkniRfv8RVrXeAuM7su": {
-   "mint": "FXV1LdpTyKVXejfhsdPhv68z3CkniRfv8RVrXeAuM7su",
-   "created": 1798568673,
-   "ts": 1798583138,
-   "grad": 14465,
-   "same_second": false,
-   "symbol": "NOVALUE",
-   "name": "Routing helper, do not buy",
-   "added": 1798583287,
-   "retry": 2
-  },
-  "6p2jAcbdq1WsqcFY4vqhHViGufTrxVFdJ1FgDqfNYxSs": {
-   "mint": "6p2jAcbdq1WsqcFY4vqhHViGufTrxVFdJ1FgDqfNYxSs",
-   "created": 1798582765,
-   "ts": 1798583208,
-   "grad": 443,
-   "same_second": false,
-   "symbol": "BA52",
-   "name": "battery buy",
-   "added": 1798583287,
-   "retry": 2
-  },
   "CRJ8kAqZqkU8ZfnmPsjms43gqy3883s6ZcUMqurepump": {
    "mint": "CRJ8kAqZqkU8ZfnmPsjms43gqy3883s6ZcUMqurepump",
    "created": 1798582993,
@@ -32,17 +10,37 @@
    "symbol": "DGIT",
    "name": "Degenerative intelligence token",
    "added": 1798583570,
-   "retry": 1
+   "retry": 2
   },
-  "H5D8naJGuwfDq5HTkJBhfHz21KiYaTZtRtp1eKaWRybh": {
-   "mint": "H5D8naJGuwfDq5HTkJBhfHz21KiYaTZtRtp1eKaWRybh",
-   "created": 1798579124,
-   "ts": 1798583818,
-   "grad": 4694,
+  "A1sJD8mz73kctAjftFj394t1exnk6trYwFrXpsDipump": {
+   "mint": "A1sJD8mz73kctAjftFj394t1exnk6trYwFrXpsDipump",
+   "created": 1798559995,
+   "ts": 1798584125,
+   "grad": 24130,
    "same_second": false,
-   "symbol": "RETARDS",
-   "name": "retards",
-   "added": 1798583864
+   "symbol": "DERP",
+   "name": "DERPCAT",
+   "added": 1798584188
+  },
+  "6k1CKD3xSFoWm2hGAEpXt1VFvmsDaMwSKZNWVVQEbskt": {
+   "mint": "6k1CKD3xSFoWm2hGAEpXt1VFvmsDaMwSKZNWVVQEbskt",
+   "created": 1798583230,
+   "ts": 1798584130,
+   "grad": 900,
+   "same_second": false,
+   "symbol": "baskt",
+   "name": "baskt",
+   "added": 1798584188
+  },
+  "7aQEidMCX3z4tk1XVcAiEgyEtdTy2fPkLHLkmBcbpump": {
+   "mint": "7aQEidMCX3z4tk1XVcAiEgyEtdTy2fPkLHLkmBcbpump",
+   "created": 1798583134,
+   "ts": 1798584147,
+   "grad": 1013,
+   "same_second": false,
+   "symbol": "$GOAT",
+   "name": "goat coin",
+   "added": 1798584188
   }
  },
  "seen": {
@@ -176,12 +174,15 @@
   "BeXastreHh4KkM1zhAm8stVgdyj4AogoRu3318iBpump": 1798583287,
   "BjJHNHcewcu546Zn6YH69VfPBR8p2kPRiZkxjZxWpump": 1798583287,
   "CCyb9eNGpavCX6tWoaiULQU6jZwZFxSMLSN1N79Cpump": 1798583570,
-  "7J7tFvoNuHz9QhcRH3Xy9ua5bmQ119zBTQnAjaTypump": 1798583864
+  "7J7tFvoNuHz9QhcRH3Xy9ua5bmQ119zBTQnAjaTypump": 1798583864,
+  "FXV1LdpTyKVXejfhsdPhv68z3CkniRfv8RVrXeAuM7su": 1798584188,
+  "6p2jAcbdq1WsqcFY4vqhHViGufTrxVFdJ1FgDqfNYxSs": 1798584188,
+  "H5D8naJGuwfDq5HTkJBhfHz21KiYaTZtRtp1eKaWRybh": 1798584188
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 347,
-  "slow": 122,
+  "events": 353,
+  "slow": 125,
   "hits": 0,
   "hits_list": []
  },
