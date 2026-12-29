@@ -1,18 +1,6 @@
 {
  "cursor": 1798579243,
- "pending": {
-  "GkBK4D1JevFqfBxGUAxcbS346FikhsRke5iwT4ZARMf": {
-   "mint": "GkBK4D1JevFqfBxGUAxcbS346FikhsRke5iwT4ZARMf",
-   "created": 1798575405,
-   "ts": 1798578645,
-   "grad": 3240,
-   "same_second": false,
-   "symbol": "VR",
-   "name": "Vexigle Raccoon",
-   "added": 1798578826,
-   "retry": 2
-  }
- },
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -122,11 +110,12 @@
   "9rYDpHx7DjTAGMryAJgaYKhVPjbqtgXyute3Me6Apump": 1798579102,
   "2v958o5EnotDQd9DfZWdoWrQ1ZDRSpxrkQSE2sqkpump": 1798579102,
   "DV3v9bpBrtfQ5KbLcsGZjCf942SKidxdhFeAernRpump": 1798579391,
-  "9RaUyksNUAzc69qAHVc8rx6xX1WVbgPeoj4CaTpppump": 1798579391
+  "9RaUyksNUAzc69qAHVc8rx6xX1WVbgPeoj4CaTpppump": 1798579391,
+  "GkBK4D1JevFqfBxGUAxcbS346FikhsRke5iwT4ZARMf": 1798579692
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 268,
+  "events": 269,
   "slow": 97,
   "hits": 0,
   "hits_list": []
