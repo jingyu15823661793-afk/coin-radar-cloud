@@ -2497,27 +2497,31 @@
   "ts_epoch": 1798507367,
   "done": [
    60,
-   120
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798507517
+  "checked_at": 1798507642
  },
  "CpuqTAff2yhMsLbSBmh3c2hbgGWbN6jq46ZHQJovpump": {
   "ts_epoch": 1798507369,
   "done": [
    60,
-   120
+   120,
+   180
   ],
-  "alerted": false,
-  "checked_at": 1798507517
+  "alerted": true,
+  "checked_at": 1798507642,
+  "reason": "crash"
  },
  "HCXwi92a1mXv7975eoYKQ1kCJW7wXrxnaa3NkG8Spump": {
   "ts_epoch": 1798507371,
   "done": [
    60,
-   120
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798507517
+  "checked_at": 1798507642
  }
 }
