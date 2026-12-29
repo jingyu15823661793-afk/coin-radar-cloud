@@ -13,6 +13,14 @@ on:
         description: "只处理前 N 个慢毕业币（调试用，空=全部）"
         required: false
         default: ""
+      skip:
+        description: "跳过前 N 个（续跑/切片用）"
+        required: false
+        default: "0"
+      workers:
+        description: "并发线程数（每线程8把key轮换，单线程0.85s/次）"
+        required: false
+        default: "4"
 
 permissions:
   contents: read
@@ -33,9 +41,11 @@ jobs:
           PTKEY_POOL: ${{ secrets.PTKEY_POOL }}
           THRESHOLD: ${{ github.event.inputs.threshold }}
           LIMIT: ${{ github.event.inputs.limit }}
+          SKIP: ${{ github.event.inputs.skip }}
+          WORKERS: ${{ github.event.inputs.workers }}
         run: |
-          echo "threshold=$THRESHOLD limit=$LIMIT"
-          python v6_bt_fetch.py --threshold "${THRESHOLD:-5000}" --limit "${LIMIT:-}" --out-dir out
+          echo "threshold=$THRESHOLD limit=$LIMIT skip=$SKIP workers=$WORKERS"
+          python v6_bt_fetch.py --threshold "${THRESHOLD:-5000}" --limit "${LIMIT:-}" --skip "${SKIP:-0}" --workers "${WORKERS:-4}" --out-dir out
           ls -la out
       - name: Upload data artifact
         if: always()
