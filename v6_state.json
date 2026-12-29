@@ -1,28 +1,6 @@
 {
- "cursor": 1798564683,
+ "cursor": 1798564948,
  "pending": {
-  "2WrRQdb8fQuVhy8Dbgxr2PPVSJGLYWXxW38kEmcBpump": {
-   "mint": "2WrRQdb8fQuVhy8Dbgxr2PPVSJGLYWXxW38kEmcBpump",
-   "created": 1798562513,
-   "ts": 1798563519,
-   "grad": 1006,
-   "same_second": false,
-   "symbol": "PETUNIA",
-   "name": "Aunt Petunia",
-   "added": 1798563827,
-   "retry": 2
-  },
-  "8n8b5pU936YKCXnSiriDphgNrU8araWbpAwbrffFpump": {
-   "mint": "8n8b5pU936YKCXnSiriDphgNrU8araWbpAwbrffFpump",
-   "created": 1798562996,
-   "ts": 1798563679,
-   "grad": 683,
-   "same_second": false,
-   "symbol": "DICE",
-   "name": "DICE",
-   "added": 1798563827,
-   "retry": 2
-  },
   "2KtenF49necSnDyULFrV5nNJz8CB5fmaq61zRLUfhzVn": {
    "mint": "2KtenF49necSnDyULFrV5nNJz8CB5fmaq61zRLUfhzVn",
    "created": 1798535535,
@@ -32,7 +10,7 @@
    "symbol": "NOVALUE",
    "name": "Routing helper, do not buy",
    "added": 1798564411,
-   "retry": 1
+   "retry": 2
   },
   "7EbQAerwkvRtRy6fYpjwbVQaHcByY5L1a8WGqevqpump": {
    "mint": "7EbQAerwkvRtRy6fYpjwbVQaHcByY5L1a8WGqevqpump",
@@ -43,6 +21,26 @@
    "symbol": "NEFAS",
    "name": "Nefas",
    "added": 1798564714
+  },
+  "6QY9DzUaNi4n3ZzCTZnyyWFsi653bUFjEz1cjmirpump": {
+   "mint": "6QY9DzUaNi4n3ZzCTZnyyWFsi653bUFjEz1cjmirpump",
+   "created": 1798564433,
+   "ts": 1798564811,
+   "grad": 378,
+   "same_second": false,
+   "symbol": "OTTER",
+   "name": "OTTERPRENEUR",
+   "added": 1798564982
+  },
+  "HNNCGfwRFWKi8J5UjwZxdcEWr2GuW9ZWLZ1WAqe7pump": {
+   "mint": "HNNCGfwRFWKi8J5UjwZxdcEWr2GuW9ZWLZ1WAqe7pump",
+   "created": 1798564575,
+   "ts": 1798564948,
+   "grad": 373,
+   "same_second": false,
+   "symbol": "DEATH",
+   "name": "Live Until Death",
+   "added": 1798564982
   }
  },
  "seen": {
@@ -82,12 +80,14 @@
   "3ALQZQ7SY31WZToyMphhsFtkC7S5zLEvJzLeduQ6CMVD": 1798564714,
   "8HUmDUQyMjdzegmLmUkQ9b6fPbrqnc2LSghaoSR59XQX": 1798564714,
   "8EpPW8XRpbDyUbKw2izC7CwEVVK9BeTpfWsko6GR5jmP": 1798564714,
-  "9P6D7dWzWcS3WbaEFrin7Wc2VcimQFaUGba9Nk1dZYAB": 1798564714
+  "9P6D7dWzWcS3WbaEFrin7Wc2VcimQFaUGba9Nk1dZYAB": 1798564714,
+  "2WrRQdb8fQuVhy8Dbgxr2PPVSJGLYWXxW38kEmcBpump": 1798564982,
+  "8n8b5pU936YKCXnSiriDphgNrU8araWbpAwbrffFpump": 1798564982
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 50,
-  "slow": 28,
+  "events": 53,
+  "slow": 30,
   "hits": 0,
   "hits_list": []
  },
