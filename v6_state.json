@@ -1,17 +1,6 @@
 {
- "cursor": 1798562571,
+ "cursor": 1798562856,
  "pending": {
-  "72MU2BLaXkim5CCz1BuE4DQBgcWRkiTAFfFKgPkbpump": {
-   "mint": "72MU2BLaXkim5CCz1BuE4DQBgcWRkiTAFfFKgPkbpump",
-   "created": 1798557313,
-   "ts": 1798561866,
-   "grad": 4553,
-   "same_second": false,
-   "symbol": "Puss🐾",
-   "name": "PussPuss",
-   "added": 1798561990,
-   "retry": 2
-  },
   "EwZwrpp3qHy6of87GKgkh38ykfTxFtGUSsP7n3Vdpump": {
    "mint": "EwZwrpp3qHy6of87GKgkh38ykfTxFtGUSsP7n3Vdpump",
    "created": 1798523050,
@@ -21,27 +10,7 @@
    "symbol": "$MFRG",
    "name": "🐸 Moon Frog",
    "added": 1798562300,
-   "retry": 1
-  },
-  "BfrUw7cvFmT1JAsALhghPDpmPa1YbWZA4ebt7pmfpump": {
-   "mint": "BfrUw7cvFmT1JAsALhghPDpmPa1YbWZA4ebt7pmfpump",
-   "created": 1798546342,
-   "ts": 1798562378,
-   "grad": 16036,
-   "same_second": false,
-   "symbol": "Charlie",
-   "name": "Charlie Dompler",
-   "added": 1798562601
-  },
-  "LHpZHdFRFgNCdfwEtLXXafnnT5tCXrgohFgiSfUpump": {
-   "mint": "LHpZHdFRFgNCdfwEtLXXafnnT5tCXrgohFgiSfUpump",
-   "created": 1798562062,
-   "ts": 1798562511,
-   "grad": 449,
-   "same_second": false,
-   "symbol": "PINCAT",
-   "name": "pincat",
-   "added": 1798562601
+   "retry": 2
   },
   "HmUzMpVphtt7aDGY5ikbJJ1KER8Y7PBXv2Yk4Ku2pump": {
    "mint": "HmUzMpVphtt7aDGY5ikbJJ1KER8Y7PBXv2Yk4Ku2pump",
@@ -51,7 +20,18 @@
    "same_second": false,
    "symbol": "PEPE",
    "name": "Pepechain",
-   "added": 1798562601
+   "added": 1798562601,
+   "retry": 1
+  },
+  "k3xV18GDpWgbMDzZbfv7sSvMMGbZNz8oQQ5YpXPpump": {
+   "mint": "k3xV18GDpWgbMDzZbfv7sSvMMGbZNz8oQQ5YpXPpump",
+   "created": 1798552632,
+   "ts": 1798562856,
+   "grad": 10224,
+   "same_second": false,
+   "symbol": "2027",
+   "name": "Live Until 2027",
+   "added": 1798562891
   }
  },
  "seen": {
@@ -77,12 +57,15 @@
   "7DPDLC4Pf49hjPGanTvs7s2FLtts3tcF4Bq47gRJpump": 1798561990,
   "DomJ37bn16GivmeJDdapg9CHFt3tfmfesCf61MhMpump": 1798562300,
   "5243jvC3HG9XhNaGvAt87bE1swhEhkso5hiHe9s2pump": 1798562601,
-  "8wBCvTDNCiACm2oJLjSWKJ9GC6QHeQMVj46FF115pump": 1798562601
+  "8wBCvTDNCiACm2oJLjSWKJ9GC6QHeQMVj46FF115pump": 1798562601,
+  "72MU2BLaXkim5CCz1BuE4DQBgcWRkiTAFfFKgPkbpump": 1798562891,
+  "BfrUw7cvFmT1JAsALhghPDpmPa1YbWZA4ebt7pmfpump": 1798562891,
+  "LHpZHdFRFgNCdfwEtLXXafnnT5tCXrgohFgiSfUpump": 1798562891
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 26,
-  "slow": 15,
+  "events": 28,
+  "slow": 16,
   "hits": 0,
   "hits_list": []
  }
