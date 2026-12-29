@@ -1,5 +1,5 @@
 {
- "cursor": 1798559579,
+ "cursor": 1798559663,
  "pending": {
   "31rU7XgLawCyqVf21Za3epsUhBceTYiNprPzaYVhB9UL": {
    "mint": "31rU7XgLawCyqVf21Za3epsUhBceTYiNprPzaYVhB9UL",
@@ -10,7 +10,7 @@
    "symbol": "STOZOF",
    "name": "Stozoflony",
    "added": 1798559293,
-   "retry": 1
+   "retry": 2
   },
   "GMhQvL18eusUK5steJta34Jt2TNAT86X1uPgPHUCqEiH": {
    "mint": "GMhQvL18eusUK5steJta34Jt2TNAT86X1uPgPHUCqEiH",
@@ -21,6 +21,16 @@
    "symbol": "STONK",
    "name": "STONK",
    "added": 1798559588
+  },
+  "4FH8aSt6vWwVLv5VWd7pEKL487PxBbh98B1dTHFupump": {
+   "mint": "4FH8aSt6vWwVLv5VWd7pEKL487PxBbh98B1dTHFupump",
+   "created": 1798553017,
+   "ts": 1798559663,
+   "grad": 6646,
+   "same_second": false,
+   "symbol": "SHOW",
+   "name": "Showrunner",
+   "added": 1798559890
   }
  },
  "seen": {
@@ -37,8 +47,8 @@
  },
  "stat": {
   "day": "2026-12-29",
-  "events": 42,
-  "slow": 12,
+  "events": 43,
+  "slow": 13,
   "hits": 0,
   "hits_list": []
  }
