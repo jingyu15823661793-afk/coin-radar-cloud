@@ -1,38 +1,4 @@
 {
- "ERiAx6Wbphb6kHvNJNA8soc5H5knmHi1ui7D73WSpump": {
-  "ts_epoch": 1798484880,
-  "done": [
-   60,
-   120,
-   180,
-   300
-  ],
-  "alerted": false,
-  "checked_at": 1798485198
- },
- "9wQUpF1M7iwRbq2hJ8aFRbT3p9drPr8udFByNEVmpump": {
-  "ts_epoch": 1798484882,
-  "done": [
-   60,
-   120,
-   180,
-   300
-  ],
-  "alerted": true,
-  "checked_at": 1798485198,
-  "reason": "crash"
- },
- "BSMyiTYGt7QUqaJ7vrRjYuXtQxdeRJqVi1yeoBSqpump": {
-  "ts_epoch": 1798484884,
-  "done": [
-   60,
-   120,
-   180,
-   300
-  ],
-  "alerted": false,
-  "checked_at": 1798485198
- },
  "95EEUZZWwruz8UjwJPf3TUosWr5vcHEDRN8Q62MApump": {
   "ts_epoch": 1798485160,
   "done": [
