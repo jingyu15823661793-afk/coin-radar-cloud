@@ -2434,9 +2434,11 @@
   "done": [
    60,
    120,
-   180
+   180,
+   300
   ],
-  "alerted": false,
-  "checked_at": 1798505838
+  "alerted": true,
+  "checked_at": 1798505951,
+  "reason": "crash"
  }
 }
