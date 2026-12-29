@@ -1,5 +1,5 @@
 {
- "cursor": 1798567946,
+ "cursor": 1798568215,
  "pending": {
   "7skzMyF8Q1XNMzXjcXTuNZB3cU6uC1TmRJDWA6gnpump": {
    "mint": "7skzMyF8Q1XNMzXjcXTuNZB3cU6uC1TmRJDWA6gnpump",
@@ -10,37 +10,7 @@
    "symbol": "$CRASH",
    "name": "Crash the raccon",
    "added": 1798567958,
-   "retry": 1
-  },
-  "ggxcYUuvknBfMXQFfbBXqZdXUjVGawDMW2Ftkjwpump": {
-   "mint": "ggxcYUuvknBfMXQFfbBXqZdXUjVGawDMW2Ftkjwpump",
-   "created": 1798564673,
-   "ts": 1798567728,
-   "grad": 3055,
-   "same_second": false,
-   "symbol": "HELP",
-   "name": "HELP SOMEBODY",
-   "added": 1798567958
-  },
-  "nMo9Aa8uipzd2N8YDpsaHC7j4dVdGKiKUVzHdPcpump": {
-   "mint": "nMo9Aa8uipzd2N8YDpsaHC7j4dVdGKiKUVzHdPcpump",
-   "created": 1798567330,
-   "ts": 1798567780,
-   "grad": 450,
-   "same_second": false,
-   "symbol": "Ken",
-   "name": "Kwanzaa Ken",
-   "added": 1798567958
-  },
-  "4hwfp4DSSBY6td6goZbuXdjwizvaFhYGdCBwBumwpump": {
-   "mint": "4hwfp4DSSBY6td6goZbuXdjwizvaFhYGdCBwBumwpump",
-   "created": 1798561693,
-   "ts": 1798567819,
-   "grad": 6126,
-   "same_second": false,
-   "symbol": "THANKFUL",
-   "name": "Remain Thankful",
-   "added": 1798567958
+   "retry": 2
   },
   "FKtPX52Rd7KMi83SCYQTgBjfUbjm3FDvLiBHGXv2fyBG": {
    "mint": "FKtPX52Rd7KMi83SCYQTgBjfUbjm3FDvLiBHGXv2fyBG",
@@ -50,7 +20,8 @@
    "same_second": false,
    "symbol": "NOVALUE",
    "name": "Routing helper, do not buy",
-   "added": 1798567958
+   "added": 1798567958,
+   "retry": 1
   }
  },
  "seen": {
@@ -105,11 +76,14 @@
   "KXuB63TVDb37Q9Bu8jXzJx9mEaexvLeZ2qfxY8Npump": 1798566493,
   "2PGNjvFW82WaC5yD33NPoThMfr3SGSVUyuuoEnD2pump": 1798566800,
   "85ML361ohFPdzLivTCaYiCnwA8CPPTjtPoxNSu9E3N3Z": 1798567958,
-  "9JDopb1viVqejM31r1pnD31HeAtBqgqPTHW7eAebpump": 1798567958
+  "9JDopb1viVqejM31r1pnD31HeAtBqgqPTHW7eAebpump": 1798567958,
+  "ggxcYUuvknBfMXQFfbBXqZdXUjVGawDMW2Ftkjwpump": 1798568313,
+  "nMo9Aa8uipzd2N8YDpsaHC7j4dVdGKiKUVzHdPcpump": 1798568313,
+  "4hwfp4DSSBY6td6goZbuXdjwizvaFhYGdCBwBumwpump": 1798568313
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 104,
+  "events": 109,
   "slow": 44,
   "hits": 0,
   "hits_list": []
