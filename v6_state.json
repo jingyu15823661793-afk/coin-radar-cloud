@@ -1,5 +1,5 @@
 {
- "cursor": 1798558395,
+ "cursor": 1798558854,
  "pending": {
   "nNiaQPy4ru9cJK6EvWmxxDoq1Aq6XWAucej98Eipump": {
    "mint": "nNiaQPy4ru9cJK6EvWmxxDoq1Aq6XWAucej98Eipump",
@@ -10,7 +10,7 @@
    "symbol": "ELIZABETH",
    "name": "The Amazon Monkey",
    "added": 1798558674,
-   "retry": 1
+   "retry": 2
   },
   "D9FbJpcEaVMWntDJTHopTyEH9LFWA2znivpA27FKWfnZ": {
    "mint": "D9FbJpcEaVMWntDJTHopTyEH9LFWA2znivpA27FKWfnZ",
@@ -21,7 +21,7 @@
    "symbol": "NOVALUE",
    "name": "Routing helper, do not buy",
    "added": 1798558674,
-   "retry": 1
+   "retry": 2
   },
   "3Dh8qJ6Rwau9ETPnbbfGyEwz2fjGDLv2Sxpr5LpETR7x": {
    "mint": "3Dh8qJ6Rwau9ETPnbbfGyEwz2fjGDLv2Sxpr5LpETR7x",
@@ -32,17 +32,7 @@
    "symbol": "NOVALUE",
    "name": "Routing helper, do not buy",
    "added": 1798558674,
-   "retry": 1
-  },
-  "CP33LAkZPAHAJ4KLAtgR7YRBHg5bKhRtxmg2B9jpump": {
-   "mint": "CP33LAkZPAHAJ4KLAtgR7YRBHg5bKhRtxmg2B9jpump",
-   "created": 1798557689,
-   "ts": 1798558395,
-   "grad": 706,
-   "same_second": false,
-   "symbol": "ZOE",
-   "name": "Zoe",
-   "added": 1798558674
+   "retry": 2
   }
  },
  "seen": {
@@ -51,11 +41,12 @@
   "ETmQAgEd9TVi64sHkMBecoPMtRNUKsNdn1qm7bUdpump": 1798558674,
   "EedxJectatTTS7exV5wGsSGQMhze7vjypYdk7qm2wTpR": 1798558674,
   "5thkWytBDtvLDMKg4qDTZ2txeArKMsL2bqFKeTXbp8NR": 1798558674,
-  "9qdJGuM5snXiHd4KTV6d675AbM8eJpzzMWHS1Ur6pump": 1798558674
+  "9qdJGuM5snXiHd4KTV6d675AbM8eJpzzMWHS1Ur6pump": 1798558674,
+  "CP33LAkZPAHAJ4KLAtgR7YRBHg5bKhRtxmg2B9jpump": 1798559005
  },
  "stat": {
   "day": "2026-12-29",
-  "events": 27,
+  "events": 29,
   "slow": 10,
   "hits": 0,
   "hits_list": []
