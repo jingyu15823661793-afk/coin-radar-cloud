@@ -78,7 +78,7 @@ def _pace():
     _TL.last = time.time()
 
 
-def http_json(url, tries=6):
+def http_json(url, tries=10):
     """线程内限速 + key 池轮换。429 且 retryAfter>120s => 这把 key 失效丢掉；否则按 retryAfter 等。"""
     last = None
     for i in range(tries):
@@ -112,8 +112,8 @@ def http_json(url, tries=6):
                 POOL.drop(k)
                 continue
             if e.code in (429, 503):
-                wait = min(max(ra or 1.5, 1.0), 20.0)
-                log("[retry] %s %s wait %.1fs (%d/%d)" % (url.split("?")[0][-36:], e.code, wait, i + 1, tries))
+                wait = min(max(ra or 3.0, 1.0), 65.0)
+                log("[retry] %s %s ra=%.0fs wait %.1fs (%d/%d)" % (url.split("?")[0][-36:], e.code, ra, wait, i + 1, tries))
                 time.sleep(wait + 0.3)
                 continue
             if e.code in (400, 404, 401, 403):
