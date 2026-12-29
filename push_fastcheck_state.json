@@ -2816,18 +2816,20 @@
   "ts_epoch": 1798515141,
   "done": [
    60,
-   120
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798515308
+  "checked_at": 1798515435
  },
  "coinzTNJsWcp1zvRjXQmx1bAS2epgoWa9PA76dNN9sD": {
   "ts_epoch": 1798515142,
   "done": [
    60,
-   120
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798515308
+  "checked_at": 1798515435
  }
 }
