@@ -59,3 +59,4 @@
 {"ts": 1798580904, "iso": "12-30 05:48", "kind": "alert", "ok": true, "channel": "serverchan", "title": "自选盯盘异动 · 2027 +15.7%", "coins": [{"m": "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump", "sym": "2027", "mc": 2409430.0}]}
 {"ts": 1798581799, "iso": "12-30 06:03", "kind": "alert", "ok": true, "channel": "serverchan", "title": "自选盯盘异动 · 2027 -8.7%", "coins": [{"m": "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump", "sym": "2027", "mc": 2200691.0}]}
 {"ts": 1798582175, "iso": "12-30 06:09", "kind": "alert", "ok": true, "channel": "serverchan", "title": "自选盯盘异动 · 2027 -10.3%", "coins": [{"m": "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump", "sym": "2027", "mc": 1973409.0}]}
+{"ts": 1798583288, "iso": "12-30 06:28", "kind": "periodic", "ok": true, "channel": "serverchan", "title": "自选盯盘 · 2027", "coins": [{"m": "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump", "sym": "2027", "mc": 1959405.0}]}
