@@ -3004,17 +3004,21 @@
  "8c1sNCd1xWDL7L37hVsPyedoDvSH5qE9tUYwCDuWpump": {
   "ts_epoch": 1798522054,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798522163
+  "checked_at": 1798522294
  },
  "Bzgzk4fSg4T8uT5TxuYV32LhkebwxwpCMVXSqe6Dpump": {
   "ts_epoch": 1798522056,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798522163
+  "checked_at": 1798522294
  }
 }
