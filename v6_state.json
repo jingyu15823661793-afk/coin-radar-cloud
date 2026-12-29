@@ -1,17 +1,6 @@
 {
- "cursor": 1798562856,
+ "cursor": 1798563203,
  "pending": {
-  "EwZwrpp3qHy6of87GKgkh38ykfTxFtGUSsP7n3Vdpump": {
-   "mint": "EwZwrpp3qHy6of87GKgkh38ykfTxFtGUSsP7n3Vdpump",
-   "created": 1798523050,
-   "ts": 1798562165,
-   "grad": 39115,
-   "same_second": false,
-   "symbol": "$MFRG",
-   "name": "🐸 Moon Frog",
-   "added": 1798562300,
-   "retry": 2
-  },
   "HmUzMpVphtt7aDGY5ikbJJ1KER8Y7PBXv2Yk4Ku2pump": {
    "mint": "HmUzMpVphtt7aDGY5ikbJJ1KER8Y7PBXv2Yk4Ku2pump",
    "created": 1798553088,
@@ -21,17 +10,37 @@
    "symbol": "PEPE",
    "name": "Pepechain",
    "added": 1798562601,
-   "retry": 1
+   "retry": 2
   },
-  "k3xV18GDpWgbMDzZbfv7sSvMMGbZNz8oQQ5YpXPpump": {
-   "mint": "k3xV18GDpWgbMDzZbfv7sSvMMGbZNz8oQQ5YpXPpump",
-   "created": 1798552632,
-   "ts": 1798562856,
-   "grad": 10224,
+  "4FS8krRUuvuAB4NRvtfBj7TiC2mB973vQRGvupY3pump": {
+   "mint": "4FS8krRUuvuAB4NRvtfBj7TiC2mB973vQRGvupY3pump",
+   "created": 1798560592,
+   "ts": 1798563056,
+   "grad": 2464,
    "same_second": false,
-   "symbol": "2027",
-   "name": "Live Until 2027",
-   "added": 1798562891
+   "symbol": "BLUE",
+   "name": "Blue Mode",
+   "added": 1798563229
+  },
+  "FZtDQqXKoUVM77eGiUu1Jez99cgKMPTyAgRNcEqwWdds": {
+   "mint": "FZtDQqXKoUVM77eGiUu1Jez99cgKMPTyAgRNcEqwWdds",
+   "created": 1798535524,
+   "ts": 1798563131,
+   "grad": 27607,
+   "same_second": false,
+   "symbol": "NOVALUE",
+   "name": "Routing helper, do not buy",
+   "added": 1798563229
+  },
+  "3ALQZQ7SY31WZToyMphhsFtkC7S5zLEvJzLeduQ6CMVD": {
+   "mint": "3ALQZQ7SY31WZToyMphhsFtkC7S5zLEvJzLeduQ6CMVD",
+   "created": 1798537266,
+   "ts": 1798563203,
+   "grad": 25937,
+   "same_second": false,
+   "symbol": "NOVALUE",
+   "name": "Routing helper, do not buy",
+   "added": 1798563229
   }
  },
  "seen": {
@@ -60,12 +69,14 @@
   "8wBCvTDNCiACm2oJLjSWKJ9GC6QHeQMVj46FF115pump": 1798562601,
   "72MU2BLaXkim5CCz1BuE4DQBgcWRkiTAFfFKgPkbpump": 1798562891,
   "BfrUw7cvFmT1JAsALhghPDpmPa1YbWZA4ebt7pmfpump": 1798562891,
-  "LHpZHdFRFgNCdfwEtLXXafnnT5tCXrgohFgiSfUpump": 1798562891
+  "LHpZHdFRFgNCdfwEtLXXafnnT5tCXrgohFgiSfUpump": 1798562891,
+  "EwZwrpp3qHy6of87GKgkh38ykfTxFtGUSsP7n3Vdpump": 1798563229,
+  "k3xV18GDpWgbMDzZbfv7sSvMMGbZNz8oQQ5YpXPpump": 1798563229
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 28,
-  "slow": 16,
+  "events": 32,
+  "slow": 19,
   "hits": 0,
   "hits_list": []
  }
