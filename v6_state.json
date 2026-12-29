@@ -1,5 +1,5 @@
 {
- "cursor": 1798561966,
+ "cursor": 1798562210,
  "pending": {
   "5243jvC3HG9XhNaGvAt87bE1swhEhkso5hiHe9s2pump": {
    "mint": "5243jvC3HG9XhNaGvAt87bE1swhEhkso5hiHe9s2pump",
@@ -10,7 +10,7 @@
    "symbol": "OTTER",
    "name": "OTTERPRENEUR",
    "added": 1798561675,
-   "retry": 1
+   "retry": 2
   },
   "72MU2BLaXkim5CCz1BuE4DQBgcWRkiTAFfFKgPkbpump": {
    "mint": "72MU2BLaXkim5CCz1BuE4DQBgcWRkiTAFfFKgPkbpump",
@@ -20,17 +20,28 @@
    "same_second": false,
    "symbol": "Puss🐾",
    "name": "PussPuss",
-   "added": 1798561990
+   "added": 1798561990,
+   "retry": 1
   },
-  "DomJ37bn16GivmeJDdapg9CHFt3tfmfesCf61MhMpump": {
-   "mint": "DomJ37bn16GivmeJDdapg9CHFt3tfmfesCf61MhMpump",
-   "created": 1798561627,
-   "ts": 1798561966,
-   "grad": 339,
+  "EwZwrpp3qHy6of87GKgkh38ykfTxFtGUSsP7n3Vdpump": {
+   "mint": "EwZwrpp3qHy6of87GKgkh38ykfTxFtGUSsP7n3Vdpump",
+   "created": 1798523050,
+   "ts": 1798562165,
+   "grad": 39115,
    "same_second": false,
-   "symbol": "2028",
-   "name": "Live Until 2028 ",
-   "added": 1798561990
+   "symbol": "$MFRG",
+   "name": "🐸 Moon Frog",
+   "added": 1798562300
+  },
+  "8wBCvTDNCiACm2oJLjSWKJ9GC6QHeQMVj46FF115pump": {
+   "mint": "8wBCvTDNCiACm2oJLjSWKJ9GC6QHeQMVj46FF115pump",
+   "created": 1798561907,
+   "ts": 1798562210,
+   "grad": 303,
+   "same_second": false,
+   "symbol": "McDonald's",
+   "name": "MCD Coin",
+   "added": 1798562300
   }
  },
  "seen": {
@@ -53,12 +64,13 @@
   "HFcrkV9aXC6Zt5Ei8pF1FDmjrTBYFRJrzA5ahwU6pump": 1798561394,
   "9VkXeMfL8WF4KViDi2cujEqUuHr5BrLXLzetRrVWpump": 1798561394,
   "HktpFJxGoeCadBSkdnREi6rZmMsBcfhdz4JBro2qpump": 1798561394,
-  "7DPDLC4Pf49hjPGanTvs7s2FLtts3tcF4Bq47gRJpump": 1798561990
+  "7DPDLC4Pf49hjPGanTvs7s2FLtts3tcF4Bq47gRJpump": 1798561990,
+  "DomJ37bn16GivmeJDdapg9CHFt3tfmfesCf61MhMpump": 1798562300
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 21,
-  "slow": 10,
+  "events": 23,
+  "slow": 12,
   "hits": 0,
   "hits_list": []
  }
