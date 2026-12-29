@@ -1,17 +1,6 @@
 {
- "cursor": 1798584147,
+ "cursor": 1798584420,
  "pending": {
-  "CRJ8kAqZqkU8ZfnmPsjms43gqy3883s6ZcUMqurepump": {
-   "mint": "CRJ8kAqZqkU8ZfnmPsjms43gqy3883s6ZcUMqurepump",
-   "created": 1798582993,
-   "ts": 1798583329,
-   "grad": 336,
-   "same_second": false,
-   "symbol": "DGIT",
-   "name": "Degenerative intelligence token",
-   "added": 1798583570,
-   "retry": 2
-  },
   "A1sJD8mz73kctAjftFj394t1exnk6trYwFrXpsDipump": {
    "mint": "A1sJD8mz73kctAjftFj394t1exnk6trYwFrXpsDipump",
    "created": 1798559995,
@@ -20,17 +9,8 @@
    "same_second": false,
    "symbol": "DERP",
    "name": "DERPCAT",
-   "added": 1798584188
-  },
-  "6k1CKD3xSFoWm2hGAEpXt1VFvmsDaMwSKZNWVVQEbskt": {
-   "mint": "6k1CKD3xSFoWm2hGAEpXt1VFvmsDaMwSKZNWVVQEbskt",
-   "created": 1798583230,
-   "ts": 1798584130,
-   "grad": 900,
-   "same_second": false,
-   "symbol": "baskt",
-   "name": "baskt",
-   "added": 1798584188
+   "added": 1798584188,
+   "retry": 1
   },
   "7aQEidMCX3z4tk1XVcAiEgyEtdTy2fPkLHLkmBcbpump": {
    "mint": "7aQEidMCX3z4tk1XVcAiEgyEtdTy2fPkLHLkmBcbpump",
@@ -40,7 +20,18 @@
    "same_second": false,
    "symbol": "$GOAT",
    "name": "goat coin",
-   "added": 1798584188
+   "added": 1798584188,
+   "retry": 1
+  },
+  "BnkUuR8V3rqyDdvEfptLxRWfaipmUYGVym6URLWz4Tm9": {
+   "mint": "BnkUuR8V3rqyDdvEfptLxRWfaipmUYGVym6URLWz4Tm9",
+   "created": 1798572723,
+   "ts": 1798584263,
+   "grad": 11540,
+   "same_second": false,
+   "symbol": "GHZ",
+   "name": "Schrödinger Cat State",
+   "added": 1798584472
   }
  },
  "seen": {
@@ -177,12 +168,14 @@
   "7J7tFvoNuHz9QhcRH3Xy9ua5bmQ119zBTQnAjaTypump": 1798583864,
   "FXV1LdpTyKVXejfhsdPhv68z3CkniRfv8RVrXeAuM7su": 1798584188,
   "6p2jAcbdq1WsqcFY4vqhHViGufTrxVFdJ1FgDqfNYxSs": 1798584188,
-  "H5D8naJGuwfDq5HTkJBhfHz21KiYaTZtRtp1eKaWRybh": 1798584188
+  "H5D8naJGuwfDq5HTkJBhfHz21KiYaTZtRtp1eKaWRybh": 1798584188,
+  "CRJ8kAqZqkU8ZfnmPsjms43gqy3883s6ZcUMqurepump": 1798584472,
+  "6k1CKD3xSFoWm2hGAEpXt1VFvmsDaMwSKZNWVVQEbskt": 1798584472
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 353,
-  "slow": 125,
+  "events": 356,
+  "slow": 126,
   "hits": 0,
   "hits_list": []
  },
