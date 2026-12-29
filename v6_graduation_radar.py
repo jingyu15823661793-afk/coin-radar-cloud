@@ -37,6 +37,8 @@ STATE = os.path.join(BASE_DIR, "v6_state.json")
 LOG = os.path.join(BASE_DIR, "v6_log.jsonl")
 PUSH_LOG = os.path.join(BASE_DIR, "v6_push_log.jsonl")
 STATUS = os.path.join(BASE_DIR, "v6_status.json")
+PATH_LOG = os.path.join(BASE_DIR, "v6_path.jsonl")   # 命中币从入场起 24 小时的 1 分钟价格路径（用来回测退出规则）
+TRACK_S = 24 * 3600
 
 URL = "https://pumpdata.fun"
 KEY = (os.environ.get("PTKEY") or os.environ.get("PDK") or "").strip()
@@ -224,6 +226,56 @@ def measure_mcap(mint, target, grad_ts):
     return None, None
 
 
+# ---------------------------------------------------------------- 2b) 命中币 24h 路径记录
+def fetch_bars(mint, frm, to):
+    """取 [frm, to] 的 1 分钟 K（升序）。接口单窗最多 500 分钟，按 480 分钟一段切。"""
+    out = {}
+    cur = int(frm)
+    to = int(to)
+    while cur < to:
+        end = min(cur + 480 * 60, to)
+        d = hget_retry("%s/candles/%s.json?res=1m&from=%d&to=%d" % (URL, mint, cur, end))
+        cs = (d or {}).get("candles") or []
+        for c in cs:
+            if c and c[4] is not None:
+                out[int(c[0]) // 1000] = [int(c[0]) // 1000, c[1], c[2], c[3], c[4]]
+        if cs:
+            nxt = int(cs[-1][0]) // 1000 + 60
+            cur = max(nxt, cur + 60)
+        else:
+            cur = end
+    return [out[k] for k in sorted(out)]
+
+
+def update_tracks(st, now, dry):
+    """给每个命中币续抓 1 分钟 K 到 24 小时，追加到 v6_path.jsonl（验证退出规则用）。
+    记录格式（一行 = 一次抓取）：mint / entry_ts / mcap_g5 / bars=[[ts_s,o,h,l,c],...]。"""
+    track = st.get("track") or {}
+    if not track:
+        return 0
+    for mint, t in list(track.items()):
+        until = int(t["until"])
+        last = int(t.get("last_ms") or 0) // 1000
+        frm = max(int(t["entry_ts"]), last + 60 if last else int(t["entry_ts"]))
+        to = min(int(now), until + 900)
+        if frm < to:
+            bars = fetch_bars(mint, frm, to)
+            if bars:
+                if not dry:
+                    with open(PATH_LOG, "a", encoding="utf-8") as f:
+                        f.write(json.dumps({"mint": mint, "sym": t.get("sym") or "",
+                                            "entry_ts": int(t["entry_ts"]),
+                                            "mcap_g5": t.get("mcap_g5"),
+                                            "until": until, "got": int(now),
+                                            "bars": bars}, ensure_ascii=False) + "\n")
+                t["last_ms"] = bars[-1][0] * 1000
+                t["bars"] = int(t.get("bars") or 0) + len(bars)
+        if now > until + 1800:
+            track.pop(mint, None)
+    st["track"] = track
+    return len(track)
+
+
 # ---------------------------------------------------------------- 3) 推送
 def build_push(p, mcap):
     sym = p.get("symbol") or "?"
@@ -263,6 +315,7 @@ def main():
     st.setdefault("pending", {})
     st.setdefault("seen", {})
     st.setdefault("stat", {})
+    st.setdefault("track", {})
 
     # 日常滚动
     st["seen"] = {m: t for m, t in st["seen"].items() if now - int(t) < SEEN_TTL}
@@ -318,6 +371,16 @@ def main():
         print("[v6] %s %s grad=%ss mcap_g5=%s %s" % (mint[:8], p.get("symbol") or "?", p.get("grad"), money(mcap), "HIT" if hit else "-"), flush=True)
         if hit:
             hits.append((rec, p, mcap))
+            # 记下这个币，从入场那一刻起抓 24 小时 1 分钟 K，供退出规则回测（v6_path.jsonl）
+            entry_ts = int(p.get("ts") or 0) + GRAD_PLUS_S
+            st["track"].setdefault(mint, {
+                "sym": rec["symbol"],
+                "entry_ts": entry_ts,
+                "mcap_g5": round(mcap, 2),
+                "until": entry_ts + TRACK_S,
+                "added": now,
+                "bars": 0,
+            })
         if not dry:
             with open(LOG, "a", encoding="utf-8") as f:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -334,6 +397,11 @@ def main():
                 f.write(json.dumps({"ts": now, "iso": bj(now), "mint": rec["mint"], "symbol": rec["symbol"],
                                     "mcap_g5": rec["mcap_g5"], "live": live, "ok": bool(ok),
                                     "channel": channel, "why": str(why)[:120]}, ensure_ascii=False) + "\n")
+
+    # 3b) 命中币续抓 24h 路径（退出规则回测的原料）
+    n_track = update_tracks(st, now, dry)
+    if n_track:
+        print("[v6] 跟踪中 %d 个命中币的 24h 路径" % n_track, flush=True)
 
     # 4) 状态落盘
     day = datetime.datetime.fromtimestamp(now, TZ).strftime("%Y-%m-%d")
@@ -355,6 +423,7 @@ def main():
             "mode": "live" if live else "shadow",
             "cursor": st["cursor"],
             "pending": len(st["pending"]),
+            "tracking": len(st.get("track") or {}),
             "today_events": stat.get("events"),
             "today_slow": stat.get("slow"),
             "today_hits": stat.get("hits", 0),
