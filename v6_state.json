@@ -1,16 +1,15 @@
 {
- "cursor": 1798568503,
+ "cursor": 1798568793,
  "pending": {
-  "FKtPX52Rd7KMi83SCYQTgBjfUbjm3FDvLiBHGXv2fyBG": {
-   "mint": "FKtPX52Rd7KMi83SCYQTgBjfUbjm3FDvLiBHGXv2fyBG",
-   "created": 1798535551,
-   "ts": 1798567946,
-   "grad": 32395,
+  "aDMZjExA8TzVa3icbNCVDu9pnYKAxLcxwrgyywppump": {
+   "mint": "aDMZjExA8TzVa3icbNCVDu9pnYKAxLcxwrgyywppump",
+   "created": 1798567889,
+   "ts": 1798568793,
+   "grad": 904,
    "same_second": false,
-   "symbol": "NOVALUE",
-   "name": "Routing helper, do not buy",
-   "added": 1798567958,
-   "retry": 2
+   "symbol": "BILLY",
+   "name": "BILLY",
+   "added": 1798568903
   }
  },
  "seen": {
@@ -69,12 +68,13 @@
   "ggxcYUuvknBfMXQFfbBXqZdXUjVGawDMW2Ftkjwpump": 1798568313,
   "nMo9Aa8uipzd2N8YDpsaHC7j4dVdGKiKUVzHdPcpump": 1798568313,
   "4hwfp4DSSBY6td6goZbuXdjwizvaFhYGdCBwBumwpump": 1798568313,
-  "7skzMyF8Q1XNMzXjcXTuNZB3cU6uC1TmRJDWA6gnpump": 1798568590
+  "7skzMyF8Q1XNMzXjcXTuNZB3cU6uC1TmRJDWA6gnpump": 1798568590,
+  "FKtPX52Rd7KMi83SCYQTgBjfUbjm3FDvLiBHGXv2fyBG": 1798568903
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 116,
-  "slow": 44,
+  "events": 121,
+  "slow": 45,
   "hits": 0,
   "hits_list": []
  },
