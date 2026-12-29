@@ -1,15 +1,25 @@
 {
- "cursor": 1798569697,
+ "cursor": 1798570095,
  "pending": {
-  "9CnqJXctuu1mdr8uLu6tFtFZcezmyePATV3EjJT4pump": {
-   "mint": "9CnqJXctuu1mdr8uLu6tFtFZcezmyePATV3EjJT4pump",
-   "created": 1798547583,
-   "ts": 1798569697,
-   "grad": 22114,
+  "49nvsWmr7DaNEUNZawAaKjV1C8vsv3NrZBGVjDS3pump": {
+   "mint": "49nvsWmr7DaNEUNZawAaKjV1C8vsv3NrZBGVjDS3pump",
+   "created": 1798569583,
+   "ts": 1798569965,
+   "grad": 382,
    "same_second": false,
-   "symbol": "OPTION",
-   "name": "Option Perc",
-   "added": 1798569805
+   "symbol": "CAP",
+   "name": "cappy",
+   "added": 1798570098
+  },
+  "6h2R1GiqeLvhF9D2nQAmCKhcNSpGTNuXZ6F7cAJQpump": {
+   "mint": "6h2R1GiqeLvhF9D2nQAmCKhcNSpGTNuXZ6F7cAJQpump",
+   "created": 1798569572,
+   "ts": 1798570095,
+   "grad": 523,
+   "same_second": false,
+   "symbol": "Burn",
+   "name": "Burning until 2027",
+   "added": 1798570098
   }
  },
  "seen": {
@@ -71,12 +81,13 @@
   "7skzMyF8Q1XNMzXjcXTuNZB3cU6uC1TmRJDWA6gnpump": 1798568590,
   "FKtPX52Rd7KMi83SCYQTgBjfUbjm3FDvLiBHGXv2fyBG": 1798568903,
   "aDMZjExA8TzVa3icbNCVDu9pnYKAxLcxwrgyywppump": 1798569189,
-  "4b5BJkdAsZ36j8QK22EZ4dCyFWgYhAYPQwM2dUBnbRXz": 1798569805
+  "4b5BJkdAsZ36j8QK22EZ4dCyFWgYhAYPQwM2dUBnbRXz": 1798569805,
+  "9CnqJXctuu1mdr8uLu6tFtFZcezmyePATV3EjJT4pump": 1798570098
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 133,
-  "slow": 47,
+  "events": 137,
+  "slow": 49,
   "hits": 0,
   "hits_list": []
  },
