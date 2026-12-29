@@ -1,27 +1,6 @@
 {
- "cursor": 1798564948,
+ "cursor": 1798565181,
  "pending": {
-  "2KtenF49necSnDyULFrV5nNJz8CB5fmaq61zRLUfhzVn": {
-   "mint": "2KtenF49necSnDyULFrV5nNJz8CB5fmaq61zRLUfhzVn",
-   "created": 1798535535,
-   "ts": 1798564205,
-   "grad": 28670,
-   "same_second": false,
-   "symbol": "NOVALUE",
-   "name": "Routing helper, do not buy",
-   "added": 1798564411,
-   "retry": 2
-  },
-  "7EbQAerwkvRtRy6fYpjwbVQaHcByY5L1a8WGqevqpump": {
-   "mint": "7EbQAerwkvRtRy6fYpjwbVQaHcByY5L1a8WGqevqpump",
-   "created": 1798484483,
-   "ts": 1798564683,
-   "grad": 80200,
-   "same_second": false,
-   "symbol": "NEFAS",
-   "name": "Nefas",
-   "added": 1798564714
-  },
   "6QY9DzUaNi4n3ZzCTZnyyWFsi653bUFjEz1cjmirpump": {
    "mint": "6QY9DzUaNi4n3ZzCTZnyyWFsi653bUFjEz1cjmirpump",
    "created": 1798564433,
@@ -30,17 +9,18 @@
    "same_second": false,
    "symbol": "OTTER",
    "name": "OTTERPRENEUR",
-   "added": 1798564982
+   "added": 1798564982,
+   "retry": 1
   },
-  "HNNCGfwRFWKi8J5UjwZxdcEWr2GuW9ZWLZ1WAqe7pump": {
-   "mint": "HNNCGfwRFWKi8J5UjwZxdcEWr2GuW9ZWLZ1WAqe7pump",
-   "created": 1798564575,
-   "ts": 1798564948,
-   "grad": 373,
+  "9Buup4dRm1Z6vBtrkwYPrmhbxtM4kND6LPGGA1Yupump": {
+   "mint": "9Buup4dRm1Z6vBtrkwYPrmhbxtM4kND6LPGGA1Yupump",
+   "created": 1798564707,
+   "ts": 1798565099,
+   "grad": 392,
    "same_second": false,
-   "symbol": "DEATH",
-   "name": "Live Until Death",
-   "added": 1798564982
+   "symbol": "1M",
+   "name": "1 Million mcap before 2027",
+   "added": 1798565287
   }
  },
  "seen": {
@@ -82,12 +62,15 @@
   "8EpPW8XRpbDyUbKw2izC7CwEVVK9BeTpfWsko6GR5jmP": 1798564714,
   "9P6D7dWzWcS3WbaEFrin7Wc2VcimQFaUGba9Nk1dZYAB": 1798564714,
   "2WrRQdb8fQuVhy8Dbgxr2PPVSJGLYWXxW38kEmcBpump": 1798564982,
-  "8n8b5pU936YKCXnSiriDphgNrU8araWbpAwbrffFpump": 1798564982
+  "8n8b5pU936YKCXnSiriDphgNrU8araWbpAwbrffFpump": 1798564982,
+  "2KtenF49necSnDyULFrV5nNJz8CB5fmaq61zRLUfhzVn": 1798565287,
+  "7EbQAerwkvRtRy6fYpjwbVQaHcByY5L1a8WGqevqpump": 1798565287,
+  "HNNCGfwRFWKi8J5UjwZxdcEWr2GuW9ZWLZ1WAqe7pump": 1798565287
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 53,
-  "slow": 30,
+  "events": 58,
+  "slow": 31,
   "hits": 0,
   "hits_list": []
  },
