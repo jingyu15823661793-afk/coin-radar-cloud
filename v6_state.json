@@ -1,5 +1,5 @@
 {
- "cursor": 1798563679,
+ "cursor": 1798564317,
  "pending": {
   "FZtDQqXKoUVM77eGiUu1Jez99cgKMPTyAgRNcEqwWdds": {
    "mint": "FZtDQqXKoUVM77eGiUu1Jez99cgKMPTyAgRNcEqwWdds",
@@ -10,7 +10,7 @@
    "symbol": "NOVALUE",
    "name": "Routing helper, do not buy",
    "added": 1798563229,
-   "retry": 1
+   "retry": 2
   },
   "3ALQZQ7SY31WZToyMphhsFtkC7S5zLEvJzLeduQ6CMVD": {
    "mint": "3ALQZQ7SY31WZToyMphhsFtkC7S5zLEvJzLeduQ6CMVD",
@@ -21,7 +21,7 @@
    "symbol": "NOVALUE",
    "name": "Routing helper, do not buy",
    "added": 1798563229,
-   "retry": 1
+   "retry": 2
   },
   "8HUmDUQyMjdzegmLmUkQ9b6fPbrqnc2LSghaoSR59XQX": {
    "mint": "8HUmDUQyMjdzegmLmUkQ9b6fPbrqnc2LSghaoSR59XQX",
@@ -32,7 +32,7 @@
    "symbol": "NOVALUE",
    "name": "Routing helper, do not buy",
    "added": 1798563827,
-   "retry": 1
+   "retry": 2
   },
   "8EpPW8XRpbDyUbKw2izC7CwEVVK9BeTpfWsko6GR5jmP": {
    "mint": "8EpPW8XRpbDyUbKw2izC7CwEVVK9BeTpfWsko6GR5jmP",
@@ -43,7 +43,7 @@
    "symbol": "NOVALUE",
    "name": "Routing helper, do not buy",
    "added": 1798563827,
-   "retry": 1
+   "retry": 2
   },
   "9P6D7dWzWcS3WbaEFrin7Wc2VcimQFaUGba9Nk1dZYAB": {
    "mint": "9P6D7dWzWcS3WbaEFrin7Wc2VcimQFaUGba9Nk1dZYAB",
@@ -54,7 +54,7 @@
    "symbol": "DO NOT BUY",
    "name": "DO NOT BUY, bot routing helper",
    "added": 1798563827,
-   "retry": 1
+   "retry": 2
   },
   "2WrRQdb8fQuVhy8Dbgxr2PPVSJGLYWXxW38kEmcBpump": {
    "mint": "2WrRQdb8fQuVhy8Dbgxr2PPVSJGLYWXxW38kEmcBpump",
@@ -64,7 +64,8 @@
    "same_second": false,
    "symbol": "PETUNIA",
    "name": "Aunt Petunia",
-   "added": 1798563827
+   "added": 1798563827,
+   "retry": 1
   },
   "8n8b5pU936YKCXnSiriDphgNrU8araWbpAwbrffFpump": {
    "mint": "8n8b5pU936YKCXnSiriDphgNrU8araWbpAwbrffFpump",
@@ -74,7 +75,18 @@
    "same_second": false,
    "symbol": "DICE",
    "name": "DICE",
-   "added": 1798563827
+   "added": 1798563827,
+   "retry": 1
+  },
+  "2KtenF49necSnDyULFrV5nNJz8CB5fmaq61zRLUfhzVn": {
+   "mint": "2KtenF49necSnDyULFrV5nNJz8CB5fmaq61zRLUfhzVn",
+   "created": 1798535535,
+   "ts": 1798564205,
+   "grad": 28670,
+   "same_second": false,
+   "symbol": "NOVALUE",
+   "name": "Routing helper, do not buy",
+   "added": 1798564411
   }
  },
  "seen": {
@@ -108,12 +120,13 @@
   "k3xV18GDpWgbMDzZbfv7sSvMMGbZNz8oQQ5YpXPpump": 1798563229,
   "HmUzMpVphtt7aDGY5ikbJJ1KER8Y7PBXv2Yk4Ku2pump": 1798563827,
   "4FS8krRUuvuAB4NRvtfBj7TiC2mB973vQRGvupY3pump": 1798563827,
-  "BtdS3g6LsYTENj97fa8qXaNC3fUp3aU6nbK8UPmCpump": 1798563827
+  "BtdS3g6LsYTENj97fa8qXaNC3fUp3aU6nbK8UPmCpump": 1798563827,
+  "8VUpiq1VQRWLHbMmwhDXMmPChg2thsycX5R71cKxyXdY": 1798564411
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 42,
-  "slow": 25,
+  "events": 46,
+  "slow": 27,
   "hits": 0,
   "hits_list": []
  },
