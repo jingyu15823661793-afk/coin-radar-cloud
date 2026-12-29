@@ -195,6 +195,10 @@ def load_state(now):
         return new_state(now)
     st.setdefault("watch", {})
     st.setdefault("follow", {})
+    # v5.2 切换清理：v5.1 留下的 watch（带 judged 字段、按旧规则判过）与 follow（无 src 字段）不再沿用，
+    # 否则旧币会在 20 分钟后被新规则"补推"、旧跟踪记录会混进 v5.2 日志。
+    st["watch"] = {m: w for m, w in st["watch"].items() if "judged" not in w}
+    st["follow"] = {m: fo for m, fo in st["follow"].items() if isinstance(fo, dict) and fo.get("src")}
     st.setdefault("since", int(now) - FIRST_LOOKBACK_S)
     st.setdefault("day", today_cn())
     if st["day"] != today_cn():
