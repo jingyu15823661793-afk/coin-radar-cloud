@@ -1838,13 +1838,13 @@
  "9JsfZxuNpyRJFjD1wtLwYXLknNXVbbHmTuY27zG5pump": {
   "ts_epoch": 1798521735,
   "alerted": false,
-  "checked_at": 1798523585,
+  "checked_at": 1798523871,
   "reason": ""
  },
  "eBQtRrqRFkT9h6hxDP2GXuv6kKscgNS1eN5sqCUpump": {
   "ts_epoch": 1798521737,
   "alerted": false,
-  "checked_at": 1798523585,
+  "checked_at": 1798523871,
   "reason": ""
  },
  "8c1sNCd1xWDL7L37hVsPyedoDvSH5qE9tUYwCDuWpump": {
@@ -1862,67 +1862,67 @@
  "EQCzzANnuDDhr64Uy9M8oKiwG42Vky7mUNZ9swrvpump": {
   "ts_epoch": 1798522337,
   "alerted": false,
-  "checked_at": 1798523585,
+  "checked_at": 1798523871,
   "reason": ""
  },
  "CkS9xqJkJBsxLUwD95sZXcBXav2dwS6dKPzFJ9E7pump": {
   "ts_epoch": 1798522340,
   "alerted": false,
-  "checked_at": 1798523585,
+  "checked_at": 1798523871,
   "reason": ""
  },
  "ARXz8ESMnQoAh6pxnwmXBzYZAig26bktJEuNVTA6pump": {
   "ts_epoch": 1798522341,
   "alerted": false,
-  "checked_at": 1798523585,
+  "checked_at": 1798523871,
   "reason": ""
  },
  "Gj73cHkoQykfGUzqorRRcinkUQ2WRvZ3rbUGc67Spump": {
   "ts_epoch": 1798522343,
   "alerted": false,
-  "checked_at": 1798523585,
+  "checked_at": 1798523871,
   "reason": ""
  },
  "hWSNdoUgGKB9UhUhJj2hf3ZZp7G1fZAFUvccKecpump": {
   "ts_epoch": 1798522345,
   "alerted": false,
-  "checked_at": 1798523585,
+  "checked_at": 1798523871,
   "reason": ""
  },
  "BTTdDdDToNW898r8pxgWykJAqMyRtcZdb5NrqVQcpump": {
   "ts_epoch": 1798522660,
   "alerted": false,
-  "checked_at": 1798523585,
+  "checked_at": 1798523871,
   "reason": ""
  },
  "3Yg2XPNUDh41bwu2e6shxocbhJqZum6WHSGLVhhZpump": {
   "ts_epoch": 1798522662,
   "alerted": false,
-  "checked_at": 1798523585,
+  "checked_at": 1798523871,
   "reason": ""
  },
  "98PuKaNEYwVtNoRHQihVBCmrBKGjd7pMmkzYgaowpump": {
   "ts_epoch": 1798522962,
   "alerted": false,
-  "checked_at": 1798523585,
+  "checked_at": 1798523871,
   "reason": ""
  },
  "DmpKLMpRYRETsGNiSYHYWcdrSgisLZAGrfu95Xb3pump": {
   "ts_epoch": 1798522965,
   "alerted": false,
-  "checked_at": 1798523585,
+  "checked_at": 1798523871,
   "reason": ""
  },
  "E6ZmrzCCHZFt8CnpB9UWBR1q5rRfoGVy4CYX4NUPeVUR": {
   "ts_epoch": 1798522966,
   "alerted": false,
-  "checked_at": 1798523585,
+  "checked_at": 1798523871,
   "reason": ""
  },
  "CYuJ257TaYz4MtKTWPXtxmqih5LEDuPwfUYHnfThpump": {
   "ts_epoch": 1798523248,
   "alerted": false,
-  "checked_at": 1798523585,
+  "checked_at": 1798523871,
   "reason": ""
  },
  "Cm4b6AYwu8A3WpdqRnaGNEpJPa9TFB5kckc744E5pump": {
@@ -1934,7 +1934,13 @@
  "CZ64ZhBrPsKH5sGc5UwBbwgFUQseAhaTi1aTuopopump": {
   "ts_epoch": 1798523253,
   "alerted": false,
-  "checked_at": 1798523585,
+  "checked_at": 1798523871,
   "reason": ""
+ },
+ "4fLUxVF2SrASoWZeNTB5AC9Ap9w8mb2998zYaRPcEzMk": {
+  "ts_epoch": 1798523585,
+  "alerted": true,
+  "checked_at": 1798523871,
+  "reason": "crash"
  }
 }
