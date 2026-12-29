@@ -1,17 +1,6 @@
 {
- "cursor": 1798568215,
+ "cursor": 1798568503,
  "pending": {
-  "7skzMyF8Q1XNMzXjcXTuNZB3cU6uC1TmRJDWA6gnpump": {
-   "mint": "7skzMyF8Q1XNMzXjcXTuNZB3cU6uC1TmRJDWA6gnpump",
-   "created": 1798567047,
-   "ts": 1798567491,
-   "grad": 444,
-   "same_second": false,
-   "symbol": "$CRASH",
-   "name": "Crash the raccon",
-   "added": 1798567958,
-   "retry": 2
-  },
   "FKtPX52Rd7KMi83SCYQTgBjfUbjm3FDvLiBHGXv2fyBG": {
    "mint": "FKtPX52Rd7KMi83SCYQTgBjfUbjm3FDvLiBHGXv2fyBG",
    "created": 1798535551,
@@ -21,7 +10,7 @@
    "symbol": "NOVALUE",
    "name": "Routing helper, do not buy",
    "added": 1798567958,
-   "retry": 1
+   "retry": 2
   }
  },
  "seen": {
@@ -79,11 +68,12 @@
   "9JDopb1viVqejM31r1pnD31HeAtBqgqPTHW7eAebpump": 1798567958,
   "ggxcYUuvknBfMXQFfbBXqZdXUjVGawDMW2Ftkjwpump": 1798568313,
   "nMo9Aa8uipzd2N8YDpsaHC7j4dVdGKiKUVzHdPcpump": 1798568313,
-  "4hwfp4DSSBY6td6goZbuXdjwizvaFhYGdCBwBumwpump": 1798568313
+  "4hwfp4DSSBY6td6goZbuXdjwizvaFhYGdCBwBumwpump": 1798568313,
+  "7skzMyF8Q1XNMzXjcXTuNZB3cU6uC1TmRJDWA6gnpump": 1798568590
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 109,
+  "events": 116,
   "slow": 44,
   "hits": 0,
   "hits_list": []
