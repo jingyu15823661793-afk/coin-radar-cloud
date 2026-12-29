@@ -1,17 +1,6 @@
 {
- "cursor": 1798575141,
+ "cursor": 1798575406,
  "pending": {
-  "C6s5YMKfAUtuHKtR2siqtLVduWdxPPEt8jbhMs4Rpump": {
-   "mint": "C6s5YMKfAUtuHKtR2siqtLVduWdxPPEt8jbhMs4Rpump",
-   "created": 1798573761,
-   "ts": 1798574079,
-   "grad": 318,
-   "same_second": false,
-   "symbol": "量子",
-   "name": "量子猫 60",
-   "added": 1798574298,
-   "retry": 2
-  },
   "4BnM43hJTPBc1tZnF3cd3WgUsaDQcfKZpgBjBBZSpump": {
    "mint": "4BnM43hJTPBc1tZnF3cd3WgUsaDQcfKZpgBjBBZSpump",
    "created": 1798573275,
@@ -21,7 +10,7 @@
    "symbol": "HHHH",
    "name": "好好活着",
    "added": 1798574640,
-   "retry": 1
+   "retry": 2
   },
   "JEAwTwc2ysrHwypKMsHEuLCaV88AVHX67PtHxx3Ypump": {
    "mint": "JEAwTwc2ysrHwypKMsHEuLCaV88AVHX67PtHxx3Ypump",
@@ -32,7 +21,7 @@
    "symbol": "LFUEL",
    "name": "Lunar Fuel",
    "added": 1798574640,
-   "retry": 1
+   "retry": 2
   },
   "CfnQPWFV7ig2X3ak8Y4scFUSxoAWmPNyqC4pjEubpump": {
    "mint": "CfnQPWFV7ig2X3ak8Y4scFUSxoAWmPNyqC4pjEubpump",
@@ -43,7 +32,7 @@
    "symbol": "sol",
    "name": "goku coin",
    "added": 1798575219,
-   "retry": 1
+   "retry": 2
   },
   "Hfmc3o7NjeETyDAYSEATRKU1DUbTjjuoQ2EE9vTfSsZC": {
    "mint": "Hfmc3o7NjeETyDAYSEATRKU1DUbTjjuoQ2EE9vTfSsZC",
@@ -54,27 +43,7 @@
    "symbol": "WUF",
    "name": "Just Wuf",
    "added": 1798575219,
-   "retry": 1
-  },
-  "2LkmnMSyMvE5ZqihsuV8Xb1c3HUR8MHqNxXZkXWrpump": {
-   "mint": "2LkmnMSyMvE5ZqihsuV8Xb1c3HUR8MHqNxXZkXWrpump",
-   "created": 1798573616,
-   "ts": 1798574902,
-   "grad": 1286,
-   "same_second": false,
-   "symbol": "Bodyguide",
-   "name": "Bodyguide",
-   "added": 1798575219
-  },
-  "3mFxBoKzqzHVRhxC4DzzwiCSzmAUs8FxjGiNjmGQETCH": {
-   "mint": "3mFxBoKzqzHVRhxC4DzzwiCSzmAUs8FxjGiNjmGQETCH",
-   "created": 1798574363,
-   "ts": 1798574971,
-   "grad": 608,
-   "same_second": false,
-   "symbol": "BITCOINER",
-   "name": "Bitcoiner",
-   "added": 1798575219
+   "retry": 2
   }
  },
  "seen": {
@@ -163,11 +132,14 @@
   "6St2LiMWonjxEScyHzQB7u6JnrNaTXTi6ab3ggDCpump": 1798574640,
   "4RHC7h2NHW4F9yuctVyNVWqzWxShBW9kqKY3Esq5sbRF": 1798575219,
   "7F4SmCrgmiguiXbD3WZaurZgPRb6VX7Z2Bk2USerpump": 1798575219,
-  "BGTfmSzXAs2z48QEUxucXwjri2x1eBpxBeNKjun5pump": 1798575219
+  "BGTfmSzXAs2z48QEUxucXwjri2x1eBpxBeNKjun5pump": 1798575219,
+  "C6s5YMKfAUtuHKtR2siqtLVduWdxPPEt8jbhMs4Rpump": 1798575500,
+  "2LkmnMSyMvE5ZqihsuV8Xb1c3HUR8MHqNxXZkXWrpump": 1798575500,
+  "3mFxBoKzqzHVRhxC4DzzwiCSzmAUs8FxjGiNjmGQETCH": 1798575500
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 206,
+  "events": 211,
   "slow": 80,
   "hits": 0,
   "hits_list": []
