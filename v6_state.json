@@ -1,15 +1,15 @@
 {
- "cursor": 1798569411,
+ "cursor": 1798569697,
  "pending": {
-  "4b5BJkdAsZ36j8QK22EZ4dCyFWgYhAYPQwM2dUBnbRXz": {
-   "mint": "4b5BJkdAsZ36j8QK22EZ4dCyFWgYhAYPQwM2dUBnbRXz",
-   "created": 1798568761,
-   "ts": 1798569408,
-   "grad": 647,
+  "9CnqJXctuu1mdr8uLu6tFtFZcezmyePATV3EjJT4pump": {
+   "mint": "9CnqJXctuu1mdr8uLu6tFtFZcezmyePATV3EjJT4pump",
+   "created": 1798547583,
+   "ts": 1798569697,
+   "grad": 22114,
    "same_second": false,
-   "symbol": "QUANTPERP",
-   "name": "QUANTPERP",
-   "added": 1798569477
+   "symbol": "OPTION",
+   "name": "Option Perc",
+   "added": 1798569805
   }
  },
  "seen": {
@@ -70,12 +70,13 @@
   "4hwfp4DSSBY6td6goZbuXdjwizvaFhYGdCBwBumwpump": 1798568313,
   "7skzMyF8Q1XNMzXjcXTuNZB3cU6uC1TmRJDWA6gnpump": 1798568590,
   "FKtPX52Rd7KMi83SCYQTgBjfUbjm3FDvLiBHGXv2fyBG": 1798568903,
-  "aDMZjExA8TzVa3icbNCVDu9pnYKAxLcxwrgyywppump": 1798569189
+  "aDMZjExA8TzVa3icbNCVDu9pnYKAxLcxwrgyywppump": 1798569189,
+  "4b5BJkdAsZ36j8QK22EZ4dCyFWgYhAYPQwM2dUBnbRXz": 1798569805
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 130,
-  "slow": 46,
+  "events": 133,
+  "slow": 47,
   "hits": 0,
   "hits_list": []
  },
