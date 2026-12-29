@@ -1,0 +1,39 @@
+{
+ "coins": {
+  "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump": {
+   "sym": "2027",
+   "name": "Live Until 2027",
+   "added_ts": 1798543597,
+   "first_ts": 1798543605,
+   "first_mcap": 1581096.0,
+   "last_ts": 1798543609,
+   "last_mcap": 1572947.0,
+   "hi": 1581096.0,
+   "lo": 1572947.0,
+   "n": 2,
+   "summary30_sent": false,
+   "miss": 0,
+   "last_px": 0.00163655,
+   "last_venue": "pumpswap",
+   "last_trade": "2026-12-29T11:26:39Z"
+  },
+  "7c7ztKGreYR7fYyQQDeK2EHFNmyJjydqeZBtcymSpump": {
+   "sym": "MEOWZILLA",
+   "name": "Meowzilla",
+   "added_ts": 1798543597,
+   "first_ts": 1798543605,
+   "first_mcap": 1375047.0,
+   "last_ts": 1798543609,
+   "last_mcap": 1372284.0,
+   "hi": 1375047.0,
+   "lo": 1372284.0,
+   "n": 2,
+   "summary30_sent": false,
+   "miss": 0,
+   "last_px": 0.00137601,
+   "last_venue": "pumpswap",
+   "last_trade": "2026-12-29T11:26:40Z"
+  }
+ },
+ "updated_ts": 1798543609
+}
