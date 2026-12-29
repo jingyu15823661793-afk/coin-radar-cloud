@@ -1,5 +1,5 @@
 {
- "cursor": 1798573993,
+ "cursor": 1798574079,
  "pending": {
   "6St2LiMWonjxEScyHzQB7u6JnrNaTXTi6ab3ggDCpump": {
    "mint": "6St2LiMWonjxEScyHzQB7u6JnrNaTXTi6ab3ggDCpump",
@@ -10,17 +10,17 @@
    "symbol": "100M",
    "name": "100M Before 2027",
    "added": 1798573691,
-   "retry": 1
+   "retry": 2
   },
-  "B9VJUGNEDH6TXtbWY9mmimjUPoVD338YVF651LSDpump": {
-   "mint": "B9VJUGNEDH6TXtbWY9mmimjUPoVD338YVF651LSDpump",
-   "created": 1798573123,
-   "ts": 1798573929,
-   "grad": 806,
+  "C6s5YMKfAUtuHKtR2siqtLVduWdxPPEt8jbhMs4Rpump": {
+   "mint": "C6s5YMKfAUtuHKtR2siqtLVduWdxPPEt8jbhMs4Rpump",
+   "created": 1798573761,
+   "ts": 1798574079,
+   "grad": 318,
    "same_second": false,
-   "symbol": "ST",
-   "name": "Supertrump",
-   "added": 1798574013
+   "symbol": "量子",
+   "name": "量子猫 60",
+   "added": 1798574298
   }
  },
  "seen": {
@@ -104,12 +104,13 @@
   "GXZ1dGiwKeHtG7vRjTb1532Pb6mmq6j4VjwQBiXhpump": 1798574013,
   "9xuGUEJ63Ffx9MTASqgE64ivsSD6HkgQLRd4iazKpump": 1798574013,
   "5PsVcf2LoHSqjpmiU2cu6K1pA8UVPa1EoRhtfyjqpump": 1798574013,
-  "G5azFAdVQTScxqnv4scWbKC7V9PMFg45qHeg5xaXEBVe": 1798574013
+  "G5azFAdVQTScxqnv4scWbKC7V9PMFg45qHeg5xaXEBVe": 1798574013,
+  "B9VJUGNEDH6TXtbWY9mmimjUPoVD338YVF651LSDpump": 1798574298
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 186,
-  "slow": 70,
+  "events": 189,
+  "slow": 71,
   "hits": 0,
   "hits_list": []
  },
