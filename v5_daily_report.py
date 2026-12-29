@@ -134,14 +134,18 @@ def main():
     shadow_stat["confirm_pass"] = len(shadow_conf_pass)
     shadow_stat["confirm_pass_per_hour"] = round(len(shadow_conf_pass) / max(1.0, (now - t0) / 3600.0), 2)
 
-    # 实盘（真推）
-    live_push = [r for r in pushes if r.get("kind") == "push" and r.get("lane") == "v5"]
+    # 实盘（只看 v5.2 自己推的，v5.1 的旧记录不算）
+    live_push = [r for r in pushes if r.get("kind") == "push" and r.get("lane") == "v5"
+                 and str(r.get("rules_version") or "").startswith("v5.2")]
     live_1h = {}
     for r in live_follow:
-        if r.get("follow_age_s") == 3600 and r.get("mcap") is not None:
-            base = r.get("mcap15") or r.get("mcap10")
-            if base:
-                live_1h[r["mint"]] = r["mcap"] / base
+        if r.get("follow_age_s") != 3600 or r.get("mcap") is None:
+            continue
+        if not str(r.get("rules_version") or "").startswith("v5.2"):
+            continue
+        base = r.get("mcap15") or r.get("mcap10")
+        if base:
+            live_1h[r["mint"]] = r["mcap"] / base
     live_stat = {"pushed": len(live_push), "follow_1h": len(live_1h)}
     if live_1h:
         vals = sorted(live_1h.values())
