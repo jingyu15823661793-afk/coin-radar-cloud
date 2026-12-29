@@ -1,17 +1,6 @@
 {
- "cursor": 1798574079,
+ "cursor": 1798574583,
  "pending": {
-  "6St2LiMWonjxEScyHzQB7u6JnrNaTXTi6ab3ggDCpump": {
-   "mint": "6St2LiMWonjxEScyHzQB7u6JnrNaTXTi6ab3ggDCpump",
-   "created": 1798571291,
-   "ts": 1798573616,
-   "grad": 2325,
-   "same_second": false,
-   "symbol": "100M",
-   "name": "100M Before 2027",
-   "added": 1798573691,
-   "retry": 2
-  },
   "C6s5YMKfAUtuHKtR2siqtLVduWdxPPEt8jbhMs4Rpump": {
    "mint": "C6s5YMKfAUtuHKtR2siqtLVduWdxPPEt8jbhMs4Rpump",
    "created": 1798573761,
@@ -20,7 +9,48 @@
    "same_second": false,
    "symbol": "量子",
    "name": "量子猫 60",
-   "added": 1798574298
+   "added": 1798574298,
+   "retry": 1
+  },
+  "4BnM43hJTPBc1tZnF3cd3WgUsaDQcfKZpgBjBBZSpump": {
+   "mint": "4BnM43hJTPBc1tZnF3cd3WgUsaDQcfKZpgBjBBZSpump",
+   "created": 1798573275,
+   "ts": 1798574349,
+   "grad": 1074,
+   "same_second": false,
+   "symbol": "HHHH",
+   "name": "好好活着",
+   "added": 1798574640
+  },
+  "4RHC7h2NHW4F9yuctVyNVWqzWxShBW9kqKY3Esq5sbRF": {
+   "mint": "4RHC7h2NHW4F9yuctVyNVWqzWxShBW9kqKY3Esq5sbRF",
+   "created": 1798574007,
+   "ts": 1798574361,
+   "grad": 354,
+   "same_second": false,
+   "symbol": "FRAGZ",
+   "name": "Fragz",
+   "added": 1798574640
+  },
+  "7F4SmCrgmiguiXbD3WZaurZgPRb6VX7Z2Bk2USerpump": {
+   "mint": "7F4SmCrgmiguiXbD3WZaurZgPRb6VX7Z2Bk2USerpump",
+   "created": 1798574205,
+   "ts": 1798574506,
+   "grad": 301,
+   "same_second": false,
+   "symbol": "Dreamcoin",
+   "name": "Dreamcoin",
+   "added": 1798574640
+  },
+  "JEAwTwc2ysrHwypKMsHEuLCaV88AVHX67PtHxx3Ypump": {
+   "mint": "JEAwTwc2ysrHwypKMsHEuLCaV88AVHX67PtHxx3Ypump",
+   "created": 1798572882,
+   "ts": 1798574583,
+   "grad": 1701,
+   "same_second": false,
+   "symbol": "LFUEL",
+   "name": "Lunar Fuel",
+   "added": 1798574640
   }
  },
  "seen": {
@@ -105,12 +135,13 @@
   "9xuGUEJ63Ffx9MTASqgE64ivsSD6HkgQLRd4iazKpump": 1798574013,
   "5PsVcf2LoHSqjpmiU2cu6K1pA8UVPa1EoRhtfyjqpump": 1798574013,
   "G5azFAdVQTScxqnv4scWbKC7V9PMFg45qHeg5xaXEBVe": 1798574013,
-  "B9VJUGNEDH6TXtbWY9mmimjUPoVD338YVF651LSDpump": 1798574298
+  "B9VJUGNEDH6TXtbWY9mmimjUPoVD338YVF651LSDpump": 1798574298,
+  "6St2LiMWonjxEScyHzQB7u6JnrNaTXTi6ab3ggDCpump": 1798574640
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 189,
-  "slow": 71,
+  "events": 196,
+  "slow": 75,
   "hits": 0,
   "hits_list": []
  },
