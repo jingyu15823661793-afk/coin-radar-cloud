@@ -1,5 +1,5 @@
 {
- "cursor": 1798586225,
+ "cursor": 1798586421,
  "pending": {
   "HeUJ5xnSozWG49MhMbQjuYQDrP6J57BjqjwdLxgwpump": {
    "mint": "HeUJ5xnSozWG49MhMbQjuYQDrP6J57BjqjwdLxgwpump",
@@ -10,7 +10,7 @@
    "symbol": "OTTER",
    "name": "OTTERPRENEUR",
    "added": 1798585688,
-   "retry": 1
+   "retry": 2
   }
  },
  "seen": {
@@ -164,7 +164,7 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 389,
+  "events": 391,
   "slow": 135,
   "hits": 0,
   "hits_list": []
