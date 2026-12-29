@@ -3204,18 +3204,21 @@
   "ts_epoch": 1798531353,
   "done": [
    60,
-   120
+   120,
+   180
   ],
-  "alerted": false,
-  "checked_at": 1798531531
+  "alerted": true,
+  "checked_at": 1798531645,
+  "reason": "crash"
  },
  "8Da6e9tdmAwx6oMP31J67tYSgTkHE9nxKQbGFBtipump": {
   "ts_epoch": 1798531356,
   "done": [
    60,
-   120
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798531531
+  "checked_at": 1798531645
  }
 }
