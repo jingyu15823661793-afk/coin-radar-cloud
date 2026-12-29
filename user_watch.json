@@ -1,0 +1,21 @@
+{
+ "_note": "用户自选盯盘名单：coins 里加/删 mint 即可；added_at 是观察起点(epoch秒)，until_hours 到期自动停止。push_every_min=定期推送间隔；alert_move_pct=相对上次推送的异动阈值(%)；push=false 则只记不推。",
+ "push": true,
+ "push_every_min": 15,
+ "alert_move_pct": 8,
+ "until_hours": 24,
+ "coins": [
+  {
+   "mint": "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump",
+   "symbol": "2027",
+   "name": "Live Until 2027",
+   "added_at": 1798543597
+  },
+  {
+   "mint": "7c7ztKGreYR7fYyQQDeK2EHFNmyJjydqeZBtcymSpump",
+   "symbol": "MEOWZILLA",
+   "name": "Meowzilla",
+   "added_at": 1798543597
+  }
+ ]
+}
