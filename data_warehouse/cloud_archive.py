@@ -73,7 +73,7 @@ def get(url, timeout=25, retry=True):
             c = str(e.code)
             STAT["http_codes"][c] = STAT["http_codes"].get(c, 0) + 1
             body = e.read(150).decode("utf-8", "replace")
-            if e.code in (402, 429, 503):
+            if e.code in (401, 402, 403, 429, 503):
                 STAT["rate_hits"] += 1
                 if retry and rotate_key():
                     time.sleep(3.0)
