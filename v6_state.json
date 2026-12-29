@@ -1,17 +1,6 @@
 {
- "cursor": 1798560564,
+ "cursor": 1798560904,
  "pending": {
-  "B7zK9M8fQnQPCcaaSUeA6M4zR3yHGPLjjU2acDhkpump": {
-   "mint": "B7zK9M8fQnQPCcaaSUeA6M4zR3yHGPLjjU2acDhkpump",
-   "created": 1798559183,
-   "ts": 1798560060,
-   "grad": 877,
-   "same_second": false,
-   "symbol": "$FCASTRO",
-   "name": "Further castro ",
-   "added": 1798560224,
-   "retry": 2
-  },
   "HFcrkV9aXC6Zt5Ei8pF1FDmjrTBYFRJrzA5ahwU6pump": {
    "mint": "HFcrkV9aXC6Zt5Ei8pF1FDmjrTBYFRJrzA5ahwU6pump",
    "created": 1798560020,
@@ -21,7 +10,37 @@
    "symbol": "ICI",
    "name": "Infinite Capital Injection",
    "added": 1798560465,
-   "retry": 1
+   "retry": 2
+  },
+  "7DPDLC4Pf49hjPGanTvs7s2FLtts3tcF4Bq47gRJpump": {
+   "mint": "7DPDLC4Pf49hjPGanTvs7s2FLtts3tcF4Bq47gRJpump",
+   "created": 1798524937,
+   "ts": 1798560897,
+   "grad": 35960,
+   "same_second": false,
+   "symbol": "TABS",
+   "name": "Tabs",
+   "added": 1798561057
+  },
+  "9VkXeMfL8WF4KViDi2cujEqUuHr5BrLXLzetRrVWpump": {
+   "mint": "9VkXeMfL8WF4KViDi2cujEqUuHr5BrLXLzetRrVWpump",
+   "created": 1798560582,
+   "ts": 1798560904,
+   "grad": 322,
+   "same_second": false,
+   "symbol": "Cheddar",
+   "name": "Cheddar",
+   "added": 1798561057
+  },
+  "HktpFJxGoeCadBSkdnREi6rZmMsBcfhdz4JBro2qpump": {
+   "mint": "HktpFJxGoeCadBSkdnREi6rZmMsBcfhdz4JBro2qpump",
+   "created": 1798559606,
+   "ts": 1798560904,
+   "grad": 1298,
+   "same_second": false,
+   "symbol": "2050",
+   "name": "Solana 2050",
+   "added": 1798561057
   }
  },
  "seen": {
@@ -39,12 +58,13 @@
   "GMhQvL18eusUK5steJta34Jt2TNAT86X1uPgPHUCqEiH": 1798560224,
   "4FH8aSt6vWwVLv5VWd7pEKL487PxBbh98B1dTHFupump": 1798560224,
   "52BASw1LZCdp3CX3J6Pjt7QfomHjMSNNQ8ixU8o2pump": 1798560465,
-  "CRhBb9KKS72qvZA6rmeARCrcUfZgHTapQBV4UxeHpump": 1798560465
+  "CRhBb9KKS72qvZA6rmeARCrcUfZgHTapQBV4UxeHpump": 1798560465,
+  "B7zK9M8fQnQPCcaaSUeA6M4zR3yHGPLjjU2acDhkpump": 1798561057
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 8,
-  "slow": 4,
+  "events": 12,
+  "slow": 7,
   "hits": 0,
   "hits_list": []
  }
