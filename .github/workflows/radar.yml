@@ -259,7 +259,7 @@ jobs:
         run: |
           python v5_daily_report.py
 
-      - name: 毕业雷达 v6（严格规则 · 宁缺勿滥：慢毕业≥5分钟 + 毕业后第5分钟市值≥$20万 · 先影子记账）
+      - name: 毕业雷达 v6（严格规则 · 宁缺勿滥：慢毕业≥5分钟 + 毕业后第5分钟市值≥$20万 · 已开真推）
         continue-on-error: true
         timeout-minutes: 4
         env:
@@ -269,8 +269,8 @@ jobs:
           PDK: ${{ secrets.PUMPDATA_KEY }}
           MODE: ${{ github.event.inputs.mode || 'normal' }}
           # 2026-12-29 用户拍板：宁缺勿滥，只做严格规则这一条线（27天30个 / ≈1.1个每天 / 22个后来≥$1M≥3x）。
-          # 影子期先记账；开真推改成 '1' 且下面 --shadow 改 --live。
-          V6_PUSH_ENABLED: '0'
+          # 2026-12-30 03:20 用户要求「命中了推我看看啥样」→ 开真推（V6_PUSH_ENABLED=1 + --live）。
+          V6_PUSH_ENABLED: '1'
         run: |
           case "$MODE" in
             test|dry)
@@ -278,8 +278,8 @@ jobs:
               python v6_graduation_radar.py --dry
               ;;
             *)
-              echo "=== 毕业雷达 v6（影子：拉毕业事件→毕业后5分钟测市值→命中只记账）==="
-              python v6_graduation_radar.py --shadow
+              echo "=== 毕业雷达 v6（真推：拉毕业事件→毕业后5分钟测市值→命中即推送+记24h路径）==="
+              python v6_graduation_radar.py --live
               ;;
           esac
 
