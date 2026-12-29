@@ -1,5 +1,5 @@
 {
- "cursor": 1798572787,
+ "cursor": 1798573373,
  "pending": {
   "AkPrnr24NoPaskfFmx8eVYH4M6A78h8XM6oRWCXEpump": {
    "mint": "AkPrnr24NoPaskfFmx8eVYH4M6A78h8XM6oRWCXEpump",
@@ -10,7 +10,7 @@
    "symbol": "DCHIMP",
    "name": "Don’t chimp out",
    "added": 1798572233,
-   "retry": 1
+   "retry": 2
   },
   "GXZ1dGiwKeHtG7vRjTb1532Pb6mmq6j4VjwQBiXhpump": {
    "mint": "GXZ1dGiwKeHtG7vRjTb1532Pb6mmq6j4VjwQBiXhpump",
@@ -20,7 +20,8 @@
    "same_second": false,
    "symbol": "22M",
    "name": "22 Million Dollars In 3 Hours",
-   "added": 1798572839
+   "added": 1798572839,
+   "retry": 1
   },
   "9xuGUEJ63Ffx9MTASqgE64ivsSD6HkgQLRd4iazKpump": {
    "mint": "9xuGUEJ63Ffx9MTASqgE64ivsSD6HkgQLRd4iazKpump",
@@ -30,7 +31,8 @@
    "same_second": false,
    "symbol": "$RM",
    "name": "RM",
-   "added": 1798572839
+   "added": 1798572839,
+   "retry": 1
   }
  },
  "seen": {
@@ -104,12 +106,17 @@
   "EFL4jAYWxrtsHM2foAkjgmsCQRTFAhuPivV9uxc7pump": 1798571726,
   "2oKo2MqEoL2aTELaozyieW1NFNgGM9pMjKoPH3Xspump": 1798572839,
   "F3PWGvhWwqMwA6LvWFiNr7uB5swXCw4n1ijLiZMupump": 1798572839,
-  "5ujK7AF8e2LTmZD1McuUPygJtAy7hkxmapPnM2LMpump": 1798572839
+  "5ujK7AF8e2LTmZD1McuUPygJtAy7hkxmapPnM2LMpump": 1798572839,
+  "JAie4iuEfhGoMEF4sjZpGKfd3JuKTTky9omF6zn6pump": 1798573423,
+  "DDXf2birGAMgfPzLnqxLfjUMawU9ya7Qepc7ruvmpump": 1798573423,
+  "5ie2HwBueD61CHJHSy7o6pW8441YSXEKai9pFDwLpump": 1798573423,
+  "C1uHiNRPffQrMd9ejdYtg1fgWRSb9SoAS9PXV5gSpump": 1798573423,
+  "EHDW1NAgW32PHuYJ7GSw521MRPWnm4Bt1Rd8uuVpump": 1798573423
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 165,
-  "slow": 61,
+  "events": 178,
+  "slow": 66,
   "hits": 0,
   "hits_list": []
  },
