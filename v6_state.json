@@ -1,17 +1,6 @@
 {
- "cursor": 1798586765,
- "pending": {
-  "CEc9GDPkb5HtYJmAYhXTvVhgUQG5tf7Z3tpwedMzpump": {
-   "mint": "CEc9GDPkb5HtYJmAYhXTvVhgUQG5tf7Z3tpwedMzpump",
-   "created": 1798572349,
-   "ts": 1798586561,
-   "grad": 14212,
-   "same_second": false,
-   "symbol": "GROK",
-   "name": "No, I am not correcting myself",
-   "added": 1798586878
-  }
- },
+ "cursor": 1798587178,
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -160,11 +149,12 @@
   "Ac3xQo2SemexctXpFyoiyCoQRW1w286LPxkL7NSo83a8": 1798586302,
   "oE8L5BkgfmnVWCy63vHeARqDhVdrD3xTxBBEKKZpump": 1798586302,
   "8AsSsQVYMdGg3pkjLG1ibuYMmyjya5991bCabgjwordy": 1798586302,
-  "HeUJ5xnSozWG49MhMbQjuYQDrP6J57BjqjwdLxgwpump": 1798586878
+  "HeUJ5xnSozWG49MhMbQjuYQDrP6J57BjqjwdLxgwpump": 1798586878,
+  "CEc9GDPkb5HtYJmAYhXTvVhgUQG5tf7Z3tpwedMzpump": 1798587198
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 397,
+  "events": 401,
   "slow": 136,
   "hits": 0,
   "hits_list": []
