@@ -1,5 +1,5 @@
 {
- "cursor": 1798561233,
+ "cursor": 1798561495,
  "pending": {
   "7DPDLC4Pf49hjPGanTvs7s2FLtts3tcF4Bq47gRJpump": {
    "mint": "7DPDLC4Pf49hjPGanTvs7s2FLtts3tcF4Bq47gRJpump",
@@ -10,7 +10,17 @@
    "symbol": "TABS",
    "name": "Tabs",
    "added": 1798561057,
-   "retry": 1
+   "retry": 2
+  },
+  "5243jvC3HG9XhNaGvAt87bE1swhEhkso5hiHe9s2pump": {
+   "mint": "5243jvC3HG9XhNaGvAt87bE1swhEhkso5hiHe9s2pump",
+   "created": 1798560289,
+   "ts": 1798561388,
+   "grad": 1099,
+   "same_second": false,
+   "symbol": "OTTER",
+   "name": "OTTERPRENEUR",
+   "added": 1798561675
   }
  },
  "seen": {
@@ -36,8 +46,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 14,
-  "slow": 7,
+  "events": 18,
+  "slow": 8,
   "hits": 0,
   "hits_list": []
  }
