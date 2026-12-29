@@ -600,7 +600,7 @@ def main():
 
     same_second_set = load_same_second_set()
     mcap5_map = load_self_mcap5()
-    pushed = judged = passed = pre_passed = conf_passed = fetch_err = 0
+    pushed = judged = passed = pre_passed = conf_passed = conf_judged = fetch_err = 0
 
     # 3) 抓 /now 并落快照
     if todo:
@@ -657,6 +657,7 @@ def main():
         if not s15 or not w.get("pre") or w.get("conf_done"):
             continue
         w["conf_done"] = True
+        conf_judged += 1
         ok_conf, why_conf = judge_conf(s10, s15)
         w["conf"] = bool(ok_conf)
         w["conf_why"] = why_conf
@@ -843,7 +844,8 @@ def main():
                   "exit_deadline_s": EXIT_DEADLINE_S},
         "this_run": {"new_watch": added, "slot_tasks": len(todo), "fetch_err": fetch_err,
                      "judged": judged, "pre_passed": pre_passed,
-                     "conf_passed": conf_passed, "passed": passed, "pushed": pushed,
+                     "conf_judged": conf_judged, "conf_passed": conf_passed,
+                     "passed": passed, "pushed": pushed,
                      "follow_due": len(ftodo), "follow_done": follow_done, "exit_n": exit_n},
         "today": {"judged": st["judged_today"], "conf_passed": st["conf_today"],
                   "passed": st["pass_today"], "pushed": st["pushed_today"],
@@ -855,8 +857,8 @@ def main():
     if not dry:
         save_state(st)
         save_status(status)
-    print("[完成] 粗筛判%d 过%d 确认过%d 推送%d 抓取失败%d 跟踪%d 退出%d 耗时%.1fs | 今日 确认过%d 推送%d 影子过%d"
-          % (judged, pre_passed, conf_passed, pushed, fetch_err, follow_done, exit_n,
+    print("[完成] 粗筛判%d 过%d 确认判%d 过%d 推送%d 抓取失败%d 跟踪%d 退出%d 耗时%.1fs | 今日 确认过%d 推送%d 影子过%d"
+          % (judged, pre_passed, conf_judged, conf_passed, pushed, fetch_err, follow_done, exit_n,
              status["elapsed_s"], st["conf_today"], st["pushed_today"], st["shadow_pass_today"]), flush=True)
 
 
