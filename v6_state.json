@@ -1,37 +1,15 @@
 {
- "cursor": 1798576973,
+ "cursor": 1798577508,
  "pending": {
-  "BEZ9wqBpkiRpPkf8itp2zQXcXSjrV6KSYzStuPSRyX42": {
-   "mint": "BEZ9wqBpkiRpPkf8itp2zQXcXSjrV6KSYzStuPSRyX42",
-   "created": 1798514138,
-   "ts": 1798575981,
-   "grad": 61843,
+  "HUNB3oaVGit75cwnQNrLsdYfWKwXsrpou6eT7RXdpump": {
+   "mint": "HUNB3oaVGit75cwnQNrLsdYfWKwXsrpou6eT7RXdpump",
+   "created": 1798577190,
+   "ts": 1798577508,
+   "grad": 318,
    "same_second": false,
-   "symbol": "NOVALUE",
-   "name": "Routing helper, do not buy",
-   "added": 1798576108,
-   "retry": 2
-  },
-  "BnhjKgsa3BVCvQHMGQXHYQgP7Z4ZDvuKyvu7Se8vgGs": {
-   "mint": "BnhjKgsa3BVCvQHMGQXHYQgP7Z4ZDvuKyvu7Se8vgGs",
-   "created": 1798514015,
-   "ts": 1798576110,
-   "grad": 62095,
-   "same_second": false,
-   "symbol": "NOVALUE",
-   "name": "Routing helper, do not buy",
-   "added": 1798576436,
-   "retry": 2
-  },
-  "3GpSrT1DH3BGqZdUqEKsFhJdyJHxw5HKEHJQDkCcXHMq": {
-   "mint": "3GpSrT1DH3BGqZdUqEKsFhJdyJHxw5HKEHJQDkCcXHMq",
-   "created": 1798576242,
-   "ts": 1798576973,
-   "grad": 731,
-   "same_second": false,
-   "symbol": "QUANT",
-   "name": "QUANTPERP",
-   "added": 1798577055
+   "symbol": "NYC",
+   "name": "NYC",
+   "added": 1798577641
   }
  },
  "seen": {
@@ -133,12 +111,15 @@
   "5PLMd5L8gzYukTspWcv5TF5V3R847ePkqHgMPUKVpump": 1798576436,
   "13n4bK21abhCx56iUkwEc7GqJWTAc8c3wvBDPi97pump": 1798576436,
   "4xgfSDkfnYuR5mGHvsysQzELEgUHBZeA72LvTVNkpump": 1798577055,
-  "GBfaKNsUhD4ufuSSVZND6mFayjWHLfDrpqq24pTypump": 1798577055
+  "GBfaKNsUhD4ufuSSVZND6mFayjWHLfDrpqq24pTypump": 1798577055,
+  "BEZ9wqBpkiRpPkf8itp2zQXcXSjrV6KSYzStuPSRyX42": 1798577641,
+  "BnhjKgsa3BVCvQHMGQXHYQgP7Z4ZDvuKyvu7Se8vgGs": 1798577641,
+  "3GpSrT1DH3BGqZdUqEKsFhJdyJHxw5HKEHJQDkCcXHMq": 1798577641
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 234,
-  "slow": 89,
+  "events": 239,
+  "slow": 90,
   "hits": 0,
   "hits_list": []
  },
