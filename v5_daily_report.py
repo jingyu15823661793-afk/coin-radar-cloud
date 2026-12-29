@@ -138,6 +138,8 @@ def main():
     live_push = [r for r in pushes if r.get("kind") == "push" and r.get("lane") == "v5"
                  and str(r.get("rules_version") or "").startswith("v5.2")]
     live_1h = {}
+    if not live_push:
+        live_follow = []   # v5.2 还没真推过，v5_follow 里同版本的残留跟踪不算实盘成绩
     for r in live_follow:
         if r.get("follow_age_s") != 3600 or r.get("mcap") is None:
             continue
