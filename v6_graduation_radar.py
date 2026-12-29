@@ -1,0 +1,369 @@
+# -*- coding: utf-8 -*-
+"""毕业雷达 v6 · 严格规则（宁缺勿滥）
+=====================================
+唯一入池条件（两条同时满足）：
+  1) 非秒毕业，且毕业耗时 graduated_after_s >= 300 秒（慢毕业）
+  2) 毕业（迁移）后第 5 分钟市值 >= $200,000
+
+口径来源：pumpdata /coin 的 market_cap_usd_at_5m = 毕业后第 5 分钟市值，
+          peak_day1_usd = 首日峰值。回测窗口 2026-11-23 ~ 12-22（27 天、23,909 个已毕业币）：
+  · 27 天只放出 30 个候选（≈1.1 个/天，有 16 天一个都没有）→ 宁缺勿滥
+  · 30/30 首日峰值高于入场；>=1.5x 28 个、>=3x 23 个、>=5x 15 个、>=10x 8 个
+  · 首日峰值 >= $1M 且 >=3x 的 22 个（73%），>= $10M 的 6 个
+  · 前 17 天命中 71%、后 10 天 75%（采样期内）
+  · 峰值不是可落袋收益：峰值多在数小时后，退出纪律要另定、另回测
+
+数据源（都免费，带 key 不限次）：
+  1) GET /graduations/since.json?since=   实时毕业事件（graduated_after_s / same_second / symbol）
+  2) GET /candles/{mint}.json?res=1m      毕业后第 5 分钟那一根 1 分钟 K 的收盘价（SOL）
+                                           × sol_usd × 1e9 = 市值
+  3) GET /now/{mint}.json                 K 线取不到时的兜底（当前市值）
+
+用法：
+  python v6_graduation_radar.py --shadow   # 影子：只记账不推送（默认，workflow 现在跑这个）
+  python v6_graduation_radar.py --live     # 真推（还需环境变量 V6_PUSH_ENABLED=1）
+  python v6_graduation_radar.py --dry      # 只打印，不落盘、不推送
+"""
+import datetime
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+STATE = os.path.join(BASE_DIR, "v6_state.json")
+LOG = os.path.join(BASE_DIR, "v6_log.jsonl")
+PUSH_LOG = os.path.join(BASE_DIR, "v6_push_log.jsonl")
+STATUS = os.path.join(BASE_DIR, "v6_status.json")
+
+URL = "https://pumpdata.fun"
+KEY = (os.environ.get("PTKEY") or os.environ.get("PDK") or "").strip()
+
+MIN_GRAD_S = 300           # 慢毕业门槛（也是“非秒毕业”的充分条件）
+GRAD_PLUS_S = 300          # 毕业后第 5 分钟
+MCAP_MIN = 200000.0        # 毕业后第 5 分钟市值门槛
+MAX_PAGES = 12
+PENDING_TTL = 6 * 3600
+SEEN_TTL = 30 * 86400
+RETRY_MAX = 3
+
+TZ = datetime.timezone(datetime.timedelta(hours=8))
+
+
+# ---------------------------------------------------------------- 基础工具
+def bj(ts):
+    return datetime.datetime.fromtimestamp(int(ts), TZ).strftime("%m-%d %H:%M")
+
+
+def money(v):
+    if v is None:
+        return "-"
+    v = float(v)
+    if v >= 1e8:
+        return "$%.2f亿" % (v / 1e8)
+    if v >= 1e6:
+        return "$%.2fM" % (v / 1e6)
+    if v >= 1e4:
+        return "$%.1fK" % (v / 1e3)
+    return "$%.0f" % v
+
+
+def load_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def save_json(path, obj):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, path)
+
+
+def hget(url, timeout=25):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+    if KEY:
+        req.add_header("x-api-key", KEY)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8", "ignore"))
+
+
+def hget_retry(url, tries=3):
+    for i in range(tries):
+        try:
+            return hget(url)
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                time.sleep(3 + 2 * i)
+                continue
+            if e.code in (400, 401, 402, 403, 404):
+                return None
+            time.sleep(1.0 + i)
+        except Exception:
+            time.sleep(1.0 + i)
+    return None
+
+
+def iso_ts(s):
+    try:
+        return int(datetime.datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc).timestamp())
+    except Exception:
+        return None
+
+
+# ---------------------------------------------------------------- 1) 毕业事件
+def norm_event(g):
+    return {
+        "mint": g.get("mint"),
+        "created": int(g.get("created") or 0),
+        "ts": int(g.get("ts") or 0),
+        "grad": int(g.get("graduated_after_s") or 0),
+        "same_second": bool(g.get("same_second")),
+        "symbol": g.get("symbol") or "",
+        "name": g.get("name") or "",
+    }
+
+
+def fetch_since(cursor):
+    """从 /graduations/since.json 拉 since 之后的事件；返回 (events, covered_from)。"""
+    events = []
+    covered_from = None
+    since = int(cursor)
+    for _ in range(MAX_PAGES):
+        d = hget_retry("%s/graduations/since.json?since=%d" % (URL, since))
+        if not d:
+            break
+        if covered_from is None:
+            ks = iso_ts(d.get("kept_since") or "")
+            covered_from = ks if ks is not None else int(d.get("since") or since)
+        for g in d.get("graduations") or []:
+            if g.get("mint"):
+                events.append(norm_event(g))
+        nxt = int(d.get("next_since") or 0)
+        if not d.get("more") or nxt <= since:
+            break
+        since = nxt
+    return events, covered_from
+
+
+def fetch_from_day_files(from_ts, to_ts):
+    """接口只保留最近 1 小时；空窗用按日毕业名单补齐。"""
+    out = []
+    d0 = datetime.datetime.fromtimestamp(from_ts, datetime.timezone.utc).date()
+    d1 = datetime.datetime.fromtimestamp(to_ts, datetime.timezone.utc).date()
+    day = d0
+    while day <= d1:
+        d = hget_retry("%s/graduations/%s.json" % (URL, day.isoformat()))
+        if d:
+            cols = d.get("columns") or []
+            for row in d.get("graduations") or []:
+                r = dict(zip(cols, row))
+                ts = int(r.get("graduated_at") or 0)
+                if from_ts < ts <= to_ts and r.get("mint"):
+                    out.append({
+                        "mint": r.get("mint"),
+                        "created": int(r.get("created") or 0),
+                        "ts": ts,
+                        "grad": int(r.get("graduated_after_s") or 0),
+                        "same_second": bool(r.get("same_second")),
+                        "symbol": "",
+                        "name": "",
+                    })
+        day += datetime.timedelta(days=1)
+    return out
+
+
+def collect_events(cursor, now):
+    """拉本轮新增毕业事件（含空窗补齐）；返回 (events, new_cursor, ok)。
+    ok=False（接口失败）时不动 cursor，避免漏掉下轮还能补到的事件。"""
+    ev, covered_from = fetch_since(cursor)
+    if covered_from is None:
+        return [], cursor, False
+    if cursor < covered_from - 5:
+        ev += fetch_from_day_files(cursor, covered_from)
+    new_cursor = cursor
+    for g in ev:
+        new_cursor = max(new_cursor, g["ts"])
+    if not ev:
+        new_cursor = max(new_cursor, now)
+    return ev, new_cursor, True
+
+
+# ---------------------------------------------------------------- 2) 市值测量
+def measure_mcap(mint, target, grad_ts):
+    """取“毕业后第 GRAD_PLUS_S 秒”那一刻的市值。
+    优先 1 分钟 K：取覆盖 target 的那一根的收盘价（SOL）× sol_usd × 1e9。
+    取不到再用 /now 当前市值兜底（并标 src=now）。"""
+    d = hget_retry("%s/candles/%s.json?res=1m&from=%d&to=%d" % (URL, mint, target - 180, target + 120))
+    if d:
+        sol = d.get("sol_usd")
+        bars = d.get("candles") or []
+        pick = None
+        for b in bars:
+            s = int(b[0]) // 1000
+            if s <= target < s + 60 and b[4]:
+                pick = b
+                break
+        if pick is None:
+            prev = [b for b in bars if int(b[0]) // 1000 <= target and b[4]]
+            if prev:
+                pick = prev[-1]
+        if pick and sol:
+            try:
+                return float(pick[4]) * float(sol) * 1e9, "candle"
+            except Exception:
+                pass
+    n = hget_retry("%s/now/%s.json" % (URL, mint))
+    if n and n.get("market_cap_usd") is not None:
+        return float(n["market_cap_usd"]), "now"
+    return None, None
+
+
+# ---------------------------------------------------------------- 3) 推送
+def build_push(p, mcap):
+    sym = p.get("symbol") or "?"
+    nm = p.get("name") or ""
+    title = "毕业雷达v6 · %s 毕业后5分 %s" % (sym, money(mcap))
+    rows = []
+    rows.append("**%s** %s" % (sym, ("(%s)" % nm) if nm and nm != sym else ""))
+    rows.append("`%s`" % p["mint"])
+    rows.append("")
+    rows.append("出生 %s（北京） · 毕业耗时 %d 秒（%.1f 分钟，非秒毕业）" % (bj(p["created"]), p["grad"], p["grad"] / 60.0))
+    rows.append("毕业后第 5 分钟市值：%s（门槛 $20 万）" % money(mcap))
+    rows.append("")
+    rows.append("规则：慢毕业（≥5 分钟）+ 毕业后 5 分钟市值 ≥ $20 万。")
+    rows.append("27 天回测 30 个候选：22 个首日峰值 ≥$1M 且 ≥3x、28 个曾 ≥1.5x、无一下跌破入场；峰值不是落袋收益。")
+    rows.append("不是买入信号，自己判断、自己止损。")
+    return title, "\n".join(rows)
+
+
+def push(title, desp, dry):
+    try:
+        from radar import push_notify
+        ok, channel, why = push_notify(title, desp, print, lane="v6", dry=dry)
+    except Exception as e:
+        ok, channel, why = False, "error", str(e)[:120]
+    return ok, channel, why
+
+
+# ---------------------------------------------------------------- main
+def main():
+    argv = sys.argv[1:]
+    dry = "--dry" in argv
+    live = ("--live" in argv) and (os.environ.get("V6_PUSH_ENABLED") == "1")
+    now = int(time.time())
+
+    st = load_json(STATE, {}) if not dry else {}
+    st.setdefault("cursor", now - 3600)
+    st.setdefault("pending", {})
+    st.setdefault("seen", {})
+    st.setdefault("stat", {})
+
+    # 日常滚动
+    st["seen"] = {m: t for m, t in st["seen"].items() if now - int(t) < SEEN_TTL}
+    st["pending"] = {m: p for m, p in st["pending"].items() if now - int(p.get("ts", 0)) < PENDING_TTL}
+
+    # 1) 拉新毕业事件
+    events, new_cursor, ok = collect_events(int(st["cursor"]), now)
+    if ok:
+        st["cursor"] = new_cursor
+
+    n_new = n_slow = 0
+    for g in events:
+        mint = g["mint"]
+        if mint in st["seen"] or mint in st["pending"]:
+            continue
+        n_new += 1
+        if g["same_second"] or g["grad"] < MIN_GRAD_S:
+            continue
+        n_slow += 1
+        g["added"] = now
+        st["pending"][mint] = g
+
+    # 2) 到期（毕业后 5 分钟）的币逐个测市值
+    hits = []
+    for mint, p in list(st["pending"].items()):
+        target = int(p["ts"]) + GRAD_PLUS_S
+        if now < target + 20:
+            continue
+        mcap, src = measure_mcap(mint, target, int(p["ts"]))
+        if mcap is None:
+            p["retry"] = int(p.get("retry") or 0) + 1
+            if p["retry"] >= RETRY_MAX:
+                st["pending"].pop(mint, None)
+                st["seen"][mint] = now
+            continue
+        hit = mcap >= MCAP_MIN
+        rec = {
+            "ts": now,
+            "mint": mint,
+            "symbol": p.get("symbol") or "",
+            "name": p.get("name") or "",
+            "created": p.get("created"),
+            "graduated_at": p.get("ts"),
+            "grad_after_s": p.get("grad"),
+            "mcap_g5": round(mcap, 2),
+            "src": src,
+            "thresh": MCAP_MIN,
+            "hit": bool(hit),
+            "mode": "live" if live else "shadow",
+        }
+        st["pending"].pop(mint, None)
+        st["seen"][mint] = now
+        print("[v6] %s %s grad=%ss mcap_g5=%s %s" % (mint[:8], p.get("symbol") or "?", p.get("grad"), money(mcap), "HIT" if hit else "-"), flush=True)
+        if hit:
+            hits.append((rec, p, mcap))
+        if not dry:
+            with open(LOG, "a", encoding="utf-8") as f:
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+    # 3) 命中 → 推送（shadow 只记账）
+    for rec, p, mcap in hits:
+        title, desp = build_push(p, mcap)
+        ok, channel, why = (False, "shadow", "shadow")
+        print("[v6] HIT %s | %s" % (title, desp.replace("\n", " / ")[:220]), flush=True)
+        if live:
+            ok, channel, why = push(title, desp, False)
+        if not dry:
+            with open(PUSH_LOG, "a", encoding="utf-8") as f:
+                f.write(json.dumps({"ts": now, "iso": bj(now), "mint": rec["mint"], "symbol": rec["symbol"],
+                                    "mcap_g5": rec["mcap_g5"], "live": live, "ok": bool(ok),
+                                    "channel": channel, "why": str(why)[:120]}, ensure_ascii=False) + "\n")
+
+    # 4) 状态落盘
+    day = datetime.datetime.fromtimestamp(now, TZ).strftime("%Y-%m-%d")
+    stat = st.get("stat") or {}
+    if stat.get("day") != day:
+        stat = {"day": day, "events": 0, "slow": 0, "hits": 0, "hits_list": []}
+    stat["events"] = int(stat.get("events", 0)) + n_new
+    stat["slow"] = int(stat.get("slow", 0)) + n_slow
+    for rec, p, mcap in hits:
+        stat["hits"] = int(stat.get("hits", 0)) + 1
+        stat["hits_list"] = (stat.get("hits_list") or [])[-20:] + [{"mint": rec["mint"], "symbol": rec["symbol"],
+                                                                  "mcap_g5": rec["mcap_g5"], "ts": now}]
+    st["stat"] = stat
+    if not dry:
+        save_json(STATE, st)
+        save_json(STATUS, {
+            "checked_at": now,
+            "checked_cn": bj(now),
+            "mode": "live" if live else "shadow",
+            "cursor": st["cursor"],
+            "pending": len(st["pending"]),
+            "today_events": stat.get("events"),
+            "today_slow": stat.get("slow"),
+            "today_hits": stat.get("hits", 0),
+            "today_hits_list": stat.get("hits_list"),
+            "rule": "same_second=false & graduated_after_s>=300 & mcap@grad+300s>=200000",
+        })
+    print("[v6] 事件 %d（慢毕业 %d） 待评测 %d 命中 %d 今日命中 %d" %
+          (n_new, n_slow, len(st["pending"]), len(hits), stat.get("hits", 0)), flush=True)
+
+
+if __name__ == "__main__":
+    main()
