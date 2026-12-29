@@ -1,16 +1,6 @@
 {
- "cursor": 1798580812,
+ "cursor": 1798581161,
  "pending": {
-  "sYPaqnWFdZGSF9iSYzJ5UeYBD8anUK7Z6yHZBv8pump": {
-   "mint": "sYPaqnWFdZGSF9iSYzJ5UeYBD8anUK7Z6yHZBv8pump",
-   "created": 1798578919,
-   "ts": 1798580659,
-   "grad": 1740,
-   "same_second": false,
-   "symbol": "WHOSRIGHT",
-   "name": "SOWHOSRIGHT",
-   "added": 1798580903
-  },
   "FYvRsKJoiEMvtp3cGJPoBUHktSsDGp1ANV2GAHdjpump": {
    "mint": "FYvRsKJoiEMvtp3cGJPoBUHktSsDGp1ANV2GAHdjpump",
    "created": 1798576364,
@@ -19,7 +9,18 @@
    "same_second": false,
    "symbol": "Creator",
    "name": "The Last Human Creator",
-   "added": 1798580903
+   "added": 1798580903,
+   "retry": 1
+  },
+  "3fKdMogLBQGdcMTdYT9ePwLiWMqPmZPMsKFobgsVpump": {
+   "mint": "3fKdMogLBQGdcMTdYT9ePwLiWMqPmZPMsKFobgsVpump",
+   "created": 1798578687,
+   "ts": 1798581054,
+   "grad": 2367,
+   "same_second": false,
+   "symbol": "PLAY",
+   "name": "Playground",
+   "added": 1798581177
   }
  },
  "seen": {
@@ -138,12 +139,13 @@
   "2gxw7nx7Rq8bymkrWmBqDTJ3nzbTYjjEwe85ANJEyac6": 1798580903,
   "5bhxrDR4xjEPoPMhFPDVfGqZE68Sj3bqAgF2XS8qpump": 1798580903,
   "BBFhW453KnajB9xf8sbbk1xZ61Voar5A53owZ9Repump": 1798580903,
-  "7j2L3wnpFKQkMvAtzrkkx2hqDesw6kMJZE9AHpvPpump": 1798580903
+  "7j2L3wnpFKQkMvAtzrkkx2hqDesw6kMJZE9AHpvPpump": 1798580903,
+  "sYPaqnWFdZGSF9iSYzJ5UeYBD8anUK7Z6yHZBv8pump": 1798581177
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 291,
-  "slow": 105,
+  "events": 296,
+  "slow": 106,
   "hits": 0,
   "hits_list": []
  },
