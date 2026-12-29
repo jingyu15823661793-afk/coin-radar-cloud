@@ -1,6 +1,27 @@
 {
- "cursor": 1798567103,
- "pending": {},
+ "cursor": 1798567351,
+ "pending": {
+  "85ML361ohFPdzLivTCaYiCnwA8CPPTjtPoxNSu9E3N3Z": {
+   "mint": "85ML361ohFPdzLivTCaYiCnwA8CPPTjtPoxNSu9E3N3Z",
+   "created": 1798564458,
+   "ts": 1798567132,
+   "grad": 2674,
+   "same_second": false,
+   "symbol": "GTA 6 Coin",
+   "name": "GTA | Official Team",
+   "added": 1798567435
+  },
+  "9JDopb1viVqejM31r1pnD31HeAtBqgqPTHW7eAebpump": {
+   "mint": "9JDopb1viVqejM31r1pnD31HeAtBqgqPTHW7eAebpump",
+   "created": 1798566396,
+   "ts": 1798567351,
+   "grad": 955,
+   "same_second": false,
+   "symbol": "claudio",
+   "name": "claudio",
+   "added": 1798567435
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -55,8 +76,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 88,
-  "slow": 37,
+  "events": 93,
+  "slow": 39,
   "hits": 0,
   "hits_list": []
  },
