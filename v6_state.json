@@ -1,5 +1,5 @@
 {
- "cursor": 1798585670,
+ "cursor": 1798585944,
  "pending": {
   "Ac3xQo2SemexctXpFyoiyCoQRW1w286LPxkL7NSo83a8": {
    "mint": "Ac3xQo2SemexctXpFyoiyCoQRW1w286LPxkL7NSo83a8",
@@ -10,7 +10,7 @@
    "symbol": "paxtt",
    "name": "paxtt",
    "added": 1798585401,
-   "retry": 1
+   "retry": 2
   },
   "HeUJ5xnSozWG49MhMbQjuYQDrP6J57BjqjwdLxgwpump": {
    "mint": "HeUJ5xnSozWG49MhMbQjuYQDrP6J57BjqjwdLxgwpump",
@@ -21,6 +21,26 @@
    "symbol": "OTTER",
    "name": "OTTERPRENEUR",
    "added": 1798585688
+  },
+  "oE8L5BkgfmnVWCy63vHeARqDhVdrD3xTxBBEKKZpump": {
+   "mint": "oE8L5BkgfmnVWCy63vHeARqDhVdrD3xTxBBEKKZpump",
+   "created": 1798585286,
+   "ts": 1798585793,
+   "grad": 507,
+   "same_second": false,
+   "symbol": "HELP",
+   "name": "HELP SOMEBODY",
+   "added": 1798585982
+  },
+  "8AsSsQVYMdGg3pkjLG1ibuYMmyjya5991bCabgjwordy": {
+   "mint": "8AsSsQVYMdGg3pkjLG1ibuYMmyjya5991bCabgjwordy",
+   "created": 1798585414,
+   "ts": 1798585806,
+   "grad": 392,
+   "same_second": false,
+   "symbol": "WORDY",
+   "name": "Launch A Word",
+   "added": 1798585982
   }
  },
  "seen": {
@@ -171,8 +191,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 379,
-  "slow": 133,
+  "events": 383,
+  "slow": 135,
   "hits": 0,
   "hits_list": []
  },
