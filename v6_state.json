@@ -1,17 +1,6 @@
 {
- "cursor": 1798572138,
+ "cursor": 1798572787,
  "pending": {
-  "2oKo2MqEoL2aTELaozyieW1NFNgGM9pMjKoPH3Xspump": {
-   "mint": "2oKo2MqEoL2aTELaozyieW1NFNgGM9pMjKoPH3Xspump",
-   "created": 1798570586,
-   "ts": 1798571165,
-   "grad": 579,
-   "same_second": false,
-   "symbol": "1B",
-   "name": "1B or he dies",
-   "added": 1798571726,
-   "retry": 2
-  },
   "AkPrnr24NoPaskfFmx8eVYH4M6A78h8XM6oRWCXEpump": {
    "mint": "AkPrnr24NoPaskfFmx8eVYH4M6A78h8XM6oRWCXEpump",
    "created": 1798571430,
@@ -20,17 +9,28 @@
    "same_second": false,
    "symbol": "DCHIMP",
    "name": "Don’t chimp out",
-   "added": 1798572233
+   "added": 1798572233,
+   "retry": 1
   },
-  "F3PWGvhWwqMwA6LvWFiNr7uB5swXCw4n1ijLiZMupump": {
-   "mint": "F3PWGvhWwqMwA6LvWFiNr7uB5swXCw4n1ijLiZMupump",
-   "created": 1798571703,
-   "ts": 1798572138,
-   "grad": 435,
+  "GXZ1dGiwKeHtG7vRjTb1532Pb6mmq6j4VjwQBiXhpump": {
+   "mint": "GXZ1dGiwKeHtG7vRjTb1532Pb6mmq6j4VjwQBiXhpump",
+   "created": 1798571894,
+   "ts": 1798572569,
+   "grad": 675,
    "same_second": false,
-   "symbol": "CCM",
-   "name": "Creator Capital Markets",
-   "added": 1798572233
+   "symbol": "22M",
+   "name": "22 Million Dollars In 3 Hours",
+   "added": 1798572839
+  },
+  "9xuGUEJ63Ffx9MTASqgE64ivsSD6HkgQLRd4iazKpump": {
+   "mint": "9xuGUEJ63Ffx9MTASqgE64ivsSD6HkgQLRd4iazKpump",
+   "created": 1798488791,
+   "ts": 1798572658,
+   "grad": 83867,
+   "same_second": false,
+   "symbol": "$RM",
+   "name": "RM",
+   "added": 1798572839
   }
  },
  "seen": {
@@ -101,12 +101,15 @@
   "LoYpyWnv1gnriGomYdShxc9mLS8pGKFD29J2NNppump": 1798571099,
   "H5Uhs53EQceajZju3GVzzNRSC5whLJsMyJk4P83opump": 1798571726,
   "SPusBxtaio8xBcE81YFYf1nLjWGwnqtk5CsMGeYpump": 1798571726,
-  "EFL4jAYWxrtsHM2foAkjgmsCQRTFAhuPivV9uxc7pump": 1798571726
+  "EFL4jAYWxrtsHM2foAkjgmsCQRTFAhuPivV9uxc7pump": 1798571726,
+  "2oKo2MqEoL2aTELaozyieW1NFNgGM9pMjKoPH3Xspump": 1798572839,
+  "F3PWGvhWwqMwA6LvWFiNr7uB5swXCw4n1ijLiZMupump": 1798572839,
+  "5ujK7AF8e2LTmZD1McuUPygJtAy7hkxmapPnM2LMpump": 1798572839
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 156,
-  "slow": 58,
+  "events": 165,
+  "slow": 61,
   "hits": 0,
   "hits_list": []
  },
