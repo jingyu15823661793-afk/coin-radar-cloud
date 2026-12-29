@@ -352,7 +352,7 @@ def main():
             due.append((int(t["grad_ts"]) + lo, m, ph, names))
     due.sort()
     for dl, m, ph, names in due:
-        if B.left() <= 0 or time.time() - t0 > args.max_sec * 0.85:
+        if B.left() <= 0 or B.used >= int(args.budget * 0.5) or time.time() - t0 > args.max_sec * 0.8:
             break
         t = tasks.get(m)
         if not t or ph in t["fs"]:
