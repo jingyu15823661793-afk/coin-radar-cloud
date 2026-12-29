@@ -1,5 +1,5 @@
 {
- "cursor": 1798578768,
+ "cursor": 1798579075,
  "pending": {
   "DV3v9bpBrtfQ5KbLcsGZjCf942SKidxdhFeAernRpump": {
    "mint": "DV3v9bpBrtfQ5KbLcsGZjCf942SKidxdhFeAernRpump",
@@ -10,7 +10,7 @@
    "symbol": "2027",
    "name": "Live Until 2027",
    "added": 1798578498,
-   "retry": 1
+   "retry": 2
   },
   "9RaUyksNUAzc69qAHVc8rx6xX1WVbgPeoj4CaTpppump": {
    "mint": "9RaUyksNUAzc69qAHVc8rx6xX1WVbgPeoj4CaTpppump",
@@ -21,17 +21,7 @@
    "symbol": "Solz",
    "name": "SOLz",
    "added": 1798578498,
-   "retry": 1
-  },
-  "8uJPBSaXhVc4dHwN2GCSv4s5guHfNTdg6x3WnPHfsFBk": {
-   "mint": "8uJPBSaXhVc4dHwN2GCSv4s5guHfNTdg6x3WnPHfsFBk",
-   "created": 1798574509,
-   "ts": 1798578643,
-   "grad": 4134,
-   "same_second": false,
-   "symbol": "ETCHD",
-   "name": "Etchd",
-   "added": 1798578826
+   "retry": 2
   },
   "GkBK4D1JevFqfBxGUAxcbS346FikhsRke5iwT4ZARMf": {
    "mint": "GkBK4D1JevFqfBxGUAxcbS346FikhsRke5iwT4ZARMf",
@@ -41,27 +31,8 @@
    "same_second": false,
    "symbol": "VR",
    "name": "Vexigle Raccoon",
-   "added": 1798578826
-  },
-  "9rYDpHx7DjTAGMryAJgaYKhVPjbqtgXyute3Me6Apump": {
-   "mint": "9rYDpHx7DjTAGMryAJgaYKhVPjbqtgXyute3Me6Apump",
-   "created": 1798578345,
-   "ts": 1798578655,
-   "grad": 310,
-   "same_second": false,
-   "symbol": "SCOUT",
-   "name": "scoutcoin",
-   "added": 1798578826
-  },
-  "2v958o5EnotDQd9DfZWdoWrQ1ZDRSpxrkQSE2sqkpump": {
-   "mint": "2v958o5EnotDQd9DfZWdoWrQ1ZDRSpxrkQSE2sqkpump",
-   "created": 1798578306,
-   "ts": 1798578700,
-   "grad": 394,
-   "same_second": false,
-   "symbol": "SPACEWALK",
-   "name": "NASA Spacewalk",
-   "added": 1798578826
+   "added": 1798578826,
+   "retry": 1
   }
  },
  "seen": {
@@ -168,11 +139,14 @@
   "BnhjKgsa3BVCvQHMGQXHYQgP7Z4ZDvuKyvu7Se8vgGs": 1798577641,
   "3GpSrT1DH3BGqZdUqEKsFhJdyJHxw5HKEHJQDkCcXHMq": 1798577641,
   "HUNB3oaVGit75cwnQNrLsdYfWKwXsrpou6eT7RXdpump": 1798578219,
-  "2zWufzbmWwPqLMF6oNQsx4te3yMTNtMphNtCXU8epump": 1798578219
+  "2zWufzbmWwPqLMF6oNQsx4te3yMTNtMphNtCXU8epump": 1798578219,
+  "8uJPBSaXhVc4dHwN2GCSv4s5guHfNTdg6x3WnPHfsFBk": 1798579102,
+  "9rYDpHx7DjTAGMryAJgaYKhVPjbqtgXyute3Me6Apump": 1798579102,
+  "2v958o5EnotDQd9DfZWdoWrQ1ZDRSpxrkQSE2sqkpump": 1798579102
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 260,
+  "events": 266,
   "slow": 97,
   "hits": 0,
   "hits_list": []
