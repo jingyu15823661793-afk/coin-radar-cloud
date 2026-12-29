@@ -1,17 +1,6 @@
 {
- "cursor": 1798583208,
+ "cursor": 1798583546,
  "pending": {
-  "CCyb9eNGpavCX6tWoaiULQU6jZwZFxSMLSN1N79Cpump": {
-   "mint": "CCyb9eNGpavCX6tWoaiULQU6jZwZFxSMLSN1N79Cpump",
-   "created": 1798581937,
-   "ts": 1798582525,
-   "grad": 588,
-   "same_second": false,
-   "symbol": "TRMPLIBRE",
-   "name": "Trmpo Libre",
-   "added": 1798582670,
-   "retry": 2
-  },
   "7J7tFvoNuHz9QhcRH3Xy9ua5bmQ119zBTQnAjaTypump": {
    "mint": "7J7tFvoNuHz9QhcRH3Xy9ua5bmQ119zBTQnAjaTypump",
    "created": 1798582174,
@@ -21,7 +10,7 @@
    "symbol": "sol",
    "name": "Love Beyond Anatomy",
    "added": 1798582987,
-   "retry": 1
+   "retry": 2
   },
   "FXV1LdpTyKVXejfhsdPhv68z3CkniRfv8RVrXeAuM7su": {
    "mint": "FXV1LdpTyKVXejfhsdPhv68z3CkniRfv8RVrXeAuM7su",
@@ -31,7 +20,8 @@
    "same_second": false,
    "symbol": "NOVALUE",
    "name": "Routing helper, do not buy",
-   "added": 1798583287
+   "added": 1798583287,
+   "retry": 1
   },
   "6p2jAcbdq1WsqcFY4vqhHViGufTrxVFdJ1FgDqfNYxSs": {
    "mint": "6p2jAcbdq1WsqcFY4vqhHViGufTrxVFdJ1FgDqfNYxSs",
@@ -41,7 +31,18 @@
    "same_second": false,
    "symbol": "BA52",
    "name": "battery buy",
-   "added": 1798583287
+   "added": 1798583287,
+   "retry": 1
+  },
+  "CRJ8kAqZqkU8ZfnmPsjms43gqy3883s6ZcUMqurepump": {
+   "mint": "CRJ8kAqZqkU8ZfnmPsjms43gqy3883s6ZcUMqurepump",
+   "created": 1798582993,
+   "ts": 1798583329,
+   "grad": 336,
+   "same_second": false,
+   "symbol": "DGIT",
+   "name": "Degenerative intelligence token",
+   "added": 1798583570
   }
  },
  "seen": {
@@ -173,12 +174,13 @@
   "GQePs4RwKrRScwfHNYTE1m98Y1iERuUDURhi7eQppump": 1798582987,
   "91npJoAirfKLsaLgw7Huk523ba7R8QN4mSSgh31Gpump": 1798583287,
   "BeXastreHh4KkM1zhAm8stVgdyj4AogoRu3318iBpump": 1798583287,
-  "BjJHNHcewcu546Zn6YH69VfPBR8p2kPRiZkxjZxWpump": 1798583287
+  "BjJHNHcewcu546Zn6YH69VfPBR8p2kPRiZkxjZxWpump": 1798583287,
+  "CCyb9eNGpavCX6tWoaiULQU6jZwZFxSMLSN1N79Cpump": 1798583570
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 340,
-  "slow": 120,
+  "events": 344,
+  "slow": 121,
   "hits": 0,
   "hits_list": []
  },
