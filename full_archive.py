@@ -127,7 +127,8 @@ def gh_api(method, path, data=None, raw=False, ctype="application/json"):
     tok = os.environ.get("GITHUB_TOKEN") or ""
     if not tok:
         return None
-    req = urllib.request.Request("https://api.github.com" + path, data=data, method=method,
+    url = path if path.startswith("http") else ("https://api.github.com" + path)
+    req = urllib.request.Request(url, data=data, method=method,
                                  headers={"Authorization": "Bearer " + tok, "User-Agent": UA,
                                           "Accept": "application/vnd.github+json", "Content-Type": ctype})
     try:
@@ -167,11 +168,12 @@ def upload_chunk(day_cn, chunk, now):
         log("[upload] 建 release 失败")
         return False
     name = "fa-%s-%d-%s.jsonl.gz" % (day_cn, now, os.environ.get("GITHUB_RUN_ID") or "local")
-    r = gh_api("POST", "/repos/%s/releases/%s/assets?name=%s" % (repo, rel, name), data=blob, ctype="application/gzip")
+    url = "https://uploads.github.com/repos/%s/releases/%s/assets?name=%s" % (repo, rel, name)
+    r = gh_api("POST", url, data=blob, ctype="application/gzip")
     if isinstance(r, dict) and r.get("id"):
         log("[upload] %s %.1fKB records=%d" % (name, len(blob) / 1024.0, len(chunk)))
         return True
-    log("[upload] 失败 %s" % name)
+    log("[upload] 失败 %s (%s)" % (name, str(r)[:200]))
     return False
 
 
@@ -336,30 +338,36 @@ def main():
     tasks = st["tasks"]
     tlist = sorted(tasks.values(), key=lambda x: x["grad_ts"])
 
-    # ---- 3) 指标快照（原样 JSON） ----
+    # ---- 3) 指标快照（原样 JSON）：按截止时间最早优先排队 ----
+    due = []
     for t in tlist:
-        if B.left() <= 0 or time.time() - t0 > args.max_sec * 0.75:
-            break
         m = t["mint"]
         age = now - int(t["grad_ts"])
         for ph, lo, hi, names in PHASES:
             if ph in t["fs"] or age < lo:
                 continue
-            if age > max(hi, lo + 3600 * 12):  # 错过太久（>12h 窗口）就不再补这一档
+            if age > lo + 3600 * 12:  # 错过太久（>12h）就不补这一档了
                 t["fs"].append(ph)
                 continue
-            got = 0
-            for nm in names:
-                if B.left() <= 0:
-                    break
-                p = fetch_field(B, m, nm)
-                if p is not None:
-                    chunk.append({"k": "field", "mint": m, "phase": ph, "name": nm, "t": now, "payload": p})
-                    got += 1
-                    stat["fields"] += 1
-            if got == len(names):
-                t["fs"].append(ph)
-            break  # 一次只推进一个档，按顺序来
+            due.append((int(t["grad_ts"]) + lo, m, ph, names))
+    due.sort()
+    for dl, m, ph, names in due:
+        if B.left() <= 0 or time.time() - t0 > args.max_sec * 0.85:
+            break
+        t = tasks.get(m)
+        if not t or ph in t["fs"]:
+            continue
+        got = 0
+        for nm in names:
+            if B.left() <= 0:
+                break
+            p = fetch_field(B, m, nm)
+            if p is not None:
+                chunk.append({"k": "field", "mint": m, "phase": ph, "name": nm, "t": now, "payload": p})
+                got += 1
+                stat["fields"] += 1
+        if got == len(names):
+            t["fs"].append(ph)
 
     # ---- 4) 1m K 线（含成交量，补到毕业+24h） ----
     for t in tlist:
