@@ -114,10 +114,15 @@ def http_json(url, tries=6):
 
 
 def candles(mint, frm, to):
+    t0 = time.time()
     d = http_json("%s/candles/%s.json?res=1m&from=%d&to=%d" % (URL, mint, int(frm), int(to)))
+    dt = time.time() - t0
+    cs = (d or {}).get("candles") or []
+    if dt > 3.0:
+        log("[slow] %.1fs win=%dmin bars=%d" % (dt, (int(to) - int(frm)) // 60, len(cs)))
     if not d:
         return [], None, False
-    return (d.get("candles") or []), d.get("sol_usd"), bool(d.get("more"))
+    return cs, d.get("sol_usd"), bool(d.get("more"))
 
 
 def collect_events(now):
