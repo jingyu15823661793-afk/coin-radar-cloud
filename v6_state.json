@@ -1,5 +1,5 @@
 {
- "cursor": 1798588354,
+ "cursor": 1798588638,
  "pending": {
   "7METQZWR3Tdr5YPVd8womXqeLd6jyCosKK9Ry5apRPZe": {
    "mint": "7METQZWR3Tdr5YPVd8womXqeLd6jyCosKK9Ry5apRPZe",
@@ -9,7 +9,8 @@
    "same_second": false,
    "symbol": "cshhrm",
    "name": "cash harmonica chillz",
-   "added": 1798588388
+   "added": 1798588388,
+   "retry": 1
   },
   "9L9PXib18595acYmqkWiYAg8vMsJSCC4hVcDkJJo4vk1": {
    "mint": "9L9PXib18595acYmqkWiYAg8vMsJSCC4hVcDkJJo4vk1",
@@ -19,7 +20,28 @@
    "same_second": false,
    "symbol": "RIBBIT",
    "name": "siren gill",
-   "added": 1798588388
+   "added": 1798588388,
+   "retry": 1
+  },
+  "AqVaCBbzUbgxEpP5ww7s9M171MA971524vtBjHUapump": {
+   "mint": "AqVaCBbzUbgxEpP5ww7s9M171MA971524vtBjHUapump",
+   "created": 1798578255,
+   "ts": 1798588511,
+   "grad": 10256,
+   "same_second": false,
+   "symbol": "HTW",
+   "name": "Hold To Win",
+   "added": 1798588699
+  },
+  "4R9zQwkdNHEVN4BmnL7uutDu3aUPKNALhigskeompump": {
+   "mint": "4R9zQwkdNHEVN4BmnL7uutDu3aUPKNALhigskeompump",
+   "created": 1798587787,
+   "ts": 1798588570,
+   "grad": 783,
+   "same_second": false,
+   "symbol": "GG",
+   "name": "Gym Guide",
+   "added": 1798588699
   }
  },
  "seen": {
@@ -175,8 +197,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 414,
-  "slow": 138,
+  "events": 420,
+  "slow": 140,
   "hits": 0,
   "hits_list": []
  },
