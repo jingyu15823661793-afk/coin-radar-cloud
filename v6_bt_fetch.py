@@ -44,16 +44,30 @@ def log(*a):
     print(*a, flush=True)
 
 
-def http_json(url, tries=10):
-    """带 key 池轮换：429 且 retryAfter 很大 => 这把 key 被当无 key 限流（失效），丢掉换下一把。"""
+_LAST = [0.0]
+MIN_GAP = 0.85  # 实测 >1.3 次/秒就 429；这里留足余量，所有请求串行 + 全局最小间隔
+
+
+def _pace():
+    gap = time.time() - _LAST[0]
+    if gap < MIN_GAP:
+        time.sleep(MIN_GAP - gap)
+    _LAST[0] = time.time()
+
+
+def http_json(url, tries=6):
+    """全局限速 + key 池轮换。
+    429 且 retryAfter 很大(>120s) => 这把 key 被当无 key 限流（失效），丢掉换下一把。
+    429 且 retryAfter 很小 => 等一下原样重试；中等(>15s)且有多把 key => 换一把立刻试。"""
     global KI
     last = None
     for i in range(tries):
+        _pace()
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
         if KEYS:
             req.add_header("x-api-key", KEYS[KI % len(KEYS)])
         try:
-            with urllib.request.urlopen(req, timeout=45) as r:
+            with urllib.request.urlopen(req, timeout=25) as r:
                 return json.loads(r.read().decode("utf-8", "ignore"))
         except urllib.error.HTTPError as e:
             last = e
@@ -70,22 +84,24 @@ def http_json(url, tries=10):
                     ra = float(body["free_tier"]["resets_in_s"])
             except Exception:
                 pass
-            if e.code == 429 and KEYS and ra > 600:
-                log("[keydead] key#%d 429 retryAfter=%.0fs -> drop (%d left)" % (KI % len(KEYS), ra, len(KEYS) - 1))
-                KEYS.pop(KI % len(KEYS))
-                KI = 0
-                if not KEYS:
-                    log("[stop] no usable key left (keyless quota exhausted)")
-                    return None
-                continue
-            if e.code in (429, 503):
-                if KEYS and len(KEYS) > 1:
-                    KI = (KI + 1) % len(KEYS)
-                    time.sleep(0.5)
+            if e.code == 429 and ra > 120:
+                if KEYS:
+                    log("[keydead] key#%d 429 retryAfter=%.0fs -> drop (%d left)" % (KI % len(KEYS), ra, len(KEYS) - 1))
+                    KEYS.pop(KI % len(KEYS))
+                    KI = 0
+                    if not KEYS:
+                        log("[stop] no usable key left (keyless quota exhausted)")
+                        return None
                     continue
-                wait = min(max(ra or 2.0, 1.0), 30.0)
-                log("[retry] %s %s wait %.1fs (%d/%d)" % (url.split("?")[0][-48:], e.code, wait, i + 1, tries))
-                time.sleep(wait)
+                log("[stop] 429 retryAfter=%.0fs (keyless capped)" % ra)
+                return None
+            if e.code in (429, 503):
+                if ra > 15 and len(KEYS) > 1:
+                    KI = (KI + 1) % len(KEYS)
+                    continue
+                wait = min(max(ra or 2.0, 1.0), 20.0)
+                log("[retry] %s %s wait %.1fs (%d/%d)" % (url.split("?")[0][-40:], e.code, wait, i + 1, tries))
+                time.sleep(wait + 0.3)
                 continue
             if e.code in (400, 404, 401, 403):
                 return None
@@ -162,14 +178,18 @@ def collect_events(now):
 
 def pick_entry(bars, target, sol):
     """与 v6 measure_mcap 同口径：取覆盖 target 的 bar 的 close；没有就取 target 之前最近一根。"""
+    def _sec(x):
+        x = int(x)
+        return x // 1000 if x > 10 ** 11 else x
+
     pick = None
     for b in bars:
-        s = int(b[0]) // 1000
+        s = _sec(b[0])
         if s <= target < s + 60 and b[4]:
             pick = b
             break
     if pick is None:
-        prev = [b for b in bars if int(b[0]) // 1000 <= target and b[4]]
+        prev = [b for b in bars if _sec(b[0]) <= target and b[4]]
         if prev:
             pick = prev[-1]
     if pick and sol:
@@ -261,7 +281,7 @@ def main():
             rec["last_ts"] = bl[-1][0] if bl else None
             path_f.write(json.dumps({"mint": mint, "sym": it["sym"], "created": it["created"],
                                      "grad_ts": grad_ts, "grad_after_s": it["grad_after_s"],
-                                     "entry_ts": target, "entry_ts_bar": entry_bar[0] // 1000 if entry_bar else None,
+                                     "entry_ts": target, "entry_ts_bar": (int(entry_bar[0]) // 1000 if int(entry_bar[0]) > 10 ** 11 else int(entry_bar[0])) if entry_bar else None,
                                      "entry_price": entry_bar[4] if entry_bar else None,
                                      "mcap_entry": round(mcap_entry, 1), "sol_usd": sol,
                                      "horizon_end": end, "bars": bl}, ensure_ascii=False) + "\n")
@@ -272,7 +292,6 @@ def main():
             cand_f.flush()
             path_f.flush()
             log("[prog] %d/%d path=%d elapsed=%.1fmin" % (n_done, len(items), n_path, (time.time() - t_start) / 60))
-        time.sleep(0.75)
 
     cand_f.close()
     path_f.close()
