@@ -1,5 +1,5 @@
 {
- "cursor": 1798570395,
+ "cursor": 1798570588,
  "pending": {
   "49nvsWmr7DaNEUNZawAaKjV1C8vsv3NrZBGVjDS3pump": {
    "mint": "49nvsWmr7DaNEUNZawAaKjV1C8vsv3NrZBGVjDS3pump",
@@ -10,7 +10,7 @@
    "symbol": "CAP",
    "name": "cappy",
    "added": 1798570098,
-   "retry": 1
+   "retry": 2
   },
   "H5Uhs53EQceajZju3GVzzNRSC5whLJsMyJk4P83opump": {
    "mint": "H5Uhs53EQceajZju3GVzzNRSC5whLJsMyJk4P83opump",
@@ -20,7 +20,8 @@
    "same_second": false,
    "symbol": "1B",
    "name": "1B Market Cap Before 2027",
-   "added": 1798570423
+   "added": 1798570423,
+   "retry": 1
   },
   "27NA8f2ddDL5aqcYARgEV2MeaztE4SE2xJqH3W77pump": {
    "mint": "27NA8f2ddDL5aqcYARgEV2MeaztE4SE2xJqH3W77pump",
@@ -31,6 +32,16 @@
    "symbol": "2029",
    "name": "Live Until 2029",
    "added": 1798570423
+  },
+  "LoYpyWnv1gnriGomYdShxc9mLS8pGKFD29J2NNppump": {
+   "mint": "LoYpyWnv1gnriGomYdShxc9mLS8pGKFD29J2NNppump",
+   "created": 1798568737,
+   "ts": 1798570588,
+   "grad": 1851,
+   "same_second": false,
+   "symbol": "FAIRS",
+   "name": "Fairs Monkey",
+   "added": 1798570701
   }
  },
  "seen": {
@@ -99,8 +110,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 143,
-  "slow": 52,
+  "events": 144,
+  "slow": 53,
   "hits": 0,
   "hits_list": []
  },
