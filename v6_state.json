@@ -1,38 +1,15 @@
 {
- "cursor": 1798558854,
+ "cursor": 1798559283,
  "pending": {
-  "nNiaQPy4ru9cJK6EvWmxxDoq1Aq6XWAucej98Eipump": {
-   "mint": "nNiaQPy4ru9cJK6EvWmxxDoq1Aq6XWAucej98Eipump",
-   "created": 1798509118,
-   "ts": 1798556695,
-   "grad": 47577,
+  "31rU7XgLawCyqVf21Za3epsUhBceTYiNprPzaYVhB9UL": {
+   "mint": "31rU7XgLawCyqVf21Za3epsUhBceTYiNprPzaYVhB9UL",
+   "created": 1798553842,
+   "ts": 1798559225,
+   "grad": 5383,
    "same_second": false,
-   "symbol": "ELIZABETH",
-   "name": "The Amazon Monkey",
-   "added": 1798558674,
-   "retry": 2
-  },
-  "D9FbJpcEaVMWntDJTHopTyEH9LFWA2znivpA27FKWfnZ": {
-   "mint": "D9FbJpcEaVMWntDJTHopTyEH9LFWA2znivpA27FKWfnZ",
-   "created": 1798553549,
-   "ts": 1798557619,
-   "grad": 4070,
-   "same_second": false,
-   "symbol": "NOVALUE",
-   "name": "Routing helper, do not buy",
-   "added": 1798558674,
-   "retry": 2
-  },
-  "3Dh8qJ6Rwau9ETPnbbfGyEwz2fjGDLv2Sxpr5LpETR7x": {
-   "mint": "3Dh8qJ6Rwau9ETPnbbfGyEwz2fjGDLv2Sxpr5LpETR7x",
-   "created": 1798535503,
-   "ts": 1798557679,
-   "grad": 22176,
-   "same_second": false,
-   "symbol": "NOVALUE",
-   "name": "Routing helper, do not buy",
-   "added": 1798558674,
-   "retry": 2
+   "symbol": "STOZOF",
+   "name": "Stozoflony",
+   "added": 1798559293
   }
  },
  "seen": {
@@ -42,12 +19,15 @@
   "EedxJectatTTS7exV5wGsSGQMhze7vjypYdk7qm2wTpR": 1798558674,
   "5thkWytBDtvLDMKg4qDTZ2txeArKMsL2bqFKeTXbp8NR": 1798558674,
   "9qdJGuM5snXiHd4KTV6d675AbM8eJpzzMWHS1Ur6pump": 1798558674,
-  "CP33LAkZPAHAJ4KLAtgR7YRBHg5bKhRtxmg2B9jpump": 1798559005
+  "CP33LAkZPAHAJ4KLAtgR7YRBHg5bKhRtxmg2B9jpump": 1798559005,
+  "nNiaQPy4ru9cJK6EvWmxxDoq1Aq6XWAucej98Eipump": 1798559293,
+  "D9FbJpcEaVMWntDJTHopTyEH9LFWA2znivpA27FKWfnZ": 1798559293,
+  "3Dh8qJ6Rwau9ETPnbbfGyEwz2fjGDLv2Sxpr5LpETR7x": 1798559293
  },
  "stat": {
   "day": "2026-12-29",
-  "events": 29,
-  "slow": 10,
+  "events": 39,
+  "slow": 11,
   "hits": 0,
   "hits_list": []
  }
