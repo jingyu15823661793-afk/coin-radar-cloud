@@ -1,16 +1,16 @@
 {
- "cursor": 1798571021,
+ "cursor": 1798571277,
  "pending": {
-  "H5Uhs53EQceajZju3GVzzNRSC5whLJsMyJk4P83opump": {
-   "mint": "H5Uhs53EQceajZju3GVzzNRSC5whLJsMyJk4P83opump",
-   "created": 1798569822,
-   "ts": 1798570309,
-   "grad": 487,
+  "2oKo2MqEoL2aTELaozyieW1NFNgGM9pMjKoPH3Xspump": {
+   "mint": "2oKo2MqEoL2aTELaozyieW1NFNgGM9pMjKoPH3Xspump",
+   "created": 1798570586,
+   "ts": 1798571165,
+   "grad": 579,
    "same_second": false,
    "symbol": "1B",
-   "name": "1B Market Cap Before 2027",
-   "added": 1798570423,
-   "retry": 2
+   "name": "1B or he dies",
+   "added": 1798571726,
+   "retry": 1
   }
  },
  "seen": {
@@ -78,12 +78,15 @@
   "FiF8he99eBR4J4W17bDKYPdtQEGcnrjXdBdrdchJpump": 1798570423,
   "49nvsWmr7DaNEUNZawAaKjV1C8vsv3NrZBGVjDS3pump": 1798571099,
   "27NA8f2ddDL5aqcYARgEV2MeaztE4SE2xJqH3W77pump": 1798571099,
-  "LoYpyWnv1gnriGomYdShxc9mLS8pGKFD29J2NNppump": 1798571099
+  "LoYpyWnv1gnriGomYdShxc9mLS8pGKFD29J2NNppump": 1798571099,
+  "H5Uhs53EQceajZju3GVzzNRSC5whLJsMyJk4P83opump": 1798571726,
+  "SPusBxtaio8xBcE81YFYf1nLjWGwnqtk5CsMGeYpump": 1798571726,
+  "EFL4jAYWxrtsHM2foAkjgmsCQRTFAhuPivV9uxc7pump": 1798571726
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 145,
-  "slow": 53,
+  "events": 150,
+  "slow": 56,
   "hits": 0,
   "hits_list": []
  },
