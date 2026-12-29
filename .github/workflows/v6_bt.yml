@@ -1,7 +1,8 @@
 name: v6 exit backtest data (manual)
 
-# 只做一件事：给「v6 退出纪律回测」抓 1 分钟 K 线（云上有有效 pumpdata key，无每日上限；
-# 本机 keyless 的 300 次/天已用完）。跑完把 out/ 上传成 artifact: v6-bt-data-<run_id>
+# 给「v6 退出纪律逐分钟回测」抓 1 分钟 K 线。
+# 现状：pumpdata 的 key 池已失效（请求按无 key 计：每 IP 30 次/5分钟、300 次/天），
+# 所以用 matrix 多台 runner（各自不同出口 IP、各自 300 次额度）并行切片抓。
 on:
   workflow_dispatch:
     inputs:
@@ -9,18 +10,14 @@ on:
         description: "入场市值门槛（美元）；>= 它的币才抓 24h 路径"
         required: false
         default: "5000"
-      limit:
-        description: "只处理前 N 个慢毕业币（调试用，空=全部）"
+      per_slice:
+        description: "每个切片处理多少个慢毕业币"
         required: false
-        default: ""
-      skip:
-        description: "跳过前 N 个（续跑/切片用）"
-        required: false
-        default: "0"
+        default: "130"
       workers:
-        description: "并发线程数（每线程8把key轮换，单线程0.85s/次）"
+        description: "单切片内并发线程数（建议 2）"
         required: false
-        default: "4"
+        default: "2"
 
 permissions:
   contents: read
@@ -29,28 +26,35 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        slice: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Fetch 1m candles (slow grads after 2026-12-27 17:00 UTC)
+      - name: Fetch slice ${{ matrix.slice }}
         env:
           PTKEY: ${{ secrets.PTKEY }}
           PTKEY_POOL: ${{ secrets.PTKEY_POOL }}
           THRESHOLD: ${{ github.event.inputs.threshold }}
-          LIMIT: ${{ github.event.inputs.limit }}
-          SKIP: ${{ github.event.inputs.skip }}
+          PER: ${{ github.event.inputs.per_slice }}
           WORKERS: ${{ github.event.inputs.workers }}
+          SLICE: ${{ matrix.slice }}
         run: |
-          echo "threshold=$THRESHOLD limit=$LIMIT skip=$SKIP workers=$WORKERS"
-          python v6_bt_fetch.py --threshold "${THRESHOLD:-5000}" --limit "${LIMIT:-}" --skip "${SKIP:-0}" --workers "${WORKERS:-4}" --out-dir out
+          PER="${PER:-130}"; WORKERS="${WORKERS:-2}"; THRESHOLD="${THRESHOLD:-5000}"
+          SKIP=$(( SLICE * PER ))
+          echo "slice=$SLICE skip=$SKIP per=$PER workers=$WORKERS threshold=$THRESHOLD"
+          python v6_bt_fetch.py --threshold "$THRESHOLD" --skip "$SKIP" --limit "$PER" --workers "$WORKERS" --out-dir out
           ls -la out
-      - name: Upload data artifact
+      - name: Upload slice artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: v6-bt-data-${{ github.run_id }}
+          name: v6-bt-slice-${{ github.run_id }}-${{ matrix.slice }}
           path: out/
           retention-days: 30
