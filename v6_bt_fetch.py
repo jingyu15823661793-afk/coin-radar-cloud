@@ -58,7 +58,7 @@ class KeyPool:
 
 
 _KEYS = []
-for _v in ((os.environ.get("PTKEY_POOL") or "") + "," + (os.environ.get("PTKEY") or "")).split(","):
+for _v in ((os.environ.get("PTKEY_POOL") or "") + "," + (os.environ.get("PTKEY") or "") + "," + (os.environ.get("PDK") or "")).split(","):
     _k = _v.strip()
     if _k and _k not in _KEYS:
         _KEYS.append(_k)
