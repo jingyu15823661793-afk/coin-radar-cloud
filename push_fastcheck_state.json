@@ -2777,19 +2777,21 @@
   "ts_epoch": 1798514538,
   "done": [
    60,
-   120
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798514704
+  "checked_at": 1798514835
  },
  "GhCoCJ1r2AuHgZvzn5zGBdH7UFfQfrfBuzyTcGT2pump": {
   "ts_epoch": 1798514540,
   "done": [
    60,
-   120
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798514704
+  "checked_at": 1798514835
  },
  "Co7hLdad9kzHpE1qZduwNNFNqPgnntVPGrygLSJpump": {
   "ts_epoch": 1798514542,
@@ -2804,9 +2806,10 @@
   "ts_epoch": 1798514543,
   "done": [
    60,
-   120
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798514704
+  "checked_at": 1798514835
  }
 }
