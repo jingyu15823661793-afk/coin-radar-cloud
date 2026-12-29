@@ -39,6 +39,7 @@ MAIN_FILES = [
     "push_aftercheck_state.json", "data_warehouse/push_aftercheck.jsonl",
     "user_watch.json", "user_watch_log.jsonl", "user_watch_status.json",
     "user_watch_push_log.jsonl",
+    "v6_state.json", "v6_status.json", "v6_log.jsonl", "v6_push_log.jsonl",
 ]
 
 FAST_FILES = [
