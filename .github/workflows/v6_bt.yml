@@ -1,0 +1,46 @@
+name: v6 exit backtest data (manual)
+
+# 只做一件事：给「v6 退出纪律回测」抓 1 分钟 K 线（云上有有效 pumpdata key，无每日上限；
+# 本机 keyless 的 300 次/天已用完）。跑完把 out/ 上传成 artifact: v6-bt-data-<run_id>
+on:
+  workflow_dispatch:
+    inputs:
+      threshold:
+        description: "入场市值门槛（美元）；>= 它的币才抓 24h 路径"
+        required: false
+        default: "5000"
+      limit:
+        description: "只处理前 N 个慢毕业币（调试用，空=全部）"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Fetch 1m candles (slow grads after 2026-12-27 17:00 UTC)
+        env:
+          PTKEY: ${{ secrets.PTKEY }}
+          PTKEY_POOL: ${{ secrets.PTKEY_POOL }}
+          THRESHOLD: ${{ github.event.inputs.threshold }}
+          LIMIT: ${{ github.event.inputs.limit }}
+        run: |
+          echo "threshold=$THRESHOLD limit=$LIMIT"
+          python v6_bt_fetch.py --threshold "${THRESHOLD:-5000}" --limit "${LIMIT:-}" --out-dir out
+          ls -la out
+      - name: Upload data artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v6-bt-data-${{ github.run_id }}
+          path: out/
+          retention-days: 30
