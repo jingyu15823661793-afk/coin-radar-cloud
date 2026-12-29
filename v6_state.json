@@ -1,28 +1,6 @@
 {
- "cursor": 1798585336,
+ "cursor": 1798585670,
  "pending": {
-  "H1CVG6ZF2AdLb3reap1CvR3mTb2ywmLc6T3jJKwBpump": {
-   "mint": "H1CVG6ZF2AdLb3reap1CvR3mTb2ywmLc6T3jJKwBpump",
-   "created": 1798584226,
-   "ts": 1798584533,
-   "grad": 307,
-   "same_second": false,
-   "symbol": "ULTRA",
-   "name": "ULTRAPAID",
-   "added": 1798584788,
-   "retry": 2
-  },
-  "D7k9N74GX2hUX4EfWUEWvv1ZRR4Lz4yQ7ATHzdUrpump": {
-   "mint": "D7k9N74GX2hUX4EfWUEWvv1ZRR4Lz4yQ7ATHzdUrpump",
-   "created": 1798582337,
-   "ts": 1798584577,
-   "grad": 2240,
-   "same_second": false,
-   "symbol": "$LUCK2027",
-   "name": "Lucky 2027",
-   "added": 1798584788,
-   "retry": 2
-  },
   "Ac3xQo2SemexctXpFyoiyCoQRW1w286LPxkL7NSo83a8": {
    "mint": "Ac3xQo2SemexctXpFyoiyCoQRW1w286LPxkL7NSo83a8",
    "created": 1798584570,
@@ -31,17 +9,18 @@
    "same_second": false,
    "symbol": "paxtt",
    "name": "paxtt",
-   "added": 1798585401
+   "added": 1798585401,
+   "retry": 1
   },
-  "9AGUDmgyMS65kHduLMArdugnF9PsAWSDLhEi2YQwpump": {
-   "mint": "9AGUDmgyMS65kHduLMArdugnF9PsAWSDLhEi2YQwpump",
-   "created": 1798584362,
-   "ts": 1798585270,
-   "grad": 908,
+  "HeUJ5xnSozWG49MhMbQjuYQDrP6J57BjqjwdLxgwpump": {
+   "mint": "HeUJ5xnSozWG49MhMbQjuYQDrP6J57BjqjwdLxgwpump",
+   "created": 1798585274,
+   "ts": 1798585670,
+   "grad": 396,
    "same_second": false,
-   "symbol": "mythosfarm",
-   "name": "mythosfarm",
-   "added": 1798585401
+   "symbol": "OTTER",
+   "name": "OTTERPRENEUR",
+   "added": 1798585688
   }
  },
  "seen": {
@@ -185,12 +164,15 @@
   "A1sJD8mz73kctAjftFj394t1exnk6trYwFrXpsDipump": 1798585091,
   "7aQEidMCX3z4tk1XVcAiEgyEtdTy2fPkLHLkmBcbpump": 1798585091,
   "BdtLFesRitzukwsN9oSWUSTjJHm6RXV6tensBzW4pump": 1798585091,
-  "CkjEYCHmUVTpZLaaWyX6QL6s3vTwFLEpnHoWk7pApump": 1798585401
+  "CkjEYCHmUVTpZLaaWyX6QL6s3vTwFLEpnHoWk7pApump": 1798585401,
+  "H1CVG6ZF2AdLb3reap1CvR3mTb2ywmLc6T3jJKwBpump": 1798585688,
+  "D7k9N74GX2hUX4EfWUEWvv1ZRR4Lz4yQ7ATHzdUrpump": 1798585688,
+  "9AGUDmgyMS65kHduLMArdugnF9PsAWSDLhEi2YQwpump": 1798585688
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 373,
-  "slow": 132,
+  "events": 379,
+  "slow": 133,
   "hits": 0,
   "hits_list": []
  },
