@@ -1,5 +1,5 @@
 {
- "cursor": 1798582383,
+ "cursor": 1798582525,
  "pending": {
   "H3yG4D1xEGDMQ1LxvSoCwGaFjyKLJqjMBgtqks2hpump": {
    "mint": "H3yG4D1xEGDMQ1LxvSoCwGaFjyKLJqjMBgtqks2hpump",
@@ -10,17 +10,7 @@
    "symbol": "zug",
    "name": "zuggy",
    "added": 1798582128,
-   "retry": 1
-  },
-  "HCeT45qzi4XTgH22jJQg7Xobg9QG1nAX2WL9kCQqiMga": {
-   "mint": "HCeT45qzi4XTgH22jJQg7Xobg9QG1nAX2WL9kCQqiMga",
-   "created": 1798580913,
-   "ts": 1798582105,
-   "grad": 1192,
-   "same_second": false,
-   "symbol": "PERSONA",
-   "name": "Persona",
-   "added": 1798582128
+   "retry": 2
   },
   "91npJoAirfKLsaLgw7Huk523ba7R8QN4mSSgh31Gpump": {
    "mint": "91npJoAirfKLsaLgw7Huk523ba7R8QN4mSSgh31Gpump",
@@ -30,7 +20,8 @@
    "same_second": false,
    "symbol": "ESC2425262",
    "name": "24252627",
-   "added": 1798582393
+   "added": 1798582393,
+   "retry": 1
   },
   "GQePs4RwKrRScwfHNYTE1m98Y1iERuUDURhi7eQppump": {
    "mint": "GQePs4RwKrRScwfHNYTE1m98Y1iERuUDURhi7eQppump",
@@ -41,6 +32,16 @@
    "symbol": "2027",
    "name": "2027 Coin",
    "added": 1798582393
+  },
+  "CCyb9eNGpavCX6tWoaiULQU6jZwZFxSMLSN1N79Cpump": {
+   "mint": "CCyb9eNGpavCX6tWoaiULQU6jZwZFxSMLSN1N79Cpump",
+   "created": 1798581937,
+   "ts": 1798582525,
+   "grad": 588,
+   "same_second": false,
+   "symbol": "TRMPLIBRE",
+   "name": "Trmpo Libre",
+   "added": 1798582670
   }
  },
  "seen": {
@@ -166,12 +167,13 @@
   "D1yjKx759VwNQwpMPXDhadpAGHKY6bKLKgE1TtsVpump": 1798581797,
   "Dq3ppAW3Y86DTYyCusJ648oBESa9Lq1r7aTtQkSPpump": 1798582128,
   "G7g9euqqn1VJv4HtFGBSLiPTcGwJSeLi6Kf8C5JYpump": 1798582393,
-  "BWt7Yim2JzeKgyc2AVrLrCWXJ8kN3mJ6fssfxDQXpump": 1798582393
+  "BWt7Yim2JzeKgyc2AVrLrCWXJ8kN3mJ6fssfxDQXpump": 1798582393,
+  "HCeT45qzi4XTgH22jJQg7Xobg9QG1nAX2WL9kCQqiMga": 1798582670
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 328,
-  "slow": 114,
+  "events": 331,
+  "slow": 115,
   "hits": 0,
   "hits_list": []
  },
