@@ -1,16 +1,6 @@
 {
- "cursor": 1798575813,
+ "cursor": 1798575981,
  "pending": {
-  "BTBhm4pzguB1roAqXiCfmv116WNAxDkUCNVFTkdQpump": {
-   "mint": "BTBhm4pzguB1roAqXiCfmv116WNAxDkUCNVFTkdQpump",
-   "created": 1798574851,
-   "ts": 1798575750,
-   "grad": 899,
-   "same_second": false,
-   "symbol": "mimbo",
-   "name": "mimbo",
-   "added": 1798575823
-  },
   "CoJ7oLixVKN7W56Cqd4dbtuiG84VZW2kMHNV9yq4pump": {
    "mint": "CoJ7oLixVKN7W56Cqd4dbtuiG84VZW2kMHNV9yq4pump",
    "created": 1798575344,
@@ -20,6 +10,36 @@
    "symbol": "MAX",
    "name": "Holy Chow",
    "added": 1798575823
+  },
+  "5PLMd5L8gzYukTspWcv5TF5V3R847ePkqHgMPUKVpump": {
+   "mint": "5PLMd5L8gzYukTspWcv5TF5V3R847ePkqHgMPUKVpump",
+   "created": 1798575439,
+   "ts": 1798575896,
+   "grad": 457,
+   "same_second": false,
+   "symbol": "AC",
+   "name": "Applied Cryptography",
+   "added": 1798576108
+  },
+  "13n4bK21abhCx56iUkwEc7GqJWTAc8c3wvBDPi97pump": {
+   "mint": "13n4bK21abhCx56iUkwEc7GqJWTAc8c3wvBDPi97pump",
+   "created": 1798575474,
+   "ts": 1798575938,
+   "grad": 464,
+   "same_second": false,
+   "symbol": "Taylor",
+   "name": "The Swiftie Era",
+   "added": 1798576108
+  },
+  "BEZ9wqBpkiRpPkf8itp2zQXcXSjrV6KSYzStuPSRyX42": {
+   "mint": "BEZ9wqBpkiRpPkf8itp2zQXcXSjrV6KSYzStuPSRyX42",
+   "created": 1798514138,
+   "ts": 1798575981,
+   "grad": 61843,
+   "same_second": false,
+   "symbol": "NOVALUE",
+   "name": "Routing helper, do not buy",
+   "added": 1798576108
   }
  },
  "seen": {
@@ -115,12 +135,13 @@
   "4BnM43hJTPBc1tZnF3cd3WgUsaDQcfKZpgBjBBZSpump": 1798575823,
   "JEAwTwc2ysrHwypKMsHEuLCaV88AVHX67PtHxx3Ypump": 1798575823,
   "CfnQPWFV7ig2X3ak8Y4scFUSxoAWmPNyqC4pjEubpump": 1798575823,
-  "Hfmc3o7NjeETyDAYSEATRKU1DUbTjjuoQ2EE9vTfSsZC": 1798575823
+  "Hfmc3o7NjeETyDAYSEATRKU1DUbTjjuoQ2EE9vTfSsZC": 1798575823,
+  "BTBhm4pzguB1roAqXiCfmv116WNAxDkUCNVFTkdQpump": 1798576108
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 217,
-  "slow": 82,
+  "events": 224,
+  "slow": 85,
   "hits": 0,
   "hits_list": []
  },
