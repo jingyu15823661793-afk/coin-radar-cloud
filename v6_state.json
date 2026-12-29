@@ -1,36 +1,35 @@
 {
- "cursor": 1798559663,
+ "cursor": 1798560145,
  "pending": {
-  "31rU7XgLawCyqVf21Za3epsUhBceTYiNprPzaYVhB9UL": {
-   "mint": "31rU7XgLawCyqVf21Za3epsUhBceTYiNprPzaYVhB9UL",
-   "created": 1798553842,
-   "ts": 1798559225,
-   "grad": 5383,
+  "B7zK9M8fQnQPCcaaSUeA6M4zR3yHGPLjjU2acDhkpump": {
+   "mint": "B7zK9M8fQnQPCcaaSUeA6M4zR3yHGPLjjU2acDhkpump",
+   "created": 1798559183,
+   "ts": 1798560060,
+   "grad": 877,
    "same_second": false,
-   "symbol": "STOZOF",
-   "name": "Stozoflony",
-   "added": 1798559293,
-   "retry": 2
+   "symbol": "$FCASTRO",
+   "name": "Further castro ",
+   "added": 1798560224
   },
-  "GMhQvL18eusUK5steJta34Jt2TNAT86X1uPgPHUCqEiH": {
-   "mint": "GMhQvL18eusUK5steJta34Jt2TNAT86X1uPgPHUCqEiH",
-   "created": 1798556410,
-   "ts": 1798559579,
-   "grad": 3169,
+  "52BASw1LZCdp3CX3J6Pjt7QfomHjMSNNQ8ixU8o2pump": {
+   "mint": "52BASw1LZCdp3CX3J6Pjt7QfomHjMSNNQ8ixU8o2pump",
+   "created": 1798559497,
+   "ts": 1798560107,
+   "grad": 610,
    "same_second": false,
-   "symbol": "STONK",
-   "name": "STONK",
-   "added": 1798559588
+   "symbol": "VI",
+   "name": "VI",
+   "added": 1798560224
   },
-  "4FH8aSt6vWwVLv5VWd7pEKL487PxBbh98B1dTHFupump": {
-   "mint": "4FH8aSt6vWwVLv5VWd7pEKL487PxBbh98B1dTHFupump",
-   "created": 1798553017,
-   "ts": 1798559663,
-   "grad": 6646,
+  "CRhBb9KKS72qvZA6rmeARCrcUfZgHTapQBV4UxeHpump": {
+   "mint": "CRhBb9KKS72qvZA6rmeARCrcUfZgHTapQBV4UxeHpump",
+   "created": 1798552175,
+   "ts": 1798560145,
+   "grad": 7970,
    "same_second": false,
-   "symbol": "SHOW",
-   "name": "Showrunner",
-   "added": 1798559890
+   "symbol": "ベル",
+   "name": "Bell",
+   "added": 1798560224
   }
  },
  "seen": {
@@ -43,12 +42,15 @@
   "CP33LAkZPAHAJ4KLAtgR7YRBHg5bKhRtxmg2B9jpump": 1798559005,
   "nNiaQPy4ru9cJK6EvWmxxDoq1Aq6XWAucej98Eipump": 1798559293,
   "D9FbJpcEaVMWntDJTHopTyEH9LFWA2znivpA27FKWfnZ": 1798559293,
-  "3Dh8qJ6Rwau9ETPnbbfGyEwz2fjGDLv2Sxpr5LpETR7x": 1798559293
+  "3Dh8qJ6Rwau9ETPnbbfGyEwz2fjGDLv2Sxpr5LpETR7x": 1798559293,
+  "31rU7XgLawCyqVf21Za3epsUhBceTYiNprPzaYVhB9UL": 1798560224,
+  "GMhQvL18eusUK5steJta34Jt2TNAT86X1uPgPHUCqEiH": 1798560224,
+  "4FH8aSt6vWwVLv5VWd7pEKL487PxBbh98B1dTHFupump": 1798560224
  },
  "stat": {
-  "day": "2026-12-29",
-  "events": 43,
-  "slow": 13,
+  "day": "2026-12-30",
+  "events": 4,
+  "slow": 3,
   "hits": 0,
   "hits_list": []
  }
