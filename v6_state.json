@@ -1,18 +1,6 @@
 {
  "cursor": 1798566440,
- "pending": {
-  "2PGNjvFW82WaC5yD33NPoThMfr3SGSVUyuuoEnD2pump": {
-   "mint": "2PGNjvFW82WaC5yD33NPoThMfr3SGSVUyuuoEnD2pump",
-   "created": 1798565357,
-   "ts": 1798565815,
-   "grad": 458,
-   "same_second": false,
-   "symbol": "1B",
-   "name": "1 Billion mcap before 2027",
-   "added": 1798565923,
-   "retry": 2
-  }
- },
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -62,11 +50,12 @@
   "8Hcay6mhScbm1p9Cu6tH5pcChTy2QAK8hYSPpHoppump": 1798566493,
   "FAuodpuomg5Rx4TmAvHmf8Gkx53mYEWY3yZzj6ZQpump": 1798566493,
   "GTBFUV7gVB2Egxt5kaFgtSX27tffB5p1gHjD8mHppump": 1798566493,
-  "KXuB63TVDb37Q9Bu8jXzJx9mEaexvLeZ2qfxY8Npump": 1798566493
+  "KXuB63TVDb37Q9Bu8jXzJx9mEaexvLeZ2qfxY8Npump": 1798566493,
+  "2PGNjvFW82WaC5yD33NPoThMfr3SGSVUyuuoEnD2pump": 1798566800
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 84,
+  "events": 85,
   "slow": 37,
   "hits": 0,
   "hits_list": []
