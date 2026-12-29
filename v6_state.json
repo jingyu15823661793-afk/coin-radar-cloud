@@ -1,6 +1,27 @@
 {
- "cursor": 1798577999,
- "pending": {},
+ "cursor": 1798578388,
+ "pending": {
+  "DV3v9bpBrtfQ5KbLcsGZjCf942SKidxdhFeAernRpump": {
+   "mint": "DV3v9bpBrtfQ5KbLcsGZjCf942SKidxdhFeAernRpump",
+   "created": 1798577867,
+   "ts": 1798578229,
+   "grad": 362,
+   "same_second": false,
+   "symbol": "2027",
+   "name": "Live Until 2027",
+   "added": 1798578498
+  },
+  "9RaUyksNUAzc69qAHVc8rx6xX1WVbgPeoj4CaTpppump": {
+   "mint": "9RaUyksNUAzc69qAHVc8rx6xX1WVbgPeoj4CaTpppump",
+   "created": 1798577374,
+   "ts": 1798578318,
+   "grad": 944,
+   "same_second": false,
+   "symbol": "Solz",
+   "name": "SOLz",
+   "added": 1798578498
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -109,8 +130,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 244,
-  "slow": 91,
+  "events": 250,
+  "slow": 93,
   "hits": 0,
   "hits_list": []
  },
