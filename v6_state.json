@@ -1,5 +1,5 @@
 {
- "cursor": 1798565181,
+ "cursor": 1798565566,
  "pending": {
   "6QY9DzUaNi4n3ZzCTZnyyWFsi653bUFjEz1cjmirpump": {
    "mint": "6QY9DzUaNi4n3ZzCTZnyyWFsi653bUFjEz1cjmirpump",
@@ -10,17 +10,17 @@
    "symbol": "OTTER",
    "name": "OTTERPRENEUR",
    "added": 1798564982,
-   "retry": 1
+   "retry": 2
   },
-  "9Buup4dRm1Z6vBtrkwYPrmhbxtM4kND6LPGGA1Yupump": {
-   "mint": "9Buup4dRm1Z6vBtrkwYPrmhbxtM4kND6LPGGA1Yupump",
-   "created": 1798564707,
-   "ts": 1798565099,
-   "grad": 392,
+  "8Hcay6mhScbm1p9Cu6tH5pcChTy2QAK8hYSPpHoppump": {
+   "mint": "8Hcay6mhScbm1p9Cu6tH5pcChTy2QAK8hYSPpHoppump",
+   "created": 1798563869,
+   "ts": 1798565511,
+   "grad": 1642,
    "same_second": false,
-   "symbol": "1M",
-   "name": "1 Million mcap before 2027",
-   "added": 1798565287
+   "symbol": "OTTER",
+   "name": "OTTERPRENEUR",
+   "added": 1798565626
   }
  },
  "seen": {
@@ -65,12 +65,13 @@
   "8n8b5pU936YKCXnSiriDphgNrU8araWbpAwbrffFpump": 1798564982,
   "2KtenF49necSnDyULFrV5nNJz8CB5fmaq61zRLUfhzVn": 1798565287,
   "7EbQAerwkvRtRy6fYpjwbVQaHcByY5L1a8WGqevqpump": 1798565287,
-  "HNNCGfwRFWKi8J5UjwZxdcEWr2GuW9ZWLZ1WAqe7pump": 1798565287
+  "HNNCGfwRFWKi8J5UjwZxdcEWr2GuW9ZWLZ1WAqe7pump": 1798565287,
+  "9Buup4dRm1Z6vBtrkwYPrmhbxtM4kND6LPGGA1Yupump": 1798565626
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 58,
-  "slow": 31,
+  "events": 65,
+  "slow": 32,
   "hits": 0,
   "hits_list": []
  },
