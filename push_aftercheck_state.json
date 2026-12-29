@@ -2101,14 +2101,26 @@
  },
  "5Zz92QsakjZr2MNsv4qUWFLjapD5Hsc86Egex1Ygpump": {
   "ts_epoch": 1798535252,
-  "alerted": false,
-  "checked_at": 1798536169,
-  "reason": ""
+  "alerted": true,
+  "checked_at": 1798536450,
+  "reason": "crash"
  },
  "7RdMZnj7Z5TchqHDERuh8yGyj1t2eWYxPU91Y9Jzpump": {
   "ts_epoch": 1798535893,
   "alerted": false,
-  "checked_at": 1798536169,
+  "checked_at": 1798536450,
+  "reason": ""
+ },
+ "8KiiDFdriMRqX2YuaLDoeEr7iowj4iTXxTv2RySFpump": {
+  "ts_epoch": 1798536167,
+  "alerted": false,
+  "checked_at": 1798536450,
+  "reason": ""
+ },
+ "4Dt735TWZuCvXj6vTr51DGmTb7aeAip1P64RTNG5pump": {
+  "ts_epoch": 1798536169,
+  "alerted": false,
+  "checked_at": 1798536450,
   "reason": ""
  }
 }
