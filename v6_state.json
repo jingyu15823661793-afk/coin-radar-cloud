@@ -1,27 +1,6 @@
 {
- "cursor": 1798582105,
+ "cursor": 1798582383,
  "pending": {
-  "G7g9euqqn1VJv4HtFGBSLiPTcGwJSeLi6Kf8C5JYpump": {
-   "mint": "G7g9euqqn1VJv4HtFGBSLiPTcGwJSeLi6Kf8C5JYpump",
-   "created": 1798523512,
-   "ts": 1798581297,
-   "grad": 57785,
-   "same_second": false,
-   "symbol": "#NOWAR",
-   "name": "🇨🇺 CUBAPAZ COIN",
-   "added": 1798581503,
-   "retry": 2
-  },
-  "BWt7Yim2JzeKgyc2AVrLrCWXJ8kN3mJ6fssfxDQXpump": {
-   "mint": "BWt7Yim2JzeKgyc2AVrLrCWXJ8kN3mJ6fssfxDQXpump",
-   "created": 1798581361,
-   "ts": 1798581857,
-   "grad": 496,
-   "same_second": false,
-   "symbol": "BOND",
-   "name": "Fixed Income On-Chain",
-   "added": 1798582128
-  },
   "H3yG4D1xEGDMQ1LxvSoCwGaFjyKLJqjMBgtqks2hpump": {
    "mint": "H3yG4D1xEGDMQ1LxvSoCwGaFjyKLJqjMBgtqks2hpump",
    "created": 1798581289,
@@ -30,7 +9,8 @@
    "same_second": false,
    "symbol": "zug",
    "name": "zuggy",
-   "added": 1798582128
+   "added": 1798582128,
+   "retry": 1
   },
   "HCeT45qzi4XTgH22jJQg7Xobg9QG1nAX2WL9kCQqiMga": {
    "mint": "HCeT45qzi4XTgH22jJQg7Xobg9QG1nAX2WL9kCQqiMga",
@@ -41,6 +21,26 @@
    "symbol": "PERSONA",
    "name": "Persona",
    "added": 1798582128
+  },
+  "91npJoAirfKLsaLgw7Huk523ba7R8QN4mSSgh31Gpump": {
+   "mint": "91npJoAirfKLsaLgw7Huk523ba7R8QN4mSSgh31Gpump",
+   "created": 1798581341,
+   "ts": 1798582238,
+   "grad": 897,
+   "same_second": false,
+   "symbol": "ESC2425262",
+   "name": "24252627",
+   "added": 1798582393
+  },
+  "GQePs4RwKrRScwfHNYTE1m98Y1iERuUDURhi7eQppump": {
+   "mint": "GQePs4RwKrRScwfHNYTE1m98Y1iERuUDURhi7eQppump",
+   "created": 1798581626,
+   "ts": 1798582375,
+   "grad": 749,
+   "same_second": false,
+   "symbol": "2027",
+   "name": "2027 Coin",
+   "added": 1798582393
   }
  },
  "seen": {
@@ -164,12 +164,14 @@
   "3fKdMogLBQGdcMTdYT9ePwLiWMqPmZPMsKFobgsVpump": 1798581503,
   "FYvRsKJoiEMvtp3cGJPoBUHktSsDGp1ANV2GAHdjpump": 1798581797,
   "D1yjKx759VwNQwpMPXDhadpAGHKY6bKLKgE1TtsVpump": 1798581797,
-  "Dq3ppAW3Y86DTYyCusJ648oBESa9Lq1r7aTtQkSPpump": 1798582128
+  "Dq3ppAW3Y86DTYyCusJ648oBESa9Lq1r7aTtQkSPpump": 1798582128,
+  "G7g9euqqn1VJv4HtFGBSLiPTcGwJSeLi6Kf8C5JYpump": 1798582393,
+  "BWt7Yim2JzeKgyc2AVrLrCWXJ8kN3mJ6fssfxDQXpump": 1798582393
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 325,
-  "slow": 112,
+  "events": 328,
+  "slow": 114,
   "hits": 0,
   "hits_list": []
  },
