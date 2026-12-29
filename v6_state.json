@@ -1,17 +1,6 @@
 {
- "cursor": 1798585944,
+ "cursor": 1798586225,
  "pending": {
-  "Ac3xQo2SemexctXpFyoiyCoQRW1w286LPxkL7NSo83a8": {
-   "mint": "Ac3xQo2SemexctXpFyoiyCoQRW1w286LPxkL7NSo83a8",
-   "created": 1798584570,
-   "ts": 1798585183,
-   "grad": 613,
-   "same_second": false,
-   "symbol": "paxtt",
-   "name": "paxtt",
-   "added": 1798585401,
-   "retry": 2
-  },
   "HeUJ5xnSozWG49MhMbQjuYQDrP6J57BjqjwdLxgwpump": {
    "mint": "HeUJ5xnSozWG49MhMbQjuYQDrP6J57BjqjwdLxgwpump",
    "created": 1798585274,
@@ -20,27 +9,8 @@
    "same_second": false,
    "symbol": "OTTER",
    "name": "OTTERPRENEUR",
-   "added": 1798585688
-  },
-  "oE8L5BkgfmnVWCy63vHeARqDhVdrD3xTxBBEKKZpump": {
-   "mint": "oE8L5BkgfmnVWCy63vHeARqDhVdrD3xTxBBEKKZpump",
-   "created": 1798585286,
-   "ts": 1798585793,
-   "grad": 507,
-   "same_second": false,
-   "symbol": "HELP",
-   "name": "HELP SOMEBODY",
-   "added": 1798585982
-  },
-  "8AsSsQVYMdGg3pkjLG1ibuYMmyjya5991bCabgjwordy": {
-   "mint": "8AsSsQVYMdGg3pkjLG1ibuYMmyjya5991bCabgjwordy",
-   "created": 1798585414,
-   "ts": 1798585806,
-   "grad": 392,
-   "same_second": false,
-   "symbol": "WORDY",
-   "name": "Launch A Word",
-   "added": 1798585982
+   "added": 1798585688,
+   "retry": 1
   }
  },
  "seen": {
@@ -187,11 +157,14 @@
   "CkjEYCHmUVTpZLaaWyX6QL6s3vTwFLEpnHoWk7pApump": 1798585401,
   "H1CVG6ZF2AdLb3reap1CvR3mTb2ywmLc6T3jJKwBpump": 1798585688,
   "D7k9N74GX2hUX4EfWUEWvv1ZRR4Lz4yQ7ATHzdUrpump": 1798585688,
-  "9AGUDmgyMS65kHduLMArdugnF9PsAWSDLhEi2YQwpump": 1798585688
+  "9AGUDmgyMS65kHduLMArdugnF9PsAWSDLhEi2YQwpump": 1798585688,
+  "Ac3xQo2SemexctXpFyoiyCoQRW1w286LPxkL7NSo83a8": 1798586302,
+  "oE8L5BkgfmnVWCy63vHeARqDhVdrD3xTxBBEKKZpump": 1798586302,
+  "8AsSsQVYMdGg3pkjLG1ibuYMmyjya5991bCabgjwordy": 1798586302
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 383,
+  "events": 389,
   "slow": 135,
   "hits": 0,
   "hits_list": []
