@@ -39,6 +39,7 @@ jobs:
         env:
           PTKEY_POOL: ${{ secrets.PTKEY_POOL }}
           PTKEY: ${{ secrets.PTKEY }}
+          PDK: ${{ secrets.PUMPDATA_KEY }}
         run: |
           python data_warehouse/cloud_archive.py 30 70
 
