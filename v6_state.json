@@ -1,6 +1,17 @@
 {
- "cursor": 1798569160,
- "pending": {},
+ "cursor": 1798569411,
+ "pending": {
+  "4b5BJkdAsZ36j8QK22EZ4dCyFWgYhAYPQwM2dUBnbRXz": {
+   "mint": "4b5BJkdAsZ36j8QK22EZ4dCyFWgYhAYPQwM2dUBnbRXz",
+   "created": 1798568761,
+   "ts": 1798569408,
+   "grad": 647,
+   "same_second": false,
+   "symbol": "QUANTPERP",
+   "name": "QUANTPERP",
+   "added": 1798569477
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -63,8 +74,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 124,
-  "slow": 45,
+  "events": 130,
+  "slow": 46,
   "hits": 0,
   "hits_list": []
  },
