@@ -1,5 +1,5 @@
 {
- "cursor": 1798560417,
+ "cursor": 1798560564,
  "pending": {
   "B7zK9M8fQnQPCcaaSUeA6M4zR3yHGPLjjU2acDhkpump": {
    "mint": "B7zK9M8fQnQPCcaaSUeA6M4zR3yHGPLjjU2acDhkpump",
@@ -10,7 +10,7 @@
    "symbol": "$FCASTRO",
    "name": "Further castro ",
    "added": 1798560224,
-   "retry": 1
+   "retry": 2
   },
   "HFcrkV9aXC6Zt5Ei8pF1FDmjrTBYFRJrzA5ahwU6pump": {
    "mint": "HFcrkV9aXC6Zt5Ei8pF1FDmjrTBYFRJrzA5ahwU6pump",
@@ -20,7 +20,8 @@
    "same_second": false,
    "symbol": "ICI",
    "name": "Infinite Capital Injection",
-   "added": 1798560465
+   "added": 1798560465,
+   "retry": 1
   }
  },
  "seen": {
@@ -42,7 +43,7 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 6,
+  "events": 8,
   "slow": 4,
   "hits": 0,
   "hits_list": []
