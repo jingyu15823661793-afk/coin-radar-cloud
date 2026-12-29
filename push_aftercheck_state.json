@@ -1,16 +1,4 @@
 {
- "3GAJ5TVaNZwtXnmwxoXmurS5Purv2XFQqfkAEKyrpump": {
-  "ts_epoch": 1798493866,
-  "alerted": false,
-  "checked_at": 1798496249,
-  "reason": ""
- },
- "GaQrvtduvYUqSL4XRA9g57eUnUtDEwjNkHYkbvBzpump": {
-  "ts_epoch": 1798493868,
-  "alerted": true,
-  "checked_at": 1798495363,
-  "reason": "crash"
- },
  "JBWbK21cZgChc11XH22EarBnQCizFSyPoCXZJ3M1pump": {
   "ts_epoch": 1798494175,
   "alerted": false,
