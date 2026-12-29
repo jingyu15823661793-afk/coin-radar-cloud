@@ -1,38 +1,6 @@
 {
- "cursor": 1798584773,
+ "cursor": 1798584991,
  "pending": {
-  "A1sJD8mz73kctAjftFj394t1exnk6trYwFrXpsDipump": {
-   "mint": "A1sJD8mz73kctAjftFj394t1exnk6trYwFrXpsDipump",
-   "created": 1798559995,
-   "ts": 1798584125,
-   "grad": 24130,
-   "same_second": false,
-   "symbol": "DERP",
-   "name": "DERPCAT",
-   "added": 1798584188,
-   "retry": 2
-  },
-  "7aQEidMCX3z4tk1XVcAiEgyEtdTy2fPkLHLkmBcbpump": {
-   "mint": "7aQEidMCX3z4tk1XVcAiEgyEtdTy2fPkLHLkmBcbpump",
-   "created": 1798583134,
-   "ts": 1798584147,
-   "grad": 1013,
-   "same_second": false,
-   "symbol": "$GOAT",
-   "name": "goat coin",
-   "added": 1798584188,
-   "retry": 2
-  },
-  "BdtLFesRitzukwsN9oSWUSTjJHm6RXV6tensBzW4pump": {
-   "mint": "BdtLFesRitzukwsN9oSWUSTjJHm6RXV6tensBzW4pump",
-   "created": 1798583292,
-   "ts": 1798584514,
-   "grad": 1222,
-   "same_second": false,
-   "symbol": "MECHAZILLA",
-   "name": "SpaceX MECHAZILLA",
-   "added": 1798584788
-  },
   "H1CVG6ZF2AdLb3reap1CvR3mTb2ywmLc6T3jJKwBpump": {
    "mint": "H1CVG6ZF2AdLb3reap1CvR3mTb2ywmLc6T3jJKwBpump",
    "created": 1798584226,
@@ -41,7 +9,8 @@
    "same_second": false,
    "symbol": "ULTRA",
    "name": "ULTRAPAID",
-   "added": 1798584788
+   "added": 1798584788,
+   "retry": 1
   },
   "D7k9N74GX2hUX4EfWUEWvv1ZRR4Lz4yQ7ATHzdUrpump": {
    "mint": "D7k9N74GX2hUX4EfWUEWvv1ZRR4Lz4yQ7ATHzdUrpump",
@@ -51,7 +20,18 @@
    "same_second": false,
    "symbol": "$LUCK2027",
    "name": "Lucky 2027",
-   "added": 1798584788
+   "added": 1798584788,
+   "retry": 1
+  },
+  "CkjEYCHmUVTpZLaaWyX6QL6s3vTwFLEpnHoWk7pApump": {
+   "mint": "CkjEYCHmUVTpZLaaWyX6QL6s3vTwFLEpnHoWk7pApump",
+   "created": 1798579536,
+   "ts": 1798584952,
+   "grad": 5416,
+   "same_second": false,
+   "symbol": "moat",
+   "name": "moatcoin",
+   "added": 1798585091
   }
  },
  "seen": {
@@ -191,12 +171,15 @@
   "H5D8naJGuwfDq5HTkJBhfHz21KiYaTZtRtp1eKaWRybh": 1798584188,
   "CRJ8kAqZqkU8ZfnmPsjms43gqy3883s6ZcUMqurepump": 1798584472,
   "6k1CKD3xSFoWm2hGAEpXt1VFvmsDaMwSKZNWVVQEbskt": 1798584472,
-  "BnkUuR8V3rqyDdvEfptLxRWfaipmUYGVym6URLWz4Tm9": 1798584788
+  "BnkUuR8V3rqyDdvEfptLxRWfaipmUYGVym6URLWz4Tm9": 1798584788,
+  "A1sJD8mz73kctAjftFj394t1exnk6trYwFrXpsDipump": 1798585091,
+  "7aQEidMCX3z4tk1XVcAiEgyEtdTy2fPkLHLkmBcbpump": 1798585091,
+  "BdtLFesRitzukwsN9oSWUSTjJHm6RXV6tensBzW4pump": 1798585091
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 363,
-  "slow": 129,
+  "events": 368,
+  "slow": 130,
   "hits": 0,
   "hits_list": []
  },
