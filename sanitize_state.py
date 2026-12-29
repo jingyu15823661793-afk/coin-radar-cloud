@@ -37,6 +37,8 @@ MAIN_FILES = [
     "data_warehouse/self_mcap5_p5_compare.jsonl",
     "self_grad_state.json", "self_grad_status.json", "data_warehouse/self_grad.jsonl",
     "push_aftercheck_state.json", "data_warehouse/push_aftercheck.jsonl",
+    "user_watch.json", "user_watch_log.jsonl", "user_watch_status.json",
+    "user_watch_push_log.jsonl",
 ]
 
 FAST_FILES = [
