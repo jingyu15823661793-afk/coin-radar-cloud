@@ -1556,19 +1556,19 @@
  "8BykuvewzvVX9kDuFKK46oimnSMuLa4xPX1bBZbppump": {
   "ts_epoch": 1798510633,
   "alerted": false,
-  "checked_at": 1798511228,
+  "checked_at": 1798511547,
   "reason": ""
  },
  "BS9JYPgNFKt5DGF9aGXLjzdVVU9W1SWddYbrBP7Epump": {
   "ts_epoch": 1798510635,
   "alerted": false,
-  "checked_at": 1798511228,
+  "checked_at": 1798511547,
   "reason": ""
  },
  "79MhXb1Mcu8Ch3Wsax4C2ka7nhM38VvZ3U533i4xpump": {
   "ts_epoch": 1798510942,
-  "alerted": false,
-  "checked_at": 1798511228,
-  "reason": ""
+  "alerted": true,
+  "checked_at": 1798511547,
+  "reason": "crash"
  }
 }
