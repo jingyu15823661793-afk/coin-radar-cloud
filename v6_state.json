@@ -1,16 +1,15 @@
 {
- "cursor": 1798586421,
+ "cursor": 1798586765,
  "pending": {
-  "HeUJ5xnSozWG49MhMbQjuYQDrP6J57BjqjwdLxgwpump": {
-   "mint": "HeUJ5xnSozWG49MhMbQjuYQDrP6J57BjqjwdLxgwpump",
-   "created": 1798585274,
-   "ts": 1798585670,
-   "grad": 396,
+  "CEc9GDPkb5HtYJmAYhXTvVhgUQG5tf7Z3tpwedMzpump": {
+   "mint": "CEc9GDPkb5HtYJmAYhXTvVhgUQG5tf7Z3tpwedMzpump",
+   "created": 1798572349,
+   "ts": 1798586561,
+   "grad": 14212,
    "same_second": false,
-   "symbol": "OTTER",
-   "name": "OTTERPRENEUR",
-   "added": 1798585688,
-   "retry": 2
+   "symbol": "GROK",
+   "name": "No, I am not correcting myself",
+   "added": 1798586878
   }
  },
  "seen": {
@@ -160,12 +159,13 @@
   "9AGUDmgyMS65kHduLMArdugnF9PsAWSDLhEi2YQwpump": 1798585688,
   "Ac3xQo2SemexctXpFyoiyCoQRW1w286LPxkL7NSo83a8": 1798586302,
   "oE8L5BkgfmnVWCy63vHeARqDhVdrD3xTxBBEKKZpump": 1798586302,
-  "8AsSsQVYMdGg3pkjLG1ibuYMmyjya5991bCabgjwordy": 1798586302
+  "8AsSsQVYMdGg3pkjLG1ibuYMmyjya5991bCabgjwordy": 1798586302,
+  "HeUJ5xnSozWG49MhMbQjuYQDrP6J57BjqjwdLxgwpump": 1798586878
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 391,
-  "slow": 135,
+  "events": 397,
+  "slow": 136,
   "hits": 0,
   "hits_list": []
  },
