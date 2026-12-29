@@ -40,6 +40,7 @@ MAIN_FILES = [
     "user_watch.json", "user_watch_log.jsonl", "user_watch_status.json",
     "user_watch_push_log.jsonl",
     "v6_state.json", "v6_status.json", "v6_log.jsonl", "v6_push_log.jsonl",
+    "v6_path.jsonl",
 ]
 
 FAST_FILES = [
