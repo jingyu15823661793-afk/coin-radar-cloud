@@ -3128,25 +3128,31 @@
  "E6TSAgX23pqqJYU3zExHjmd87pEkdBLhM9Criq4dpN4S": {
   "ts_epoch": 1798527448,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798527563
+  "checked_at": 1798527691
  },
  "9VPX8HsgSkpy3T1e5YzcinQ5RCBBBxn1fDZk6fjepump": {
   "ts_epoch": 1798527449,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798527563
+  "checked_at": 1798527691
  },
  "231juV9gRBGJTSY44ESAPpiX9PKoDCwmcQxy2SLHpump": {
   "ts_epoch": 1798527451,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798527563
+  "checked_at": 1798527691
  }
 }
