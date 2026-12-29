@@ -3378,17 +3378,21 @@
  "CqHaQeBsHsL2j87UFWHY9kFgU5D5AVF6LJj3aajSpump": {
   "ts_epoch": 1798536448,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798536559
+  "checked_at": 1798536694
  },
  "4mrZVDp5tVx7ZzH5UjSrBFi6QGtCTuTUS4j16NZHpump": {
   "ts_epoch": 1798536450,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798536559
+  "checked_at": 1798536694
  }
 }
