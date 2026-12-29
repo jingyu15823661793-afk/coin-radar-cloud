@@ -1,5 +1,5 @@
 {
- "cursor": 1798581668,
+ "cursor": 1798582105,
  "pending": {
   "G7g9euqqn1VJv4HtFGBSLiPTcGwJSeLi6Kf8C5JYpump": {
    "mint": "G7g9euqqn1VJv4HtFGBSLiPTcGwJSeLi6Kf8C5JYpump",
@@ -10,17 +10,37 @@
    "symbol": "#NOWAR",
    "name": "🇨🇺 CUBAPAZ COIN",
    "added": 1798581503,
-   "retry": 1
+   "retry": 2
   },
-  "Dq3ppAW3Y86DTYyCusJ648oBESa9Lq1r7aTtQkSPpump": {
-   "mint": "Dq3ppAW3Y86DTYyCusJ648oBESa9Lq1r7aTtQkSPpump",
-   "created": 1798579627,
-   "ts": 1798581639,
-   "grad": 2012,
+  "BWt7Yim2JzeKgyc2AVrLrCWXJ8kN3mJ6fssfxDQXpump": {
+   "mint": "BWt7Yim2JzeKgyc2AVrLrCWXJ8kN3mJ6fssfxDQXpump",
+   "created": 1798581361,
+   "ts": 1798581857,
+   "grad": 496,
    "same_second": false,
-   "symbol": "blep",
-   "name": "blepcat",
-   "added": 1798581797
+   "symbol": "BOND",
+   "name": "Fixed Income On-Chain",
+   "added": 1798582128
+  },
+  "H3yG4D1xEGDMQ1LxvSoCwGaFjyKLJqjMBgtqks2hpump": {
+   "mint": "H3yG4D1xEGDMQ1LxvSoCwGaFjyKLJqjMBgtqks2hpump",
+   "created": 1798581289,
+   "ts": 1798581918,
+   "grad": 629,
+   "same_second": false,
+   "symbol": "zug",
+   "name": "zuggy",
+   "added": 1798582128
+  },
+  "HCeT45qzi4XTgH22jJQg7Xobg9QG1nAX2WL9kCQqiMga": {
+   "mint": "HCeT45qzi4XTgH22jJQg7Xobg9QG1nAX2WL9kCQqiMga",
+   "created": 1798580913,
+   "ts": 1798582105,
+   "grad": 1192,
+   "same_second": false,
+   "symbol": "PERSONA",
+   "name": "Persona",
+   "added": 1798582128
   }
  },
  "seen": {
@@ -143,12 +163,13 @@
   "sYPaqnWFdZGSF9iSYzJ5UeYBD8anUK7Z6yHZBv8pump": 1798581177,
   "3fKdMogLBQGdcMTdYT9ePwLiWMqPmZPMsKFobgsVpump": 1798581503,
   "FYvRsKJoiEMvtp3cGJPoBUHktSsDGp1ANV2GAHdjpump": 1798581797,
-  "D1yjKx759VwNQwpMPXDhadpAGHKY6bKLKgE1TtsVpump": 1798581797
+  "D1yjKx759VwNQwpMPXDhadpAGHKY6bKLKgE1TtsVpump": 1798581797,
+  "Dq3ppAW3Y86DTYyCusJ648oBESa9Lq1r7aTtQkSPpump": 1798582128
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 319,
-  "slow": 109,
+  "events": 325,
+  "slow": 112,
   "hits": 0,
   "hits_list": []
  },
