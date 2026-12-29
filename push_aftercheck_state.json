@@ -1820,7 +1820,7 @@
  "XAiGFgW23CgFbACbd63wWcyoxsuqLh8LzeGtUsApump": {
   "ts_epoch": 1798520836,
   "alerted": false,
-  "checked_at": 1798522663,
+  "checked_at": 1798522967,
   "reason": ""
  },
  "AGgFrFVJUR5NYtFWfNAJx7YwPxnaRBmf8R89F3XMpump": {
@@ -1838,20 +1838,20 @@
  "9JsfZxuNpyRJFjD1wtLwYXLknNXVbbHmTuY27zG5pump": {
   "ts_epoch": 1798521735,
   "alerted": false,
-  "checked_at": 1798522663,
+  "checked_at": 1798522967,
   "reason": ""
  },
  "eBQtRrqRFkT9h6hxDP2GXuv6kKscgNS1eN5sqCUpump": {
   "ts_epoch": 1798521737,
   "alerted": false,
-  "checked_at": 1798522663,
+  "checked_at": 1798522967,
   "reason": ""
  },
  "8c1sNCd1xWDL7L37hVsPyedoDvSH5qE9tUYwCDuWpump": {
   "ts_epoch": 1798522054,
-  "alerted": false,
-  "checked_at": 1798522663,
-  "reason": ""
+  "alerted": true,
+  "checked_at": 1798522967,
+  "reason": "crash"
  },
  "Bzgzk4fSg4T8uT5TxuYV32LhkebwxwpCMVXSqe6Dpump": {
   "ts_epoch": 1798522056,
@@ -1862,31 +1862,43 @@
  "EQCzzANnuDDhr64Uy9M8oKiwG42Vky7mUNZ9swrvpump": {
   "ts_epoch": 1798522337,
   "alerted": false,
-  "checked_at": 1798522663,
+  "checked_at": 1798522967,
   "reason": ""
  },
  "CkS9xqJkJBsxLUwD95sZXcBXav2dwS6dKPzFJ9E7pump": {
   "ts_epoch": 1798522340,
   "alerted": false,
-  "checked_at": 1798522663,
+  "checked_at": 1798522967,
   "reason": ""
  },
  "ARXz8ESMnQoAh6pxnwmXBzYZAig26bktJEuNVTA6pump": {
   "ts_epoch": 1798522341,
   "alerted": false,
-  "checked_at": 1798522663,
+  "checked_at": 1798522967,
   "reason": ""
  },
  "Gj73cHkoQykfGUzqorRRcinkUQ2WRvZ3rbUGc67Spump": {
   "ts_epoch": 1798522343,
   "alerted": false,
-  "checked_at": 1798522663,
+  "checked_at": 1798522967,
   "reason": ""
  },
  "hWSNdoUgGKB9UhUhJj2hf3ZZp7G1fZAFUvccKecpump": {
   "ts_epoch": 1798522345,
   "alerted": false,
-  "checked_at": 1798522663,
+  "checked_at": 1798522967,
+  "reason": ""
+ },
+ "BTTdDdDToNW898r8pxgWykJAqMyRtcZdb5NrqVQcpump": {
+  "ts_epoch": 1798522660,
+  "alerted": false,
+  "checked_at": 1798522967,
+  "reason": ""
+ },
+ "3Yg2XPNUDh41bwu2e6shxocbhJqZum6WHSGLVhhZpump": {
+  "ts_epoch": 1798522662,
+  "alerted": false,
+  "checked_at": 1798522967,
   "reason": ""
  }
 }
