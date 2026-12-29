@@ -2748,18 +2748,20 @@
   "ts_epoch": 1798514202,
   "done": [
    60,
-   120
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798514372
+  "checked_at": 1798514473
  },
  "8qmD4X8JuVMyHo4geQthDUopTDZqGryYsaBC63GTshop": {
   "ts_epoch": 1798514203,
   "done": [
    60,
-   120
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798514372
+  "checked_at": 1798514473
  }
 }
