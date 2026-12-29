@@ -3347,9 +3347,11 @@
  "5Zz92QsakjZr2MNsv4qUWFLjapD5Hsc86Egex1Ygpump": {
   "ts_epoch": 1798535252,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798535364
+  "checked_at": 1798535478
  }
 }
