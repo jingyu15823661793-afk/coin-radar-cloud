@@ -1,17 +1,6 @@
 {
- "cursor": 1798568793,
- "pending": {
-  "aDMZjExA8TzVa3icbNCVDu9pnYKAxLcxwrgyywppump": {
-   "mint": "aDMZjExA8TzVa3icbNCVDu9pnYKAxLcxwrgyywppump",
-   "created": 1798567889,
-   "ts": 1798568793,
-   "grad": 904,
-   "same_second": false,
-   "symbol": "BILLY",
-   "name": "BILLY",
-   "added": 1798568903
-  }
- },
+ "cursor": 1798569160,
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -69,11 +58,12 @@
   "nMo9Aa8uipzd2N8YDpsaHC7j4dVdGKiKUVzHdPcpump": 1798568313,
   "4hwfp4DSSBY6td6goZbuXdjwizvaFhYGdCBwBumwpump": 1798568313,
   "7skzMyF8Q1XNMzXjcXTuNZB3cU6uC1TmRJDWA6gnpump": 1798568590,
-  "FKtPX52Rd7KMi83SCYQTgBjfUbjm3FDvLiBHGXv2fyBG": 1798568903
+  "FKtPX52Rd7KMi83SCYQTgBjfUbjm3FDvLiBHGXv2fyBG": 1798568903,
+  "aDMZjExA8TzVa3icbNCVDu9pnYKAxLcxwrgyywppump": 1798569189
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 121,
+  "events": 124,
   "slow": 45,
   "hits": 0,
   "hits_list": []
