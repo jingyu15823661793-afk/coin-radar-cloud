@@ -1,17 +1,6 @@
 {
- "cursor": 1798561495,
+ "cursor": 1798561966,
  "pending": {
-  "7DPDLC4Pf49hjPGanTvs7s2FLtts3tcF4Bq47gRJpump": {
-   "mint": "7DPDLC4Pf49hjPGanTvs7s2FLtts3tcF4Bq47gRJpump",
-   "created": 1798524937,
-   "ts": 1798560897,
-   "grad": 35960,
-   "same_second": false,
-   "symbol": "TABS",
-   "name": "Tabs",
-   "added": 1798561057,
-   "retry": 2
-  },
   "5243jvC3HG9XhNaGvAt87bE1swhEhkso5hiHe9s2pump": {
    "mint": "5243jvC3HG9XhNaGvAt87bE1swhEhkso5hiHe9s2pump",
    "created": 1798560289,
@@ -20,7 +9,28 @@
    "same_second": false,
    "symbol": "OTTER",
    "name": "OTTERPRENEUR",
-   "added": 1798561675
+   "added": 1798561675,
+   "retry": 1
+  },
+  "72MU2BLaXkim5CCz1BuE4DQBgcWRkiTAFfFKgPkbpump": {
+   "mint": "72MU2BLaXkim5CCz1BuE4DQBgcWRkiTAFfFKgPkbpump",
+   "created": 1798557313,
+   "ts": 1798561866,
+   "grad": 4553,
+   "same_second": false,
+   "symbol": "Puss🐾",
+   "name": "PussPuss",
+   "added": 1798561990
+  },
+  "DomJ37bn16GivmeJDdapg9CHFt3tfmfesCf61MhMpump": {
+   "mint": "DomJ37bn16GivmeJDdapg9CHFt3tfmfesCf61MhMpump",
+   "created": 1798561627,
+   "ts": 1798561966,
+   "grad": 339,
+   "same_second": false,
+   "symbol": "2028",
+   "name": "Live Until 2028 ",
+   "added": 1798561990
   }
  },
  "seen": {
@@ -42,12 +52,13 @@
   "B7zK9M8fQnQPCcaaSUeA6M4zR3yHGPLjjU2acDhkpump": 1798561057,
   "HFcrkV9aXC6Zt5Ei8pF1FDmjrTBYFRJrzA5ahwU6pump": 1798561394,
   "9VkXeMfL8WF4KViDi2cujEqUuHr5BrLXLzetRrVWpump": 1798561394,
-  "HktpFJxGoeCadBSkdnREi6rZmMsBcfhdz4JBro2qpump": 1798561394
+  "HktpFJxGoeCadBSkdnREi6rZmMsBcfhdz4JBro2qpump": 1798561394,
+  "7DPDLC4Pf49hjPGanTvs7s2FLtts3tcF4Bq47gRJpump": 1798561990
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 18,
-  "slow": 8,
+  "events": 21,
+  "slow": 10,
   "hits": 0,
   "hits_list": []
  }
