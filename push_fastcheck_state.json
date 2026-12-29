@@ -3294,5 +3294,14 @@
   ],
   "alerted": false,
   "checked_at": 1798533680
+ },
+ "AFuzNfqKzDJHTbZQTgfYeSXCaMLUYGaG8gWWEUA1pump": {
+  "ts_epoch": 1798533751,
+  "done": [
+   60
+  ],
+  "alerted": true,
+  "checked_at": 1798533925,
+  "reason": "thin_pool"
  }
 }
