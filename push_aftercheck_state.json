@@ -2020,5 +2020,17 @@
   "alerted": false,
   "checked_at": 1798528350,
   "reason": ""
+ },
+ "3v6TxYZw2g9pXifHiHczcdQoze54vPR4zTfoaq3Epump": {
+  "ts_epoch": 1798531353,
+  "alerted": true,
+  "checked_at": 1798531634,
+  "reason": "crash"
+ },
+ "8Da6e9tdmAwx6oMP31J67tYSgTkHE9nxKQbGFBtipump": {
+  "ts_epoch": 1798531356,
+  "alerted": false,
+  "checked_at": 1798531634,
+  "reason": ""
  }
 }
