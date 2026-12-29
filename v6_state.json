@@ -1,17 +1,6 @@
 {
- "cursor": 1798566186,
+ "cursor": 1798566440,
  "pending": {
-  "8Hcay6mhScbm1p9Cu6tH5pcChTy2QAK8hYSPpHoppump": {
-   "mint": "8Hcay6mhScbm1p9Cu6tH5pcChTy2QAK8hYSPpHoppump",
-   "created": 1798563869,
-   "ts": 1798565511,
-   "grad": 1642,
-   "same_second": false,
-   "symbol": "OTTER",
-   "name": "OTTERPRENEUR",
-   "added": 1798565626,
-   "retry": 2
-  },
   "2PGNjvFW82WaC5yD33NPoThMfr3SGSVUyuuoEnD2pump": {
    "mint": "2PGNjvFW82WaC5yD33NPoThMfr3SGSVUyuuoEnD2pump",
    "created": 1798565357,
@@ -21,37 +10,7 @@
    "symbol": "1B",
    "name": "1 Billion mcap before 2027",
    "added": 1798565923,
-   "retry": 1
-  },
-  "FAuodpuomg5Rx4TmAvHmf8Gkx53mYEWY3yZzj6ZQpump": {
-   "mint": "FAuodpuomg5Rx4TmAvHmf8Gkx53mYEWY3yZzj6ZQpump",
-   "created": 1798558249,
-   "ts": 1798566049,
-   "grad": 7800,
-   "same_second": false,
-   "symbol": "MrBeast",
-   "name": "MR BEAST",
-   "added": 1798566213
-  },
-  "GTBFUV7gVB2Egxt5kaFgtSX27tffB5p1gHjD8mHppump": {
-   "mint": "GTBFUV7gVB2Egxt5kaFgtSX27tffB5p1gHjD8mHppump",
-   "created": 1798565611,
-   "ts": 1798566050,
-   "grad": 439,
-   "same_second": false,
-   "symbol": "1B",
-   "name": "1 Billion Before 2027",
-   "added": 1798566213
-  },
-  "KXuB63TVDb37Q9Bu8jXzJx9mEaexvLeZ2qfxY8Npump": {
-   "mint": "KXuB63TVDb37Q9Bu8jXzJx9mEaexvLeZ2qfxY8Npump",
-   "created": 1798565644,
-   "ts": 1798566164,
-   "grad": 520,
-   "same_second": false,
-   "symbol": "XPAY",
-   "name": "X Payments",
-   "added": 1798566213
+   "retry": 2
   }
  },
  "seen": {
@@ -99,11 +58,15 @@
   "HNNCGfwRFWKi8J5UjwZxdcEWr2GuW9ZWLZ1WAqe7pump": 1798565287,
   "9Buup4dRm1Z6vBtrkwYPrmhbxtM4kND6LPGGA1Yupump": 1798565626,
   "6QY9DzUaNi4n3ZzCTZnyyWFsi653bUFjEz1cjmirpump": 1798565923,
-  "Bjex8JxoeS5JKmPwGLEHPj7pCviE98NkLtwM1mn1pump": 1798566213
+  "Bjex8JxoeS5JKmPwGLEHPj7pCviE98NkLtwM1mn1pump": 1798566213,
+  "8Hcay6mhScbm1p9Cu6tH5pcChTy2QAK8hYSPpHoppump": 1798566493,
+  "FAuodpuomg5Rx4TmAvHmf8Gkx53mYEWY3yZzj6ZQpump": 1798566493,
+  "GTBFUV7gVB2Egxt5kaFgtSX27tffB5p1gHjD8mHppump": 1798566493,
+  "KXuB63TVDb37Q9Bu8jXzJx9mEaexvLeZ2qfxY8Npump": 1798566493
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 77,
+  "events": 84,
   "slow": 37,
   "hits": 0,
   "hits_list": []
