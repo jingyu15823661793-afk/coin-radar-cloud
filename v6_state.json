@@ -1,17 +1,6 @@
 {
- "cursor": 1798562210,
+ "cursor": 1798562571,
  "pending": {
-  "5243jvC3HG9XhNaGvAt87bE1swhEhkso5hiHe9s2pump": {
-   "mint": "5243jvC3HG9XhNaGvAt87bE1swhEhkso5hiHe9s2pump",
-   "created": 1798560289,
-   "ts": 1798561388,
-   "grad": 1099,
-   "same_second": false,
-   "symbol": "OTTER",
-   "name": "OTTERPRENEUR",
-   "added": 1798561675,
-   "retry": 2
-  },
   "72MU2BLaXkim5CCz1BuE4DQBgcWRkiTAFfFKgPkbpump": {
    "mint": "72MU2BLaXkim5CCz1BuE4DQBgcWRkiTAFfFKgPkbpump",
    "created": 1798557313,
@@ -21,7 +10,7 @@
    "symbol": "Puss🐾",
    "name": "PussPuss",
    "added": 1798561990,
-   "retry": 1
+   "retry": 2
   },
   "EwZwrpp3qHy6of87GKgkh38ykfTxFtGUSsP7n3Vdpump": {
    "mint": "EwZwrpp3qHy6of87GKgkh38ykfTxFtGUSsP7n3Vdpump",
@@ -31,17 +20,38 @@
    "same_second": false,
    "symbol": "$MFRG",
    "name": "🐸 Moon Frog",
-   "added": 1798562300
+   "added": 1798562300,
+   "retry": 1
   },
-  "8wBCvTDNCiACm2oJLjSWKJ9GC6QHeQMVj46FF115pump": {
-   "mint": "8wBCvTDNCiACm2oJLjSWKJ9GC6QHeQMVj46FF115pump",
-   "created": 1798561907,
-   "ts": 1798562210,
-   "grad": 303,
+  "BfrUw7cvFmT1JAsALhghPDpmPa1YbWZA4ebt7pmfpump": {
+   "mint": "BfrUw7cvFmT1JAsALhghPDpmPa1YbWZA4ebt7pmfpump",
+   "created": 1798546342,
+   "ts": 1798562378,
+   "grad": 16036,
    "same_second": false,
-   "symbol": "McDonald's",
-   "name": "MCD Coin",
-   "added": 1798562300
+   "symbol": "Charlie",
+   "name": "Charlie Dompler",
+   "added": 1798562601
+  },
+  "LHpZHdFRFgNCdfwEtLXXafnnT5tCXrgohFgiSfUpump": {
+   "mint": "LHpZHdFRFgNCdfwEtLXXafnnT5tCXrgohFgiSfUpump",
+   "created": 1798562062,
+   "ts": 1798562511,
+   "grad": 449,
+   "same_second": false,
+   "symbol": "PINCAT",
+   "name": "pincat",
+   "added": 1798562601
+  },
+  "HmUzMpVphtt7aDGY5ikbJJ1KER8Y7PBXv2Yk4Ku2pump": {
+   "mint": "HmUzMpVphtt7aDGY5ikbJJ1KER8Y7PBXv2Yk4Ku2pump",
+   "created": 1798553088,
+   "ts": 1798562571,
+   "grad": 9483,
+   "same_second": false,
+   "symbol": "PEPE",
+   "name": "Pepechain",
+   "added": 1798562601
   }
  },
  "seen": {
@@ -65,12 +75,14 @@
   "9VkXeMfL8WF4KViDi2cujEqUuHr5BrLXLzetRrVWpump": 1798561394,
   "HktpFJxGoeCadBSkdnREi6rZmMsBcfhdz4JBro2qpump": 1798561394,
   "7DPDLC4Pf49hjPGanTvs7s2FLtts3tcF4Bq47gRJpump": 1798561990,
-  "DomJ37bn16GivmeJDdapg9CHFt3tfmfesCf61MhMpump": 1798562300
+  "DomJ37bn16GivmeJDdapg9CHFt3tfmfesCf61MhMpump": 1798562300,
+  "5243jvC3HG9XhNaGvAt87bE1swhEhkso5hiHe9s2pump": 1798562601,
+  "8wBCvTDNCiACm2oJLjSWKJ9GC6QHeQMVj46FF115pump": 1798562601
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 23,
-  "slow": 12,
+  "events": 26,
+  "slow": 15,
   "hits": 0,
   "hits_list": []
  }
