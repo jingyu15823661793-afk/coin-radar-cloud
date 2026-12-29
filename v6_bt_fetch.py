@@ -136,9 +136,10 @@ def http_json(url, tries=10):
 
 
 def candles(mint, frm, to):
+    """返回 (bars, sol_usd)；请求失败（限速用尽等）返回 (None, None)，与「真的没数据」([], None) 区分。"""
     d = http_json("%s/candles/%s.json?res=1m&from=%d&to=%d" % (URL, mint, int(frm), int(to)))
-    if not d:
-        return [], None
+    if d is None:
+        return None, None
     return (d.get("candles") or []), d.get("sol_usd")
 
 
@@ -235,19 +236,35 @@ def process(it, threshold, now):
     rec = {"mint": mint, "sym": it["sym"], "name": it["name"], "created": it["created"],
            "grad_ts": grad_ts, "grad_after_s": it["grad_after_s"], "entry_ts": target,
            "mcap_entry": round(mcap_entry, 1) if mcap_entry else None,
-           "sol_usd": sol, "n_bars": 0, "last_ts": None}
+           "sol_usd": sol, "n_bars": 0, "last_ts": None,
+           "entry_fetch_fail": cs is None}
     path_rec = None
     if mcap_entry and mcap_entry >= threshold:
         cur = max((max(bars_map) + 60) if bars_map else target, target)
+        fails = 0
         while cur < end:
             to = min(cur + 480 * 60, end)
             cs2, sol2 = candles(mint, cur, to)
+            if cs2 is None:  # 这一窗请求失败（限速/网络）：重试同一窗，最多 2 次，之后跳过避免死循环
+                fails += 1
+                if fails <= 2:
+                    time.sleep(2.0)
+                    continue
+                fails = 0
+                cur = to
+                continue
+            fails = 0
             if cs2:
                 add(cs2)
-                last2 = max([_sec(c[0]) for c in cs2 if c and c[4] is not None] or [cur - 60])
-                cur = max(last2 + 60, cur + 60)
+                ts2 = sorted(_sec(c[0]) for c in cs2 if c and c[4] is not None)
+                last2 = ts2[-1] if ts2 else None
                 if sol is None and sol2:
                     sol = sol2
+                # 只有取到"接近窗尾"的数据才按最后一根往后接；否则说明这段没数据了，直接跳到窗尾
+                if last2 is not None and last2 >= to - 600:
+                    cur = last2 + 60
+                else:
+                    cur = to
             else:
                 cur = to
         bl = [bars_map[k] for k in sorted(bars_map) if k >= target - 60]
