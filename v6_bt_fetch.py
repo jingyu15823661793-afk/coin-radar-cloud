@@ -56,6 +56,10 @@ class KeyPool:
         with _LOCK:
             self.bad.add(k)
 
+    def alive(self):
+        with _LOCK:
+            return sum(1 for k in self.keys if k not in self.bad)
+
 
 _KEYS = []
 for _v in ((os.environ.get("PTKEY_POOL") or "") + "," + (os.environ.get("PTKEY") or "") + "," + (os.environ.get("PDK") or "")).split(","):
@@ -108,8 +112,13 @@ def http_json(url, tries=10):
             except Exception:
                 body = {}
             if e.code == 429 and ra > 120:
-                log("[keydead] %s... 429 retryAfter=%.0fs -> drop key" % (k[:10], ra))
-                POOL.drop(k)
+                if POOL.alive() > 1:
+                    log("[keydead] %s... 429 retryAfter=%.0fs -> drop key" % (k[:10], ra))
+                    POOL.drop(k)
+                    continue
+                wait = min(ra, 120.0)
+                log("[retry] last key 429 ra=%.0fs wait %.0fs (%d/%d)" % (ra, wait, i + 1, tries))
+                time.sleep(wait + 0.5)
                 continue
             if e.code in (429, 503):
                 wait = min(max(ra or 3.0, 1.0), 65.0)
