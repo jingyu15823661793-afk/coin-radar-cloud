@@ -176,6 +176,23 @@ def upload_chunk(day_cn, chunk, now):
 
 
 # ---------------------------------------------------------------- 小工具
+def ts_of(x, default=0):
+    """接口里的时间字段有数字也有 ISO 字符串（如 2026-12-29T19:38:25Z），统一成秒。"""
+    if isinstance(x, (int, float)):
+        return int(x)
+    if isinstance(x, str):
+        t = x.strip()
+        try:
+            return int(t)
+        except Exception:
+            pass
+        try:
+            return int(datetime.datetime.strptime(t[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=datetime.timezone.utc).timestamp())
+        except Exception:
+            return default
+    return default
+
+
 def rows_of(d, key, cols_key="columns"):
     if not isinstance(d, dict):
         return []
@@ -261,9 +278,9 @@ def main():
                           "price_columns": d.get("price_columns"), "prices": d.get("prices")})
             stat["launch_pages"] += 1
             stat["launch_rows"] += len(rows)
-        nxt = int(d.get("next_since") or 0)
+        nxt = ts_of(d.get("next_since") or 0)
         if not d.get("more") or nxt <= cur:
-            cur = max(cur, int(d.get("to") or now))
+            cur = max(cur, ts_of(d.get("to"), now))
             break
         cur = nxt
         if cur >= now - 1:
@@ -292,9 +309,9 @@ def main():
                                        "grad_after_s": int(g.get("graduated_after_s") or 0),
                                        "same_second": bool(g.get("same_second")),
                                        "until": ga + 86400, "fs": [], "last_bar": 0})
-        nxt = int(d.get("next_since") or 0)
+        nxt = ts_of(d.get("next_since") or 0)
         if not d.get("more") or nxt <= since:
-            st["grad_cursor"] = max(since, int(d.get("to") or now))
+            st["grad_cursor"] = max(since, ts_of(d.get("to"), now))
             break
         since = nxt
     for off in (0, 1):
