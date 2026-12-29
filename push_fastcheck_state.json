@@ -2271,10 +2271,12 @@
  "HuVK7YNAARUX8dH9sbQHC7cKBkc3fE9TW2Pfhns4pump": {
   "ts_epoch": 1798502238,
   "done": [
-   60
+   60,
+   120,
+   180
   ],
   "alerted": false,
-  "checked_at": 1798502355
+  "checked_at": 1798502477
  },
  "6ivJ5wfQ2YCvtAYZby4fEEByNp6z6yMXjz9PZnfepump": {
   "ts_epoch": 1798502240,
