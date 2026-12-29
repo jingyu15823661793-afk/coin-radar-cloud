@@ -1,6 +1,37 @@
 {
- "cursor": 1798579243,
- "pending": {},
+ "cursor": 1798579953,
+ "pending": {
+  "AV3JeMtJmcXozkdiRqEo4QSdrnXAY3LqKRqzfxr2pump": {
+   "mint": "AV3JeMtJmcXozkdiRqEo4QSdrnXAY3LqKRqzfxr2pump",
+   "created": 1798579380,
+   "ts": 1798579776,
+   "grad": 396,
+   "same_second": false,
+   "symbol": "LuckyCoin",
+   "name": "LuckyCoin",
+   "added": 1798579996
+  },
+  "7F2E8PkGAaQo1cHLuDcixHGnkCb87YtyGjHyUK2ipump": {
+   "mint": "7F2E8PkGAaQo1cHLuDcixHGnkCb87YtyGjHyUK2ipump",
+   "created": 1798579586,
+   "ts": 1798579901,
+   "grad": 315,
+   "same_second": false,
+   "symbol": "MAX",
+   "name": "Pontifex Maximus",
+   "added": 1798579996
+  },
+  "2gxw7nx7Rq8bymkrWmBqDTJ3nzbTYjjEwe85ANJEyac6": {
+   "mint": "2gxw7nx7Rq8bymkrWmBqDTJ3nzbTYjjEwe85ANJEyac6",
+   "created": 1798499771,
+   "ts": 1798579933,
+   "grad": 80162,
+   "same_second": false,
+   "symbol": "NOVALUE",
+   "name": "Routing helper, do not buy",
+   "added": 1798579996
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -115,8 +146,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 269,
-  "slow": 97,
+  "events": 278,
+  "slow": 100,
   "hits": 0,
   "hits_list": []
  },
