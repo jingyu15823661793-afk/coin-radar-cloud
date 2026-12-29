@@ -1,5 +1,5 @@
 {
- "cursor": 1798580140,
+ "cursor": 1798580525,
  "pending": {
   "2gxw7nx7Rq8bymkrWmBqDTJ3nzbTYjjEwe85ANJEyac6": {
    "mint": "2gxw7nx7Rq8bymkrWmBqDTJ3nzbTYjjEwe85ANJEyac6",
@@ -10,7 +10,37 @@
    "symbol": "NOVALUE",
    "name": "Routing helper, do not buy",
    "added": 1798579996,
-   "retry": 1
+   "retry": 2
+  },
+  "5bhxrDR4xjEPoPMhFPDVfGqZE68Sj3bqAgF2XS8qpump": {
+   "mint": "5bhxrDR4xjEPoPMhFPDVfGqZE68Sj3bqAgF2XS8qpump",
+   "created": 1798579224,
+   "ts": 1798580469,
+   "grad": 1245,
+   "same_second": false,
+   "symbol": "blep",
+   "name": "blepcat",
+   "added": 1798580572
+  },
+  "BBFhW453KnajB9xf8sbbk1xZ61Voar5A53owZ9Repump": {
+   "mint": "BBFhW453KnajB9xf8sbbk1xZ61Voar5A53owZ9Repump",
+   "created": 1798580097,
+   "ts": 1798580473,
+   "grad": 376,
+   "same_second": false,
+   "symbol": "RELINKED",
+   "name": "Relinked",
+   "added": 1798580572
+  },
+  "7j2L3wnpFKQkMvAtzrkkx2hqDesw6kMJZE9AHpvPpump": {
+   "mint": "7j2L3wnpFKQkMvAtzrkkx2hqDesw6kMJZE9AHpvPpump",
+   "created": 1798579384,
+   "ts": 1798580522,
+   "grad": 1138,
+   "same_second": false,
+   "symbol": "SLIVERS",
+   "name": "Slivers",
+   "added": 1798580572
   }
  },
  "seen": {
@@ -129,8 +159,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 280,
-  "slow": 100,
+  "events": 287,
+  "slow": 103,
   "hits": 0,
   "hits_list": []
  },
