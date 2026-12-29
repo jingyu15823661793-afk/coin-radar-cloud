@@ -23,9 +23,11 @@
 """
 import os, sys, json, time, datetime, urllib.request, urllib.error, ssl, threading
 
-KEY_POOL = [k.strip() for k in os.environ.get("PTKEY_POOL", "").split(",") if k.strip()]
-if not KEY_POOL and os.environ.get("PTKEY", "").strip():
-    KEY_POOL = [os.environ["PTKEY"].strip()]
+_kp = []
+for _v in ((os.environ.get("PTKEY_POOL") or "") + "," + (os.environ.get("PTKEY") or "") + "," + (os.environ.get("PDK") or "")).split(","):
+    if _v.strip() and _v.strip() not in _kp:
+        _kp.append(_v.strip())
+KEY_POOL = _kp
 KEY_IDX = 0
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CST = datetime.timezone(datetime.timedelta(hours=8))
@@ -123,7 +125,7 @@ def main():
     f_push = os.path.join(OUT, "push_logs.jsonl")
     # 按 (mint, kind) 去重：跨轮次断点续采，已采全的币直接跳过，不浪费额度
     seen_coins = load_keys(f_coins, ("mint", "kind"))
-    seen_batch = load_keys(f_batch, ("kind", "collected_at"))
+    seen_batch = load_keys(f_batch, ("kind", "h"))
     seen_push = load_keys(f_push, ("lane", "raw"))
     print(f"[云端存档] {DAY} | 钥匙池 {len(KEY_POOL)} 把 | 上限 {limit} 币 | 调用预算 {budget}", flush=True)
 
@@ -156,8 +158,12 @@ def main():
             break
         d = get(url)
         if isinstance(d, dict) and "_http" not in d and "_err" not in d:
-            if append_rec(f_batch, seen_batch, ("kind", "collected_at"),
-                          {"day": DAY, "kind": kind, "collected_at": int(time.time()), "payload": d}):
+            # 2026-12-30 体积修复：原来按 collected_at 去重 → 每次运行都把当天整份毕业榜重复存一遍（68MB/天）。
+            # 改成按内容哈希去重：内容没变就不再重复写。
+            import hashlib as _hl
+            h = _hl.sha1(json.dumps(d, sort_keys=True, ensure_ascii=False).encode("utf-8", "ignore")).hexdigest()[:16]
+            if append_rec(f_batch, seen_batch, ("kind", "h"),
+                          {"day": DAY, "kind": kind, "collected_at": int(time.time()), "h": h, "payload": d}):
                 STAT["batches"] += 1
 
     # 2) 只读复制线上各线推送日志当天的行（绝不改动原文件）
