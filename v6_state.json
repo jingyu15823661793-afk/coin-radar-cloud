@@ -1,27 +1,6 @@
 {
- "cursor": 1798581458,
+ "cursor": 1798581668,
  "pending": {
-  "FYvRsKJoiEMvtp3cGJPoBUHktSsDGp1ANV2GAHdjpump": {
-   "mint": "FYvRsKJoiEMvtp3cGJPoBUHktSsDGp1ANV2GAHdjpump",
-   "created": 1798576364,
-   "ts": 1798580812,
-   "grad": 4448,
-   "same_second": false,
-   "symbol": "Creator",
-   "name": "The Last Human Creator",
-   "added": 1798580903,
-   "retry": 2
-  },
-  "D1yjKx759VwNQwpMPXDhadpAGHKY6bKLKgE1TtsVpump": {
-   "mint": "D1yjKx759VwNQwpMPXDhadpAGHKY6bKLKgE1TtsVpump",
-   "created": 1798566774,
-   "ts": 1798581271,
-   "grad": 14497,
-   "same_second": false,
-   "symbol": "20267",
-   "name": "20267",
-   "added": 1798581503
-  },
   "G7g9euqqn1VJv4HtFGBSLiPTcGwJSeLi6Kf8C5JYpump": {
    "mint": "G7g9euqqn1VJv4HtFGBSLiPTcGwJSeLi6Kf8C5JYpump",
    "created": 1798523512,
@@ -30,7 +9,18 @@
    "same_second": false,
    "symbol": "#NOWAR",
    "name": "🇨🇺 CUBAPAZ COIN",
-   "added": 1798581503
+   "added": 1798581503,
+   "retry": 1
+  },
+  "Dq3ppAW3Y86DTYyCusJ648oBESa9Lq1r7aTtQkSPpump": {
+   "mint": "Dq3ppAW3Y86DTYyCusJ648oBESa9Lq1r7aTtQkSPpump",
+   "created": 1798579627,
+   "ts": 1798581639,
+   "grad": 2012,
+   "same_second": false,
+   "symbol": "blep",
+   "name": "blepcat",
+   "added": 1798581797
   }
  },
  "seen": {
@@ -151,12 +141,14 @@
   "BBFhW453KnajB9xf8sbbk1xZ61Voar5A53owZ9Repump": 1798580903,
   "7j2L3wnpFKQkMvAtzrkkx2hqDesw6kMJZE9AHpvPpump": 1798580903,
   "sYPaqnWFdZGSF9iSYzJ5UeYBD8anUK7Z6yHZBv8pump": 1798581177,
-  "3fKdMogLBQGdcMTdYT9ePwLiWMqPmZPMsKFobgsVpump": 1798581503
+  "3fKdMogLBQGdcMTdYT9ePwLiWMqPmZPMsKFobgsVpump": 1798581503,
+  "FYvRsKJoiEMvtp3cGJPoBUHktSsDGp1ANV2GAHdjpump": 1798581797,
+  "D1yjKx759VwNQwpMPXDhadpAGHKY6bKLKgE1TtsVpump": 1798581797
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 316,
-  "slow": 108,
+  "events": 319,
+  "slow": 109,
   "hits": 0,
   "hits_list": []
  },
