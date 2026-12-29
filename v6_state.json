@@ -1,28 +1,6 @@
 {
- "cursor": 1798579075,
+ "cursor": 1798579243,
  "pending": {
-  "DV3v9bpBrtfQ5KbLcsGZjCf942SKidxdhFeAernRpump": {
-   "mint": "DV3v9bpBrtfQ5KbLcsGZjCf942SKidxdhFeAernRpump",
-   "created": 1798577867,
-   "ts": 1798578229,
-   "grad": 362,
-   "same_second": false,
-   "symbol": "2027",
-   "name": "Live Until 2027",
-   "added": 1798578498,
-   "retry": 2
-  },
-  "9RaUyksNUAzc69qAHVc8rx6xX1WVbgPeoj4CaTpppump": {
-   "mint": "9RaUyksNUAzc69qAHVc8rx6xX1WVbgPeoj4CaTpppump",
-   "created": 1798577374,
-   "ts": 1798578318,
-   "grad": 944,
-   "same_second": false,
-   "symbol": "Solz",
-   "name": "SOLz",
-   "added": 1798578498,
-   "retry": 2
-  },
   "GkBK4D1JevFqfBxGUAxcbS346FikhsRke5iwT4ZARMf": {
    "mint": "GkBK4D1JevFqfBxGUAxcbS346FikhsRke5iwT4ZARMf",
    "created": 1798575405,
@@ -32,7 +10,7 @@
    "symbol": "VR",
    "name": "Vexigle Raccoon",
    "added": 1798578826,
-   "retry": 1
+   "retry": 2
   }
  },
  "seen": {
@@ -142,11 +120,13 @@
   "2zWufzbmWwPqLMF6oNQsx4te3yMTNtMphNtCXU8epump": 1798578219,
   "8uJPBSaXhVc4dHwN2GCSv4s5guHfNTdg6x3WnPHfsFBk": 1798579102,
   "9rYDpHx7DjTAGMryAJgaYKhVPjbqtgXyute3Me6Apump": 1798579102,
-  "2v958o5EnotDQd9DfZWdoWrQ1ZDRSpxrkQSE2sqkpump": 1798579102
+  "2v958o5EnotDQd9DfZWdoWrQ1ZDRSpxrkQSE2sqkpump": 1798579102,
+  "DV3v9bpBrtfQ5KbLcsGZjCf942SKidxdhFeAernRpump": 1798579391,
+  "9RaUyksNUAzc69qAHVc8rx6xX1WVbgPeoj4CaTpppump": 1798579391
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 266,
+  "events": 268,
   "slow": 97,
   "hits": 0,
   "hits_list": []
