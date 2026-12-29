@@ -1,17 +1,6 @@
 {
- "cursor": 1798577508,
- "pending": {
-  "HUNB3oaVGit75cwnQNrLsdYfWKwXsrpou6eT7RXdpump": {
-   "mint": "HUNB3oaVGit75cwnQNrLsdYfWKwXsrpou6eT7RXdpump",
-   "created": 1798577190,
-   "ts": 1798577508,
-   "grad": 318,
-   "same_second": false,
-   "symbol": "NYC",
-   "name": "NYC",
-   "added": 1798577641
-  }
- },
+ "cursor": 1798577999,
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -114,12 +103,14 @@
   "GBfaKNsUhD4ufuSSVZND6mFayjWHLfDrpqq24pTypump": 1798577055,
   "BEZ9wqBpkiRpPkf8itp2zQXcXSjrV6KSYzStuPSRyX42": 1798577641,
   "BnhjKgsa3BVCvQHMGQXHYQgP7Z4ZDvuKyvu7Se8vgGs": 1798577641,
-  "3GpSrT1DH3BGqZdUqEKsFhJdyJHxw5HKEHJQDkCcXHMq": 1798577641
+  "3GpSrT1DH3BGqZdUqEKsFhJdyJHxw5HKEHJQDkCcXHMq": 1798577641,
+  "HUNB3oaVGit75cwnQNrLsdYfWKwXsrpou6eT7RXdpump": 1798578219,
+  "2zWufzbmWwPqLMF6oNQsx4te3yMTNtMphNtCXU8epump": 1798578219
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 239,
-  "slow": 90,
+  "events": 244,
+  "slow": 91,
   "hits": 0,
   "hits_list": []
  },
