@@ -1,17 +1,6 @@
 {
- "cursor": 1798644369,
- "pending": {
-  "8yanAZRxzDJjb28MowqNjeGVnpqBy1ZNwkDwuAY4pump": {
-   "mint": "8yanAZRxzDJjb28MowqNjeGVnpqBy1ZNwkDwuAY4pump",
-   "created": 1798643854,
-   "ts": 1798644344,
-   "grad": 490,
-   "same_second": false,
-   "symbol": "Noelle",
-   "name": "Noellecoin",
-   "added": 1798644429
-  }
- },
+ "cursor": 1798644507,
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -339,11 +328,12 @@
   "CZL1ZQH5mQocz9UNTAuCZmjR9579Gyv6NscdDLU6pump": 1798643235,
   "4oYY6syDP4yr89guEXruyjCQCkHfGnKvy3DXfwqGRdpB": 1798643235,
   "6FZvZgXhGD4yTGjnx4bTdEP3qwTsi4BzLMCtQeoRpump": 1798643826,
-  "EqmSLaGx14eSco4QznnYocVZCYkK5zLgmMu6kRaoQZnw": 1798644429
+  "EqmSLaGx14eSco4QznnYocVZCYkK5zLgmMu6kRaoQZnw": 1798644429,
+  "8yanAZRxzDJjb28MowqNjeGVnpqBy1ZNwkDwuAY4pump": 1798644716
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 924,
+  "events": 926,
   "slow": 315,
   "hits": 1,
   "hits_list": [
@@ -362,8 +352,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 447,
-   "last_ms": 1798644240000
+   "bars": 450,
+   "last_ms": 1798644660000
   }
  }
 }
