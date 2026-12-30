@@ -1,72 +1,6 @@
 {
  "cursor": 1798656014,
  "pending": {
-  "33qpiprrc8sTvJmFD8EWudxj7DZk5Qo12BJssgoZBkDd": {
-   "mint": "33qpiprrc8sTvJmFD8EWudxj7DZk5Qo12BJssgoZBkDd",
-   "created": 1798654915,
-   "ts": 1798655223,
-   "grad": 308,
-   "same_second": false,
-   "symbol": "2027",
-   "name": "Live Until 2027",
-   "added": 1798655253,
-   "retry": 2
-  },
-  "6fs82xR7DAdg3FxiSzgwkGbZMXRVy1yTZg9ibMEja5Lx": {
-   "mint": "6fs82xR7DAdg3FxiSzgwkGbZMXRVy1yTZg9ibMEja5Lx",
-   "created": 1798654906,
-   "ts": 1798655334,
-   "grad": 428,
-   "same_second": false,
-   "symbol": "2027",
-   "name": "Live Until 2027",
-   "added": 1798655538,
-   "retry": 2
-  },
-  "GpFvFqgRXjFG4e6K1qkqS1y4Li18EGJvdMurpzUFgXV3": {
-   "mint": "GpFvFqgRXjFG4e6K1qkqS1y4Li18EGJvdMurpzUFgXV3",
-   "created": 1798654870,
-   "ts": 1798655349,
-   "grad": 479,
-   "same_second": false,
-   "symbol": "2027",
-   "name": "Live Until 2027",
-   "added": 1798655538,
-   "retry": 2
-  },
-  "LnkBexzHUwoXz1Z4rECHs4cG6wABU6BZ9n3cmV7GvtU": {
-   "mint": "LnkBexzHUwoXz1Z4rECHs4cG6wABU6BZ9n3cmV7GvtU",
-   "created": 1798612921,
-   "ts": 1798655368,
-   "grad": 42447,
-   "same_second": false,
-   "symbol": "Rob78",
-   "name": "Robot Attention",
-   "added": 1798655538,
-   "retry": 2
-  },
-  "8LKwbn1SQuMG5mSyo4qHn6ZS6ifTw6PLSHq7MpnxWkmb": {
-   "mint": "8LKwbn1SQuMG5mSyo4qHn6ZS6ifTw6PLSHq7MpnxWkmb",
-   "created": 1798654897,
-   "ts": 1798655375,
-   "grad": 478,
-   "same_second": false,
-   "symbol": "2027",
-   "name": "Live Until 2027",
-   "added": 1798655538,
-   "retry": 2
-  },
-  "8RukeLFrgN87hkeHm2DyzKJM8ULisv8XwFWohzNMpump": {
-   "mint": "8RukeLFrgN87hkeHm2DyzKJM8ULisv8XwFWohzNMpump",
-   "created": 1798654700,
-   "ts": 1798655488,
-   "grad": 788,
-   "same_second": false,
-   "symbol": "MONY",
-   "name": "MONEYY",
-   "added": 1798655538,
-   "retry": 2
-  },
   "HHoKYggvyDZ88bnNM3EYudy5MTSn6CmpgxRV3RGvf1CQ": {
    "mint": "HHoKYggvyDZ88bnNM3EYudy5MTSn6CmpgxRV3RGvf1CQ",
    "created": 1798654888,
@@ -76,37 +10,7 @@
    "symbol": "2027",
    "name": "Live Until 2027",
    "added": 1798655811,
-   "retry": 1
-  },
-  "GBAsyR7FVPPvWB4SD9jtw3WGDss2VvTLFLPV9Arzpump": {
-   "mint": "GBAsyR7FVPPvWB4SD9jtw3WGDss2VvTLFLPV9Arzpump",
-   "created": 1798655425,
-   "ts": 1798655906,
-   "grad": 481,
-   "same_second": false,
-   "symbol": "Bagwork",
-   "name": "Bagwork",
-   "added": 1798656116
-  },
-  "7yssoxmtxcL8fwwxr5KkAQuMCde1fVepxYKj4dQypump": {
-   "mint": "7yssoxmtxcL8fwwxr5KkAQuMCde1fVepxYKj4dQypump",
-   "created": 1798655612,
-   "ts": 1798656001,
-   "grad": 389,
-   "same_second": false,
-   "symbol": "BYE2026",
-   "name": "BYE2026",
-   "added": 1798656116
-  },
-  "5EuWnuPrVCMCY2o6ZdBMUwGBH2X8pHsnNKoTCV3aep82": {
-   "mint": "5EuWnuPrVCMCY2o6ZdBMUwGBH2X8pHsnNKoTCV3aep82",
-   "created": 1798655454,
-   "ts": 1798656014,
-   "grad": 560,
-   "same_second": false,
-   "symbol": "fomo",
-   "name": "Fomofamily | Official Team",
-   "added": 1798656116
+   "retry": 2
   }
  },
  "seen": {
@@ -489,7 +393,16 @@
   "A5fudG1urdRBGLit2kVif6iB3f1L25uMfD4Tnphxpump": 1798655253,
   "47zpDvYYGcTo3nFEoaLPvoQFuwd4eZ7nDyRLAWuJpump": 1798655538,
   "T6RRJC23tRVot2PfHnYf2bcSVtB9HuJJyzqsqtnpump": 1798655538,
-  "4QPCNA9rQ7XdQVXahnkqTqn4L8XEjPDnAJnzFG2bs4iT": 1798656116
+  "4QPCNA9rQ7XdQVXahnkqTqn4L8XEjPDnAJnzFG2bs4iT": 1798656116,
+  "33qpiprrc8sTvJmFD8EWudxj7DZk5Qo12BJssgoZBkDd": 1798656450,
+  "6fs82xR7DAdg3FxiSzgwkGbZMXRVy1yTZg9ibMEja5Lx": 1798656450,
+  "GpFvFqgRXjFG4e6K1qkqS1y4Li18EGJvdMurpzUFgXV3": 1798656450,
+  "LnkBexzHUwoXz1Z4rECHs4cG6wABU6BZ9n3cmV7GvtU": 1798656450,
+  "8LKwbn1SQuMG5mSyo4qHn6ZS6ifTw6PLSHq7MpnxWkmb": 1798656450,
+  "8RukeLFrgN87hkeHm2DyzKJM8ULisv8XwFWohzNMpump": 1798656450,
+  "GBAsyR7FVPPvWB4SD9jtw3WGDss2VvTLFLPV9Arzpump": 1798656450,
+  "7yssoxmtxcL8fwwxr5KkAQuMCde1fVepxYKj4dQypump": 1798656450,
+  "5EuWnuPrVCMCY2o6ZdBMUwGBH2X8pHsnNKoTCV3aep82": 1798656450
  },
  "stat": {
   "day": "2026-12-31",
@@ -505,8 +418,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 486,
-   "last_ms": 1798656060000
+   "bars": 488,
+   "last_ms": 1798656180000
   }
  }
 }
