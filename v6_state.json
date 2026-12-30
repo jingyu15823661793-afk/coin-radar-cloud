@@ -1,15 +1,35 @@
 {
- "cursor": 1798652418,
+ "cursor": 1798652826,
  "pending": {
-  "2UXA6ieZwUYdU5yRp9v9avC3aBV1jdAaVczEy4Z8pump": {
-   "mint": "2UXA6ieZwUYdU5yRp9v9avC3aBV1jdAaVczEy4Z8pump",
-   "created": 1798651092,
-   "ts": 1798652361,
-   "grad": 1269,
+  "HiJ4wyx1DZx1ZfZMPGNvWF7eKcqPX4FG1qdE1YbLpump": {
+   "mint": "HiJ4wyx1DZx1ZfZMPGNvWF7eKcqPX4FG1qdE1YbLpump",
+   "created": 1798576168,
+   "ts": 1798652754,
+   "grad": 76586,
    "same_second": false,
-   "symbol": "NEWYEAR",
-   "name": "New Year 2027",
-   "added": 1798652532
+   "symbol": "BITCOINER",
+   "name": "Bitcoiner",
+   "added": 1798652838
+  },
+  "FEC8zVtkKwEfkxEARGnQ41i1i8oQWdH4ishwBfnBpump": {
+   "mint": "FEC8zVtkKwEfkxEARGnQ41i1i8oQWdH4ishwBfnBpump",
+   "created": 1798576560,
+   "ts": 1798652759,
+   "grad": 76199,
+   "same_second": false,
+   "symbol": "DEBATE ",
+   "name": "Dean vs Myron ",
+   "added": 1798652838
+  },
+  "3GkbmLjCVdkFx88Th8XYwDWaf2KL43TnvTaSVgQepump": {
+   "mint": "3GkbmLjCVdkFx88Th8XYwDWaf2KL43TnvTaSVgQepump",
+   "created": 1798576168,
+   "ts": 1798652799,
+   "grad": 76631,
+   "same_second": false,
+   "symbol": "BITCOINER",
+   "name": "Bitcoiner",
+   "added": 1798652838
   }
  },
  "seen": {
@@ -368,12 +388,13 @@
   "Erp3CGSVyuaGUaBkjKLkCkvL4AejgMZJ1cpYqx1apump": 1798651935,
   "An89KP7TkD3aTnGFx1tds1DL5MJyJ7p7KuLALRD5pump": 1798651935,
   "76SHQsjrFQJwBqZegT52QWSgCpnCLzL6TrZ4K3aKpump": 1798652252,
-  "HTKbHAt5fMq2cAkAjebtB5EecGF2xeCTMWT4bpbpump": 1798652252
+  "HTKbHAt5fMq2cAkAjebtB5EecGF2xeCTMWT4bpbpump": 1798652252,
+  "2UXA6ieZwUYdU5yRp9v9avC3aBV1jdAaVczEy4Z8pump": 1798652838
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 66,
-  "slow": 24,
+  "events": 75,
+  "slow": 27,
   "hits": 0,
   "hits_list": []
  },
@@ -384,8 +405,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 477,
-   "last_ms": 1798651860000
+   "bars": 479,
+   "last_ms": 1798652760000
   }
  }
 }
