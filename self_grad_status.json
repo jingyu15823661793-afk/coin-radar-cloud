@@ -1,12 +1,12 @@
 {
- "checked_at": 1798668116,
- "checked_cn": "2026-12-31 06:01:56",
+ "checked_at": 1798668428,
+ "checked_cn": "2026-12-31 06:07:08",
  "mode": "live_self_grad",
  "note": "正式毕业名单：自记实时毕业事件+5字段，不再等数据商小时补表",
- "new_grad_events": 4,
- "this_run_ok": 3,
+ "new_grad_events": 9,
+ "this_run_ok": 9,
  "this_run_err": 0,
  "would_push_this_run": 0,
- "mcap5_self_count": 20691,
- "elapsed_s": 3.2
+ "mcap5_self_count": 20680,
+ "elapsed_s": 5.8
 }

@@ -1,15 +1,45 @@
 {
- "cursor": 1798668066,
+ "cursor": 1798668378,
  "pending": {
-  "4cjrmwr6dZ4DhkeRuLMMtbJvR6UVBSeUgN9ThxeZpump": {
-   "mint": "4cjrmwr6dZ4DhkeRuLMMtbJvR6UVBSeUgN9ThxeZpump",
-   "created": 1798667724,
-   "ts": 1798668066,
-   "grad": 342,
+  "7CMmqMLwb4yEGauw8ck8qsBobG71MqXLrEhhdfKDawhk": {
+   "mint": "7CMmqMLwb4yEGauw8ck8qsBobG71MqXLrEhhdfKDawhk",
+   "created": 1798649934,
+   "ts": 1798668172,
+   "grad": 18238,
    "same_second": false,
-   "symbol": "bCat",
-   "name": "Blessed Cat",
-   "added": 1798668148
+   "symbol": "zipper",
+   "name": "secondhand zipper",
+   "added": 1798668462
+  },
+  "5fQSS3pQK1EbC6bwaa5TS7b8FmPzFxWKz9drg621Zsez": {
+   "mint": "5fQSS3pQK1EbC6bwaa5TS7b8FmPzFxWKz9drg621Zsez",
+   "created": 1798649909,
+   "ts": 1798668181,
+   "grad": 18272,
+   "same_second": false,
+   "symbol": "NOVALUE",
+   "name": "Routing helper, do not buy",
+   "added": 1798668462
+  },
+  "YN8uYddoFZutA3qr5EwqiaSucthKwgYkJYaviLYpump": {
+   "mint": "YN8uYddoFZutA3qr5EwqiaSucthKwgYkJYaviLYpump",
+   "created": 1798666098,
+   "ts": 1798668186,
+   "grad": 2088,
+   "same_second": false,
+   "symbol": "RAT",
+   "name": "rat-sdk",
+   "added": 1798668462
+  },
+  "DH1cX1e8PMHHCMC77FCsschEH4TLYaNsBSCLXfp3hz5h": {
+   "mint": "DH1cX1e8PMHHCMC77FCsschEH4TLYaNsBSCLXfp3hz5h",
+   "created": 1798655533,
+   "ts": 1798668378,
+   "grad": 12845,
+   "same_second": false,
+   "symbol": "IN29",
+   "name": "Internal 2096",
+   "added": 1798668462
   }
  },
  "seen": {
@@ -456,12 +486,13 @@
   "GhTWrN6PWWFsEwVN5fM3b49UASs2GPH4HmMEsJiVpump": 1798667224,
   "Ct8QzpmVXueRG9b3HPut2uKwUtouidMm33hCjMFnpump": 1798667224,
   "Gug9hFh8UqKsags3DzNXFGmtLe1e4SBbBA3YsnzNpump": 1798667520,
-  "2m6pMxGJEHpTrwr22kpj1SpPj6sRkc1BETUJEfU4pump": 1798667857
+  "2m6pMxGJEHpTrwr22kpj1SpPj6sRkc1BETUJEfU4pump": 1798667857,
+  "4cjrmwr6dZ4DhkeRuLMMtbJvR6UVBSeUgN9ThxeZpump": 1798668462
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 311,
-  "slow": 112,
+  "events": 319,
+  "slow": 116,
   "hits": 0,
   "hits_list": []
  },
