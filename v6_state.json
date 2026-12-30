@@ -1,5 +1,5 @@
 {
- "cursor": 1798611697,
+ "cursor": 1798612278,
  "pending": {
   "27xJHWptynSuRf2ncqudcrGaT6jYMmext8mcmE5dpump": {
    "mint": "27xJHWptynSuRf2ncqudcrGaT6jYMmext8mcmE5dpump",
@@ -10,7 +10,27 @@
    "symbol": "SNO",
    "name": "Snow Cat",
    "added": 1798611691,
-   "retry": 1
+   "retry": 2
+  },
+  "5XSqkW2CJkJqfJv3oououagHSeJeYYXDCY9EiWqEbHS8": {
+   "mint": "5XSqkW2CJkJqfJv3oououagHSeJeYYXDCY9EiWqEbHS8",
+   "created": 1798610549,
+   "ts": 1798612148,
+   "grad": 1599,
+   "same_second": false,
+   "symbol": "Lrdslw",
+   "name": "Lord SELWEX Dog",
+   "added": 1798612292
+  },
+  "BC7x3ziffpFNcsoEpUXJb3T7cUFaFQJMtzynNFg8pump": {
+   "mint": "BC7x3ziffpFNcsoEpUXJb3T7cUFaFQJMtzynNFg8pump",
+   "created": 1798611860,
+   "ts": 1798612278,
+   "grad": 418,
+   "same_second": false,
+   "symbol": "Leedsichthys",
+   "name": "The Leedsichthys",
+   "added": 1798612292
   }
  },
  "seen": {
@@ -263,8 +283,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 658,
-  "slow": 234,
+  "events": 662,
+  "slow": 236,
   "hits": 1,
   "hits_list": [
    {
@@ -282,8 +302,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 257,
-   "last_ms": 1798611960000
+   "bars": 259,
+   "last_ms": 1798612140000
   }
  }
 }
