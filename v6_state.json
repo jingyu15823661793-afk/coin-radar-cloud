@@ -1,5 +1,5 @@
 {
- "cursor": 1798641834,
+ "cursor": 1798642280,
  "pending": {
   "A7nPnDK9JjgngSafqrtXxVu2sRS2JEPm3y8J16LaSjCh": {
    "mint": "A7nPnDK9JjgngSafqrtXxVu2sRS2JEPm3y8J16LaSjCh",
@@ -10,7 +10,17 @@
    "symbol": "NOVALUE",
    "name": "Routing helper, do not buy",
    "added": 1798641726,
-   "retry": 1
+   "retry": 2
+  },
+  "DLQhStV95umDfWV9byJw4wAzQPzR8VD4fbq7MhDLpump": {
+   "mint": "DLQhStV95umDfWV9byJw4wAzQPzR8VD4fbq7MhDLpump",
+   "created": 1798641130,
+   "ts": 1798642196,
+   "grad": 1066,
+   "same_second": false,
+   "symbol": "IQE",
+   "name": "Chain Quest",
+   "added": 1798642306
   }
  },
  "seen": {
@@ -338,8 +348,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 893,
-  "slow": 309,
+  "events": 898,
+  "slow": 310,
   "hits": 1,
   "hits_list": [
    {
