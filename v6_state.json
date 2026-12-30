@@ -1,5 +1,5 @@
 {
- "cursor": 1798597694,
+ "cursor": 1798598225,
  "pending": {
   "CkXZHT3p15rN8t5ZMJwjriGNeG1HgkH4kJqY6bJSpump": {
    "mint": "CkXZHT3p15rN8t5ZMJwjriGNeG1HgkH4kJqY6bJSpump",
@@ -10,7 +10,17 @@
    "symbol": "SOOTS",
    "name": "Suits",
    "added": 1798597679,
-   "retry": 1
+   "retry": 2
+  },
+  "5r4VvtnAdQzn36AGz9yGt6wgQRLh6pHuWKM1Tngipump": {
+   "mint": "5r4VvtnAdQzn36AGz9yGt6wgQRLh6pHuWKM1Tngipump",
+   "created": 1798597430,
+   "ts": 1798598146,
+   "grad": 716,
+   "same_second": false,
+   "symbol": "GANG",
+   "name": "Gang Gang",
+   "added": 1798598270
   }
  },
  "seen": {
@@ -207,8 +217,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 523,
-  "slow": 178,
+  "events": 528,
+  "slow": 179,
   "hits": 1,
   "hits_list": [
    {
@@ -226,8 +236,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 69,
-   "last_ms": 1798597920000
+   "bars": 74,
+   "last_ms": 1798598220000
   }
  }
 }

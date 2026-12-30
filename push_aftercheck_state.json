@@ -1,22 +1,4 @@
 {
- "E3gixoezBMpb1Dr379cinkjrQepDAUDfMzfKtwovpump": {
-  "ts_epoch": 1798511841,
-  "alerted": false,
-  "checked_at": 1798514204,
-  "reason": ""
- },
- "AmJmzgMX1UvbiVFjBT6nPMZuWe7VkDymanau2EtFpump": {
-  "ts_epoch": 1798511842,
-  "alerted": true,
-  "checked_at": 1798512141,
-  "reason": "thin_pool"
- },
- "48SW2vgZf4x17KNFmbKjW1xp4vMNffzA2fydrgnapump": {
-  "ts_epoch": 1798511844,
-  "alerted": false,
-  "checked_at": 1798514204,
-  "reason": ""
- },
  "HhZSP92V6iBg1MMetq8zGMMxsKMKUMab2z9t4yBa3dq7": {
   "ts_epoch": 1798512139,
   "alerted": false,
