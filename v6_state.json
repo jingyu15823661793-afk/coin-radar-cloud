@@ -1,17 +1,6 @@
 {
- "cursor": 1798617868,
+ "cursor": 1798618461,
  "pending": {
-  "8ShgqtUBJKfhBx414QHX618GZ67qVPAkft8TgCdEpump": {
-   "mint": "8ShgqtUBJKfhBx414QHX618GZ67qVPAkft8TgCdEpump",
-   "created": 1798616988,
-   "ts": 1798617526,
-   "grad": 538,
-   "same_second": false,
-   "symbol": "BPCATE",
-   "name": "Looksmax CATE",
-   "added": 1798617699,
-   "retry": 2
-  },
   "H7E7yEXiNfwxEUuSMTZuo1wfKWP3AgG37bP1yBrv62Uc": {
    "mint": "H7E7yEXiNfwxEUuSMTZuo1wfKWP3AgG37bP1yBrv62Uc",
    "created": 1798570897,
@@ -21,7 +10,17 @@
    "symbol": "LDYK",
    "name": "lady kraomo",
    "added": 1798618009,
-   "retry": 1
+   "retry": 2
+  },
+  "HitAbugbuB8rBJMBCt5SJSTHsyedFL4hGRBB62qFUde2": {
+   "mint": "HitAbugbuB8rBJMBCt5SJSTHsyedFL4hGRBB62qFUde2",
+   "created": 1798544133,
+   "ts": 1798618461,
+   "grad": 74328,
+   "same_second": false,
+   "symbol": "ZIMUR",
+   "name": "ZIMURAWEX",
+   "added": 1798618589
   }
  },
  "seen": {
@@ -288,12 +287,13 @@
   "4KDt9Yx3dMiZn8hUuXmKuRpDxgfX5DJtymW8VGKvpump": 1798617699,
   "HzJ7t8a6JRqsQGm4MGAFi1uMVZ7UsiqQ5gYsTriXpump": 1798617699,
   "3PYgbbcTmubArktTgAgp9tf4riobawDGBk6wK3Zkpump": 1798618009,
-  "8XpdzjgPoSvE2Hn9DHk1eVsWv76utEzh37WijHfapump": 1798618009
+  "8XpdzjgPoSvE2Hn9DHk1eVsWv76utEzh37WijHfapump": 1798618009,
+  "8ShgqtUBJKfhBx414QHX618GZ67qVPAkft8TgCdEpump": 1798618589
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 704,
-  "slow": 253,
+  "events": 706,
+  "slow": 254,
   "hits": 1,
   "hits_list": [
    {
