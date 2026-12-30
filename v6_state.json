@@ -1,5 +1,5 @@
 {
- "cursor": 1798666609,
+ "cursor": 1798666747,
  "pending": {
   "GhTWrN6PWWFsEwVN5fM3b49UASs2GPH4HmMEsJiVpump": {
    "mint": "GhTWrN6PWWFsEwVN5fM3b49UASs2GPH4HmMEsJiVpump",
@@ -10,27 +10,7 @@
    "symbol": "Tcario",
    "name": "Trumpcario 2027",
    "added": 1798666334,
-   "retry": 1
-  },
-  "HdZ9Naj8ViKovz3mAYFSrgdcLYNocji2WXV8Hbsspump": {
-   "mint": "HdZ9Naj8ViKovz3mAYFSrgdcLYNocji2WXV8Hbsspump",
-   "created": 1798666232,
-   "ts": 1798666538,
-   "grad": 306,
-   "same_second": false,
-   "symbol": "EYES",
-   "name": "👀",
-   "added": 1798666626
-  },
-  "PF6g3DwLzdo7tQRd2Rf29Exh6tzpzbHifSW9P6upump": {
-   "mint": "PF6g3DwLzdo7tQRd2Rf29Exh6tzpzbHifSW9P6upump",
-   "created": 1798665008,
-   "ts": 1798666592,
-   "grad": 1584,
-   "same_second": false,
-   "symbol": "Rings",
-   "name": "Rings",
-   "added": 1798666626
+   "retry": 2
   },
   "Ct8QzpmVXueRG9b3HPut2uKwUtouidMm33hCjMFnpump": {
    "mint": "Ct8QzpmVXueRG9b3HPut2uKwUtouidMm33hCjMFnpump",
@@ -481,11 +461,13 @@
   "GT8v64ZjrDEWdZsvcZ343uiQDWq767EyxWMRpsqXpump": 1798666023,
   "JA4gwFDozzirJ4dp5b8EBm56vJARd1iMKd6hphpBoX8P": 1798666334,
   "FEnmCjkitWZTJq1mJYxVd2myEG9qaEGSGuRT73UXpump": 1798666334,
-  "CH5yzqtw7snzHwPqsSEUy57o4HJNw41X442f4jaKpump": 1798666334
+  "CH5yzqtw7snzHwPqsSEUy57o4HJNw41X442f4jaKpump": 1798666334,
+  "HdZ9Naj8ViKovz3mAYFSrgdcLYNocji2WXV8Hbsspump": 1798666918,
+  "PF6g3DwLzdo7tQRd2Rf29Exh6tzpzbHifSW9P6upump": 1798666918
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 295,
+  "events": 296,
   "slow": 109,
   "hits": 0,
   "hits_list": []
