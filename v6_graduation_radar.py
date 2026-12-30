@@ -3,7 +3,7 @@
 =====================================
 唯一入池条件（两条同时满足）：
   1) 非秒毕业，且毕业耗时 graduated_after_s >= 300 秒（慢毕业）
-  2) 毕业（迁移）后第 5 分钟市值 >= $200,000
+  2) 毕业（迁移）后第 5 分钟市值 >= $100,000（2026-12-30 用户拍板：门槛由 $20 万降到 $10 万）
 
 口径来源：pumpdata /coin 的 market_cap_usd_at_5m = 毕业后第 5 分钟市值，
           peak_day1_usd = 首日峰值。回测窗口 2026-11-23 ~ 12-22（27 天、23,909 个已毕业币）：
@@ -45,7 +45,7 @@ KEY = (os.environ.get("PTKEY") or os.environ.get("PDK") or "").strip()
 
 MIN_GRAD_S = 300           # 慢毕业门槛（也是“非秒毕业”的充分条件）
 GRAD_PLUS_S = 300          # 毕业后第 5 分钟
-MCAP_MIN = 200000.0        # 毕业后第 5 分钟市值门槛
+MCAP_MIN = 100000.0        # 毕业后第 5 分钟市值门槛（2026-12-30 由 200000 降到 100000）
 MAX_PAGES = 12
 PENDING_TTL = 6 * 3600
 SEEN_TTL = 30 * 86400
@@ -286,10 +286,10 @@ def build_push(p, mcap):
     rows.append("`%s`" % p["mint"])
     rows.append("")
     rows.append("出生 %s（北京） · 毕业耗时 %d 秒（%.1f 分钟，非秒毕业）" % (bj(p["created"]), p["grad"], p["grad"] / 60.0))
-    rows.append("毕业后第 5 分钟市值：%s（门槛 $20 万）" % money(mcap))
+    rows.append("毕业后第 5 分钟市值：%s（门槛 $10 万）" % money(mcap))
     rows.append("")
-    rows.append("规则：慢毕业（≥5 分钟）+ 毕业后 5 分钟市值 ≥ $20 万。")
-    rows.append("27 天回测 30 个候选：22 个首日峰值 ≥$1M 且 ≥3x、28 个曾 ≥1.5x、无一下跌破入场；峰值不是落袋收益。")
+    rows.append("规则：慢毕业（≥5 分钟）+ 毕业后 5 分钟市值 ≥ $10 万。")
+    rows.append("27 天回测：≥$20万档 30 个（首日峰值中位 4.60x、≥2x 87%）；$10–20万档 16 个（中位 6.55x、≥2x 91%）；峰值不是落袋收益。")
     rows.append("不是买入信号，自己判断、自己止损。")
     return title, "\n".join(rows)
 
@@ -428,7 +428,7 @@ def main():
             "today_slow": stat.get("slow"),
             "today_hits": stat.get("hits", 0),
             "today_hits_list": stat.get("hits_list"),
-            "rule": "same_second=false & graduated_after_s>=300 & mcap@grad+300s>=200000",
+            "rule": "same_second=false & graduated_after_s>=300 & mcap@grad+300s>=100000",
         })
     print("[v6] 事件 %d（慢毕业 %d） 待评测 %d 命中 %d 今日命中 %d" %
           (n_new, n_slow, len(st["pending"]), len(hits), stat.get("hits", 0)), flush=True)

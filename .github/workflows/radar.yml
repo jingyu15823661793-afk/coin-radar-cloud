@@ -259,7 +259,7 @@ jobs:
         run: |
           python v5_daily_report.py
 
-      - name: 毕业雷达 v6（严格规则 · 宁缺勿滥：慢毕业≥5分钟 + 毕业后第5分钟市值≥$20万 · 已开真推）
+      - name: 毕业雷达 v6（严格规则：慢毕业≥5分钟 + 毕业后第5分钟市值≥$10万 · 已开真推）
         continue-on-error: true
         timeout-minutes: 4
         env:
@@ -270,6 +270,7 @@ jobs:
           MODE: ${{ github.event.inputs.mode || 'normal' }}
           # 2026-12-29 用户拍板：宁缺勿滥，只做严格规则这一条线（27天30个 / ≈1.1个每天 / 22个后来≥$1M≥3x）。
           # 2026-12-30 03:20 用户要求「命中了推我看看啥样」→ 开真推（V6_PUSH_ENABLED=1 + --live）。
+          # 2026-12-30 13:58 用户拍板：门槛从 $20 万直接降到 $10 万（v6_graduation_radar.py MCAP_MIN=100000）。
           V6_PUSH_ENABLED: '1'
         run: |
           case "$MODE" in
