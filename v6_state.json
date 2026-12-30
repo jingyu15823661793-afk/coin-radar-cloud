@@ -1,5 +1,5 @@
 {
- "cursor": 1798653981,
+ "cursor": 1798654277,
  "pending": {
   "9tmSx7DmMoRbsmpoeTfhB3BJgLGgcNZtvZ5JNqUcpump": {
    "mint": "9tmSx7DmMoRbsmpoeTfhB3BJgLGgcNZtvZ5JNqUcpump",
@@ -10,7 +10,7 @@
    "symbol": "AX",
    "name": "AXCoin",
    "added": 1798653710,
-   "retry": 1
+   "retry": 2
   },
   "ESX6foBrNC9D1fQPfw8Zzj2WxpCd7bWKnx84EqA3dUqG": {
    "mint": "ESX6foBrNC9D1fQPfw8Zzj2WxpCd7bWKnx84EqA3dUqG",
@@ -21,7 +21,7 @@
    "symbol": "TEAPO",
    "name": "Drowsy Teapot",
    "added": 1798653710,
-   "retry": 1
+   "retry": 2
   },
   "361vdsotAGc2k5iGAapGa8yc4SzWaijrNyR9QzagVjCV": {
    "mint": "361vdsotAGc2k5iGAapGa8yc4SzWaijrNyR9QzagVjCV",
@@ -31,17 +31,8 @@
    "same_second": false,
    "symbol": "DOLPHIN",
    "name": "Lucky Dolphin",
-   "added": 1798654066
-  },
-  "Cn4V1WCaGkd9VmHUjxjoDxGgoYKSeij6NmeL4SXhHYvs": {
-   "mint": "Cn4V1WCaGkd9VmHUjxjoDxGgoYKSeij6NmeL4SXhHYvs",
-   "created": 1798652949,
-   "ts": 1798653849,
-   "grad": 900,
-   "same_second": false,
-   "symbol": "SosCuba",
-   "name": "#SOSCuba",
-   "added": 1798654066
+   "added": 1798654066,
+   "retry": 1
   },
   "4je6p3uZ7Gp7BrnbCJi94mASdDxhaY187PvvL8hGu5Bn": {
    "mint": "4je6p3uZ7Gp7BrnbCJi94mASdDxhaY187PvvL8hGu5Bn",
@@ -51,7 +42,38 @@
    "same_second": false,
    "symbol": "Didaa",
    "name": "Makemerich DIDAA That",
-   "added": 1798654066
+   "added": 1798654066,
+   "retry": 1
+  },
+  "8rvFh6vdQhUZBcCkrZv1zMMJL5AZ6iHvz1g6HcXaTCxg": {
+   "mint": "8rvFh6vdQhUZBcCkrZv1zMMJL5AZ6iHvz1g6HcXaTCxg",
+   "created": 1798653667,
+   "ts": 1798654108,
+   "grad": 441,
+   "same_second": false,
+   "symbol": "2027",
+   "name": "Live Until 2027",
+   "added": 1798654363
+  },
+  "EDXnMEY7YiUCneYEyapTNpya8g3o14dSy6q8xhphpump": {
+   "mint": "EDXnMEY7YiUCneYEyapTNpya8g3o14dSy6q8xhphpump",
+   "created": 1798651322,
+   "ts": 1798654132,
+   "grad": 2810,
+   "same_second": false,
+   "symbol": "2027",
+   "name": "2027 Coin",
+   "added": 1798654363
+  },
+  "14ThXrup2CpkTyaPtES4D2DbkNctsaGAFD1Q3mbWpump": {
+   "mint": "14ThXrup2CpkTyaPtES4D2DbkNctsaGAFD1Q3mbWpump",
+   "created": 1798651331,
+   "ts": 1798654277,
+   "grad": 2946,
+   "same_second": false,
+   "symbol": "Max",
+   "name": "Pope Leo XIV Dog",
+   "added": 1798654363
   }
  },
  "seen": {
@@ -418,12 +440,13 @@
   "3GkbmLjCVdkFx88Th8XYwDWaf2KL43TnvTaSVgQepump": 1798653710,
   "D965Gn9K2WcAHvNjaWN6rWJiiC9GPztRX6TDgdnrpump": 1798653710,
   "UoyQ7ZnYqRgUjH1y5oe6z3S5vmu11u3qJqCJw1xpump": 1798654066,
-  "AfbUanVC5J2u4JBymVQkfeegtJxG1pKyEFju1xqdpump": 1798654066
+  "AfbUanVC5J2u4JBymVQkfeegtJxG1pKyEFju1xqdpump": 1798654066,
+  "Cn4V1WCaGkd9VmHUjxjoDxGgoYKSeij6NmeL4SXhHYvs": 1798654363
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 99,
-  "slow": 36,
+  "events": 104,
+  "slow": 39,
   "hits": 0,
   "hits_list": []
  },
