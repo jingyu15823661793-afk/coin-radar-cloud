@@ -1,26 +1,15 @@
 {
- "cursor": 1798635011,
+ "cursor": 1798635347,
  "pending": {
-  "7MBy2THKn9R7YeMCFbrb7NvvEm6UEViGaVoLkmt9pump": {
-   "mint": "7MBy2THKn9R7YeMCFbrb7NvvEm6UEViGaVoLkmt9pump",
-   "created": 1798634042,
-   "ts": 1798634377,
-   "grad": 335,
+  "FV25DQGsqYEbrMmpeMZFb5UvYmNPxqW4fDXsS4D4pump": {
+   "mint": "FV25DQGsqYEbrMmpeMZFb5UvYmNPxqW4fDXsS4D4pump",
+   "created": 1798634834,
+   "ts": 1798635205,
+   "grad": 371,
    "same_second": false,
-   "symbol": "OPE",
-   "name": "OLDPEP",
-   "added": 1798634516,
-   "retry": 2
-  },
-  "uFJZak2xaesaWU7BnyfnuiaNBVpjifsnqhB2Z8jpump": {
-   "mint": "uFJZak2xaesaWU7BnyfnuiaNBVpjifsnqhB2Z8jpump",
-   "created": 1798634699,
-   "ts": 1798635002,
-   "grad": 303,
-   "same_second": false,
-   "symbol": "CorHealth",
-   "name": "CorHealth",
-   "added": 1798635099
+   "symbol": "WORTHLESS",
+   "name": "Worthless Coin",
+   "added": 1798635400
   }
  },
  "seen": {
@@ -329,12 +318,14 @@
   "mBMwT9h9eqbApvwcUdd9sssTEZqcT7NfkUAdKHbuXao": 1798632718,
   "DjogZNkPkirfXWRwdi1MJk1hkKAe2yo6FihAheMspump": 1798632718,
   "Hj9GSf68jGzq3coAXUKCqVfGxMU9v6ZNzswXcvBcj3UZ": 1798633902,
-  "5mm2QzD1kBpTVp65MjeS8bc5rgrrS9ai7U6nZ7CvZTyG": 1798633902
+  "5mm2QzD1kBpTVp65MjeS8bc5rgrrS9ai7U6nZ7CvZTyG": 1798633902,
+  "7MBy2THKn9R7YeMCFbrb7NvvEm6UEViGaVoLkmt9pump": 1798635400,
+  "uFJZak2xaesaWU7BnyfnuiaNBVpjifsnqhB2Z8jpump": 1798635400
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 845,
-  "slow": 295,
+  "events": 849,
+  "slow": 296,
   "hits": 1,
   "hits_list": [
    {
