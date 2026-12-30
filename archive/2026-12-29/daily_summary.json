@@ -1,0 +1,217 @@
+{
+  "label": "12-27 10:11 ~ 12-28 10:11（北京·全满24h）",
+  "start_ts": 1798337518,
+  "end_ts": 1798423918,
+  "pushed": {
+    "n": 5,
+    "settled": 3,
+    "win": 3,
+    "loss": 0,
+    "win_pct": 100.0,
+    "loss_pct": 0.0,
+    "net": 45,
+    "avg": 15.0,
+    "big10": 3,
+    "big100": 1,
+    "peak_max": 111.5
+  },
+  "missed": {
+    "n": 59,
+    "settled": 59,
+    "win": 30,
+    "loss": 29,
+    "win_pct": 50.8,
+    "loss_pct": 49.2,
+    "net": 50,
+    "avg": 0.85,
+    "big10": 6,
+    "big100": 2,
+    "peak_max": 6311.7
+  },
+  "big3": 19,
+  "big10": 6,
+  "big100": 2,
+  "reason_cnt": {
+    "未判": 2,
+    "v4.7硬筛·前10秒买家>20人(秒冲过热)": 2,
+    "毕业>24小时(僵尸盘)": 1,
+    "毕业<200秒(瞬拉出货);推送价>2.2万(太贵)": 2,
+    "毕业200~300秒(灰区);v4.7硬筛·毕业<5分钟(瞬拉出货);v4.7硬筛·前10秒买家<3人(过冷不出大牛)": 2,
+    "v4.7硬筛·推送价>1万(或无价);v4.7硬筛·前10秒买家>20人(秒冲过热)": 4,
+    "v4.7硬筛·前10秒买家<3人(过冷不出大牛)": 4,
+    "生死关·一秒买光": 1,
+    "毕业<200秒(瞬拉出货)": 1
+  },
+  "top_missed": [
+    {
+      "mint": "3hR4pnT6jScLB3jhyGWL5eJytMWoG5bvGAvMyh8Ppump",
+      "symbol": "S0L",
+      "pm": 6311.728999879067,
+      "mcap5": 1653.8,
+      "grad": 9833.0,
+      "dec": "不推送",
+      "reasons": [
+        "v4.7硬筛·前10秒买家<3人(过冷不出大牛)"
+      ]
+    },
+    {
+      "mint": "Hu7o93UsaRNPFR6VYwBTZKbthdd9Yw3GgcWwZbCtpump",
+      "symbol": "Hedwig",
+      "pm": 497.5582023299342,
+      "mcap5": 1955.42,
+      "grad": 36313.0,
+      "dec": "不推送",
+      "reasons": [
+        "v4.7硬筛·前10秒买家<3人(过冷不出大牛)"
+      ]
+    },
+    {
+      "mint": "Ain8W577D5hBv4Cx56vCf1UCrx8RS19kTrTzFxyfpump",
+      "symbol": "Rogalik",
+      "pm": 20.509799814133327,
+      "mcap5": 24393.83,
+      "grad": 140.0,
+      "dec": "不推送",
+      "reasons": [
+        "毕业<200秒(瞬拉出货)",
+        "推送价>2.2万(太贵)"
+      ]
+    },
+    {
+      "mint": "FeSi1ZDT3Lsgo1Z95EDaCxM7r1uDUfbJyEZcdSLDt8H2",
+      "symbol": "X-Grok",
+      "pm": 13.371900563894846,
+      "mcap5": 3777.3,
+      "grad": 2602.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "Fvxup3YFeYq2EUsYjUGNnEdL8FU2k4YfEJfvP8MBpump",
+      "symbol": "S0L",
+      "pm": 13.310100295627256,
+      "mcap5": 1654.11,
+      "grad": 11192.0,
+      "dec": "不推送",
+      "reasons": [
+        "v4.7硬筛·前10秒买家<3人(过冷不出大牛)"
+      ]
+    },
+    {
+      "mint": "94ngX9LqbPRn5Egf1AA2sHp4FHGv1Mjkxd5pT6FPpump",
+      "symbol": "SOLX",
+      "pm": 10.307799559596866,
+      "mcap5": 2983.63,
+      "grad": 4843.0,
+      "dec": "不推送",
+      "reasons": [
+        "v4.7硬筛·前10秒买家>20人(秒冲过热)"
+      ]
+    },
+    {
+      "mint": "GNgQJxeVdY65RQAP71j6Jn4CCtG5KEYMNcJxdhUapump",
+      "symbol": "$1",
+      "pm": 8.644600057979794,
+      "mcap5": 79717.43,
+      "grad": 0.0,
+      "dec": "不推送",
+      "reasons": [
+        "生死关·一秒买光"
+      ]
+    },
+    {
+      "mint": "GKTyGqcMzqdjLLQ9e2ZjiYuStwBeQTWZhLAmgDKmxnCD",
+      "symbol": "CROCDJT",
+      "pm": 6.913307629395958,
+      "mcap5": 427.95,
+      "grad": 925.0,
+      "dec": "不推送",
+      "reasons": [
+        "v4.7硬筛·前10秒买家<3人(过冷不出大牛)"
+      ]
+    },
+    {
+      "mint": "DupG4vVbKbJpsSu3wHAFgLFnWLH2TgcuWJAEsigupump",
+      "symbol": "sapijiju",
+      "pm": 6.032700097311563,
+      "mcap5": 30479.42,
+      "grad": 140.0,
+      "dec": "不推送",
+      "reasons": [
+        "毕业<200秒(瞬拉出货)",
+        "推送价>2.2万(太贵)"
+      ]
+    },
+    {
+      "mint": "6KzJvZRtdPCPz13TwmMnE5P4V4cBB3EvDBkXpMEmpump",
+      "symbol": "PLUG",
+      "pm": 5.619199756463582,
+      "mcap5": 13074.02,
+      "grad": 402.0,
+      "dec": "不推送",
+      "reasons": [
+        "v4.7硬筛·推送价>1万(或无价)",
+        "v4.7硬筛·前10秒买家>20人(秒冲过热)"
+      ]
+    }
+  ],
+  "archive": {
+    "runs": 4,
+    "coins": 33,
+    "records": 178,
+    "calls": 272,
+    "ptkey": false,
+    "limited": false
+  },
+  "table_health": {
+    "checked_at": 1798508838,
+    "checked_cn": "2026-12-29 09:47:18",
+    "version": "v5.1-20261229",
+    "day": "2026-12-29",
+    "mode": "live",
+    "paused": false,
+    "tables_as_of": "2026-12-28T04:31:26Z",
+    "lag_min": 1276,
+    "price_source": "self_mcap5",
+    "grad_source": "v5_observe",
+    "self_mcap5_count": 28552,
+    "reason": "新系统 v5.1：5分记价→10分热度门(持有人≥30)合格即推；推后1h/6h/24h跟踪",
+    "rules": {
+      "min_mcap5": 1000.0,
+      "min_mcap10": 1000.0,
+      "min_holders10": 30
+    },
+    "this_run": {
+      "new_watch": 163,
+      "slot_tasks": 344,
+      "fetch_err": 0,
+      "judged": 168,
+      "passed": 1,
+      "pushed": 1,
+      "follow_due": 3,
+      "follow_done": 3
+    },
+    "today": {
+      "judged": 21535,
+      "passed": 214,
+      "pushed": 214
+    },
+    "watch_size": 1005,
+    "follow_size": 214,
+    "elapsed_s": 16.6
+  },
+  "table_health_line": "价源=自记第5分真价（近24小时有效 28552 币，不足1000刀不推）；数据商慢账停在 12-28 12:31（落后 1276 分钟），不影响推送",
+  "cloud_health": {
+    "ok_main": true,
+    "ok_m5": true,
+    "ok_fast": false,
+    "hb_age": 24,
+    "m5_age": 26,
+    "fast_age": 20,
+    "checks_24h": 2152,
+    "alerts_24h": 147
+  },
+  "cloud_health_line": "主轮回写正常（24分钟前）·自记价正常（26分钟前）·推后快查待查（20分钟前），近24h复查 2152 次、塌池提醒 147 条",
+  "coin_fix_calls": 120,
+  "version": "v4.7-20261228"
+}
