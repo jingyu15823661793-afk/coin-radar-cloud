@@ -1,15 +1,15 @@
 {
- "cursor": 1798661441,
+ "cursor": 1798661785,
  "pending": {
-  "5GStATMtqqLpyHTQXYoMAD84hwXnnkD9HdsFvvkVpump": {
-   "mint": "5GStATMtqqLpyHTQXYoMAD84hwXnnkD9HdsFvvkVpump",
-   "created": 1798659920,
-   "ts": 1798661441,
-   "grad": 1521,
+  "45YecW8WmMRajtyP86o1F8jEwMWnHbvafbWSaFQupump": {
+   "mint": "45YecW8WmMRajtyP86o1F8jEwMWnHbvafbWSaFQupump",
+   "created": 1798661191,
+   "ts": 1798661681,
+   "grad": 490,
    "same_second": false,
-   "symbol": "ONEFOLD",
-   "name": "Onefold",
-   "added": 1798661560
+   "symbol": "wuz",
+   "name": "wE wUz iNdIaNs & sHeEiIt ",
+   "added": 1798661866
   }
  },
  "seen": {
@@ -418,12 +418,13 @@
   "2JnCY9AYLXELdQufLeda2NCubNed5TbMEnUxugVipump": 1798660941,
   "KPNjT7pHBPiFiWSvtacyyYKfrqxkxausDzMKDsopump": 1798660941,
   "GXjLKs7L9qjLPQDCWAfuQJih1BQDPTQss8hE2Ce6pump": 1798661259,
-  "HyWQV6CusVJtcpjobUyDvkHt8LakGJc99h6yH5s1pump": 1798661560
+  "HyWQV6CusVJtcpjobUyDvkHt8LakGJc99h6yH5s1pump": 1798661560,
+  "5GStATMtqqLpyHTQXYoMAD84hwXnnkD9HdsFvvkVpump": 1798661866
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 222,
-  "slow": 74,
+  "events": 225,
+  "slow": 75,
   "hits": 0,
   "hits_list": []
  },
