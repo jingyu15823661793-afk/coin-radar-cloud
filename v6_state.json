@@ -1,5 +1,5 @@
 {
- "cursor": 1798610739,
+ "cursor": 1798611082,
  "pending": {
   "4QAGerCDFgmqK4Zt7d6zBhxPRCkj1zm53g2L9zkspump": {
    "mint": "4QAGerCDFgmqK4Zt7d6zBhxPRCkj1zm53g2L9zkspump",
@@ -10,17 +10,7 @@
    "symbol": "2027",
    "name": "live till 2027",
    "added": 1798610488,
-   "retry": 1
-  },
-  "8xab2xMFLCSVdAjTkACoCGb7Z8KSQRxgJnTK2aerpump": {
-   "mint": "8xab2xMFLCSVdAjTkACoCGb7Z8KSQRxgJnTK2aerpump",
-   "created": 1798610008,
-   "ts": 1798610614,
-   "grad": 606,
-   "same_second": false,
-   "symbol": "Hovericius",
-   "name": "Vinícius Hoverboard",
-   "added": 1798610810
+   "retry": 2
   },
   "9QvVTA4fq3yDAfJYDuivCXsqkwGV9qeQGRmbzkutpump": {
    "mint": "9QvVTA4fq3yDAfJYDuivCXsqkwGV9qeQGRmbzkutpump",
@@ -30,7 +20,38 @@
    "same_second": false,
    "symbol": "MGC",
    "name": "Mountain Coin",
-   "added": 1798610810
+   "added": 1798610810,
+   "retry": 1
+  },
+  "hDpn6kRdqTn6AgdDc1UAgL6uhjjjfpXPJh7hLqnpump": {
+   "mint": "hDpn6kRdqTn6AgdDc1UAgL6uhjjjfpXPJh7hLqnpump",
+   "created": 1798606427,
+   "ts": 1798610912,
+   "grad": 4485,
+   "same_second": false,
+   "symbol": "Catholic",
+   "name": "Catholic",
+   "added": 1798611092
+  },
+  "4jsoKVbHXgb2ywD9dnHUwwPXSGxTeSB81XmDSzx3pump": {
+   "mint": "4jsoKVbHXgb2ywD9dnHUwwPXSGxTeSB81XmDSzx3pump",
+   "created": 1798610515,
+   "ts": 1798610992,
+   "grad": 477,
+   "same_second": false,
+   "symbol": "22M",
+   "name": "22 Million In 3 Fucking Hours",
+   "added": 1798611092
+  },
+  "CJftBtR5DnYFne7r4SignugAEvamrMDAqFSW87YGpump": {
+   "mint": "CJftBtR5DnYFne7r4SignugAEvamrMDAqFSW87YGpump",
+   "created": 1798610276,
+   "ts": 1798611082,
+   "grad": 806,
+   "same_second": false,
+   "symbol": "RETIRE",
+   "name": "Retire Before 2027",
+   "added": 1798611092
   }
  },
  "seen": {
@@ -272,12 +293,13 @@
   "FqiKxN63B63igz7e4pFHXaiFNUQWQez9i9rjx3xrpump": 1798609587,
   "JBtjJqSg7ZzLYGbtJCvNK4GGbaU9gw596tDZFgUgnkYn": 1798609890,
   "HBw6QDCL1SnAZBsSsf7HF85Uyo377hnhvPFBC8mavFqZ": 1798610188,
-  "GE3RVeYmXumzm8sNNLmrxamYVLCiocsMyrePJH3gpump": 1798610810
+  "GE3RVeYmXumzm8sNNLmrxamYVLCiocsMyrePJH3gpump": 1798610810,
+  "8xab2xMFLCSVdAjTkACoCGb7Z8KSQRxgJnTK2aerpump": 1798611092
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 647,
-  "slow": 229,
+  "events": 651,
+  "slow": 232,
   "hits": 1,
   "hits_list": [
    {
@@ -295,8 +317,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 248,
-   "last_ms": 1798610760000
+   "bars": 250,
+   "last_ms": 1798611000000
   }
  }
 }
