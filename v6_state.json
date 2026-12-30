@@ -1,6 +1,17 @@
 {
- "cursor": 1798627146,
- "pending": {},
+ "cursor": 1798627557,
+ "pending": {
+  "H5794sRZFstJkfk7kZTeH75nWnfE4bUznTbTV2bhpump": {
+   "mint": "H5794sRZFstJkfk7kZTeH75nWnfE4bUznTbTV2bhpump",
+   "created": 1798627011,
+   "ts": 1798627516,
+   "grad": 505,
+   "same_second": false,
+   "symbol": "AIBC",
+   "name": "AI Broadcasting Corporation",
+   "added": 1798627586
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -297,8 +308,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 753,
-  "slow": 279,
+  "events": 757,
+  "slow": 280,
   "hits": 1,
   "hits_list": [
    {
@@ -316,8 +327,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 333,
-   "last_ms": 1798627140000
+   "bars": 334,
+   "last_ms": 1798627320000
   }
  }
 }
