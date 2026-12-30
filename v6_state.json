@@ -1,26 +1,15 @@
 {
- "cursor": 1798629907,
+ "cursor": 1798630224,
  "pending": {
-  "6vhc8Njf3zuq2xe6Jq2MXAZ4x5pvNZxnqHwpBEZapump": {
-   "mint": "6vhc8Njf3zuq2xe6Jq2MXAZ4x5pvNZxnqHwpBEZapump",
-   "created": 1798626709,
-   "ts": 1798629104,
-   "grad": 2395,
+  "4acJfjqD7eGPxm2QsRSpbr1WeeT5V3qX71eFawRtpump": {
+   "mint": "4acJfjqD7eGPxm2QsRSpbr1WeeT5V3qX71eFawRtpump",
+   "created": 1798629683,
+   "ts": 1798629996,
+   "grad": 313,
    "same_second": false,
-   "symbol": "$ABU",
-   "name": "ABU SPIDER",
-   "added": 1798629405,
-   "retry": 2
-  },
-  "2gPsGpjE8xsf2E1BdL8JdsmQsYJKnXaLDoUQSfgJzEEX": {
-   "mint": "2gPsGpjE8xsf2E1BdL8JdsmQsYJKnXaLDoUQSfgJzEEX",
-   "created": 1798629089,
-   "ts": 1798629790,
-   "grad": 701,
-   "same_second": false,
-   "symbol": "fomo",
-   "name": "Fomofamily | Official Team",
-   "added": 1798629980
+   "symbol": "GTAPF",
+   "name": "First GTA VI on PF",
+   "added": 1798630281
   }
  },
  "seen": {
@@ -319,12 +308,14 @@
   "H5794sRZFstJkfk7kZTeH75nWnfE4bUznTbTV2bhpump": 1798627894,
   "8oYkyaGfWJA9fLf7Qp4Yhceq6PZgCgauAzzSEHuTpump": 1798628481,
   "5CLevPkZuDjo66ew8Fs8m3Sm6nXtxnrtL35P21MTpump": 1798628786,
-  "AhXUagGEMQcpVSjtVKesLEGyognRhAA37tBAYrfspump": 1798629405
+  "AhXUagGEMQcpVSjtVKesLEGyognRhAA37tBAYrfspump": 1798629405,
+  "6vhc8Njf3zuq2xe6Jq2MXAZ4x5pvNZxnqHwpBEZapump": 1798630281,
+  "2gPsGpjE8xsf2E1BdL8JdsmQsYJKnXaLDoUQSfgJzEEX": 1798630281
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 773,
-  "slow": 285,
+  "events": 776,
+  "slow": 286,
   "hits": 1,
   "hits_list": [
    {
@@ -342,8 +333,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 342,
-   "last_ms": 1798629780000
+   "bars": 345,
+   "last_ms": 1798630140000
   }
  }
 }
