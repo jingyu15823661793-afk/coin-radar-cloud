@@ -1,5 +1,5 @@
 {
- "cursor": 1798597228,
+ "cursor": 1798597645,
  "pending": {
   "GLSU1RdCbDT1DGcGCy9EZdheXeugfftvjibYHqoppump": {
    "mint": "GLSU1RdCbDT1DGcGCy9EZdheXeugfftvjibYHqoppump",
@@ -10,7 +10,17 @@
    "symbol": "ENTITY",
    "name": "ENTITY",
    "added": 1798597066,
-   "retry": 1
+   "retry": 2
+  },
+  "CkXZHT3p15rN8t5ZMJwjriGNeG1HgkH4kJqY6bJSpump": {
+   "mint": "CkXZHT3p15rN8t5ZMJwjriGNeG1HgkH4kJqY6bJSpump",
+   "created": 1798597331,
+   "ts": 1798597645,
+   "grad": 314,
+   "same_second": false,
+   "symbol": "SOOTS",
+   "name": "Suits",
+   "added": 1798597679
   }
  },
  "seen": {
@@ -206,8 +216,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 520,
-  "slow": 177,
+  "events": 522,
+  "slow": 178,
   "hits": 1,
   "hits_list": [
    {
@@ -225,8 +235,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 60,
-   "last_ms": 1798597380000
+   "bars": 64,
+   "last_ms": 1798597620000
   }
  }
 }
