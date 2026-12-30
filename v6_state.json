@@ -9,17 +9,8 @@
    "same_second": false,
    "symbol": "MASKO",
    "name": "Masko Owl",
-   "added": 1798606598
-  },
-  "JCTHN5z3cwAHQuK1GGHDjMm1kooJYufP5w2gtqdpKcLt": {
-   "mint": "JCTHN5z3cwAHQuK1GGHDjMm1kooJYufP5w2gtqdpKcLt",
-   "created": 1798588465,
-   "ts": 1798606372,
-   "grad": 17907,
-   "same_second": false,
-   "symbol": "HACKTRON",
-   "name": "Hacktron",
-   "added": 1798606598
+   "added": 1798606598,
+   "retry": 1
   },
   "9E3f9KR2DpCEmPgN7Jzvs92b1KDNTaZFTeC5GpwSpump": {
    "mint": "9E3f9KR2DpCEmPgN7Jzvs92b1KDNTaZFTeC5GpwSpump",
@@ -29,7 +20,8 @@
    "same_second": false,
    "symbol": "DERP",
    "name": "DERPCAT",
-   "added": 1798606598
+   "added": 1798606598,
+   "retry": 1
   }
  },
  "seen": {
@@ -259,11 +251,12 @@
   "BGkfbWA35ZfaQUyFWEXS1rbDYFYTZ6FCQXzEojkdpump": 1798606071,
   "2nCsnQdHUUgu1xvjcUeiWQd4ucEP4NgdUM7DTcqJpump": 1798606071,
   "FkvFAAnWUC41umCx2RtLszerAKGDaNJM4tMaHVUoBURN": 1798606071,
-  "EKAQZiQKh7FqNBfcpWDzfj6E9aBZASv2EZfHBLcppump": 1798606598
+  "EKAQZiQKh7FqNBfcpWDzfj6E9aBZASv2EZfHBLcppump": 1798606598,
+  "JCTHN5z3cwAHQuK1GGHDjMm1kooJYufP5w2gtqdpKcLt": 1798606889
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 617,
+  "events": 618,
   "slow": 217,
   "hits": 1,
   "hits_list": [
@@ -282,8 +275,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 206,
-   "last_ms": 1798606440000
+   "bars": 210,
+   "last_ms": 1798606860000
   }
  }
 }
