@@ -1,6 +1,27 @@
 {
- "cursor": 1798632629,
- "pending": {},
+ "cursor": 1798632937,
+ "pending": {
+  "Hj9GSf68jGzq3coAXUKCqVfGxMU9v6ZNzswXcvBcj3UZ": {
+   "mint": "Hj9GSf68jGzq3coAXUKCqVfGxMU9v6ZNzswXcvBcj3UZ",
+   "created": 1798608949,
+   "ts": 1798632823,
+   "grad": 23874,
+   "same_second": false,
+   "symbol": "NOVALUE",
+   "name": "Routing helper, do not buy",
+   "added": 1798633017
+  },
+  "5mm2QzD1kBpTVp65MjeS8bc5rgrrS9ai7U6nZ7CvZTyG": {
+   "mint": "5mm2QzD1kBpTVp65MjeS8bc5rgrrS9ai7U6nZ7CvZTyG",
+   "created": 1798580346,
+   "ts": 1798632937,
+   "grad": 52591,
+   "same_second": false,
+   "symbol": "CRUPUF",
+   "name": "CRUMBLY PUFFIN",
+   "added": 1798633017
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -309,8 +330,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 809,
-  "slow": 291,
+  "events": 825,
+  "slow": 293,
   "hits": 1,
   "hits_list": [
    {
@@ -328,8 +349,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 367,
-   "last_ms": 1798632600000
+   "bars": 368,
+   "last_ms": 1798632900000
   }
  }
 }
