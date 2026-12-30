@@ -1,26 +1,6 @@
 {
- "cursor": 1798655223,
+ "cursor": 1798655509,
  "pending": {
-  "47zpDvYYGcTo3nFEoaLPvoQFuwd4eZ7nDyRLAWuJpump": {
-   "mint": "47zpDvYYGcTo3nFEoaLPvoQFuwd4eZ7nDyRLAWuJpump",
-   "created": 1798654657,
-   "ts": 1798654969,
-   "grad": 312,
-   "same_second": false,
-   "symbol": "Fubsey",
-   "name": "Fubsey Coin",
-   "added": 1798655253
-  },
-  "T6RRJC23tRVot2PfHnYf2bcSVtB9HuJJyzqsqtnpump": {
-   "mint": "T6RRJC23tRVot2PfHnYf2bcSVtB9HuJJyzqsqtnpump",
-   "created": 1798654700,
-   "ts": 1798655150,
-   "grad": 450,
-   "same_second": false,
-   "symbol": "יהודי",
-   "name": "מטבע יהודי",
-   "added": 1798655253
-  },
   "4QPCNA9rQ7XdQVXahnkqTqn4L8XEjPDnAJnzFG2bs4iT": {
    "mint": "4QPCNA9rQ7XdQVXahnkqTqn4L8XEjPDnAJnzFG2bs4iT",
    "created": 1798654879,
@@ -29,7 +9,8 @@
    "same_second": false,
    "symbol": "2027",
    "name": "Live Until 2027",
-   "added": 1798655253
+   "added": 1798655253,
+   "retry": 1
   },
   "33qpiprrc8sTvJmFD8EWudxj7DZk5Qo12BJssgoZBkDd": {
    "mint": "33qpiprrc8sTvJmFD8EWudxj7DZk5Qo12BJssgoZBkDd",
@@ -40,6 +21,56 @@
    "symbol": "2027",
    "name": "Live Until 2027",
    "added": 1798655253
+  },
+  "6fs82xR7DAdg3FxiSzgwkGbZMXRVy1yTZg9ibMEja5Lx": {
+   "mint": "6fs82xR7DAdg3FxiSzgwkGbZMXRVy1yTZg9ibMEja5Lx",
+   "created": 1798654906,
+   "ts": 1798655334,
+   "grad": 428,
+   "same_second": false,
+   "symbol": "2027",
+   "name": "Live Until 2027",
+   "added": 1798655538
+  },
+  "GpFvFqgRXjFG4e6K1qkqS1y4Li18EGJvdMurpzUFgXV3": {
+   "mint": "GpFvFqgRXjFG4e6K1qkqS1y4Li18EGJvdMurpzUFgXV3",
+   "created": 1798654870,
+   "ts": 1798655349,
+   "grad": 479,
+   "same_second": false,
+   "symbol": "2027",
+   "name": "Live Until 2027",
+   "added": 1798655538
+  },
+  "LnkBexzHUwoXz1Z4rECHs4cG6wABU6BZ9n3cmV7GvtU": {
+   "mint": "LnkBexzHUwoXz1Z4rECHs4cG6wABU6BZ9n3cmV7GvtU",
+   "created": 1798612921,
+   "ts": 1798655368,
+   "grad": 42447,
+   "same_second": false,
+   "symbol": "Rob78",
+   "name": "Robot Attention",
+   "added": 1798655538
+  },
+  "8LKwbn1SQuMG5mSyo4qHn6ZS6ifTw6PLSHq7MpnxWkmb": {
+   "mint": "8LKwbn1SQuMG5mSyo4qHn6ZS6ifTw6PLSHq7MpnxWkmb",
+   "created": 1798654897,
+   "ts": 1798655375,
+   "grad": 478,
+   "same_second": false,
+   "symbol": "2027",
+   "name": "Live Until 2027",
+   "added": 1798655538
+  },
+  "8RukeLFrgN87hkeHm2DyzKJM8ULisv8XwFWohzNMpump": {
+   "mint": "8RukeLFrgN87hkeHm2DyzKJM8ULisv8XwFWohzNMpump",
+   "created": 1798654700,
+   "ts": 1798655488,
+   "grad": 788,
+   "same_second": false,
+   "symbol": "MONY",
+   "name": "MONEYY",
+   "added": 1798655538
   }
  },
  "seen": {
@@ -419,12 +450,14 @@
   "8rvFh6vdQhUZBcCkrZv1zMMJL5AZ6iHvz1g6HcXaTCxg": 1798655253,
   "4k2Z5KGBuebYjZpZbZUWhMZKkHgyGVxXvAVvpMLxpump": 1798655253,
   "7HmABE4jpRPL4qaiHvorT4kGBAj8XYJoXgXKDPPKpump": 1798655253,
-  "A5fudG1urdRBGLit2kVif6iB3f1L25uMfD4Tnphxpump": 1798655253
+  "A5fudG1urdRBGLit2kVif6iB3f1L25uMfD4Tnphxpump": 1798655253,
+  "47zpDvYYGcTo3nFEoaLPvoQFuwd4eZ7nDyRLAWuJpump": 1798655538,
+  "T6RRJC23tRVot2PfHnYf2bcSVtB9HuJJyzqsqtnpump": 1798655538
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 125,
-  "slow": 48,
+  "events": 132,
+  "slow": 53,
   "hits": 0,
   "hits_list": []
  },
