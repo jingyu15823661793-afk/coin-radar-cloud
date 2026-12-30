@@ -1,26 +1,26 @@
 {
- "cursor": 1798598771,
+ "cursor": 1798599031,
  "pending": {
-  "5r4VvtnAdQzn36AGz9yGt6wgQRLh6pHuWKM1Tngipump": {
-   "mint": "5r4VvtnAdQzn36AGz9yGt6wgQRLh6pHuWKM1Tngipump",
-   "created": 1798597430,
-   "ts": 1798598146,
-   "grad": 716,
+  "89gYa4SLUoCWAwK7oPxckEqz4TNDkwzTSPa22hEmpump": {
+   "mint": "89gYa4SLUoCWAwK7oPxckEqz4TNDkwzTSPa22hEmpump",
+   "created": 1798598418,
+   "ts": 1798598871,
+   "grad": 453,
    "same_second": false,
-   "symbol": "GANG",
-   "name": "Gang Gang",
-   "added": 1798598270,
-   "retry": 2
+   "symbol": "FCR",
+   "name": "Federal Crypto Reserve 🔥🔥",
+   "added": 1798599193,
+   "retry": 1
   },
-  "9CXkNLZuLMCtnuVRpAQ1apWiEYUAC8QSx3h7HGKopump": {
-   "mint": "9CXkNLZuLMCtnuVRpAQ1apWiEYUAC8QSx3h7HGKopump",
-   "created": 1798597631,
-   "ts": 1798598771,
-   "grad": 1140,
+  "HicAU3FuCo1fa1MmVsjb8ykjXV3QE67bB7DMt9Gqpump": {
+   "mint": "HicAU3FuCo1fa1MmVsjb8ykjXV3QE67bB7DMt9Gqpump",
+   "created": 1798590113,
+   "ts": 1798598909,
+   "grad": 8796,
    "same_second": false,
-   "symbol": "1",
-   "name": "Number One Coin",
-   "added": 1798598874
+   "symbol": "Lockedd ",
+   "name": "Lockedd In",
+   "added": 1798599193
   }
  },
  "seen": {
@@ -214,12 +214,14 @@
   "4J3pGYYtoUv6eXfk3mN9t2mKxB3draV3fYLtNxW2pump": 1798597066,
   "mnss3nh9YDprzSJYBEMQpkw41jhm53PLkiN79Mfpump": 1798597066,
   "GLSU1RdCbDT1DGcGCy9EZdheXeugfftvjibYHqoppump": 1798597970,
-  "CkXZHT3p15rN8t5ZMJwjriGNeG1HgkH4kJqY6bJSpump": 1798598591
+  "CkXZHT3p15rN8t5ZMJwjriGNeG1HgkH4kJqY6bJSpump": 1798598591,
+  "5r4VvtnAdQzn36AGz9yGt6wgQRLh6pHuWKM1Tngipump": 1798599193,
+  "9CXkNLZuLMCtnuVRpAQ1apWiEYUAC8QSx3h7HGKopump": 1798599193
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 533,
-  "slow": 180,
+  "events": 537,
+  "slow": 182,
   "hits": 1,
   "hits_list": [
    {
@@ -237,8 +239,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 84,
-   "last_ms": 1798598820000
+   "bars": 90,
+   "last_ms": 1798599180000
   }
  }
 }
