@@ -1,6 +1,27 @@
 {
- "cursor": 1798590841,
- "pending": {},
+ "cursor": 1798591382,
+ "pending": {
+  "B15BeikanNLQ79HQUBYjFuUN3o4sfBtpHj4oSevHpump": {
+   "mint": "B15BeikanNLQ79HQUBYjFuUN3o4sfBtpHj4oSevHpump",
+   "created": 1798589071,
+   "ts": 1798591128,
+   "grad": 2057,
+   "same_second": false,
+   "symbol": "INU",
+   "name": "The Main Character",
+   "added": 1798591423
+  },
+  "taUpBCZr8Ak9TeuVmTbx1zfg6eYvnotbF5XH3cnpump": {
+   "mint": "taUpBCZr8Ak9TeuVmTbx1zfg6eYvnotbF5XH3cnpump",
+   "created": 1798585912,
+   "ts": 1798591225,
+   "grad": 5313,
+   "same_second": false,
+   "symbol": "GROK",
+   "name": "No, I am not correcting myself",
+   "added": 1798591423
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -169,8 +190,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 452,
-  "slow": 151,
+  "events": 457,
+  "slow": 153,
   "hits": 0,
   "hits_list": []
  },
