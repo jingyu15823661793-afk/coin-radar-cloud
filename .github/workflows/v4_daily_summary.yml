@@ -37,6 +37,12 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: 从 Release 拉回最近 3 天存档（总结要读 archive/*/；仓库里已不放 archive）
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python data_warehouse/archive_shipper.py pull 3
+
       - name: 结算满24h窗口并推微信
         env:
           PTKEY: ${{ secrets.PTKEY }}
@@ -49,7 +55,7 @@ jobs:
         run: |
           git config user.name "coin-radar-summary-bot"
           git config user.email "coin-radar-summary-bot@users.noreply.github.com"
-          git add archive/
+          git add archive/*/daily_summary.json archive/*/daily_summary.md 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "无新总结文件"
             exit 0
