@@ -6,17 +6,17 @@
    "added_ts": 1798543597,
    "first_ts": 1798543605,
    "first_mcap": 1581096.0,
-   "last_ts": 1798603706,
-   "last_mcap": 1625449.0,
+   "last_ts": 1798604033,
+   "last_mcap": 1687620.0,
    "hi": 3424910.0,
    "lo": 1272694.0,
-   "n": 380,
+   "n": 382,
    "summary30_sent": true,
    "miss": 0,
-   "last_px": 0.00169119,
+   "last_px": 0.00175587,
    "last_venue": "pumpswap",
-   "last_trade": "2026-12-30T04:08:20Z",
-   "last_push_mcap": 1561904.0
+   "last_trade": "2026-12-30T04:13:40Z",
+   "last_push_mcap": 1687620.0
   },
   "7c7ztKGreYR7fYyQQDeK2EHFNmyJjydqeZBtcymSpump": {
    "sym": "MEOWZILLA",
@@ -30,13 +30,13 @@
    "lo": 65754.0,
    "n": 49,
    "summary30_sent": true,
-   "miss": 331,
+   "miss": 333,
    "last_px": 6.59322e-05,
    "last_venue": "pumpswap",
    "last_trade": "2026-12-29T13:27:44Z",
    "last_push_mcap": 65754.0
   }
  },
- "updated_ts": 1798603706,
- "last_push_ts": 1798603658
+ "updated_ts": 1798604033,
+ "last_push_ts": 1798604033
 }

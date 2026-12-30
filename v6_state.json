@@ -1,5 +1,5 @@
 {
- "cursor": 1798603557,
+ "cursor": 1798603853,
  "pending": {
   "52QnjzJ9hm2QCtMmrE2Zzt9aqSwhBN7SX9ZeEfUApump": {
    "mint": "52QnjzJ9hm2QCtMmrE2Zzt9aqSwhBN7SX9ZeEfUApump",
@@ -10,17 +10,17 @@
    "symbol": "$RICKZ",
    "name": "RICKTANIUM",
    "added": 1798603369,
-   "retry": 1
+   "retry": 2
   },
-  "8dW4qogiSSr43kq5cDyN1jgEckX3hwWqi8LebrCJpump": {
-   "mint": "8dW4qogiSSr43kq5cDyN1jgEckX3hwWqi8LebrCJpump",
-   "created": 1798603172,
-   "ts": 1798603557,
-   "grad": 385,
+  "vPPEypjFYnL8Nv3CK6dbxff4ancX28GX5hYGm3spump": {
+   "mint": "vPPEypjFYnL8Nv3CK6dbxff4ancX28GX5hYGm3spump",
+   "created": 1798603294,
+   "ts": 1798603853,
+   "grad": 559,
    "same_second": false,
-   "symbol": "chemo",
-   "name": "live until i beat cancer",
-   "added": 1798603657
+   "symbol": "WHOSRIGHT",
+   "name": "SOWHOSRIGHT",
+   "added": 1798603986
   }
  },
  "seen": {
@@ -241,12 +241,13 @@
   "A8R5jv7vewX14uSsqsK3scRdDpVxSkNntvdv9NjWpump": 1798603087,
   "4uraqLajEmREGJwtaA4QW4FuwzowR413wc5zJJB8crau": 1798603087,
   "4dkXFwmVrCrZWvzUip7SFrL8JpmZjba5MgPw2zLDpump": 1798603369,
-  "EQq41suC9rwjtSUFsyDbVnzRZLaB6Ps5mCwncmB6FXx7": 1798603657
+  "EQq41suC9rwjtSUFsyDbVnzRZLaB6Ps5mCwncmB6FXx7": 1798603657,
+  "8dW4qogiSSr43kq5cDyN1jgEckX3hwWqi8LebrCJpump": 1798603986
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 593,
-  "slow": 207,
+  "events": 594,
+  "slow": 208,
   "hits": 1,
   "hits_list": [
    {
@@ -264,8 +265,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 163,
-   "last_ms": 1798603620000
+   "bars": 169,
+   "last_ms": 1798603980000
   }
  }
 }
