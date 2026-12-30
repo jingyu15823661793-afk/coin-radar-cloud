@@ -1,5 +1,5 @@
 {
- "cursor": 1798627777,
+ "cursor": 1798628147,
  "pending": {
   "5CLevPkZuDjo66ew8Fs8m3Sm6nXtxnrtL35P21MTpump": {
    "mint": "5CLevPkZuDjo66ew8Fs8m3Sm6nXtxnrtL35P21MTpump",
@@ -9,7 +9,18 @@
    "same_second": false,
    "symbol": "ch",
    "name": "chair",
-   "added": 1798627894
+   "added": 1798627894,
+   "retry": 1
+  },
+  "8oYkyaGfWJA9fLf7Qp4Yhceq6PZgCgauAzzSEHuTpump": {
+   "mint": "8oYkyaGfWJA9fLf7Qp4Yhceq6PZgCgauAzzSEHuTpump",
+   "created": 1798627544,
+   "ts": 1798628147,
+   "grad": 603,
+   "same_second": false,
+   "symbol": "TNN",
+   "name": "Trench News Network",
+   "added": 1798628176
   }
  },
  "seen": {
@@ -309,8 +320,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 760,
-  "slow": 281,
+  "events": 761,
+  "slow": 282,
   "hits": 1,
   "hits_list": [
    {
@@ -328,8 +339,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 335,
-   "last_ms": 1798627860000
+   "bars": 336,
+   "last_ms": 1798628100000
   }
  }
 }
