@@ -1,16 +1,4 @@
 {
- "HmgtRxy9t35Qpy3ETXLBXQW4RbwkzzYb2kKLjChspump": {
-  "ts_epoch": 1798515141,
-  "alerted": false,
-  "checked_at": 1798517237,
-  "reason": ""
- },
- "coinzTNJsWcp1zvRjXQmx1bAS2epgoWa9PA76dNN9sD": {
-  "ts_epoch": 1798515142,
-  "alerted": true,
-  "checked_at": 1798516077,
-  "reason": "crash"
- },
  "B47HUNf3uWvy3ZRB98Qhk2WZEYBZSJPDBRvdCGYApump": {
   "ts_epoch": 1798515425,
   "alerted": true,

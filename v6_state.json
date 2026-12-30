@@ -1,17 +1,6 @@
 {
- "cursor": 1798601093,
+ "cursor": 1798601593,
  "pending": {
-  "EN6hYWm7Nzeks4mG4yKNL92LfAsybGU6JoPXwqGTpump": {
-   "mint": "EN6hYWm7Nzeks4mG4yKNL92LfAsybGU6JoPXwqGTpump",
-   "created": 1798599789,
-   "ts": 1798600589,
-   "grad": 800,
-   "same_second": false,
-   "symbol": "MAX",
-   "name": "MAX",
-   "added": 1798600691,
-   "retry": 2
-  },
   "8vm6RAFXkUuX52k5JQLeEqj69xocKx2u48xqxdvRpump": {
    "mint": "8vm6RAFXkUuX52k5JQLeEqj69xocKx2u48xqxdvRpump",
    "created": 1798599971,
@@ -21,17 +10,117 @@
    "symbol": "punp fun",
    "name": "PUMP FUN 1000x coin 💥✅✅",
    "added": 1798600993,
-   "retry": 1
+   "retry": 2
   },
-  "CZ64ZhBrPsKH5sGc5UwBbwgFUQseAhaTi1aTuopopump": {
-   "mint": "CZ64ZhBrPsKH5sGc5UwBbwgFUQseAhaTi1aTuopopump",
-   "created": 1798522780,
-   "ts": 1798601093,
-   "grad": 78313,
+  "Bp6vC8cSTQSedZY5ErrHLrdmEzJ2ca4nntayhDy1ZJ6y": {
+   "mint": "Bp6vC8cSTQSedZY5ErrHLrdmEzJ2ca4nntayhDy1ZJ6y",
+   "created": 1798536286,
+   "ts": 1798601329,
+   "grad": 65043,
    "same_second": false,
-   "symbol": "Dittmann",
-   "name": "Dittmann fund",
-   "added": 1798601316
+   "symbol": "PAMP",
+   "name": "Pamp",
+   "added": 1798601612
+  },
+  "GydmHAXWKXMcGpei6vkcgALowibsTGiPVbVXhgH6fkZS": {
+   "mint": "GydmHAXWKXMcGpei6vkcgALowibsTGiPVbVXhgH6fkZS",
+   "created": 1798536296,
+   "ts": 1798601353,
+   "grad": 65057,
+   "same_second": false,
+   "symbol": "MEOW",
+   "name": "Meow",
+   "added": 1798601612
+  },
+  "8dnsRByh7hsXRyRaycgPGG9M4svKcnNJsTA36bDcELf3": {
+   "mint": "8dnsRByh7hsXRyRaycgPGG9M4svKcnNJsTA36bDcELf3",
+   "created": 1798536306,
+   "ts": 1798601372,
+   "grad": 65066,
+   "same_second": false,
+   "symbol": "Tuly",
+   "name": "Anatuly Yakovenko",
+   "added": 1798601612
+  },
+  "x9DtvUGZGJSk4p9TMFYKXG6HYB11zMViysnBuanwd1E": {
+   "mint": "x9DtvUGZGJSk4p9TMFYKXG6HYB11zMViysnBuanwd1E",
+   "created": 1798536327,
+   "ts": 1798601483,
+   "grad": 65156,
+   "same_second": false,
+   "symbol": "QUANT",
+   "name": "QUANTPERP",
+   "added": 1798601612
+  },
+  "DsYLMcxH97nFMKHp1zir5xdQqBQws5JFFGgfkdwwpump": {
+   "mint": "DsYLMcxH97nFMKHp1zir5xdQqBQws5JFFGgfkdwwpump",
+   "created": 1798600628,
+   "ts": 1798601488,
+   "grad": 860,
+   "same_second": false,
+   "symbol": "INUX",
+   "name": "Alien Shiba Inux",
+   "added": 1798601612
+  },
+  "BC2ihHbRvzHCMp2Yzok86v6GxJzqoyhjsamMSE3P2iHt": {
+   "mint": "BC2ihHbRvzHCMp2Yzok86v6GxJzqoyhjsamMSE3P2iHt",
+   "created": 1798536337,
+   "ts": 1798601497,
+   "grad": 65160,
+   "same_second": false,
+   "symbol": "NEXT",
+   "name": "Solana Next",
+   "added": 1798601612
+  },
+  "33GS1tF9adSdPH3qQcEyQ2yVkhLrDaemBLiiu9K3sF6f": {
+   "mint": "33GS1tF9adSdPH3qQcEyQ2yVkhLrDaemBLiiu9K3sF6f",
+   "created": 1798536347,
+   "ts": 1798601507,
+   "grad": 65160,
+   "same_second": false,
+   "symbol": "HOPE",
+   "name": "2027 will be my year",
+   "added": 1798601612
+  },
+  "999iCwyqFAErvGpgf4YUTYh5sYAvBtbsh1d3J3aroW51": {
+   "mint": "999iCwyqFAErvGpgf4YUTYh5sYAvBtbsh1d3J3aroW51",
+   "created": 1798536358,
+   "ts": 1798601560,
+   "grad": 65202,
+   "same_second": false,
+   "symbol": "Mamegoma",
+   "name": "まめゴマ",
+   "added": 1798601612
+  },
+  "5s1pZKVJ4SwUzj6cS5BrWVdykH57QNpWRb4THFuftQJe": {
+   "mint": "5s1pZKVJ4SwUzj6cS5BrWVdykH57QNpWRb4THFuftQJe",
+   "created": 1798536368,
+   "ts": 1798601578,
+   "grad": 65210,
+   "same_second": false,
+   "symbol": "MOLLOP",
+   "name": "Mollop",
+   "added": 1798601612
+  },
+  "H8apeMbddLi7uBzr6FJerHFkfgbs91yQFzjYYZaEo2aW": {
+   "mint": "H8apeMbddLi7uBzr6FJerHFkfgbs91yQFzjYYZaEo2aW",
+   "created": 1798536378,
+   "ts": 1798601590,
+   "grad": 65212,
+   "same_second": false,
+   "symbol": "FIDEL",
+   "name": "Spoderman Fidel",
+   "added": 1798601612
+  },
+  "A4dQPUGuP8w7VyHrdS6EFPLckAMzi6cKCxWexapSpump": {
+   "mint": "A4dQPUGuP8w7VyHrdS6EFPLckAMzi6cKCxWexapSpump",
+   "created": 1798600270,
+   "ts": 1798601593,
+   "grad": 1323,
+   "same_second": false,
+   "symbol": "one",
+   "name": "one coin",
+   "added": 1798601612
   }
  },
  "seen": {
@@ -234,12 +323,14 @@
   "FoRiAppeL1u7F822Z87hSnRsiQrj2fAzbBE6L4PZpump": 1798600382,
   "DyHY4qAg6dSmHNMgySiaRZF828H3mFFLPV6FqJnxpump": 1798600382,
   "6iEoA24gJtKdKN323DF3fZafVJSRccdikyx2k4srpump": 1798600691,
-  "3LjZ4E1KCx836tMLtM1y7RUZYSA5Qnj7bDyxK4wupump": 1798601316
+  "3LjZ4E1KCx836tMLtM1y7RUZYSA5Qnj7bDyxK4wupump": 1798601316,
+  "EN6hYWm7Nzeks4mG4yKNL92LfAsybGU6JoPXwqGTpump": 1798601612,
+  "CZ64ZhBrPsKH5sGc5UwBbwgFUQseAhaTi1aTuopopump": 1798601612
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 560,
-  "slow": 190,
+  "events": 572,
+  "slow": 201,
   "hits": 1,
   "hits_list": [
    {
@@ -257,8 +348,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 125,
-   "last_ms": 1798601280000
+   "bars": 128,
+   "last_ms": 1798601460000
   }
  }
 }
