@@ -1,5 +1,5 @@
 {
- "cursor": 1798629540,
+ "cursor": 1798629907,
  "pending": {
   "6vhc8Njf3zuq2xe6Jq2MXAZ4x5pvNZxnqHwpBEZapump": {
    "mint": "6vhc8Njf3zuq2xe6Jq2MXAZ4x5pvNZxnqHwpBEZapump",
@@ -10,7 +10,17 @@
    "symbol": "$ABU",
    "name": "ABU SPIDER",
    "added": 1798629405,
-   "retry": 1
+   "retry": 2
+  },
+  "2gPsGpjE8xsf2E1BdL8JdsmQsYJKnXaLDoUQSfgJzEEX": {
+   "mint": "2gPsGpjE8xsf2E1BdL8JdsmQsYJKnXaLDoUQSfgJzEEX",
+   "created": 1798629089,
+   "ts": 1798629790,
+   "grad": 701,
+   "same_second": false,
+   "symbol": "fomo",
+   "name": "Fomofamily | Official Team",
+   "added": 1798629980
   }
  },
  "seen": {
@@ -313,8 +323,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 769,
-  "slow": 284,
+  "events": 773,
+  "slow": 285,
   "hits": 1,
   "hits_list": [
    {
@@ -332,8 +342,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 341,
-   "last_ms": 1798629540000
+   "bars": 342,
+   "last_ms": 1798629780000
   }
  }
 }
