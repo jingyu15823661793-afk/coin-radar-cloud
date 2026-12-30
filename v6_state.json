@@ -1,5 +1,5 @@
 {
- "cursor": 1798636887,
+ "cursor": 1798637013,
  "pending": {
   "8WRFFkQmMEV3Zr8g4RFeP5XQ4WvmhYn4HQcYfZfthTrZ": {
    "mint": "8WRFFkQmMEV3Zr8g4RFeP5XQ4WvmhYn4HQcYfZfthTrZ",
@@ -329,7 +329,7 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 861,
+  "events": 862,
   "slow": 301,
   "hits": 1,
   "hits_list": [
@@ -348,8 +348,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 398,
-   "last_ms": 1798636860000
+   "bars": 400,
+   "last_ms": 1798637100000
   }
  }
 }
