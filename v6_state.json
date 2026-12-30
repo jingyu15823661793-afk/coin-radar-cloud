@@ -1,15 +1,25 @@
 {
- "cursor": 1798616754,
+ "cursor": 1798617029,
  "pending": {
-  "DKBEScwn2op1k1PvLH8ZdMGdE5awUmNcmxy2WLCNpump": {
-   "mint": "DKBEScwn2op1k1PvLH8ZdMGdE5awUmNcmxy2WLCNpump",
-   "created": 1798616257,
-   "ts": 1798616583,
-   "grad": 326,
+  "3PYgbbcTmubArktTgAgp9tf4riobawDGBk6wK3Zkpump": {
+   "mint": "3PYgbbcTmubArktTgAgp9tf4riobawDGBk6wK3Zkpump",
+   "created": 1798613028,
+   "ts": 1798616995,
+   "grad": 3967,
    "same_second": false,
-   "symbol": "USEDGTR",
-   "name": "A Gently Used 2021 Nissan GT-R",
-   "added": 1798616795
+   "symbol": "GOAT27",
+   "name": "Red Fire Goat",
+   "added": 1798617108
+  },
+  "NjNVvnsVm9g16Ut1jtWEgA8Sn5cAb1pLzLdvWXHhYrG": {
+   "mint": "NjNVvnsVm9g16Ut1jtWEgA8Sn5cAb1pLzLdvWXHhYrG",
+   "created": 1798612515,
+   "ts": 1798617029,
+   "grad": 4514,
+   "same_second": false,
+   "symbol": "COLONY",
+   "name": "The Colony",
+   "added": 1798617108
   }
  },
  "seen": {
@@ -270,12 +280,13 @@
   "s9BcNAm8saG41gBTJJguMZHaghvHaiTg3YrT6tCpump": 1798615337,
   "6ZtxsDfsJeLjWUuQee8oJ6FmLqXDLkFhUXs3FfTQpump": 1798615337,
   "H6DxQog43ttA1fCwMEzXySuKhLkG9X8jgez3F2D4qo8Z": 1798615598,
-  "B7v4wPYGSoTkVs7zUcfT8q3kMGzuLr9WyVhFyxbwQFBF": 1798616491
+  "B7v4wPYGSoTkVs7zUcfT8q3kMGzuLr9WyVhFyxbwQFBF": 1798616491,
+  "DKBEScwn2op1k1PvLH8ZdMGdE5awUmNcmxy2WLCNpump": 1798617108
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 692,
-  "slow": 246,
+  "events": 695,
+  "slow": 248,
   "hits": 1,
   "hits_list": [
    {
