@@ -1,5 +1,5 @@
 {
- "cursor": 1798648872,
+ "cursor": 1798649180,
  "pending": {
   "Db6EZJNZQDP3JefaQrJp4wYafCFEBksyEUam2Dwvpump": {
    "mint": "Db6EZJNZQDP3JefaQrJp4wYafCFEBksyEUam2Dwvpump",
@@ -10,7 +10,7 @@
    "symbol": "犬",
    "name": "Chinese Inu",
    "added": 1798648660,
-   "retry": 1
+   "retry": 2
   },
   "F7xGxwPjgvu4JVWUki986Y1SchwZsGydPDhnfGmmpump": {
    "mint": "F7xGxwPjgvu4JVWUki986Y1SchwZsGydPDhnfGmmpump",
@@ -21,37 +21,17 @@
    "symbol": "FERSPE",
    "name": "Feral Specter",
    "added": 1798648660,
-   "retry": 1
+   "retry": 2
   },
-  "EzeUdn7BD9teiac3K4YMkZn82pg2tEEibYLfj9w1pump": {
-   "mint": "EzeUdn7BD9teiac3K4YMkZn82pg2tEEibYLfj9w1pump",
-   "created": 1798646831,
-   "ts": 1798648634,
-   "grad": 1803,
+  "E87Dm5jqQZieLrursxQD3SYeq7SQkhdZVYjbn9Hypump": {
+   "mint": "E87Dm5jqQZieLrursxQD3SYeq7SQkhdZVYjbn9Hypump",
+   "created": 1798646491,
+   "ts": 1798649138,
+   "grad": 2647,
    "same_second": false,
-   "symbol": "AITN",
-   "name": "AI Trenches Network",
-   "added": 1798648660
-  },
-  "4LAf8x7NWoW4miCJwgCS2by6w5M2MEsfMEvbZFospump": {
-   "mint": "4LAf8x7NWoW4miCJwgCS2by6w5M2MEsfMEvbZFospump",
-   "created": 1798636393,
-   "ts": 1798648870,
-   "grad": 12477,
-   "same_second": false,
-   "symbol": "Neinhorn",
-   "name": "Neinhorn",
-   "added": 1798648937
-  },
-  "7xbEjhSgKS1gv1CAhYFBsQ91Q7cpqTnj43gB8CmHpump": {
-   "mint": "7xbEjhSgKS1gv1CAhYFBsQ91Q7cpqTnj43gB8CmHpump",
-   "created": 1798643379,
-   "ts": 1798648872,
-   "grad": 5493,
-   "same_second": false,
-   "symbol": "FLAPITO",
-   "name": "FLAPITO",
-   "added": 1798648937
+   "symbol": "BlackH",
+   "name": "Black Horse",
+   "added": 1798649240
   }
  },
  "seen": {
@@ -393,12 +373,15 @@
   "13knVooD9fpt6U5mVzgD3MtqR5PvbnQ3WPPRQriYpump": 1798648065,
   "55NALjggRCXTETKTq1q2nmeZFt3vacoAQW7Cxumhpump": 1798648355,
   "DfP4SreNKrPvYk2BHRg1LfKcEdjfHEism2ivprg7pump": 1798648660,
-  "cmpFtHXP2iEAjfkmtyozEtrX4MFxQS7ZDfinbHTpump": 1798648937
+  "cmpFtHXP2iEAjfkmtyozEtrX4MFxQS7ZDfinbHTpump": 1798648937,
+  "EzeUdn7BD9teiac3K4YMkZn82pg2tEEibYLfj9w1pump": 1798649240,
+  "4LAf8x7NWoW4miCJwgCS2by6w5M2MEsfMEvbZFospump": 1798649240,
+  "7xbEjhSgKS1gv1CAhYFBsQ91Q7cpqTnj43gB8CmHpump": 1798649240
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 25,
-  "slow": 11,
+  "events": 29,
+  "slow": 12,
   "hits": 0,
   "hits_list": []
  },
@@ -409,8 +392,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 464,
-   "last_ms": 1798648320000
+   "bars": 467,
+   "last_ms": 1798649160000
   }
  }
 }
