@@ -1,15 +1,15 @@
 {
- "cursor": 1798673466,
+ "cursor": 1798673768,
  "pending": {
-  "9C4k38fH285k2xQEUhWZY23rZtvNSWKQrmkfAV78nGhr": {
-   "mint": "9C4k38fH285k2xQEUhWZY23rZtvNSWKQrmkfAV78nGhr",
-   "created": 1798672067,
-   "ts": 1798673466,
-   "grad": 1399,
+  "AQu4RJYC7Vfg7dp8pBekDSFhfpx3ixhcDQCWovMD6kJk": {
+   "mint": "AQu4RJYC7Vfg7dp8pBekDSFhfpx3ixhcDQCWovMD6kJk",
+   "created": 1798673338,
+   "ts": 1798673768,
+   "grad": 430,
    "same_second": false,
-   "symbol": "LOOKSMAX",
-   "name": "looksmax.org",
-   "added": 1798673558
+   "symbol": "NACHO",
+   "name": "Spicy Nacho",
+   "added": 1798673818
   }
  },
  "seen": {
@@ -480,12 +480,13 @@
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": 1798672955,
   "6g8DQJDobwYgCcx7msFuuNYqydMwNc26Rc99bruhpump": 1798672955,
   "4PZzHhLsLFJcskmVmqA3rED7Lfrft3kbaAQiVTRTpump": 1798673235,
-  "JBWbK21cZgChc11XH22EarBnQCizFSyPoCXZJ3M1pump": 1798673558
+  "JBWbK21cZgChc11XH22EarBnQCizFSyPoCXZJ3M1pump": 1798673558,
+  "9C4k38fH285k2xQEUhWZY23rZtvNSWKQrmkfAV78nGhr": 1798673818
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 367,
-  "slow": 136,
+  "events": 370,
+  "slow": 137,
   "hits": 1,
   "hits_list": [
    {
@@ -512,8 +513,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 15,
-   "last_ms": 1798673520000
+   "bars": 19,
+   "last_ms": 1798673760000
   }
  }
 }
