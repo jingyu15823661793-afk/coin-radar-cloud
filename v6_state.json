@@ -1,17 +1,6 @@
 {
- "cursor": 1798667437,
- "pending": {
-  "2m6pMxGJEHpTrwr22kpj1SpPj6sRkc1BETUJEfU4pump": {
-   "mint": "2m6pMxGJEHpTrwr22kpj1SpPj6sRkc1BETUJEfU4pump",
-   "created": 1798666830,
-   "ts": 1798667218,
-   "grad": 388,
-   "same_second": false,
-   "symbol": "COCK",
-   "name": "cock in sock",
-   "added": 1798667224
-  }
- },
+ "cursor": 1798667822,
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -455,11 +444,12 @@
   "PF6g3DwLzdo7tQRd2Rf29Exh6tzpzbHifSW9P6upump": 1798666918,
   "GhTWrN6PWWFsEwVN5fM3b49UASs2GPH4HmMEsJiVpump": 1798667224,
   "Ct8QzpmVXueRG9b3HPut2uKwUtouidMm33hCjMFnpump": 1798667224,
-  "Gug9hFh8UqKsags3DzNXFGmtLe1e4SBbBA3YsnzNpump": 1798667520
+  "Gug9hFh8UqKsags3DzNXFGmtLe1e4SBbBA3YsnzNpump": 1798667520,
+  "2m6pMxGJEHpTrwr22kpj1SpPj6sRkc1BETUJEfU4pump": 1798667857
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 303,
+  "events": 307,
   "slow": 111,
   "hits": 0,
   "hits_list": []
