@@ -1,5 +1,5 @@
 {
- "cursor": 1798592470,
+ "cursor": 1798593045,
  "pending": {
   "GrNV2ubsYxKB7HgSYkpPtKu2y1Ez3x2XvjDQ1hjQpump": {
    "mint": "GrNV2ubsYxKB7HgSYkpPtKu2y1Ez3x2XvjDQ1hjQpump",
@@ -10,7 +10,7 @@
    "symbol": "ULTRA",
    "name": "ULTRAPAID",
    "added": 1798592567,
-   "retry": 1
+   "retry": 2
   },
   "B7HoQSTMwS5jaXE1N1dxvfbei7pB9p2tmEGBCNNnpump": {
    "mint": "B7HoQSTMwS5jaXE1N1dxvfbei7pB9p2tmEGBCNNnpump",
@@ -21,7 +21,7 @@
    "symbol": "COCKI",
    "name": "CockCoin",
    "added": 1798592567,
-   "retry": 1
+   "retry": 2
   },
   "DimAvrBWU113C9Am9v1SSmw3HnqzsXEVhnqpKo8zBRVo": {
    "mint": "DimAvrBWU113C9Am9v1SSmw3HnqzsXEVhnqpKo8zBRVo",
@@ -32,7 +32,17 @@
    "symbol": "DOGZ",
    "name": "Dogz Radio",
    "added": 1798592567,
-   "retry": 1
+   "retry": 2
+  },
+  "CPmzyJcUnW5HnNsxANNdo8WUihyPTjrKvdT8zQ1Qpump": {
+   "mint": "CPmzyJcUnW5HnNsxANNdo8WUihyPTjrKvdT8zQ1Qpump",
+   "created": 1798592304,
+   "ts": 1798592969,
+   "grad": 665,
+   "same_second": false,
+   "symbol": "neko",
+   "name": "neko",
+   "added": 1798593171
   }
  },
  "seen": {
@@ -208,8 +218,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 472,
-  "slow": 159,
+  "events": 476,
+  "slow": 160,
   "hits": 0,
   "hits_list": []
  },

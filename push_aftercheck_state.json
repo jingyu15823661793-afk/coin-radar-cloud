@@ -1,22 +1,4 @@
 {
- "4CuJLK8KhobyCm91jmBz9k9LXPvTZeA7SkYxAFEMpump": {
-  "ts_epoch": 1798506551,
-  "alerted": true,
-  "checked_at": 1798507952,
-  "reason": "crash"
- },
- "5dM4mvonYsXvzW3BPttxrWPd8g5tHK53xknLZZRJpump": {
-  "ts_epoch": 1798506780,
-  "alerted": true,
-  "checked_at": 1798507371,
-  "reason": "thin_pool"
- },
- "XogyfNHmR8MHaDePdrfxL8sNZjHYUFtCJRik2H4pump": {
-  "ts_epoch": 1798506782,
-  "alerted": false,
-  "checked_at": 1798508838,
-  "reason": ""
- },
  "8rrfKwcGsnLJLJ89gWkjhQjoNCLXAnZKRVK1HX7Mpump": {
   "ts_epoch": 1798507074,
   "alerted": true,
