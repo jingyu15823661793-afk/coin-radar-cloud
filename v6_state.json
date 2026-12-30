@@ -1,5 +1,5 @@
 {
- "cursor": 1798643084,
+ "cursor": 1798643345,
  "pending": {
   "6FZvZgXhGD4yTGjnx4bTdEP3qwTsi4BzLMCtQeoRpump": {
    "mint": "6FZvZgXhGD4yTGjnx4bTdEP3qwTsi4BzLMCtQeoRpump",
@@ -10,7 +10,7 @@
    "symbol": "WORTHLESS",
    "name": "Worthless Coin",
    "added": 1798642925,
-   "retry": 1
+   "retry": 2
   }
  },
  "seen": {
@@ -342,7 +342,7 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 909,
+  "events": 913,
   "slow": 313,
   "hits": 1,
   "hits_list": [
@@ -361,8 +361,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 440,
-   "last_ms": 1798642860000
+   "bars": 443,
+   "last_ms": 1798643460000
   }
  }
 }
