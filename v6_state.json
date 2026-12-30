@@ -1,5 +1,5 @@
 {
- "cursor": 1798659076,
+ "cursor": 1798659353,
  "pending": {
   "5mBGLdrByWdisWhEGB1J5BSAoTBzVZk5VhwyqM3y9h4K": {
    "mint": "5mBGLdrByWdisWhEGB1J5BSAoTBzVZk5VhwyqM3y9h4K",
@@ -10,7 +10,27 @@
    "symbol": "$SLZRN",
    "name": "SELZR INTERNAL",
    "added": 1798658567,
-   "retry": 1
+   "retry": 2
+  },
+  "Ct4pE5fsCRbMuHg6zfVx4tsob6i7WkqNzzSAurdXpump": {
+   "mint": "Ct4pE5fsCRbMuHg6zfVx4tsob6i7WkqNzzSAurdXpump",
+   "created": 1798657883,
+   "ts": 1798659172,
+   "grad": 1289,
+   "same_second": false,
+   "symbol": "TaKO",
+   "name": "TaKO",
+   "added": 1798659449
+  },
+  "B9Rw3VX2YVxWxTfRpidmbRYFXoF5nddasxyf6GDGpump": {
+   "mint": "B9Rw3VX2YVxWxTfRpidmbRYFXoF5nddasxyf6GDGpump",
+   "created": 1798658651,
+   "ts": 1798659233,
+   "grad": 582,
+   "same_second": false,
+   "symbol": "SILO27",
+   "name": "SILO27",
+   "added": 1798659449
   }
  },
  "seen": {
@@ -416,8 +436,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 193,
-  "slow": 67,
+  "events": 201,
+  "slow": 69,
   "hits": 0,
   "hits_list": []
  },
