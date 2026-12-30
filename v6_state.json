@@ -1,17 +1,6 @@
 {
- "cursor": 1798619760,
+ "cursor": 1798619871,
  "pending": {
-  "FtcucfQaQyKNAr1EJ8tEGTAK8QYU8HXc8JMrUS47yc3A": {
-   "mint": "FtcucfQaQyKNAr1EJ8tEGTAK8QYU8HXc8JMrUS47yc3A",
-   "created": 1798569674,
-   "ts": 1798618936,
-   "grad": 49262,
-   "same_second": false,
-   "symbol": "PR43",
-   "name": "processor guy cat money",
-   "added": 1798619206,
-   "retry": 2
-  },
   "9xG9pVJ89avTeF2BCa2Gc5uoWKwH52oX8eoLt2Wi576h": {
    "mint": "9xG9pVJ89avTeF2BCa2Gc5uoWKwH52oX8eoLt2Wi576h",
    "created": 1798577215,
@@ -21,17 +10,17 @@
    "symbol": "PANDA",
    "name": "Golden Panda",
    "added": 1798619552,
-   "retry": 1
+   "retry": 2
   },
-  "7tXVvKQwCC147u7WSdJ1qAce3x8v8ffTosBG5Jaspump": {
-   "mint": "7tXVvKQwCC147u7WSdJ1qAce3x8v8ffTosBG5Jaspump",
-   "created": 1798617582,
-   "ts": 1798619760,
-   "grad": 2178,
+  "DYY7mCTUSH7SoX7hLnUQUMQswB7xeJSGhU33SKzt9hSh": {
+   "mint": "DYY7mCTUSH7SoX7hLnUQUMQswB7xeJSGhU33SKzt9hSh",
+   "created": 1798618394,
+   "ts": 1798619871,
+   "grad": 1477,
    "same_second": false,
-   "symbol": "SNIBBU",
-   "name": "Snibbu",
-   "added": 1798619856
+   "symbol": "Riftbreaker",
+   "name": "Riftbreaker",
+   "added": 1798620126
   }
  },
  "seen": {
@@ -305,12 +294,14 @@
   "HitAbugbuB8rBJMBCt5SJSTHsyedFL4hGRBB62qFUde2": 1798619552,
   "9EbFkSd1nXVoQ2iFxk6Jr1WXGGkAVXhZpZH4NYAgpump": 1798619552,
   "4Kahjd3KGFqcrpVg7JbBiJqafqnp9dK4AxMMpH67ZWPY": 1798619856,
-  "9z1MGn2wpMkBPCcSLV83UDGXoSQUFwMPS2N8La43pump": 1798619856
+  "9z1MGn2wpMkBPCcSLV83UDGXoSQUFwMPS2N8La43pump": 1798619856,
+  "FtcucfQaQyKNAr1EJ8tEGTAK8QYU8HXc8JMrUS47yc3A": 1798620126,
+  "7tXVvKQwCC147u7WSdJ1qAce3x8v8ffTosBG5Jaspump": 1798620126
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 716,
-  "slow": 261,
+  "events": 717,
+  "slow": 262,
   "hits": 1,
   "hits_list": [
    {
@@ -328,8 +319,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 298,
-   "last_ms": 1798619760000
+   "bars": 300,
+   "last_ms": 1798620060000
   }
  }
 }
