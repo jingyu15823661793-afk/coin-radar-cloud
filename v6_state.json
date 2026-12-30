@@ -1,17 +1,6 @@
 {
- "cursor": 1798600211,
+ "cursor": 1798600633,
  "pending": {
-  "6iEoA24gJtKdKN323DF3fZafVJSRccdikyx2k4srpump": {
-   "mint": "6iEoA24gJtKdKN323DF3fZafVJSRccdikyx2k4srpump",
-   "created": 1798599184,
-   "ts": 1798599512,
-   "grad": 328,
-   "same_second": false,
-   "symbol": "PICKLE",
-   "name": "Da Real Dill",
-   "added": 1798599779,
-   "retry": 2
-  },
   "3LjZ4E1KCx836tMLtM1y7RUZYSA5Qnj7bDyxK4wupump": {
    "mint": "3LjZ4E1KCx836tMLtM1y7RUZYSA5Qnj7bDyxK4wupump",
    "created": 1798598252,
@@ -20,7 +9,18 @@
    "same_second": false,
    "symbol": "FROM1$",
    "name": "Historical",
-   "added": 1798600382
+   "added": 1798600382,
+   "retry": 1
+  },
+  "EN6hYWm7Nzeks4mG4yKNL92LfAsybGU6JoPXwqGTpump": {
+   "mint": "EN6hYWm7Nzeks4mG4yKNL92LfAsybGU6JoPXwqGTpump",
+   "created": 1798599789,
+   "ts": 1798600589,
+   "grad": 800,
+   "same_second": false,
+   "symbol": "MAX",
+   "name": "MAX",
+   "added": 1798600691
   }
  },
  "seen": {
@@ -221,12 +221,13 @@
   "HicAU3FuCo1fa1MmVsjb8ykjXV3QE67bB7DMt9Gqpump": 1798600089,
   "BQEmZfuM7DETqeQf6dVdcP4hqj6CQwyfFrXQJNgrrgkG": 1798600089,
   "FoRiAppeL1u7F822Z87hSnRsiQrj2fAzbBE6L4PZpump": 1798600382,
-  "DyHY4qAg6dSmHNMgySiaRZF828H3mFFLPV6FqJnxpump": 1798600382
+  "DyHY4qAg6dSmHNMgySiaRZF828H3mFFLPV6FqJnxpump": 1798600382,
+  "6iEoA24gJtKdKN323DF3fZafVJSRccdikyx2k4srpump": 1798600691
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 553,
-  "slow": 187,
+  "events": 555,
+  "slow": 188,
   "hits": 1,
   "hits_list": [
    {
@@ -244,8 +245,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 109,
-   "last_ms": 1798600320000
+   "bars": 115,
+   "last_ms": 1798600680000
   }
  }
 }
