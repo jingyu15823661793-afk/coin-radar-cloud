@@ -1,5 +1,5 @@
 {
- "cursor": 1798645248,
+ "cursor": 1798645383,
  "pending": {
   "DT3s2HMj6pjHquvtT1bmk1gmSeuppf1n55nYnB3apump": {
    "mint": "DT3s2HMj6pjHquvtT1bmk1gmSeuppf1n55nYnB3apump",
@@ -10,17 +10,17 @@
    "symbol": "DICE",
    "name": "DICE",
    "added": 1798645035,
-   "retry": 1
+   "retry": 2
   },
-  "G4y4HSzVzNGq4YxsYVvaz5wnuNMtP8ZpW4aQUDoRpump": {
-   "mint": "G4y4HSzVzNGq4YxsYVvaz5wnuNMtP8ZpW4aQUDoRpump",
-   "created": 1798644818,
-   "ts": 1798645201,
-   "grad": 383,
+  "FpC2NgWpM8zuKunav8CXfj5G5YGYbDperZgd8zdspump": {
+   "mint": "FpC2NgWpM8zuKunav8CXfj5G5YGYbDperZgd8zdspump",
+   "created": 1798644760,
+   "ts": 1798645383,
+   "grad": 623,
    "same_second": false,
-   "symbol": "Elon",
-   "name": "Elon The Thief",
-   "added": 1798645330
+   "symbol": "SI",
+   "name": "SpaceX Idiot",
+   "added": 1798645619
   }
  },
  "seen": {
@@ -351,12 +351,13 @@
   "4oYY6syDP4yr89guEXruyjCQCkHfGnKvy3DXfwqGRdpB": 1798643235,
   "6FZvZgXhGD4yTGjnx4bTdEP3qwTsi4BzLMCtQeoRpump": 1798643826,
   "EqmSLaGx14eSco4QznnYocVZCYkK5zLgmMu6kRaoQZnw": 1798644429,
-  "8yanAZRxzDJjb28MowqNjeGVnpqBy1ZNwkDwuAY4pump": 1798644716
+  "8yanAZRxzDJjb28MowqNjeGVnpqBy1ZNwkDwuAY4pump": 1798644716,
+  "G4y4HSzVzNGq4YxsYVvaz5wnuNMtP8ZpW4aQUDoRpump": 1798645619
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 932,
-  "slow": 317,
+  "events": 935,
+  "slow": 318,
   "hits": 1,
   "hits_list": [
    {
