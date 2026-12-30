@@ -1,17 +1,6 @@
 {
- "cursor": 1798651539,
+ "cursor": 1798651842,
  "pending": {
-  "AjUo9YQ73uDvDU4bCRef5x21fU9iEPZawMhjELFEpump": {
-   "mint": "AjUo9YQ73uDvDU4bCRef5x21fU9iEPZawMhjELFEpump",
-   "created": 1798650321,
-   "ts": 1798650829,
-   "grad": 508,
-   "same_second": false,
-   "symbol": "SAMURAI",
-   "name": "SAMURAI",
-   "added": 1798651023,
-   "retry": 2
-  },
   "76SHQsjrFQJwBqZegT52QWSgCpnCLzL6TrZ4K3aKpump": {
    "mint": "76SHQsjrFQJwBqZegT52QWSgCpnCLzL6TrZ4K3aKpump",
    "created": 1798650285,
@@ -21,27 +10,17 @@
    "symbol": "QUANT",
    "name": "Quant",
    "added": 1798651357,
-   "retry": 1
+   "retry": 2
   },
-  "Erp3CGSVyuaGUaBkjKLkCkvL4AejgMZJ1cpYqx1apump": {
-   "mint": "Erp3CGSVyuaGUaBkjKLkCkvL4AejgMZJ1cpYqx1apump",
-   "created": 1798649862,
-   "ts": 1798651377,
-   "grad": 1515,
+  "HTKbHAt5fMq2cAkAjebtB5EecGF2xeCTMWT4bpbpump": {
+   "mint": "HTKbHAt5fMq2cAkAjebtB5EecGF2xeCTMWT4bpbpump",
+   "created": 1798651303,
+   "ts": 1798651663,
+   "grad": 360,
    "same_second": false,
-   "symbol": "ASS",
-   "name": "Automatic Sending System",
-   "added": 1798651648
-  },
-  "An89KP7TkD3aTnGFx1tds1DL5MJyJ7p7KuLALRD5pump": {
-   "mint": "An89KP7TkD3aTnGFx1tds1DL5MJyJ7p7KuLALRD5pump",
-   "created": 1798650833,
-   "ts": 1798651539,
-   "grad": 706,
-   "same_second": false,
-   "symbol": "2027",
-   "name": "2027 Coin",
-   "added": 1798651648
+   "symbol": "Max",
+   "name": "Pope Leo XIV Dog",
+   "added": 1798651935
   }
  },
  "seen": {
@@ -395,12 +374,15 @@
   "CnZG2Gh6wdYLmcaxAwJfZLuxn6SB2TC1Vsq7G2P7pump": 1798650144,
   "2nFsF46SsCDf63b6ZBQmG5RpFfwCjdDdjFAqKpeppump": 1798651023,
   "46hNs8mxBgt9mN3aFJ2R94csoeYP5ZJgdQBsfhVkpump": 1798651023,
-  "3rAUVyEoMLTPUQh7jBE5vc5J7FSa33yqPx7Tp3prpump": 1798651357
+  "3rAUVyEoMLTPUQh7jBE5vc5J7FSa33yqPx7Tp3prpump": 1798651357,
+  "AjUo9YQ73uDvDU4bCRef5x21fU9iEPZawMhjELFEpump": 1798651935,
+  "Erp3CGSVyuaGUaBkjKLkCkvL4AejgMZJ1cpYqx1apump": 1798651935,
+  "An89KP7TkD3aTnGFx1tds1DL5MJyJ7p7KuLALRD5pump": 1798651935
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 55,
-  "slow": 22,
+  "events": 57,
+  "slow": 23,
   "hits": 0,
   "hits_list": []
  },
@@ -411,8 +393,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 476,
-   "last_ms": 1798651560000
+   "bars": 477,
+   "last_ms": 1798651860000
   }
  }
 }
