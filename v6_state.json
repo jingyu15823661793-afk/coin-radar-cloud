@@ -1,5 +1,5 @@
 {
- "cursor": 1798668378,
+ "cursor": 1798668606,
  "pending": {
   "7CMmqMLwb4yEGauw8ck8qsBobG71MqXLrEhhdfKDawhk": {
    "mint": "7CMmqMLwb4yEGauw8ck8qsBobG71MqXLrEhhdfKDawhk",
@@ -9,7 +9,8 @@
    "same_second": false,
    "symbol": "zipper",
    "name": "secondhand zipper",
-   "added": 1798668462
+   "added": 1798668462,
+   "retry": 1
   },
   "5fQSS3pQK1EbC6bwaa5TS7b8FmPzFxWKz9drg621Zsez": {
    "mint": "5fQSS3pQK1EbC6bwaa5TS7b8FmPzFxWKz9drg621Zsez",
@@ -19,17 +20,8 @@
    "same_second": false,
    "symbol": "NOVALUE",
    "name": "Routing helper, do not buy",
-   "added": 1798668462
-  },
-  "YN8uYddoFZutA3qr5EwqiaSucthKwgYkJYaviLYpump": {
-   "mint": "YN8uYddoFZutA3qr5EwqiaSucthKwgYkJYaviLYpump",
-   "created": 1798666098,
-   "ts": 1798668186,
-   "grad": 2088,
-   "same_second": false,
-   "symbol": "RAT",
-   "name": "rat-sdk",
-   "added": 1798668462
+   "added": 1798668462,
+   "retry": 1
   },
   "DH1cX1e8PMHHCMC77FCsschEH4TLYaNsBSCLXfp3hz5h": {
    "mint": "DH1cX1e8PMHHCMC77FCsschEH4TLYaNsBSCLXfp3hz5h",
@@ -39,7 +31,18 @@
    "same_second": false,
    "symbol": "IN29",
    "name": "Internal 2096",
-   "added": 1798668462
+   "added": 1798668462,
+   "retry": 1
+  },
+  "3pbemTY41A6u6h46eWDwE8uXQqNYMxuNTYrXcUaS9aHr": {
+   "mint": "3pbemTY41A6u6h46eWDwE8uXQqNYMxuNTYrXcUaS9aHr",
+   "created": 1798658417,
+   "ts": 1798668606,
+   "grad": 10189,
+   "same_second": false,
+   "symbol": "NOVALUE",
+   "name": "Routing helper, do not buy",
+   "added": 1798668757
   }
  },
  "seen": {
@@ -487,12 +490,13 @@
   "Ct8QzpmVXueRG9b3HPut2uKwUtouidMm33hCjMFnpump": 1798667224,
   "Gug9hFh8UqKsags3DzNXFGmtLe1e4SBbBA3YsnzNpump": 1798667520,
   "2m6pMxGJEHpTrwr22kpj1SpPj6sRkc1BETUJEfU4pump": 1798667857,
-  "4cjrmwr6dZ4DhkeRuLMMtbJvR6UVBSeUgN9ThxeZpump": 1798668462
+  "4cjrmwr6dZ4DhkeRuLMMtbJvR6UVBSeUgN9ThxeZpump": 1798668462,
+  "YN8uYddoFZutA3qr5EwqiaSucthKwgYkJYaviLYpump": 1798668757
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 319,
-  "slow": 116,
+  "events": 323,
+  "slow": 117,
   "hits": 0,
   "hits_list": []
  },
@@ -503,8 +507,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 507,
-   "last_ms": 1798665480000
+   "bars": 508,
+   "last_ms": 1798668480000
   }
  }
 }
