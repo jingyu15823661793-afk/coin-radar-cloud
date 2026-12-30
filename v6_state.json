@@ -1,28 +1,6 @@
 {
- "cursor": 1798645383,
- "pending": {
-  "DT3s2HMj6pjHquvtT1bmk1gmSeuppf1n55nYnB3apump": {
-   "mint": "DT3s2HMj6pjHquvtT1bmk1gmSeuppf1n55nYnB3apump",
-   "created": 1798644372,
-   "ts": 1798644955,
-   "grad": 583,
-   "same_second": false,
-   "symbol": "DICE",
-   "name": "DICE",
-   "added": 1798645035,
-   "retry": 2
-  },
-  "FpC2NgWpM8zuKunav8CXfj5G5YGYbDperZgd8zdspump": {
-   "mint": "FpC2NgWpM8zuKunav8CXfj5G5YGYbDperZgd8zdspump",
-   "created": 1798644760,
-   "ts": 1798645383,
-   "grad": 623,
-   "same_second": false,
-   "symbol": "SI",
-   "name": "SpaceX Idiot",
-   "added": 1798645619
-  }
- },
+ "cursor": 1798645904,
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -352,11 +330,13 @@
   "6FZvZgXhGD4yTGjnx4bTdEP3qwTsi4BzLMCtQeoRpump": 1798643826,
   "EqmSLaGx14eSco4QznnYocVZCYkK5zLgmMu6kRaoQZnw": 1798644429,
   "8yanAZRxzDJjb28MowqNjeGVnpqBy1ZNwkDwuAY4pump": 1798644716,
-  "G4y4HSzVzNGq4YxsYVvaz5wnuNMtP8ZpW4aQUDoRpump": 1798645619
+  "G4y4HSzVzNGq4YxsYVvaz5wnuNMtP8ZpW4aQUDoRpump": 1798645619,
+  "DT3s2HMj6pjHquvtT1bmk1gmSeuppf1n55nYnB3apump": 1798645951,
+  "FpC2NgWpM8zuKunav8CXfj5G5YGYbDperZgd8zdspump": 1798645951
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 935,
+  "events": 936,
   "slow": 318,
   "hits": 1,
   "hits_list": [
@@ -375,8 +355,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 455,
-   "last_ms": 1798645260000
+   "bars": 456,
+   "last_ms": 1798645680000
   }
  }
 }
