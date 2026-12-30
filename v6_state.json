@@ -1,5 +1,5 @@
 {
- "cursor": 1798670849,
+ "cursor": 1798671280,
  "pending": {
   "CGM7gfrVzhm8njYR6Cx41cQXyApQaSvYcmk97QfZpump": {
    "mint": "CGM7gfrVzhm8njYR6Cx41cQXyApQaSvYcmk97QfZpump",
@@ -10,7 +10,27 @@
    "symbol": "$AURA",
    "name": "AURACOIN",
    "added": 1798670812,
-   "retry": 1
+   "retry": 2
+  },
+  "99LoWoXZuuiUeX9YYR1KT62eebaRG1EEFTQedmjeicsU": {
+   "mint": "99LoWoXZuuiUeX9YYR1KT62eebaRG1EEFTQedmjeicsU",
+   "created": 1798615885,
+   "ts": 1798671164,
+   "grad": 55279,
+   "same_second": false,
+   "symbol": "RKLMPTRB",
+   "name": "Rukelomp Turbine Satinu",
+   "added": 1798671423
+  },
+  "51XNvpcnruRGVdJWat4vaedmbXEKo7Z7V5ficJGUpump": {
+   "mint": "51XNvpcnruRGVdJWat4vaedmbXEKo7Z7V5ficJGUpump",
+   "created": 1798667877,
+   "ts": 1798671280,
+   "grad": 3403,
+   "same_second": false,
+   "symbol": "KagiBoy",
+   "name": "KagiBoy",
+   "added": 1798671423
   }
  },
  "seen": {
@@ -475,8 +495,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 348,
-  "slow": 126,
+  "events": 352,
+  "slow": 128,
   "hits": 0,
   "hits_list": []
  },
@@ -487,8 +507,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 508,
-   "last_ms": 1798668480000
+   "bars": 509,
+   "last_ms": 1798671360000
   }
  }
 }
