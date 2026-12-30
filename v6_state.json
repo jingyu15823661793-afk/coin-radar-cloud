@@ -1,39 +1,6 @@
 {
- "cursor": 1798668818,
+ "cursor": 1798669123,
  "pending": {
-  "7CMmqMLwb4yEGauw8ck8qsBobG71MqXLrEhhdfKDawhk": {
-   "mint": "7CMmqMLwb4yEGauw8ck8qsBobG71MqXLrEhhdfKDawhk",
-   "created": 1798649934,
-   "ts": 1798668172,
-   "grad": 18238,
-   "same_second": false,
-   "symbol": "zipper",
-   "name": "secondhand zipper",
-   "added": 1798668462,
-   "retry": 2
-  },
-  "5fQSS3pQK1EbC6bwaa5TS7b8FmPzFxWKz9drg621Zsez": {
-   "mint": "5fQSS3pQK1EbC6bwaa5TS7b8FmPzFxWKz9drg621Zsez",
-   "created": 1798649909,
-   "ts": 1798668181,
-   "grad": 18272,
-   "same_second": false,
-   "symbol": "NOVALUE",
-   "name": "Routing helper, do not buy",
-   "added": 1798668462,
-   "retry": 2
-  },
-  "DH1cX1e8PMHHCMC77FCsschEH4TLYaNsBSCLXfp3hz5h": {
-   "mint": "DH1cX1e8PMHHCMC77FCsschEH4TLYaNsBSCLXfp3hz5h",
-   "created": 1798655533,
-   "ts": 1798668378,
-   "grad": 12845,
-   "same_second": false,
-   "symbol": "IN29",
-   "name": "Internal 2096",
-   "added": 1798668462,
-   "retry": 2
-  },
   "3pbemTY41A6u6h46eWDwE8uXQqNYMxuNTYrXcUaS9aHr": {
    "mint": "3pbemTY41A6u6h46eWDwE8uXQqNYMxuNTYrXcUaS9aHr",
    "created": 1798658417,
@@ -43,7 +10,7 @@
    "symbol": "NOVALUE",
    "name": "Routing helper, do not buy",
    "added": 1798668757,
-   "retry": 1
+   "retry": 2
   },
   "Gcm2aFY8r8cGpZZNRva6J7pUEiKyCifCkqVNqwBwpump": {
    "mint": "Gcm2aFY8r8cGpZZNRva6J7pUEiKyCifCkqVNqwBwpump",
@@ -53,7 +20,18 @@
    "same_second": false,
    "symbol": "simonlook",
    "name": "Looksmax CAT",
-   "added": 1798669018
+   "added": 1798669018,
+   "retry": 1
+  },
+  "E3TWBcUb467SZP7HTUttDyhBakqrzbz1PA9Lyp1vRkdm": {
+   "mint": "E3TWBcUb467SZP7HTUttDyhBakqrzbz1PA9Lyp1vRkdm",
+   "created": 1798583108,
+   "ts": 1798669080,
+   "grad": 85972,
+   "same_second": false,
+   "symbol": "NOVALUE",
+   "name": "Routing helper, do not buy",
+   "added": 1798669333
   }
  },
  "seen": {
@@ -502,12 +480,15 @@
   "Gug9hFh8UqKsags3DzNXFGmtLe1e4SBbBA3YsnzNpump": 1798667520,
   "2m6pMxGJEHpTrwr22kpj1SpPj6sRkc1BETUJEfU4pump": 1798667857,
   "4cjrmwr6dZ4DhkeRuLMMtbJvR6UVBSeUgN9ThxeZpump": 1798668462,
-  "YN8uYddoFZutA3qr5EwqiaSucthKwgYkJYaviLYpump": 1798668757
+  "YN8uYddoFZutA3qr5EwqiaSucthKwgYkJYaviLYpump": 1798668757,
+  "7CMmqMLwb4yEGauw8ck8qsBobG71MqXLrEhhdfKDawhk": 1798669333,
+  "5fQSS3pQK1EbC6bwaa5TS7b8FmPzFxWKz9drg621Zsez": 1798669333,
+  "DH1cX1e8PMHHCMC77FCsschEH4TLYaNsBSCLXfp3hz5h": 1798669333
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 325,
-  "slow": 118,
+  "events": 327,
+  "slow": 119,
   "hits": 0,
   "hits_list": []
  },
