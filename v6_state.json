@@ -1,5 +1,5 @@
 {
- "cursor": 1798656960,
+ "cursor": 1798657265,
  "pending": {
   "Atpv8wEhKFMuFpkYwso1WiAtqGZxzRRSkFZonZzJ2ndk": {
    "mint": "Atpv8wEhKFMuFpkYwso1WiAtqGZxzRRSkFZonZzJ2ndk",
@@ -10,7 +10,7 @@
    "symbol": "NYGA",
    "name": "Nygalcal",
    "added": 1798657073,
-   "retry": 1
+   "retry": 2
   },
   "7L8r8zMLZKWG3X5cgnh7oqZaVPN6HeU7tVmL86UL1EgC": {
    "mint": "7L8r8zMLZKWG3X5cgnh7oqZaVPN6HeU7tVmL86UL1EgC",
@@ -20,17 +20,18 @@
    "same_second": false,
    "symbol": "etchy",
    "name": "etchy",
-   "added": 1798657073
+   "added": 1798657073,
+   "retry": 1
   },
-  "8fFuArcnhVPFcqF5tZkh3rMvfZwMbwQsj54xRFA1pump": {
-   "mint": "8fFuArcnhVPFcqF5tZkh3rMvfZwMbwQsj54xRFA1pump",
-   "created": 1798656385,
-   "ts": 1798656960,
-   "grad": 575,
+  "2kpHm8AdDzFQyGviL5DqjiVCnquJoe4YjPAKHm7Hpump": {
+   "mint": "2kpHm8AdDzFQyGviL5DqjiVCnquJoe4YjPAKHm7Hpump",
+   "created": 1798656529,
+   "ts": 1798657093,
+   "grad": 564,
    "same_second": false,
-   "symbol": "SATP",
-   "name": "Satpad",
-   "added": 1798657073
+   "symbol": "LUNA",
+   "name": "LunaCoin",
+   "added": 1798657354
   }
  },
  "seen": {
@@ -426,12 +427,13 @@
   "HHoKYggvyDZ88bnNM3EYudy5MTSn6CmpgxRV3RGvf1CQ": 1798656725,
   "HGvXN3ext7uXVAZEe1R9MvXQnSbh74YL6jGKz8acpump": 1798657073,
   "HTZiy5jNomWM122t7Hp4W2P3zeY3JBMHUpRQSfzgpump": 1798657073,
-  "8KS8Zc641CXYr7bLjxaaBg57SDSEhzVn86tE3gDQpump": 1798657073
+  "8KS8Zc641CXYr7bLjxaaBg57SDSEhzVn86tE3gDQpump": 1798657073,
+  "8fFuArcnhVPFcqF5tZkh3rMvfZwMbwQsj54xRFA1pump": 1798657354
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 149,
-  "slow": 63,
+  "events": 153,
+  "slow": 64,
   "hits": 0,
   "hits_list": []
  },
