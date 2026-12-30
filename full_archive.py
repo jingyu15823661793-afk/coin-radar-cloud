@@ -8,9 +8,9 @@
      → 每行 launches(11列) + checks(11列) + prices(5列) 原样存
   2) 所有毕业币（全量）的毕业行全部字段：/graduations/since.json + /graduations/{UTC日}.json
   3) 每个毕业币的关键时点「指标快照」（原样 JSON）：
-     毕业后 +5 分钟： /coin?q= /check/ /now/ /holders/?count=1
-     毕业后 +1 小时、+6 小时： /now/
+     毕业后 +5 分钟、+1 小时、+6 小时： /coin?q= /check/ /now/ /holders/?count=1
      毕业后 +24 小时： /now/ + /holders/
+     （2026-12-30 用户要求：+1h/+6h 也按详细四样存，与 +5 分钟对齐）
   4) 每个毕业币的完整 1 分钟 K 线（含成交量）：从 max(出生-120s, 毕业-24h) 一路补到 毕业+24h
      bar = [ts_ms, o, h, l, c, vol_sol, vol_usd]（接口原样）
 
@@ -233,8 +233,8 @@ def save_state(st):
 
 PHASES = [
     ("g5", 300, 900, ["coin", "check", "now", "holders"]),
-    ("g60", 3600, 4200, ["now"]),
-    ("g6h", 21600, 22200, ["now"]),
+    ("g60", 3600, 4200, ["coin", "check", "now", "holders"]),
+    ("g6h", 21600, 22200, ["coin", "check", "now", "holders"]),
     ("g24h", 86400, 87000, ["now", "holders"]),
 ]
 
