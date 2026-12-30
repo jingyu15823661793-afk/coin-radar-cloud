@@ -1,17 +1,6 @@
 {
- "cursor": 1798663941,
+ "cursor": 1798664190,
  "pending": {
-  "CA9qXKeZcEsKPFUUAFg2GyksiP116U9GHMCFgGq2pump": {
-   "mint": "CA9qXKeZcEsKPFUUAFg2GyksiP116U9GHMCFgGq2pump",
-   "created": 1798662510,
-   "ts": 1798663193,
-   "grad": 683,
-   "same_second": false,
-   "symbol": "THEWHITEROOM",
-   "name": "The white room",
-   "added": 1798663347,
-   "retry": 2
-  },
   "2YEJ51znpSD5M4dfcKnANvWYgEWQexxBCGTv8Aqzpump": {
    "mint": "2YEJ51znpSD5M4dfcKnANvWYgEWQexxBCGTv8Aqzpump",
    "created": 1798662497,
@@ -21,27 +10,7 @@
    "symbol": "THEWHITEROOM",
    "name": "The white room",
    "added": 1798663657,
-   "retry": 1
-  },
-  "GWpLXKfUEjT9xZb9qKtcSwfvopvZVB66iGeVspHMpump": {
-   "mint": "GWpLXKfUEjT9xZb9qKtcSwfvopvZVB66iGeVspHMpump",
-   "created": 1798654088,
-   "ts": 1798663735,
-   "grad": 9647,
-   "same_second": false,
-   "symbol": "GOO",
-   "name": "Quantum Goo",
-   "added": 1798663970
-  },
-  "54Vv1mcmB4N51DuGGjnjgbyJVhccSTQ75Qck2PbEpump": {
-   "mint": "54Vv1mcmB4N51DuGGjnjgbyJVhccSTQ75Qck2PbEpump",
-   "created": 1798662432,
-   "ts": 1798663769,
-   "grad": 1337,
-   "same_second": false,
-   "symbol": "MII",
-   "name": "MiiVerse",
-   "added": 1798663970
+   "retry": 2
   },
   "8ztqqoejERKz7pSieu44QCQr5ErVXx6NB1nfXbq2pump": {
    "mint": "8ztqqoejERKz7pSieu44QCQr5ErVXx6NB1nfXbq2pump",
@@ -51,7 +20,8 @@
    "same_second": false,
    "symbol": "THEWHITEROOM",
    "name": "The white room",
-   "added": 1798663970
+   "added": 1798663970,
+   "retry": 1
   },
   "FiwQV4q1TN63uPg4exjT2LQ6w5hsta6Z3bi9U25mh2Kk": {
    "mint": "FiwQV4q1TN63uPg4exjT2LQ6w5hsta6Z3bi9U25mh2Kk",
@@ -62,6 +32,46 @@
    "symbol": "EGGPLANT",
    "name": "Tiny Eggplant",
    "added": 1798663970
+  },
+  "6g9kbPgBHdbhAx9TqKWUF2Vt11cRSMjSJy6ER3Gapump": {
+   "mint": "6g9kbPgBHdbhAx9TqKWUF2Vt11cRSMjSJy6ER3Gapump",
+   "created": 1798662586,
+   "ts": 1798663987,
+   "grad": 1401,
+   "same_second": false,
+   "symbol": "2027",
+   "name": "2027 Coin",
+   "added": 1798664228
+  },
+  "AoXyCtmDL8PqUJyEbewJXLpWzqZuXUZYPYyVw7AMu7pr": {
+   "mint": "AoXyCtmDL8PqUJyEbewJXLpWzqZuXUZYPYyVw7AMu7pr",
+   "created": 1798583034,
+   "ts": 1798664013,
+   "grad": 80979,
+   "same_second": false,
+   "symbol": "HLP",
+   "name": "Routing helper",
+   "added": 1798664228
+  },
+  "DUU9id33tAsH3WefSCioeZKXAKiw9eeqZwd2Jhoapump": {
+   "mint": "DUU9id33tAsH3WefSCioeZKXAKiw9eeqZwd2Jhoapump",
+   "created": 1798663730,
+   "ts": 1798664046,
+   "grad": 316,
+   "same_second": false,
+   "symbol": "XRX",
+   "name": "Xerox Holdings Corp",
+   "added": 1798664228
+  },
+  "FfGgRpgRwCyrRj4NUyuGmqVum7ZHCvzgTZoKRRpqpump": {
+   "mint": "FfGgRpgRwCyrRj4NUyuGmqVum7ZHCvzgTZoKRRpqpump",
+   "created": 1798663641,
+   "ts": 1798664100,
+   "grad": 459,
+   "same_second": false,
+   "symbol": "WIFYEAR",
+   "name": "Wifyear",
+   "added": 1798664228
   }
  },
  "seen": {
@@ -482,12 +492,15 @@
   "GvwEDyRGSowaH8v7n83EMyp62nUVsHHXcvBt19rDpump": 1798663347,
   "6kkjmTY52YYbbAWwpmbzh4cmkpCc1CC93AsJ15Yvpump": 1798663970,
   "4uBGqm1JAcv3g9hbyGAErUAReuYyCqPXRgdT214spump": 1798663970,
-  "6JWvPD3rbMn4eQBLePors7txtskdP3dpRUN3G1U3pump": 1798663970
+  "6JWvPD3rbMn4eQBLePors7txtskdP3dpRUN3G1U3pump": 1798663970,
+  "CA9qXKeZcEsKPFUUAFg2GyksiP116U9GHMCFgGq2pump": 1798664228,
+  "GWpLXKfUEjT9xZb9qKtcSwfvopvZVB66iGeVspHMpump": 1798664228,
+  "54Vv1mcmB4N51DuGGjnjgbyJVhccSTQ75Qck2PbEpump": 1798664228
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 262,
-  "slow": 91,
+  "events": 270,
+  "slow": 95,
   "hits": 0,
   "hits_list": []
  },
