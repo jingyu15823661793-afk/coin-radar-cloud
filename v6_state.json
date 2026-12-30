@@ -1,17 +1,6 @@
 {
- "cursor": 1798635782,
+ "cursor": 1798636258,
  "pending": {
-  "FV25DQGsqYEbrMmpeMZFb5UvYmNPxqW4fDXsS4D4pump": {
-   "mint": "FV25DQGsqYEbrMmpeMZFb5UvYmNPxqW4fDXsS4D4pump",
-   "created": 1798634834,
-   "ts": 1798635205,
-   "grad": 371,
-   "same_second": false,
-   "symbol": "WORTHLESS",
-   "name": "Worthless Coin",
-   "added": 1798635400,
-   "retry": 2
-  },
   "36h8e6Cz8EGTbggkafVmin8RbbA9kmF8vcz9pGC4EWLm": {
    "mint": "36h8e6Cz8EGTbggkafVmin8RbbA9kmF8vcz9pGC4EWLm",
    "created": 1798579994,
@@ -21,7 +10,7 @@
    "symbol": "DUCKY",
    "name": "DRAKE DUCKY",
    "added": 1798635720,
-   "retry": 1
+   "retry": 2
   },
   "DiA6WwQCbKxokubpB8aa4tFsp9ysMGcsjrWouAgKpump": {
    "mint": "DiA6WwQCbKxokubpB8aa4tFsp9ysMGcsjrWouAgKpump",
@@ -32,7 +21,7 @@
    "symbol": "$TITTY",
    "name": "pump lover",
    "added": 1798635720,
-   "retry": 1
+   "retry": 2
   },
   "HpwDHPhs7dgzmNe1VDEgvTHjGTeKHfbF6FdsS5L3pump": {
    "mint": "HpwDHPhs7dgzmNe1VDEgvTHjGTeKHfbF6FdsS5L3pump",
@@ -42,7 +31,18 @@
    "same_second": false,
    "symbol": "WORTHLESS",
    "name": "Worthless Coin",
-   "added": 1798635992
+   "added": 1798635992,
+   "retry": 1
+  },
+  "8n4N46Ru4mfiUY24x4p3SeZ6kGsHzFvCqGEhZF2Apump": {
+   "mint": "8n4N46Ru4mfiUY24x4p3SeZ6kGsHzFvCqGEhZF2Apump",
+   "created": 1798635293,
+   "ts": 1798636101,
+   "grad": 808,
+   "same_second": false,
+   "symbol": "48",
+   "name": "The Unhinged Penguin",
+   "added": 1798636290
   }
  },
  "seen": {
@@ -353,12 +353,13 @@
   "Hj9GSf68jGzq3coAXUKCqVfGxMU9v6ZNzswXcvBcj3UZ": 1798633902,
   "5mm2QzD1kBpTVp65MjeS8bc5rgrrS9ai7U6nZ7CvZTyG": 1798633902,
   "7MBy2THKn9R7YeMCFbrb7NvvEm6UEViGaVoLkmt9pump": 1798635400,
-  "uFJZak2xaesaWU7BnyfnuiaNBVpjifsnqhB2Z8jpump": 1798635400
+  "uFJZak2xaesaWU7BnyfnuiaNBVpjifsnqhB2Z8jpump": 1798635400,
+  "FV25DQGsqYEbrMmpeMZFb5UvYmNPxqW4fDXsS4D4pump": 1798636290
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 854,
-  "slow": 299,
+  "events": 857,
+  "slow": 300,
   "hits": 1,
   "hits_list": [
    {
@@ -376,8 +377,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 393,
-   "last_ms": 1798635960000
+   "bars": 394,
+   "last_ms": 1798636140000
   }
  }
 }
