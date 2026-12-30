@@ -1,38 +1,6 @@
 {
- "cursor": 1798589786,
+ "cursor": 1798590182,
  "pending": {
-  "E3ej5KHpZLku6xEDQosh56ykRwvL8CP1NDtoQ25qpump": {
-   "mint": "E3ej5KHpZLku6xEDQosh56ykRwvL8CP1NDtoQ25qpump",
-   "created": 1798588541,
-   "ts": 1798589002,
-   "grad": 461,
-   "same_second": false,
-   "symbol": "vrl",
-   "name": "VRL",
-   "added": 1798589290,
-   "retry": 2
-  },
-  "GUGZcnK3SW93jhVjGiGkuaLcywF9B2u32Ayn8hy5pump": {
-   "mint": "GUGZcnK3SW93jhVjGiGkuaLcywF9B2u32Ayn8hy5pump",
-   "created": 1798588553,
-   "ts": 1798589063,
-   "grad": 510,
-   "same_second": false,
-   "symbol": "TOAD",
-   "name": "The Toad Cat",
-   "added": 1798589290,
-   "retry": 2
-  },
-  "5iseZ8wMUsPoERUGKrT6haMKJanymuCP8vf9f5Dx5nBE": {
-   "mint": "5iseZ8wMUsPoERUGKrT6haMKJanymuCP8vf9f5Dx5nBE",
-   "created": 1798589271,
-   "ts": 1798589678,
-   "grad": 407,
-   "same_second": false,
-   "symbol": "Bolt",
-   "name": "Bolt",
-   "added": 1798589896
-  },
   "7ecFWDTC5ReafGqsuMDty8W2rKeBpSERnpwGTHu3pump": {
    "mint": "7ecFWDTC5ReafGqsuMDty8W2rKeBpSERnpwGTHu3pump",
    "created": 1798588546,
@@ -41,7 +9,8 @@
    "same_second": false,
    "symbol": "$HUSS",
    "name": "HUSS HUSS HUSS",
-   "added": 1798589896
+   "added": 1798589896,
+   "retry": 1
   }
  },
  "seen": {
@@ -201,11 +170,14 @@
   "2mMFKQaqhCeSUAuAksmx6RBJDFSxqtjzo57GSAu6pump": 1798589290,
   "AqVaCBbzUbgxEpP5ww7s9M171MA971524vtBjHUapump": 1798589570,
   "BDuoxkANtohtpLpsra97eZ96eMr9rmWY46u5Actkpump": 1798589896,
-  "EiLs4YwH7k4qUh8dwpXTZg2VxfNpnzaSz46y6K5pump": 1798589896
+  "EiLs4YwH7k4qUh8dwpXTZg2VxfNpnzaSz46y6K5pump": 1798589896,
+  "E3ej5KHpZLku6xEDQosh56ykRwvL8CP1NDtoQ25qpump": 1798590198,
+  "GUGZcnK3SW93jhVjGiGkuaLcywF9B2u32Ayn8hy5pump": 1798590198,
+  "5iseZ8wMUsPoERUGKrT6haMKJanymuCP8vf9f5Dx5nBE": 1798590198
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 435,
+  "events": 442,
   "slow": 148,
   "hits": 0,
   "hits_list": []
