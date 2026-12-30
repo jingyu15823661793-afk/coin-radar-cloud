@@ -1,5 +1,5 @@
 {
- "cursor": 1798593464,
+ "cursor": 1798593542,
  "pending": {
   "EmPrKFSByYvnNE3QLAX6sm7oxECtmvR6Zwx8LSVzpump": {
    "mint": "EmPrKFSByYvnNE3QLAX6sm7oxECtmvR6Zwx8LSVzpump",
@@ -9,7 +9,28 @@
    "same_second": false,
    "symbol": "LaMisery",
    "name": "La Misery",
-   "added": 1798593479
+   "added": 1798593479,
+   "retry": 1
+  },
+  "7DamQjwsxHCKRsTv6th5kcBoS7BAW9tad3YTyUHtpump": {
+   "mint": "7DamQjwsxHCKRsTv6th5kcBoS7BAW9tad3YTyUHtpump",
+   "created": 1798593222,
+   "ts": 1798593542,
+   "grad": 320,
+   "same_second": false,
+   "symbol": "CHICAT",
+   "name": "Chinese New Year Cat",
+   "added": 1798593785
+  },
+  "8z55XXNPSr6XDAuEyDgaVYgqvMmeVAgpTexAXLGzpump": {
+   "mint": "8z55XXNPSr6XDAuEyDgaVYgqvMmeVAgpTexAXLGzpump",
+   "created": 1798593222,
+   "ts": 1798593542,
+   "grad": 320,
+   "same_second": false,
+   "symbol": "BALL",
+   "name": "Ball Drop 2027",
+   "added": 1798593785
   }
  },
  "seen": {
@@ -189,8 +210,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 481,
-  "slow": 161,
+  "events": 485,
+  "slow": 163,
   "hits": 0,
   "hits_list": []
  },
