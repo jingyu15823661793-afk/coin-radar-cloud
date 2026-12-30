@@ -1,26 +1,15 @@
 {
- "cursor": 1798619871,
+ "cursor": 1798620256,
  "pending": {
-  "9xG9pVJ89avTeF2BCa2Gc5uoWKwH52oX8eoLt2Wi576h": {
-   "mint": "9xG9pVJ89avTeF2BCa2Gc5uoWKwH52oX8eoLt2Wi576h",
-   "created": 1798577215,
-   "ts": 1798619469,
-   "grad": 42254,
+  "4JSB5jhw3BpRSUqSEZqTW1DiNA6bQvwxbAeyEEaDpump": {
+   "mint": "4JSB5jhw3BpRSUqSEZqTW1DiNA6bQvwxbAeyEEaDpump",
+   "created": 1798602162,
+   "ts": 1798620190,
+   "grad": 18028,
    "same_second": false,
-   "symbol": "PANDA",
-   "name": "Golden Panda",
-   "added": 1798619552,
-   "retry": 2
-  },
-  "DYY7mCTUSH7SoX7hLnUQUMQswB7xeJSGhU33SKzt9hSh": {
-   "mint": "DYY7mCTUSH7SoX7hLnUQUMQswB7xeJSGhU33SKzt9hSh",
-   "created": 1798618394,
-   "ts": 1798619871,
-   "grad": 1477,
-   "same_second": false,
-   "symbol": "Riftbreaker",
-   "name": "Riftbreaker",
-   "added": 1798620126
+   "symbol": "FTB",
+   "name": "fuck that bitch",
+   "added": 1798620437
   }
  },
  "seen": {
@@ -296,12 +285,14 @@
   "4Kahjd3KGFqcrpVg7JbBiJqafqnp9dK4AxMMpH67ZWPY": 1798619856,
   "9z1MGn2wpMkBPCcSLV83UDGXoSQUFwMPS2N8La43pump": 1798619856,
   "FtcucfQaQyKNAr1EJ8tEGTAK8QYU8HXc8JMrUS47yc3A": 1798620126,
-  "7tXVvKQwCC147u7WSdJ1qAce3x8v8ffTosBG5Jaspump": 1798620126
+  "7tXVvKQwCC147u7WSdJ1qAce3x8v8ffTosBG5Jaspump": 1798620126,
+  "9xG9pVJ89avTeF2BCa2Gc5uoWKwH52oX8eoLt2Wi576h": 1798620437,
+  "DYY7mCTUSH7SoX7hLnUQUMQswB7xeJSGhU33SKzt9hSh": 1798620437
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 717,
-  "slow": 262,
+  "events": 719,
+  "slow": 263,
   "hits": 1,
   "hits_list": [
    {
