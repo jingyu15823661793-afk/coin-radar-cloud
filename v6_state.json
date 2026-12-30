@@ -1,25 +1,15 @@
 {
- "cursor": 1798591382,
+ "cursor": 1798591642,
  "pending": {
-  "B15BeikanNLQ79HQUBYjFuUN3o4sfBtpHj4oSevHpump": {
-   "mint": "B15BeikanNLQ79HQUBYjFuUN3o4sfBtpHj4oSevHpump",
-   "created": 1798589071,
-   "ts": 1798591128,
-   "grad": 2057,
+  "3hbFpaGuP3r5b3QxrKvYk7rZwSpJwuE5TqyX9RjNpump": {
+   "mint": "3hbFpaGuP3r5b3QxrKvYk7rZwSpJwuE5TqyX9RjNpump",
+   "created": 1798583175,
+   "ts": 1798591429,
+   "grad": 8254,
    "same_second": false,
-   "symbol": "INU",
-   "name": "The Main Character",
-   "added": 1798591423
-  },
-  "taUpBCZr8Ak9TeuVmTbx1zfg6eYvnotbF5XH3cnpump": {
-   "mint": "taUpBCZr8Ak9TeuVmTbx1zfg6eYvnotbF5XH3cnpump",
-   "created": 1798585912,
-   "ts": 1798591225,
-   "grad": 5313,
-   "same_second": false,
-   "symbol": "GROK",
-   "name": "No, I am not correcting myself",
-   "added": 1798591423
+   "symbol": "QONC",
+   "name": "QuranOnCrypto",
+   "added": 1798591665
   }
  },
  "seen": {
@@ -186,12 +176,14 @@
   "7ecFWDTC5ReafGqsuMDty8W2rKeBpSERnpwGTHu3pump": 1798590778,
   "9D1vMKCHxfQBju7bqTCMuYQTetGdkRZT4NZ3buHUpump": 1798591068,
   "Pbm4DdEsRwqdgECRPonxuusgboq2fu7eTJbkwi8pump": 1798591068,
-  "HdfwLerU7mrqaFS3Z8TTcP3WM1PS6r613gcAtKmnpump": 1798591068
+  "HdfwLerU7mrqaFS3Z8TTcP3WM1PS6r613gcAtKmnpump": 1798591068,
+  "B15BeikanNLQ79HQUBYjFuUN3o4sfBtpHj4oSevHpump": 1798591665,
+  "taUpBCZr8Ak9TeuVmTbx1zfg6eYvnotbF5XH3cnpump": 1798591665
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 457,
-  "slow": 153,
+  "events": 461,
+  "slow": 154,
   "hits": 0,
   "hits_list": []
  },
