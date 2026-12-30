@@ -1,17 +1,6 @@
 {
- "cursor": 1798671280,
+ "cursor": 1798671498,
  "pending": {
-  "CGM7gfrVzhm8njYR6Cx41cQXyApQaSvYcmk97QfZpump": {
-   "mint": "CGM7gfrVzhm8njYR6Cx41cQXyApQaSvYcmk97QfZpump",
-   "created": 1798669240,
-   "ts": 1798670664,
-   "grad": 1424,
-   "same_second": false,
-   "symbol": "$AURA",
-   "name": "AURACOIN",
-   "added": 1798670812,
-   "retry": 2
-  },
   "99LoWoXZuuiUeX9YYR1KT62eebaRG1EEFTQedmjeicsU": {
    "mint": "99LoWoXZuuiUeX9YYR1KT62eebaRG1EEFTQedmjeicsU",
    "created": 1798615885,
@@ -20,17 +9,18 @@
    "same_second": false,
    "symbol": "RKLMPTRB",
    "name": "Rukelomp Turbine Satinu",
-   "added": 1798671423
+   "added": 1798671423,
+   "retry": 1
   },
-  "51XNvpcnruRGVdJWat4vaedmbXEKo7Z7V5ficJGUpump": {
-   "mint": "51XNvpcnruRGVdJWat4vaedmbXEKo7Z7V5ficJGUpump",
-   "created": 1798667877,
-   "ts": 1798671280,
-   "grad": 3403,
+  "4q7YxjYiAcvF51PHZEyrLnYXEKhZoQnvoRPpLs6ypump": {
+   "mint": "4q7YxjYiAcvF51PHZEyrLnYXEKhZoQnvoRPpLs6ypump",
+   "created": 1798671030,
+   "ts": 1798671498,
+   "grad": 468,
    "same_second": false,
-   "symbol": "KagiBoy",
-   "name": "KagiBoy",
-   "added": 1798671423
+   "symbol": "BENTO",
+   "name": "Bento The Monkey",
+   "added": 1798671741
   }
  },
  "seen": {
@@ -491,12 +481,14 @@
   "FT3ut7T7ywnwFFHfbXuJsz9fBNA7jpEAwnvNtdu9pump": 1798670530,
   "JAWZgS5v9dteH49KvRLroF3wCRggrnvasCTKV7KQpump": 1798670812,
   "6NgUd7opb4QWCvegBrCFkoiiEdGwqYCscvtpujJNpump": 1798670812,
-  "HqFd7VT3reivCS3eSpmaLQoL37ghwAUW6UFJvr4Npump": 1798671128
+  "HqFd7VT3reivCS3eSpmaLQoL37ghwAUW6UFJvr4Npump": 1798671128,
+  "CGM7gfrVzhm8njYR6Cx41cQXyApQaSvYcmk97QfZpump": 1798671741,
+  "51XNvpcnruRGVdJWat4vaedmbXEKo7Z7V5ficJGUpump": 1798671741
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 352,
-  "slow": 128,
+  "events": 354,
+  "slow": 129,
   "hits": 0,
   "hits_list": []
  },
