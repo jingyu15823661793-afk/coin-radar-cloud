@@ -1,28 +1,6 @@
 {
- "cursor": 1798657534,
- "pending": {
-  "7L8r8zMLZKWG3X5cgnh7oqZaVPN6HeU7tVmL86UL1EgC": {
-   "mint": "7L8r8zMLZKWG3X5cgnh7oqZaVPN6HeU7tVmL86UL1EgC",
-   "created": 1798569294,
-   "ts": 1798656955,
-   "grad": 87661,
-   "same_second": false,
-   "symbol": "etchy",
-   "name": "etchy",
-   "added": 1798657073,
-   "retry": 2
-  },
-  "6kB76iKMyvJq9zgUarevRVcWzLsE1ek6WQ37StfRpump": {
-   "mint": "6kB76iKMyvJq9zgUarevRVcWzLsE1ek6WQ37StfRpump",
-   "created": 1798656398,
-   "ts": 1798657428,
-   "grad": 1030,
-   "same_second": false,
-   "symbol": "TREMP",
-   "name": "denald tremp",
-   "added": 1798657630
-  }
- },
+ "cursor": 1798657927,
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -419,11 +397,13 @@
   "8KS8Zc641CXYr7bLjxaaBg57SDSEhzVn86tE3gDQpump": 1798657073,
   "8fFuArcnhVPFcqF5tZkh3rMvfZwMbwQsj54xRFA1pump": 1798657354,
   "Atpv8wEhKFMuFpkYwso1WiAtqGZxzRRSkFZonZzJ2ndk": 1798657630,
-  "2kpHm8AdDzFQyGviL5DqjiVCnquJoe4YjPAKHm7Hpump": 1798657630
+  "2kpHm8AdDzFQyGviL5DqjiVCnquJoe4YjPAKHm7Hpump": 1798657630,
+  "7L8r8zMLZKWG3X5cgnh7oqZaVPN6HeU7tVmL86UL1EgC": 1798657967,
+  "6kB76iKMyvJq9zgUarevRVcWzLsE1ek6WQ37StfRpump": 1798657967
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 156,
+  "events": 159,
   "slow": 65,
   "hits": 0,
   "hits_list": []
@@ -435,8 +415,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 490,
-   "last_ms": 1798656840000
+   "bars": 492,
+   "last_ms": 1798657800000
   }
  }
 }
