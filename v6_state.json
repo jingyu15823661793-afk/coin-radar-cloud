@@ -1,5 +1,5 @@
 {
- "cursor": 1798668606,
+ "cursor": 1798668818,
  "pending": {
   "7CMmqMLwb4yEGauw8ck8qsBobG71MqXLrEhhdfKDawhk": {
    "mint": "7CMmqMLwb4yEGauw8ck8qsBobG71MqXLrEhhdfKDawhk",
@@ -10,7 +10,7 @@
    "symbol": "zipper",
    "name": "secondhand zipper",
    "added": 1798668462,
-   "retry": 1
+   "retry": 2
   },
   "5fQSS3pQK1EbC6bwaa5TS7b8FmPzFxWKz9drg621Zsez": {
    "mint": "5fQSS3pQK1EbC6bwaa5TS7b8FmPzFxWKz9drg621Zsez",
@@ -21,7 +21,7 @@
    "symbol": "NOVALUE",
    "name": "Routing helper, do not buy",
    "added": 1798668462,
-   "retry": 1
+   "retry": 2
   },
   "DH1cX1e8PMHHCMC77FCsschEH4TLYaNsBSCLXfp3hz5h": {
    "mint": "DH1cX1e8PMHHCMC77FCsschEH4TLYaNsBSCLXfp3hz5h",
@@ -32,7 +32,7 @@
    "symbol": "IN29",
    "name": "Internal 2096",
    "added": 1798668462,
-   "retry": 1
+   "retry": 2
   },
   "3pbemTY41A6u6h46eWDwE8uXQqNYMxuNTYrXcUaS9aHr": {
    "mint": "3pbemTY41A6u6h46eWDwE8uXQqNYMxuNTYrXcUaS9aHr",
@@ -42,7 +42,18 @@
    "same_second": false,
    "symbol": "NOVALUE",
    "name": "Routing helper, do not buy",
-   "added": 1798668757
+   "added": 1798668757,
+   "retry": 1
+  },
+  "Gcm2aFY8r8cGpZZNRva6J7pUEiKyCifCkqVNqwBwpump": {
+   "mint": "Gcm2aFY8r8cGpZZNRva6J7pUEiKyCifCkqVNqwBwpump",
+   "created": 1798668036,
+   "ts": 1798668818,
+   "grad": 782,
+   "same_second": false,
+   "symbol": "simonlook",
+   "name": "Looksmax CAT",
+   "added": 1798669018
   }
  },
  "seen": {
@@ -495,8 +506,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 323,
-  "slow": 117,
+  "events": 325,
+  "slow": 118,
   "hits": 0,
   "hits_list": []
  },
