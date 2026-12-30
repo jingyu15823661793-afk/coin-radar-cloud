@@ -1,6 +1,17 @@
 {
- "cursor": 1798622069,
- "pending": {},
+ "cursor": 1798622354,
+ "pending": {
+  "GbVJNyRA32JNmReP6JCTUgbbJyty8LqEYBfnc8byaWYT": {
+   "mint": "GbVJNyRA32JNmReP6JCTUgbbJyty8LqEYBfnc8byaWYT",
+   "created": 1798621773,
+   "ts": 1798622354,
+   "grad": 581,
+   "same_second": false,
+   "symbol": "WHOSRIGHT",
+   "name": "SOWHOSRIGHT",
+   "added": 1798622515
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -283,8 +294,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 727,
-  "slow": 265,
+  "events": 729,
+  "slow": 266,
   "hits": 1,
   "hits_list": [
    {
@@ -302,8 +313,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 309,
-   "last_ms": 1798621560000
+   "bars": 310,
+   "last_ms": 1798622460000
   }
  }
 }
