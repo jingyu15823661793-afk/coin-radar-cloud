@@ -9,7 +9,8 @@
    "same_second": false,
    "symbol": "OPE",
    "name": "OLDPEP",
-   "added": 1798634516
+   "added": 1798634516,
+   "retry": 1
   }
  },
  "seen": {
@@ -322,7 +323,7 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 840,
+  "events": 841,
   "slow": 294,
   "hits": 1,
   "hits_list": [
@@ -341,8 +342,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 383,
-   "last_ms": 1798634460000
+   "bars": 386,
+   "last_ms": 1798634700000
   }
  }
 }
