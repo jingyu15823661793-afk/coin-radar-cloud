@@ -1,17 +1,6 @@
 {
  "cursor": 1798626661,
- "pending": {
-  "EEbEqdJxBVKAFfEAmUKAsVgXL5NTvSC2QBXjUAbhpump": {
-   "mint": "EEbEqdJxBVKAFfEAmUKAsVgXL5NTvSC2QBXjUAbhpump",
-   "created": 1798625698,
-   "ts": 1798626661,
-   "grad": 963,
-   "same_second": false,
-   "symbol": "gut",
-   "name": "gut says",
-   "added": 1798626679
-  }
- },
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -303,7 +292,8 @@
   "AskxE2g3aXwpnbq4Q6HMUsX36TumbrdGu9WeMsevpump": 1798625858,
   "Dep6t2EpmXrETYZAVuhM2EuJtvKmgsVLsEMbWr6ypump": 1798626400,
   "6mEXx4pSrxwnCM9RkRXHgiXvPMBpwdfxxNzm8FjTGokX": 1798626400,
-  "C9HrwpGby3EPcKqU6FbAhgso7emMF1dgdjBZQ9Ytpump": 1798626679
+  "C9HrwpGby3EPcKqU6FbAhgso7emMF1dgdjBZQ9Ytpump": 1798626679,
+  "EEbEqdJxBVKAFfEAmUKAsVgXL5NTvSC2QBXjUAbhpump": 1798626998
  },
  "stat": {
   "day": "2026-12-30",
@@ -326,8 +316,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 329,
-   "last_ms": 1798626540000
+   "bars": 332,
+   "last_ms": 1798626900000
   }
  }
 }
