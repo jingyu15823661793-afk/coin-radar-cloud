@@ -1,28 +1,6 @@
 {
- "cursor": 1798612870,
- "pending": {
-  "5XSqkW2CJkJqfJv3oououagHSeJeYYXDCY9EiWqEbHS8": {
-   "mint": "5XSqkW2CJkJqfJv3oououagHSeJeYYXDCY9EiWqEbHS8",
-   "created": 1798610549,
-   "ts": 1798612148,
-   "grad": 1599,
-   "same_second": false,
-   "symbol": "Lrdslw",
-   "name": "Lord SELWEX Dog",
-   "added": 1798612292,
-   "retry": 2
-  },
-  "DGBShjYyR5cFTJaEzj47vxkfithvH6fqUxDVK6v1bLG5": {
-   "mint": "DGBShjYyR5cFTJaEzj47vxkfithvH6fqUxDVK6v1bLG5",
-   "created": 1798612095,
-   "ts": 1798612748,
-   "grad": 653,
-   "same_second": false,
-   "symbol": "COLONY",
-   "name": "The Colony",
-   "added": 1798612878
-  }
- },
+ "cursor": 1798613031,
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -271,11 +249,13 @@
   "2c9P1qnDdtaQs14RVawFotDaJ5Rzv6KwpRdjKPRPpump": 1798611691,
   "CJftBtR5DnYFne7r4SignugAEvamrMDAqFSW87YGpump": 1798611997,
   "27xJHWptynSuRf2ncqudcrGaT6jYMmext8mcmE5dpump": 1798612576,
-  "BC7x3ziffpFNcsoEpUXJb3T7cUFaFQJMtzynNFg8pump": 1798612878
+  "BC7x3ziffpFNcsoEpUXJb3T7cUFaFQJMtzynNFg8pump": 1798612878,
+  "5XSqkW2CJkJqfJv3oououagHSeJeYYXDCY9EiWqEbHS8": 1798613184,
+  "DGBShjYyR5cFTJaEzj47vxkfithvH6fqUxDVK6v1bLG5": 1798613184
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 664,
+  "events": 667,
   "slow": 237,
   "hits": 1,
   "hits_list": [
@@ -294,8 +274,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 267,
-   "last_ms": 1798612860000
+   "bars": 270,
+   "last_ms": 1798613040000
   }
  }
 }
