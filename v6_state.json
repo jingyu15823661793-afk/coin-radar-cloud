@@ -1,5 +1,5 @@
 {
- "cursor": 1798605434,
+ "cursor": 1798605688,
  "pending": {
   "ErdGPdZuHQvAo3J6S8GzSfWhM9JpFczzdy2YZurX7SNG": {
    "mint": "ErdGPdZuHQvAo3J6S8GzSfWhM9JpFczzdy2YZurX7SNG",
@@ -10,6 +10,36 @@
    "symbol": "fomo",
    "name": "Fomofamily | Official Team",
    "added": 1798605453
+  },
+  "EKAQZiQKh7FqNBfcpWDzfj6E9aBZASv2EZfHBLcppump": {
+   "mint": "EKAQZiQKh7FqNBfcpWDzfj6E9aBZASv2EZfHBLcppump",
+   "created": 1798604714,
+   "ts": 1798605521,
+   "grad": 807,
+   "same_second": false,
+   "symbol": "Pill",
+   "name": "Pill Bot",
+   "added": 1798605736
+  },
+  "BGkfbWA35ZfaQUyFWEXS1rbDYFYTZ6FCQXzEojkdpump": {
+   "mint": "BGkfbWA35ZfaQUyFWEXS1rbDYFYTZ6FCQXzEojkdpump",
+   "created": 1798567576,
+   "ts": 1798605650,
+   "grad": 38074,
+   "same_second": false,
+   "symbol": "RFCT",
+   "name": "RefractFi",
+   "added": 1798605736
+  },
+  "2nCsnQdHUUgu1xvjcUeiWQd4ucEP4NgdUM7DTcqJpump": {
+   "mint": "2nCsnQdHUUgu1xvjcUeiWQd4ucEP4NgdUM7DTcqJpump",
+   "created": 1798605130,
+   "ts": 1798605688,
+   "grad": 558,
+   "same_second": false,
+   "symbol": "PROTON",
+   "name": "Pope Leo XIV Horse",
+   "added": 1798605736
   }
  },
  "seen": {
@@ -238,8 +268,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 605,
-  "slow": 210,
+  "events": 608,
+  "slow": 213,
   "hits": 1,
   "hits_list": [
    {
@@ -257,8 +287,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 191,
-   "last_ms": 1798605420000
+   "bars": 195,
+   "last_ms": 1798605660000
   }
  }
 }
