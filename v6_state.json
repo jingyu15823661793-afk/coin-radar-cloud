@@ -1,6 +1,27 @@
 {
- "cursor": 1798650205,
- "pending": {},
+ "cursor": 1798650694,
+ "pending": {
+  "2nFsF46SsCDf63b6ZBQmG5RpFfwCjdDdjFAqKpeppump": {
+   "mint": "2nFsF46SsCDf63b6ZBQmG5RpFfwCjdDdjFAqKpeppump",
+   "created": 1798647025,
+   "ts": 1798650479,
+   "grad": 3454,
+   "same_second": false,
+   "symbol": "丁未",
+   "name": "Year of the Fire Goat",
+   "added": 1798650732
+  },
+  "46hNs8mxBgt9mN3aFJ2R94csoeYP5ZJgdQBsfhVkpump": {
+   "mint": "46hNs8mxBgt9mN3aFJ2R94csoeYP5ZJgdQBsfhVkpump",
+   "created": 1798650294,
+   "ts": 1798650637,
+   "grad": 343,
+   "same_second": false,
+   "symbol": "LOL",
+   "name": "LOL",
+   "added": 1798650732
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -353,8 +374,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 37,
-  "slow": 15,
+  "events": 43,
+  "slow": 17,
   "hits": 0,
   "hits_list": []
  },
@@ -365,8 +386,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 472,
-   "last_ms": 1798650420000
+   "bars": 473,
+   "last_ms": 1798650480000
   }
  }
 }
