@@ -1,5 +1,5 @@
 {
- "cursor": 1798594519,
+ "cursor": 1798594804,
  "pending": {
   "E55Nzqcobk7YU8tE3YpgbGAJT1Meh2Jg8evfbsbUpump": {
    "mint": "E55Nzqcobk7YU8tE3YpgbGAJT1Meh2Jg8evfbsbUpump",
@@ -10,7 +10,7 @@
    "symbol": "BRAINROT",
    "name": "BRAINROT COIN",
    "added": 1798594091,
-   "retry": 1
+   "retry": 2
   },
   "32ssA5BTUBhobKaxmJm2RH6gN1rwF1rjDwoocK3Npump": {
    "mint": "32ssA5BTUBhobKaxmJm2RH6gN1rwF1rjDwoocK3Npump",
@@ -21,7 +21,7 @@
    "symbol": "MILLIES",
    "name": "10M before 2027",
    "added": 1798594367,
-   "retry": 1
+   "retry": 2
   },
   "8nibsiVFjr83MwCXe26xvwg1mZNCfh3P5Vq2MSytpump": {
    "mint": "8nibsiVFjr83MwCXe26xvwg1mZNCfh3P5Vq2MSytpump",
@@ -31,7 +31,8 @@
    "same_second": false,
    "symbol": "100M",
    "name": "100M Before 2027",
-   "added": 1798594680
+   "added": 1798594680,
+   "retry": 1
   },
   "ExkLgkAb9VpoVUecoGpu2a7cfauAsR2PS3L8Xt5Upump": {
    "mint": "ExkLgkAb9VpoVUecoGpu2a7cfauAsR2PS3L8Xt5Upump",
@@ -41,7 +42,28 @@
    "same_second": false,
    "symbol": "XRPCB",
    "name": "XRP CROSS BORDER",
-   "added": 1798594680
+   "added": 1798594680,
+   "retry": 1
+  },
+  "BQbQpzYiRkUFCAr4nA5CeRAFQEL1eFPXRGY9Shimpump": {
+   "mint": "BQbQpzYiRkUFCAr4nA5CeRAFQEL1eFPXRGY9Shimpump",
+   "created": 1798594000,
+   "ts": 1798594757,
+   "grad": 757,
+   "same_second": false,
+   "symbol": "ToiletWR",
+   "name": "Live On Toilet World Record",
+   "added": 1798594969
+  },
+  "D7ivSqmYg698vbApnRKHhoLfa9RjBx3pEUfVBDxepump": {
+   "mint": "D7ivSqmYg698vbApnRKHhoLfa9RjBx3pEUfVBDxepump",
+   "created": 1798594408,
+   "ts": 1798594804,
+   "grad": 396,
+   "same_second": false,
+   "symbol": "Skynet",
+   "name": "SKYNET",
+   "added": 1798594969
   }
  },
  "seen": {
@@ -226,8 +248,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 498,
-  "slow": 169,
+  "events": 502,
+  "slow": 171,
   "hits": 1,
   "hits_list": [
    {
@@ -245,8 +267,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 14,
-   "last_ms": 1798594620000
+   "bars": 19,
+   "last_ms": 1798594920000
   }
  }
 }
