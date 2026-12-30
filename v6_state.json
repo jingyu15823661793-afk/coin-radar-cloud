@@ -1,5 +1,5 @@
 {
- "cursor": 1798649438,
+ "cursor": 1798649798,
  "pending": {
   "E87Dm5jqQZieLrursxQD3SYeq7SQkhdZVYjbn9Hypump": {
    "mint": "E87Dm5jqQZieLrursxQD3SYeq7SQkhdZVYjbn9Hypump",
@@ -10,17 +10,27 @@
    "symbol": "BlackH",
    "name": "Black Horse",
    "added": 1798649240,
-   "retry": 1
+   "retry": 2
   },
-  "CW1ZtBytvagjwCcjcoogkHyfSmWtVhYsFkUvVhiapump": {
-   "mint": "CW1ZtBytvagjwCcjcoogkHyfSmWtVhYsFkUvVhiapump",
-   "created": 1798648719,
-   "ts": 1798649438,
-   "grad": 719,
+  "Ggqj7DBRtB9QtTGbNtXNUhoeLWLkxfSrMEQeeqw3aY6i": {
+   "mint": "Ggqj7DBRtB9QtTGbNtXNUhoeLWLkxfSrMEQeeqw3aY6i",
+   "created": 1798639865,
+   "ts": 1798649788,
+   "grad": 9923,
    "same_second": false,
-   "symbol": "GOLF",
-   "name": "Trump Golf Club",
-   "added": 1798649540
+   "symbol": "QUANTPERP",
+   "name": "QUANTPERP",
+   "added": 1798649835
+  },
+  "CnZG2Gh6wdYLmcaxAwJfZLuxn6SB2TC1Vsq7G2P7pump": {
+   "mint": "CnZG2Gh6wdYLmcaxAwJfZLuxn6SB2TC1Vsq7G2P7pump",
+   "created": 1798649273,
+   "ts": 1798649798,
+   "grad": 525,
+   "same_second": false,
+   "symbol": "PRECURSOR",
+   "name": "Precursor",
+   "added": 1798649835
   }
  },
  "seen": {
@@ -367,12 +377,13 @@
   "4LAf8x7NWoW4miCJwgCS2by6w5M2MEsfMEvbZFospump": 1798649240,
   "7xbEjhSgKS1gv1CAhYFBsQ91Q7cpqTnj43gB8CmHpump": 1798649240,
   "Db6EZJNZQDP3JefaQrJp4wYafCFEBksyEUam2Dwvpump": 1798649540,
-  "F7xGxwPjgvu4JVWUki986Y1SchwZsGydPDhnfGmmpump": 1798649540
+  "F7xGxwPjgvu4JVWUki986Y1SchwZsGydPDhnfGmmpump": 1798649540,
+  "CW1ZtBytvagjwCcjcoogkHyfSmWtVhYsFkUvVhiapump": 1798649835
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 31,
-  "slow": 13,
+  "events": 34,
+  "slow": 15,
   "hits": 0,
   "hits_list": []
  },
@@ -383,8 +394,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 467,
-   "last_ms": 1798649160000
+   "bars": 469,
+   "last_ms": 1798649760000
   }
  }
 }
