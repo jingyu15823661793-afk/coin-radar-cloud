@@ -1,16 +1,35 @@
 {
- "cursor": 1798631973,
+ "cursor": 1798632391,
  "pending": {
-  "4GTiJCi9BwHeWboSTqEgbQ4o8M1kvTfkURPLgbaepump": {
-   "mint": "4GTiJCi9BwHeWboSTqEgbQ4o8M1kvTfkURPLgbaepump",
-   "created": 1798631044,
-   "ts": 1798631390,
-   "grad": 346,
+  "Cek3nCGzp74zvH45VAHxP1HU7Tfvwpm2waQaRFuPpump": {
+   "mint": "Cek3nCGzp74zvH45VAHxP1HU7Tfvwpm2waQaRFuPpump",
+   "created": 1798631445,
+   "ts": 1798632128,
+   "grad": 683,
    "same_second": false,
-   "symbol": "$LAUGH",
-   "name": "BUY & LAUGH",
-   "added": 1798631494,
-   "retry": 2
+   "symbol": "PENGUIN",
+   "name": "The Unhinged Penguin",
+   "added": 1798632422
+  },
+  "mBMwT9h9eqbApvwcUdd9sssTEZqcT7NfkUAdKHbuXao": {
+   "mint": "mBMwT9h9eqbApvwcUdd9sssTEZqcT7NfkUAdKHbuXao",
+   "created": 1798627445,
+   "ts": 1798632313,
+   "grad": 4868,
+   "same_second": false,
+   "symbol": "LOOKSMAX",
+   "name": "looksmax.org",
+   "added": 1798632422
+  },
+  "DjogZNkPkirfXWRwdi1MJk1hkKAe2yo6FihAheMspump": {
+   "mint": "DjogZNkPkirfXWRwdi1MJk1hkKAe2yo6FihAheMspump",
+   "created": 1798631225,
+   "ts": 1798632391,
+   "grad": 1166,
+   "same_second": false,
+   "symbol": "Pussy",
+   "name": "Pussy",
+   "added": 1798632422
   }
  },
  "seen": {
@@ -313,12 +332,13 @@
   "6vhc8Njf3zuq2xe6Jq2MXAZ4x5pvNZxnqHwpBEZapump": 1798630281,
   "2gPsGpjE8xsf2E1BdL8JdsmQsYJKnXaLDoUQSfgJzEEX": 1798630281,
   "4acJfjqD7eGPxm2QsRSpbr1WeeT5V3qX71eFawRtpump": 1798630597,
-  "7yX9Me69cFZZLVxGMzhm2Dv84hvkKVHwpsBsoobwpump": 1798632104
+  "7yX9Me69cFZZLVxGMzhm2Dv84hvkKVHwpsBsoobwpump": 1798632104,
+  "4GTiJCi9BwHeWboSTqEgbQ4o8M1kvTfkURPLgbaepump": 1798632422
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 796,
-  "slow": 288,
+  "events": 805,
+  "slow": 291,
   "hits": 1,
   "hits_list": [
    {
@@ -336,8 +356,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 359,
-   "last_ms": 1798632060000
+   "bars": 364,
+   "last_ms": 1798632360000
   }
  }
 }
