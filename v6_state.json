@@ -1,6 +1,27 @@
 {
- "cursor": 1798624301,
- "pending": {},
+ "cursor": 1798624867,
+ "pending": {
+  "AskxE2g3aXwpnbq4Q6HMUsX36TumbrdGu9WeMsevpump": {
+   "mint": "AskxE2g3aXwpnbq4Q6HMUsX36TumbrdGu9WeMsevpump",
+   "created": 1798624251,
+   "ts": 1798624628,
+   "grad": 377,
+   "same_second": false,
+   "symbol": "solana",
+   "name": "100 MILLION BEFORE NEW YEAR2027",
+   "added": 1798624888
+  },
+  "BDBF69xerFSnpnYqBmZcdsbpBXFv48JYfBB8BSrspump": {
+   "mint": "BDBF69xerFSnpnYqBmZcdsbpBXFv48JYfBB8BSrspump",
+   "created": 1798623804,
+   "ts": 1798624867,
+   "grad": 1063,
+   "same_second": false,
+   "symbol": "BURGER",
+   "name": "BURGER",
+   "added": 1798624888
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -289,8 +310,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 741,
-  "slow": 271,
+  "events": 745,
+  "slow": 273,
   "hits": 1,
   "hits_list": [
    {
@@ -308,8 +329,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 319,
-   "last_ms": 1798624380000
+   "bars": 321,
+   "last_ms": 1798624860000
   }
  }
 }
