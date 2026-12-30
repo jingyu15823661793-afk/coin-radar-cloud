@@ -1,5 +1,5 @@
 {
- "cursor": 1798634456,
+ "cursor": 1798635011,
  "pending": {
   "7MBy2THKn9R7YeMCFbrb7NvvEm6UEViGaVoLkmt9pump": {
    "mint": "7MBy2THKn9R7YeMCFbrb7NvvEm6UEViGaVoLkmt9pump",
@@ -10,7 +10,17 @@
    "symbol": "OPE",
    "name": "OLDPEP",
    "added": 1798634516,
-   "retry": 1
+   "retry": 2
+  },
+  "uFJZak2xaesaWU7BnyfnuiaNBVpjifsnqhB2Z8jpump": {
+   "mint": "uFJZak2xaesaWU7BnyfnuiaNBVpjifsnqhB2Z8jpump",
+   "created": 1798634699,
+   "ts": 1798635002,
+   "grad": 303,
+   "same_second": false,
+   "symbol": "CorHealth",
+   "name": "CorHealth",
+   "added": 1798635099
   }
  },
  "seen": {
@@ -323,8 +333,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 841,
-  "slow": 294,
+  "events": 845,
+  "slow": 295,
   "hits": 1,
   "hits_list": [
    {
@@ -342,8 +352,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 386,
-   "last_ms": 1798634700000
+   "bars": 387,
+   "last_ms": 1798634880000
   }
  }
 }
