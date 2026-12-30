@@ -1,25 +1,15 @@
 {
- "cursor": 1798660497,
+ "cursor": 1798660915,
  "pending": {
-  "2JnCY9AYLXELdQufLeda2NCubNed5TbMEnUxugVipump": {
-   "mint": "2JnCY9AYLXELdQufLeda2NCubNed5TbMEnUxugVipump",
-   "created": 1798658869,
-   "ts": 1798660304,
-   "grad": 1435,
+  "GXjLKs7L9qjLPQDCWAfuQJih1BQDPTQss8hE2Ce6pump": {
+   "mint": "GXjLKs7L9qjLPQDCWAfuQJih1BQDPTQss8hE2Ce6pump",
+   "created": 1798660367,
+   "ts": 1798660739,
+   "grad": 372,
    "same_second": false,
-   "symbol": "ISLANDERS",
-   "name": "Islanders",
-   "added": 1798660336
-  },
-  "KPNjT7pHBPiFiWSvtacyyYKfrqxkxausDzMKDsopump": {
-   "mint": "KPNjT7pHBPiFiWSvtacyyYKfrqxkxausDzMKDsopump",
-   "created": 1798660048,
-   "ts": 1798660497,
-   "grad": 449,
-   "same_second": false,
-   "symbol": "10M",
-   "name": "Speedrun to 10M",
-   "added": 1798660619
+   "symbol": "NVIDINU",
+   "name": "NVIDIANU",
+   "added": 1798660941
   }
  },
  "seen": {
@@ -424,12 +414,14 @@
   "2okcdcu9kuX4vUhBPEkAif8HRjsoCd71JzbR7MXjpump": 1798658567,
   "5mBGLdrByWdisWhEGB1J5BSAoTBzVZk5VhwyqM3y9h4K": 1798659756,
   "Ct4pE5fsCRbMuHg6zfVx4tsob6i7WkqNzzSAurdXpump": 1798659756,
-  "B9Rw3VX2YVxWxTfRpidmbRYFXoF5nddasxyf6GDGpump": 1798660336
+  "B9Rw3VX2YVxWxTfRpidmbRYFXoF5nddasxyf6GDGpump": 1798660336,
+  "2JnCY9AYLXELdQufLeda2NCubNed5TbMEnUxugVipump": 1798660941,
+  "KPNjT7pHBPiFiWSvtacyyYKfrqxkxausDzMKDsopump": 1798660941
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 214,
-  "slow": 71,
+  "events": 216,
+  "slow": 72,
   "hits": 0,
   "hits_list": []
  },
@@ -440,8 +432,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 496,
-   "last_ms": 1798660560000
+   "bars": 497,
+   "last_ms": 1798660740000
   }
  }
 }
