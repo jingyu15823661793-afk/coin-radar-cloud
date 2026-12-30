@@ -1,6 +1,27 @@
 {
- "cursor": 1798614567,
- "pending": {},
+ "cursor": 1798614854,
+ "pending": {
+  "s9BcNAm8saG41gBTJJguMZHaghvHaiTg3YrT6tCpump": {
+   "mint": "s9BcNAm8saG41gBTJJguMZHaghvHaiTg3YrT6tCpump",
+   "created": 1798602781,
+   "ts": 1798614772,
+   "grad": 11991,
+   "same_second": false,
+   "symbol": "Dittmann",
+   "name": "Dittmann fund",
+   "added": 1798614992
+  },
+  "6ZtxsDfsJeLjWUuQee8oJ6FmLqXDLkFhUXs3FfTQpump": {
+   "mint": "6ZtxsDfsJeLjWUuQee8oJ6FmLqXDLkFhUXs3FfTQpump",
+   "created": 1798614123,
+   "ts": 1798614854,
+   "grad": 731,
+   "same_second": false,
+   "symbol": "USEDGTR",
+   "name": "A Gently Used 2021 Nissan GT-R",
+   "added": 1798614992
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -259,8 +280,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 676,
-  "slow": 241,
+  "events": 681,
+  "slow": 243,
   "hits": 1,
   "hits_list": [
    {
@@ -278,8 +299,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 275,
-   "last_ms": 1798614300000
+   "bars": 279,
+   "last_ms": 1798614900000
   }
  }
 }
