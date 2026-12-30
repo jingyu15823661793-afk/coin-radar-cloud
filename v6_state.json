@@ -1,5 +1,5 @@
 {
- "cursor": 1798661785,
+ "cursor": 1798662107,
  "pending": {
   "45YecW8WmMRajtyP86o1F8jEwMWnHbvafbWSaFQupump": {
    "mint": "45YecW8WmMRajtyP86o1F8jEwMWnHbvafbWSaFQupump",
@@ -9,7 +9,18 @@
    "same_second": false,
    "symbol": "wuz",
    "name": "wE wUz iNdIaNs & sHeEiIt ",
-   "added": 1798661866
+   "added": 1798661866,
+   "retry": 1
+  },
+  "4Nrs7CusJG4TdpNzNTUzYbcdqq5W9PJKc3pZ3Uedpump": {
+   "mint": "4Nrs7CusJG4TdpNzNTUzYbcdqq5W9PJKc3pZ3Uedpump",
+   "created": 1798661482,
+   "ts": 1798662077,
+   "grad": 595,
+   "same_second": false,
+   "symbol": "CRIMEYEAR",
+   "name": "Crime Year",
+   "added": 1798662161
   }
  },
  "seen": {
@@ -423,8 +434,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 225,
-  "slow": 75,
+  "events": 229,
+  "slow": 76,
   "hits": 0,
   "hits_list": []
  },
@@ -435,8 +446,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 498,
-   "last_ms": 1798661280000
+   "bars": 499,
+   "last_ms": 1798662000000
   }
  }
 }
