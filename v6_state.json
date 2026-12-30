@@ -1,17 +1,6 @@
 {
- "cursor": 1798599724,
+ "cursor": 1798600007,
  "pending": {
-  "HicAU3FuCo1fa1MmVsjb8ykjXV3QE67bB7DMt9Gqpump": {
-   "mint": "HicAU3FuCo1fa1MmVsjb8ykjXV3QE67bB7DMt9Gqpump",
-   "created": 1798590113,
-   "ts": 1798598909,
-   "grad": 8796,
-   "same_second": false,
-   "symbol": "Lockedd ",
-   "name": "Lockedd In",
-   "added": 1798599193,
-   "retry": 2
-  },
   "FoRiAppeL1u7F822Z87hSnRsiQrj2fAzbBE6L4PZpump": {
    "mint": "FoRiAppeL1u7F822Z87hSnRsiQrj2fAzbBE6L4PZpump",
    "created": 1798598959,
@@ -21,7 +10,7 @@
    "symbol": "FCR",
    "name": "Federal Crypto Reserve 🔥🔥",
    "added": 1798599493,
-   "retry": 1
+   "retry": 2
   },
   "6iEoA24gJtKdKN323DF3fZafVJSRccdikyx2k4srpump": {
    "mint": "6iEoA24gJtKdKN323DF3fZafVJSRccdikyx2k4srpump",
@@ -31,17 +20,18 @@
    "same_second": false,
    "symbol": "PICKLE",
    "name": "Da Real Dill",
-   "added": 1798599779
+   "added": 1798599779,
+   "retry": 1
   },
-  "BQEmZfuM7DETqeQf6dVdcP4hqj6CQwyfFrXQJNgrrgkG": {
-   "mint": "BQEmZfuM7DETqeQf6dVdcP4hqj6CQwyfFrXQJNgrrgkG",
-   "created": 1798599163,
-   "ts": 1798599724,
-   "grad": 561,
+  "DyHY4qAg6dSmHNMgySiaRZF828H3mFFLPV6FqJnxpump": {
+   "mint": "DyHY4qAg6dSmHNMgySiaRZF828H3mFFLPV6FqJnxpump",
+   "created": 1798598645,
+   "ts": 1798600007,
+   "grad": 1362,
    "same_second": false,
-   "symbol": "LOOKSMAX",
-   "name": "looksmax.org",
-   "added": 1798599779
+   "symbol": "bottomcoin",
+   "name": "bottomcoin",
+   "added": 1798600089
   }
  },
  "seen": {
@@ -238,12 +228,14 @@
   "CkXZHT3p15rN8t5ZMJwjriGNeG1HgkH4kJqY6bJSpump": 1798598591,
   "5r4VvtnAdQzn36AGz9yGt6wgQRLh6pHuWKM1Tngipump": 1798599193,
   "9CXkNLZuLMCtnuVRpAQ1apWiEYUAC8QSx3h7HGKopump": 1798599193,
-  "89gYa4SLUoCWAwK7oPxckEqz4TNDkwzTSPa22hEmpump": 1798599779
+  "89gYa4SLUoCWAwK7oPxckEqz4TNDkwzTSPa22hEmpump": 1798599779,
+  "HicAU3FuCo1fa1MmVsjb8ykjXV3QE67bB7DMt9Gqpump": 1798600089,
+  "BQEmZfuM7DETqeQf6dVdcP4hqj6CQwyfFrXQJNgrrgkG": 1798600089
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 549,
-  "slow": 185,
+  "events": 551,
+  "slow": 186,
   "hits": 1,
   "hits_list": [
    {
@@ -261,8 +253,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 99,
-   "last_ms": 1798599720000
+   "bars": 105,
+   "last_ms": 1798600080000
   }
  }
 }
