@@ -9,6 +9,7 @@
   2) 所有毕业币（全量）的毕业行全部字段：/graduations/since.json + /graduations/{UTC日}.json
   3) 每个毕业币的关键时点「指标快照」（原样 JSON）：
      毕业后 +5 分钟、+1 小时、+6 小时： /coin?q= /check/ /now/ /holders/?count=1
+     毕业后 +10/15/20/25/30 分钟：只存 /now/（2026-12-30 加，拿该时点市值用；只对 12-30 19:00 后毕业的币攒）
      毕业后 +24 小时： /now/ + /holders/
      （2026-12-30 用户要求：+1h/+6h 也按详细四样存，与 +5 分钟对齐）
   4) 每个毕业币的完整 1 分钟 K 线（含成交量）：从 max(出生-120s, 毕业-24h) 一路补到 毕业+24h
@@ -233,10 +234,20 @@ def save_state(st):
 
 PHASES = [
     ("g5", 300, 900, ["coin", "check", "now", "holders"]),
+    # 2026-12-30 加：毕业后 10/15/20/25/30 分钟各存一次 /now（只为拿该时点市值，成本 1 次/币/档）
+    ("g10", 600, 660, ["now"]),
+    ("g15", 900, 960, ["now"]),
+    ("g20", 1200, 1260, ["now"]),
+    ("g25", 1500, 1560, ["now"]),
+    ("g30", 1800, 1860, ["now"]),
     ("g60", 3600, 4200, ["coin", "check", "now", "holders"]),
     ("g6h", 21600, 22200, ["coin", "check", "now", "holders"]),
     ("g24h", 86400, 87000, ["now", "holders"]),
 ]
+
+# 10/15/20/25/30 分钟档只从 2026-12-30 19:00(北京) 之后毕业的币开始攒，之前的老任务不回头补采
+GT5_CUTOFF = 1798628400
+GT5_PHASES = ("g10", "g15", "g20", "g25", "g30")
 
 
 def fetch_field(B, mint, name):
@@ -265,6 +276,11 @@ def main():
     st = load_state()
     st.setdefault("grads", {})
     st.setdefault("tasks", {})
+    for _t in st["tasks"].values():
+        if int(_t.get("grad_ts") or 0) < GT5_CUTOFF:
+            for _ph in GT5_PHASES:
+                if _ph not in _t["fs"]:
+                    _t["fs"].append(_ph)
     st.setdefault("grad_cursor", now - 3600)
     st.setdefault("launch_cursor", now - 900)
     chunk = []
