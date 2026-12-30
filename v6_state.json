@@ -1,16 +1,25 @@
 {
- "cursor": 1798602999,
+ "cursor": 1798603332,
  "pending": {
-  "4dkXFwmVrCrZWvzUip7SFrL8JpmZjba5MgPw2zLDpump": {
-   "mint": "4dkXFwmVrCrZWvzUip7SFrL8JpmZjba5MgPw2zLDpump",
-   "created": 1798601395,
-   "ts": 1798602276,
-   "grad": 881,
+  "EQq41suC9rwjtSUFsyDbVnzRZLaB6Ps5mCwncmB6FXx7": {
+   "mint": "EQq41suC9rwjtSUFsyDbVnzRZLaB6Ps5mCwncmB6FXx7",
+   "created": 1798602582,
+   "ts": 1798603115,
+   "grad": 533,
    "same_second": false,
-   "symbol": "FCR",
-   "name": "Federal Crypto Reserve 🔥🔥",
-   "added": 1798602433,
-   "retry": 2
+   "symbol": "RADISH",
+   "name": "Buy and Retire",
+   "added": 1798603369
+  },
+  "52QnjzJ9hm2QCtMmrE2Zzt9aqSwhBN7SX9ZeEfUApump": {
+   "mint": "52QnjzJ9hm2QCtMmrE2Zzt9aqSwhBN7SX9ZeEfUApump",
+   "created": 1798580102,
+   "ts": 1798603284,
+   "grad": 23182,
+   "same_second": false,
+   "symbol": "$RICKZ",
+   "name": "RICKTANIUM",
+   "added": 1798603369
   }
  },
  "seen": {
@@ -229,12 +238,13 @@
   "A4dQPUGuP8w7VyHrdS6EFPLckAMzi6cKCxWexapSpump": 1798602164,
   "DsYLMcxH97nFMKHp1zir5xdQqBQws5JFFGgfkdwwpump": 1798602433,
   "A8R5jv7vewX14uSsqsK3scRdDpVxSkNntvdv9NjWpump": 1798603087,
-  "4uraqLajEmREGJwtaA4QW4FuwzowR413wc5zJJB8crau": 1798603087
+  "4uraqLajEmREGJwtaA4QW4FuwzowR413wc5zJJB8crau": 1798603087,
+  "4dkXFwmVrCrZWvzUip7SFrL8JpmZjba5MgPw2zLDpump": 1798603369
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 586,
-  "slow": 204,
+  "events": 590,
+  "slow": 206,
   "hits": 1,
   "hits_list": [
    {
@@ -252,8 +262,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 153,
-   "last_ms": 1798603020000
+   "bars": 158,
+   "last_ms": 1798603320000
   }
  }
 }
