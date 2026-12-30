@@ -1,5 +1,5 @@
 {
- "cursor": 1798635483,
+ "cursor": 1798635782,
  "pending": {
   "FV25DQGsqYEbrMmpeMZFb5UvYmNPxqW4fDXsS4D4pump": {
    "mint": "FV25DQGsqYEbrMmpeMZFb5UvYmNPxqW4fDXsS4D4pump",
@@ -10,7 +10,7 @@
    "symbol": "WORTHLESS",
    "name": "Worthless Coin",
    "added": 1798635400,
-   "retry": 1
+   "retry": 2
   },
   "36h8e6Cz8EGTbggkafVmin8RbbA9kmF8vcz9pGC4EWLm": {
    "mint": "36h8e6Cz8EGTbggkafVmin8RbbA9kmF8vcz9pGC4EWLm",
@@ -20,7 +20,8 @@
    "same_second": false,
    "symbol": "DUCKY",
    "name": "DRAKE DUCKY",
-   "added": 1798635720
+   "added": 1798635720,
+   "retry": 1
   },
   "DiA6WwQCbKxokubpB8aa4tFsp9ysMGcsjrWouAgKpump": {
    "mint": "DiA6WwQCbKxokubpB8aa4tFsp9ysMGcsjrWouAgKpump",
@@ -30,7 +31,18 @@
    "same_second": false,
    "symbol": "$TITTY",
    "name": "pump lover",
-   "added": 1798635720
+   "added": 1798635720,
+   "retry": 1
+  },
+  "HpwDHPhs7dgzmNe1VDEgvTHjGTeKHfbF6FdsS5L3pump": {
+   "mint": "HpwDHPhs7dgzmNe1VDEgvTHjGTeKHfbF6FdsS5L3pump",
+   "created": 1798629135,
+   "ts": 1798635715,
+   "grad": 6580,
+   "same_second": false,
+   "symbol": "WORTHLESS",
+   "name": "Worthless Coin",
+   "added": 1798635992
   }
  },
  "seen": {
@@ -345,8 +357,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 852,
-  "slow": 298,
+  "events": 854,
+  "slow": 299,
   "hits": 1,
   "hits_list": [
    {
@@ -364,8 +376,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 390,
-   "last_ms": 1798635660000
+   "bars": 393,
+   "last_ms": 1798635960000
   }
  }
 }
