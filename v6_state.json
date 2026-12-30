@@ -1,5 +1,5 @@
 {
- "cursor": 1798650979,
+ "cursor": 1798651134,
  "pending": {
   "AjUo9YQ73uDvDU4bCRef5x21fU9iEPZawMhjELFEpump": {
    "mint": "AjUo9YQ73uDvDU4bCRef5x21fU9iEPZawMhjELFEpump",
@@ -9,17 +9,18 @@
    "same_second": false,
    "symbol": "SAMURAI",
    "name": "SAMURAI",
-   "added": 1798651023
+   "added": 1798651023,
+   "retry": 1
   },
-  "3rAUVyEoMLTPUQh7jBE5vc5J7FSa33yqPx7Tp3prpump": {
-   "mint": "3rAUVyEoMLTPUQh7jBE5vc5J7FSa33yqPx7Tp3prpump",
-   "created": 1798647817,
-   "ts": 1798650966,
-   "grad": 3149,
+  "76SHQsjrFQJwBqZegT52QWSgCpnCLzL6TrZ4K3aKpump": {
+   "mint": "76SHQsjrFQJwBqZegT52QWSgCpnCLzL6TrZ4K3aKpump",
+   "created": 1798650285,
+   "ts": 1798651134,
+   "grad": 849,
    "same_second": false,
-   "symbol": "CMINER",
-   "name": "Claude Miner",
-   "added": 1798651023
+   "symbol": "QUANT",
+   "name": "Quant",
+   "added": 1798651357
   }
  },
  "seen": {
@@ -372,12 +373,13 @@
   "Ggqj7DBRtB9QtTGbNtXNUhoeLWLkxfSrMEQeeqw3aY6i": 1798650144,
   "CnZG2Gh6wdYLmcaxAwJfZLuxn6SB2TC1Vsq7G2P7pump": 1798650144,
   "2nFsF46SsCDf63b6ZBQmG5RpFfwCjdDdjFAqKpeppump": 1798651023,
-  "46hNs8mxBgt9mN3aFJ2R94csoeYP5ZJgdQBsfhVkpump": 1798651023
+  "46hNs8mxBgt9mN3aFJ2R94csoeYP5ZJgdQBsfhVkpump": 1798651023,
+  "3rAUVyEoMLTPUQh7jBE5vc5J7FSa33yqPx7Tp3prpump": 1798651357
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 50,
-  "slow": 19,
+  "events": 53,
+  "slow": 20,
   "hits": 0,
   "hits_list": []
  },
@@ -388,8 +390,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 474,
-   "last_ms": 1798650960000
+   "bars": 475,
+   "last_ms": 1798651260000
   }
  }
 }
