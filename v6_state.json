@@ -1,17 +1,6 @@
 {
- "cursor": 1798594290,
+ "cursor": 1798594519,
  "pending": {
-  "7DamQjwsxHCKRsTv6th5kcBoS7BAW9tad3YTyUHtpump": {
-   "mint": "7DamQjwsxHCKRsTv6th5kcBoS7BAW9tad3YTyUHtpump",
-   "created": 1798593222,
-   "ts": 1798593542,
-   "grad": 320,
-   "same_second": false,
-   "symbol": "CHICAT",
-   "name": "Chinese New Year Cat",
-   "added": 1798593785,
-   "retry": 2
-  },
   "E55Nzqcobk7YU8tE3YpgbGAJT1Meh2Jg8evfbsbUpump": {
    "mint": "E55Nzqcobk7YU8tE3YpgbGAJT1Meh2Jg8evfbsbUpump",
    "created": 1798593733,
@@ -20,7 +9,8 @@
    "same_second": false,
    "symbol": "BRAINROT",
    "name": "BRAINROT COIN",
-   "added": 1798594091
+   "added": 1798594091,
+   "retry": 1
   },
   "32ssA5BTUBhobKaxmJm2RH6gN1rwF1rjDwoocK3Npump": {
    "mint": "32ssA5BTUBhobKaxmJm2RH6gN1rwF1rjDwoocK3Npump",
@@ -30,17 +20,28 @@
    "same_second": false,
    "symbol": "MILLIES",
    "name": "10M before 2027",
-   "added": 1798594367
+   "added": 1798594367,
+   "retry": 1
   },
-  "G3Y5bAAwVAbwsQoQF2RqcNcTJr15ERsfmUwJVvP6pump": {
-   "mint": "G3Y5bAAwVAbwsQoQF2RqcNcTJr15ERsfmUwJVvP6pump",
-   "created": 1798534512,
-   "ts": 1798594235,
-   "grad": 59723,
+  "8nibsiVFjr83MwCXe26xvwg1mZNCfh3P5Vq2MSytpump": {
+   "mint": "8nibsiVFjr83MwCXe26xvwg1mZNCfh3P5Vq2MSytpump",
+   "created": 1798594038,
+   "ts": 1798594400,
+   "grad": 362,
    "same_second": false,
-   "symbol": "Pawverty",
-   "name": "Pawverty",
-   "added": 1798594367
+   "symbol": "100M",
+   "name": "100M Before 2027",
+   "added": 1798594680
+  },
+  "ExkLgkAb9VpoVUecoGpu2a7cfauAsR2PS3L8Xt5Upump": {
+   "mint": "ExkLgkAb9VpoVUecoGpu2a7cfauAsR2PS3L8Xt5Upump",
+   "created": 1798590510,
+   "ts": 1798594519,
+   "grad": 4009,
+   "same_second": false,
+   "symbol": "XRPCB",
+   "name": "XRP CROSS BORDER",
+   "added": 1798594680
   }
  },
  "seen": {
@@ -219,12 +220,14 @@
   "CPmzyJcUnW5HnNsxANNdo8WUihyPTjrKvdT8zQ1Qpump": 1798593479,
   "8z55XXNPSr6XDAuEyDgaVYgqvMmeVAgpTexAXLGzpump": 1798594091,
   "EmPrKFSByYvnNE3QLAX6sm7oxECtmvR6Zwx8LSVzpump": 1798594367,
-  "HcjgcsgaYxHLavfVQXfnTgwdnPBErJs2Xu9rVsfbpump": 1798594367
+  "HcjgcsgaYxHLavfVQXfnTgwdnPBErJs2Xu9rVsfbpump": 1798594367,
+  "7DamQjwsxHCKRsTv6th5kcBoS7BAW9tad3YTyUHtpump": 1798594680,
+  "G3Y5bAAwVAbwsQoQF2RqcNcTJr15ERsfmUwJVvP6pump": 1798594680
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 495,
-  "slow": 167,
+  "events": 498,
+  "slow": 169,
   "hits": 1,
   "hits_list": [
    {
@@ -242,8 +245,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 9,
-   "last_ms": 1798594320000
+   "bars": 14,
+   "last_ms": 1798594620000
   }
  }
 }
