@@ -1,17 +1,6 @@
 {
- "cursor": 1798600007,
+ "cursor": 1798600211,
  "pending": {
-  "FoRiAppeL1u7F822Z87hSnRsiQrj2fAzbBE6L4PZpump": {
-   "mint": "FoRiAppeL1u7F822Z87hSnRsiQrj2fAzbBE6L4PZpump",
-   "created": 1798598959,
-   "ts": 1798599446,
-   "grad": 487,
-   "same_second": false,
-   "symbol": "FCR",
-   "name": "Federal Crypto Reserve 🔥🔥",
-   "added": 1798599493,
-   "retry": 2
-  },
   "6iEoA24gJtKdKN323DF3fZafVJSRccdikyx2k4srpump": {
    "mint": "6iEoA24gJtKdKN323DF3fZafVJSRccdikyx2k4srpump",
    "created": 1798599184,
@@ -21,17 +10,17 @@
    "symbol": "PICKLE",
    "name": "Da Real Dill",
    "added": 1798599779,
-   "retry": 1
+   "retry": 2
   },
-  "DyHY4qAg6dSmHNMgySiaRZF828H3mFFLPV6FqJnxpump": {
-   "mint": "DyHY4qAg6dSmHNMgySiaRZF828H3mFFLPV6FqJnxpump",
-   "created": 1798598645,
-   "ts": 1798600007,
-   "grad": 1362,
+  "3LjZ4E1KCx836tMLtM1y7RUZYSA5Qnj7bDyxK4wupump": {
+   "mint": "3LjZ4E1KCx836tMLtM1y7RUZYSA5Qnj7bDyxK4wupump",
+   "created": 1798598252,
+   "ts": 1798600211,
+   "grad": 1959,
    "same_second": false,
-   "symbol": "bottomcoin",
-   "name": "bottomcoin",
-   "added": 1798600089
+   "symbol": "FROM1$",
+   "name": "Historical",
+   "added": 1798600382
   }
  },
  "seen": {
@@ -230,12 +219,14 @@
   "9CXkNLZuLMCtnuVRpAQ1apWiEYUAC8QSx3h7HGKopump": 1798599193,
   "89gYa4SLUoCWAwK7oPxckEqz4TNDkwzTSPa22hEmpump": 1798599779,
   "HicAU3FuCo1fa1MmVsjb8ykjXV3QE67bB7DMt9Gqpump": 1798600089,
-  "BQEmZfuM7DETqeQf6dVdcP4hqj6CQwyfFrXQJNgrrgkG": 1798600089
+  "BQEmZfuM7DETqeQf6dVdcP4hqj6CQwyfFrXQJNgrrgkG": 1798600089,
+  "FoRiAppeL1u7F822Z87hSnRsiQrj2fAzbBE6L4PZpump": 1798600382,
+  "DyHY4qAg6dSmHNMgySiaRZF828H3mFFLPV6FqJnxpump": 1798600382
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 551,
-  "slow": 186,
+  "events": 553,
+  "slow": 187,
   "hits": 1,
   "hits_list": [
    {
@@ -253,8 +244,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 105,
-   "last_ms": 1798600080000
+   "bars": 109,
+   "last_ms": 1798600320000
   }
  }
 }
