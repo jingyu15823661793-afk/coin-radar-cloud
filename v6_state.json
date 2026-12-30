@@ -1,5 +1,5 @@
 {
- "cursor": 1798606525,
+ "cursor": 1798607033,
  "pending": {
   "CaoaBoxrZuNNnBF3hrtfjJZSdHigDKF6KBpbdeUWqSqD": {
    "mint": "CaoaBoxrZuNNnBF3hrtfjJZSdHigDKF6KBpbdeUWqSqD",
@@ -10,7 +10,7 @@
    "symbol": "MASKO",
    "name": "Masko Owl",
    "added": 1798606598,
-   "retry": 1
+   "retry": 2
   },
   "9E3f9KR2DpCEmPgN7Jzvs92b1KDNTaZFTeC5GpwSpump": {
    "mint": "9E3f9KR2DpCEmPgN7Jzvs92b1KDNTaZFTeC5GpwSpump",
@@ -21,7 +21,17 @@
    "symbol": "DERP",
    "name": "DERPCAT",
    "added": 1798606598,
-   "retry": 1
+   "retry": 2
+  },
+  "F4jWyYBgL6hz6284WJpgZXHWsf7ijKqnMQyijLWupump": {
+   "mint": "F4jWyYBgL6hz6284WJpgZXHWsf7ijKqnMQyijLWupump",
+   "created": 1798606536,
+   "ts": 1798607033,
+   "grad": 497,
+   "same_second": false,
+   "symbol": "kEEPit",
+   "name": "kEEPit",
+   "added": 1798607195
   }
  },
  "seen": {
@@ -256,8 +266,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 618,
-  "slow": 217,
+  "events": 621,
+  "slow": 218,
   "hits": 1,
   "hits_list": [
    {
@@ -275,8 +285,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 210,
-   "last_ms": 1798606860000
+   "bars": 213,
+   "last_ms": 1798607100000
   }
  }
 }
