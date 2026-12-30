@@ -1,5 +1,5 @@
 {
- "cursor": 1798601709,
+ "cursor": 1798602022,
  "pending": {
   "DsYLMcxH97nFMKHp1zir5xdQqBQws5JFFGgfkdwwpump": {
    "mint": "DsYLMcxH97nFMKHp1zir5xdQqBQws5JFFGgfkdwwpump",
@@ -10,37 +10,7 @@
    "symbol": "INUX",
    "name": "Alien Shiba Inux",
    "added": 1798601612,
-   "retry": 1
-  },
-  "5s1pZKVJ4SwUzj6cS5BrWVdykH57QNpWRb4THFuftQJe": {
-   "mint": "5s1pZKVJ4SwUzj6cS5BrWVdykH57QNpWRb4THFuftQJe",
-   "created": 1798536368,
-   "ts": 1798601578,
-   "grad": 65210,
-   "same_second": false,
-   "symbol": "MOLLOP",
-   "name": "Mollop",
-   "added": 1798601612
-  },
-  "H8apeMbddLi7uBzr6FJerHFkfgbs91yQFzjYYZaEo2aW": {
-   "mint": "H8apeMbddLi7uBzr6FJerHFkfgbs91yQFzjYYZaEo2aW",
-   "created": 1798536378,
-   "ts": 1798601590,
-   "grad": 65212,
-   "same_second": false,
-   "symbol": "FIDEL",
-   "name": "Spoderman Fidel",
-   "added": 1798601612
-  },
-  "A4dQPUGuP8w7VyHrdS6EFPLckAMzi6cKCxWexapSpump": {
-   "mint": "A4dQPUGuP8w7VyHrdS6EFPLckAMzi6cKCxWexapSpump",
-   "created": 1798600270,
-   "ts": 1798601593,
-   "grad": 1323,
-   "same_second": false,
-   "symbol": "one",
-   "name": "one coin",
-   "added": 1798601612
+   "retry": 2
   }
  },
  "seen": {
@@ -253,11 +223,14 @@
   "x9DtvUGZGJSk4p9TMFYKXG6HYB11zMViysnBuanwd1E": 1798601885,
   "BC2ihHbRvzHCMp2Yzok86v6GxJzqoyhjsamMSE3P2iHt": 1798601885,
   "33GS1tF9adSdPH3qQcEyQ2yVkhLrDaemBLiiu9K3sF6f": 1798601885,
-  "999iCwyqFAErvGpgf4YUTYh5sYAvBtbsh1d3J3aroW51": 1798601885
+  "999iCwyqFAErvGpgf4YUTYh5sYAvBtbsh1d3J3aroW51": 1798601885,
+  "5s1pZKVJ4SwUzj6cS5BrWVdykH57QNpWRb4THFuftQJe": 1798602164,
+  "H8apeMbddLi7uBzr6FJerHFkfgbs91yQFzjYYZaEo2aW": 1798602164,
+  "A4dQPUGuP8w7VyHrdS6EFPLckAMzi6cKCxWexapSpump": 1798602164
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 574,
+  "events": 576,
   "slow": 201,
   "hits": 1,
   "hits_list": [
@@ -276,8 +249,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 134,
-   "last_ms": 1798601880000
+   "bars": 138,
+   "last_ms": 1798602120000
   }
  }
 }
