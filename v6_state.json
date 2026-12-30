@@ -1,5 +1,5 @@
 {
- "cursor": 1798652826,
+ "cursor": 1798653109,
  "pending": {
   "HiJ4wyx1DZx1ZfZMPGNvWF7eKcqPX4FG1qdE1YbLpump": {
    "mint": "HiJ4wyx1DZx1ZfZMPGNvWF7eKcqPX4FG1qdE1YbLpump",
@@ -9,17 +9,8 @@
    "same_second": false,
    "symbol": "BITCOINER",
    "name": "Bitcoiner",
-   "added": 1798652838
-  },
-  "FEC8zVtkKwEfkxEARGnQ41i1i8oQWdH4ishwBfnBpump": {
-   "mint": "FEC8zVtkKwEfkxEARGnQ41i1i8oQWdH4ishwBfnBpump",
-   "created": 1798576560,
-   "ts": 1798652759,
-   "grad": 76199,
-   "same_second": false,
-   "symbol": "DEBATE ",
-   "name": "Dean vs Myron ",
-   "added": 1798652838
+   "added": 1798652838,
+   "retry": 1
   },
   "3GkbmLjCVdkFx88Th8XYwDWaf2KL43TnvTaSVgQepump": {
    "mint": "3GkbmLjCVdkFx88Th8XYwDWaf2KL43TnvTaSVgQepump",
@@ -29,7 +20,38 @@
    "same_second": false,
    "symbol": "BITCOINER",
    "name": "Bitcoiner",
-   "added": 1798652838
+   "added": 1798652838,
+   "retry": 1
+  },
+  "UoyQ7ZnYqRgUjH1y5oe6z3S5vmu11u3qJqCJw1xpump": {
+   "mint": "UoyQ7ZnYqRgUjH1y5oe6z3S5vmu11u3qJqCJw1xpump",
+   "created": 1798576167,
+   "ts": 1798652976,
+   "grad": 76809,
+   "same_second": false,
+   "symbol": "BITCOINER",
+   "name": "Bitcoiner",
+   "added": 1798653122
+  },
+  "6EuogL2N41ZJeKG4uj58kjafCP1a741k54FHHa6pump": {
+   "mint": "6EuogL2N41ZJeKG4uj58kjafCP1a741k54FHHa6pump",
+   "created": 1798650856,
+   "ts": 1798652977,
+   "grad": 2121,
+   "same_second": false,
+   "symbol": "2027",
+   "name": "Live Until 2027",
+   "added": 1798653122
+  },
+  "AfbUanVC5J2u4JBymVQkfeegtJxG1pKyEFju1xqdpump": {
+   "mint": "AfbUanVC5J2u4JBymVQkfeegtJxG1pKyEFju1xqdpump",
+   "created": 1798649368,
+   "ts": 1798653109,
+   "grad": 3741,
+   "same_second": false,
+   "symbol": "BB",
+   "name": "Badabooo",
+   "added": 1798653122
   }
  },
  "seen": {
@@ -389,12 +411,13 @@
   "An89KP7TkD3aTnGFx1tds1DL5MJyJ7p7KuLALRD5pump": 1798651935,
   "76SHQsjrFQJwBqZegT52QWSgCpnCLzL6TrZ4K3aKpump": 1798652252,
   "HTKbHAt5fMq2cAkAjebtB5EecGF2xeCTMWT4bpbpump": 1798652252,
-  "2UXA6ieZwUYdU5yRp9v9avC3aBV1jdAaVczEy4Z8pump": 1798652838
+  "2UXA6ieZwUYdU5yRp9v9avC3aBV1jdAaVczEy4Z8pump": 1798652838,
+  "FEC8zVtkKwEfkxEARGnQ41i1i8oQWdH4ishwBfnBpump": 1798653122
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 75,
-  "slow": 27,
+  "events": 80,
+  "slow": 30,
   "hits": 0,
   "hits_list": []
  },
