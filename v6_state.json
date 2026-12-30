@@ -1,26 +1,6 @@
 {
- "cursor": 1798642864,
+ "cursor": 1798643084,
  "pending": {
-  "CZL1ZQH5mQocz9UNTAuCZmjR9579Gyv6NscdDLU6pump": {
-   "mint": "CZL1ZQH5mQocz9UNTAuCZmjR9579Gyv6NscdDLU6pump",
-   "created": 1798641624,
-   "ts": 1798642612,
-   "grad": 988,
-   "same_second": false,
-   "symbol": "CNBAI",
-   "name": "CNBAI",
-   "added": 1798642621
-  },
-  "4oYY6syDP4yr89guEXruyjCQCkHfGnKvy3DXfwqGRdpB": {
-   "mint": "4oYY6syDP4yr89guEXruyjCQCkHfGnKvy3DXfwqGRdpB",
-   "created": 1798638952,
-   "ts": 1798642621,
-   "grad": 3669,
-   "same_second": false,
-   "symbol": "NIFE",
-   "name": "Near is for everyone",
-   "added": 1798642925
-  },
   "6FZvZgXhGD4yTGjnx4bTdEP3qwTsi4BzLMCtQeoRpump": {
    "mint": "6FZvZgXhGD4yTGjnx4bTdEP3qwTsi4BzLMCtQeoRpump",
    "created": 1798641988,
@@ -29,7 +9,8 @@
    "same_second": false,
    "symbol": "WORTHLESS",
    "name": "Worthless Coin",
-   "added": 1798642925
+   "added": 1798642925,
+   "retry": 1
   }
  },
  "seen": {
@@ -355,11 +336,13 @@
   "H3pJ2eBxhgoKUEauHWv8rXHVMUKMcMpNHjy3pGShpump": 1798642019,
   "5cR3u3ax99cVMWmkRBGHByueAhPaLohU2La6qzuBpump": 1798642019,
   "A7nPnDK9JjgngSafqrtXxVu2sRS2JEPm3y8J16LaSjCh": 1798642621,
-  "DLQhStV95umDfWV9byJw4wAzQPzR8VD4fbq7MhDLpump": 1798642621
+  "DLQhStV95umDfWV9byJw4wAzQPzR8VD4fbq7MhDLpump": 1798642621,
+  "CZL1ZQH5mQocz9UNTAuCZmjR9579Gyv6NscdDLU6pump": 1798643235,
+  "4oYY6syDP4yr89guEXruyjCQCkHfGnKvy3DXfwqGRdpB": 1798643235
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 906,
+  "events": 909,
   "slow": 313,
   "hits": 1,
   "hits_list": [
