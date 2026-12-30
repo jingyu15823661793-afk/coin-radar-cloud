@@ -1,16 +1,35 @@
 {
- "cursor": 1798656014,
+ "cursor": 1798656711,
  "pending": {
-  "HHoKYggvyDZ88bnNM3EYudy5MTSn6CmpgxRV3RGvf1CQ": {
-   "mint": "HHoKYggvyDZ88bnNM3EYudy5MTSn6CmpgxRV3RGvf1CQ",
-   "created": 1798654888,
-   "ts": 1798655700,
-   "grad": 812,
+  "HGvXN3ext7uXVAZEe1R9MvXQnSbh74YL6jGKz8acpump": {
+   "mint": "HGvXN3ext7uXVAZEe1R9MvXQnSbh74YL6jGKz8acpump",
+   "created": 1798489453,
+   "ts": 1798656463,
+   "grad": 167010,
    "same_second": false,
-   "symbol": "2027",
-   "name": "Live Until 2027",
-   "added": 1798655811,
-   "retry": 2
+   "symbol": "dap",
+   "name": "dap cat",
+   "added": 1798656725
+  },
+  "HTZiy5jNomWM122t7Hp4W2P3zeY3JBMHUpRQSfzgpump": {
+   "mint": "HTZiy5jNomWM122t7Hp4W2P3zeY3JBMHUpRQSfzgpump",
+   "created": 1798656122,
+   "ts": 1798656534,
+   "grad": 412,
+   "same_second": false,
+   "symbol": "ギブス",
+   "name": "Gibbs",
+   "added": 1798656725
+  },
+  "8KS8Zc641CXYr7bLjxaaBg57SDSEhzVn86tE3gDQpump": {
+   "mint": "8KS8Zc641CXYr7bLjxaaBg57SDSEhzVn86tE3gDQpump",
+   "created": 1798655878,
+   "ts": 1798656711,
+   "grad": 833,
+   "same_second": false,
+   "symbol": "おもち",
+   "name": "Omochi",
+   "added": 1798656725
   }
  },
  "seen": {
@@ -402,12 +421,13 @@
   "8RukeLFrgN87hkeHm2DyzKJM8ULisv8XwFWohzNMpump": 1798656450,
   "GBAsyR7FVPPvWB4SD9jtw3WGDss2VvTLFLPV9Arzpump": 1798656450,
   "7yssoxmtxcL8fwwxr5KkAQuMCde1fVepxYKj4dQypump": 1798656450,
-  "5EuWnuPrVCMCY2o6ZdBMUwGBH2X8pHsnNKoTCV3aep82": 1798656450
+  "5EuWnuPrVCMCY2o6ZdBMUwGBH2X8pHsnNKoTCV3aep82": 1798656450,
+  "HHoKYggvyDZ88bnNM3EYudy5MTSn6CmpgxRV3RGvf1CQ": 1798656725
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 137,
-  "slow": 57,
+  "events": 144,
+  "slow": 60,
   "hits": 0,
   "hits_list": []
  },
