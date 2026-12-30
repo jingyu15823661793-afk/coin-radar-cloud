@@ -1,5 +1,5 @@
 {
- "cursor": 1798666059,
+ "cursor": 1798666609,
  "pending": {
   "GhTWrN6PWWFsEwVN5fM3b49UASs2GPH4HmMEsJiVpump": {
    "mint": "GhTWrN6PWWFsEwVN5fM3b49UASs2GPH4HmMEsJiVpump",
@@ -9,7 +9,38 @@
    "same_second": false,
    "symbol": "Tcario",
    "name": "Trumpcario 2027",
-   "added": 1798666334
+   "added": 1798666334,
+   "retry": 1
+  },
+  "HdZ9Naj8ViKovz3mAYFSrgdcLYNocji2WXV8Hbsspump": {
+   "mint": "HdZ9Naj8ViKovz3mAYFSrgdcLYNocji2WXV8Hbsspump",
+   "created": 1798666232,
+   "ts": 1798666538,
+   "grad": 306,
+   "same_second": false,
+   "symbol": "EYES",
+   "name": "👀",
+   "added": 1798666626
+  },
+  "PF6g3DwLzdo7tQRd2Rf29Exh6tzpzbHifSW9P6upump": {
+   "mint": "PF6g3DwLzdo7tQRd2Rf29Exh6tzpzbHifSW9P6upump",
+   "created": 1798665008,
+   "ts": 1798666592,
+   "grad": 1584,
+   "same_second": false,
+   "symbol": "Rings",
+   "name": "Rings",
+   "added": 1798666626
+  },
+  "Ct8QzpmVXueRG9b3HPut2uKwUtouidMm33hCjMFnpump": {
+   "mint": "Ct8QzpmVXueRG9b3HPut2uKwUtouidMm33hCjMFnpump",
+   "created": 1798666248,
+   "ts": 1798666609,
+   "grad": 361,
+   "same_second": false,
+   "symbol": "BURN",
+   "name": "World Record Burn",
+   "added": 1798666626
   }
  },
  "seen": {
@@ -454,8 +485,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 291,
-  "slow": 106,
+  "events": 295,
+  "slow": 109,
   "hits": 0,
   "hits_list": []
  },
