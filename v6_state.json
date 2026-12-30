@@ -1,25 +1,15 @@
 {
- "cursor": 1798596644,
+ "cursor": 1798596900,
  "pending": {
-  "4J3pGYYtoUv6eXfk3mN9t2mKxB3draV3fYLtNxW2pump": {
-   "mint": "4J3pGYYtoUv6eXfk3mN9t2mKxB3draV3fYLtNxW2pump",
-   "created": 1798595439,
-   "ts": 1798596559,
-   "grad": 1120,
+  "GLSU1RdCbDT1DGcGCy9EZdheXeugfftvjibYHqoppump": {
+   "mint": "GLSU1RdCbDT1DGcGCy9EZdheXeugfftvjibYHqoppump",
+   "created": 1798596206,
+   "ts": 1798596900,
+   "grad": 694,
    "same_second": false,
-   "symbol": "Bill",
-   "name": "Bill",
-   "added": 1798596808
-  },
-  "mnss3nh9YDprzSJYBEMQpkw41jhm53PLkiN79Mfpump": {
-   "mint": "mnss3nh9YDprzSJYBEMQpkw41jhm53PLkiN79Mfpump",
-   "created": 1798595934,
-   "ts": 1798596604,
-   "grad": 670,
-   "same_second": false,
-   "symbol": "QUANT",
-   "name": "QUANTPERP",
-   "added": 1798596808
+   "symbol": "ENTITY",
+   "name": "ENTITY",
+   "added": 1798597066
   }
  },
  "seen": {
@@ -209,12 +199,14 @@
   "D7ivSqmYg698vbApnRKHhoLfa9RjBx3pEUfVBDxepump": 1798595902,
   "6qVqJ69owCKmdUVz2w2wy1iaymdp1q8dbEjLSNmWH8au": 1798596184,
   "BkEZhKygy674emmurSuCmzRHDMzqkrCnR1RUy4QCE6gq": 1798596808,
-  "JSBXcWWtt2y4hJeMfgyyqXaeLPeycpYKSeL4bzTpump": 1798596808
+  "JSBXcWWtt2y4hJeMfgyyqXaeLPeycpYKSeL4bzTpump": 1798596808,
+  "4J3pGYYtoUv6eXfk3mN9t2mKxB3draV3fYLtNxW2pump": 1798597066,
+  "mnss3nh9YDprzSJYBEMQpkw41jhm53PLkiN79Mfpump": 1798597066
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 516,
-  "slow": 176,
+  "events": 519,
+  "slow": 177,
   "hits": 1,
   "hits_list": [
    {
@@ -232,8 +224,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 50,
-   "last_ms": 1798596780000
+   "bars": 54,
+   "last_ms": 1798597020000
   }
  }
 }
