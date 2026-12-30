@@ -1,24 +1,4 @@
 {
- "AqETd4htPt6WtEBifkRQh3H7yRqZ8UJx7wCqCXXLpump": {
-  "ts_epoch": 1798534940,
-  "done": [
-   60,
-   120,
-   180,
-   300
-  ],
-  "alerted": false,
-  "checked_at": 1798535246
- },
- "6jpRpWQbmBfJjNttAHebsH2YuHNCRTLvHxzEp9Yopump": {
-  "ts_epoch": 1798534941,
-  "done": [
-   60
-  ],
-  "alerted": true,
-  "checked_at": 1798535129,
-  "reason": "crash"
- },
  "5Zz92QsakjZr2MNsv4qUWFLjapD5Hsc86Egex1Ygpump": {
   "ts_epoch": 1798535252,
   "done": [
