@@ -1,5 +1,5 @@
 {
- "cursor": 1798621232,
+ "cursor": 1798621718,
  "pending": {
   "3274hHjDLgztRZjq6GcsGCKZ1cyUrmjRgSoxY551pump": {
    "mint": "3274hHjDLgztRZjq6GcsGCKZ1cyUrmjRgSoxY551pump",
@@ -10,7 +10,17 @@
    "symbol": "$MOUSE",
    "name": "Santa Mouse",
    "added": 1798621309,
-   "retry": 1
+   "retry": 2
+  },
+  "6ztN42qMWvG2mPs3mgYY8RTBKGUgLkMbSzWnuPeApump": {
+   "mint": "6ztN42qMWvG2mPs3mgYY8RTBKGUgLkMbSzWnuPeApump",
+   "created": 1798619945,
+   "ts": 1798621718,
+   "grad": 1773,
+   "same_second": false,
+   "symbol": "VERITY",
+   "name": "Verity",
+   "added": 1798621908
   }
  },
  "seen": {
@@ -293,8 +303,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 724,
-  "slow": 264,
+  "events": 726,
+  "slow": 265,
   "hits": 1,
   "hits_list": [
    {
