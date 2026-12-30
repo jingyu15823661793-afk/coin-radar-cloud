@@ -1,26 +1,15 @@
 {
- "cursor": 1798603853,
+ "cursor": 1798604030,
  "pending": {
-  "52QnjzJ9hm2QCtMmrE2Zzt9aqSwhBN7SX9ZeEfUApump": {
-   "mint": "52QnjzJ9hm2QCtMmrE2Zzt9aqSwhBN7SX9ZeEfUApump",
-   "created": 1798580102,
-   "ts": 1798603284,
-   "grad": 23182,
+  "6XpQJ7nxm8c6jXYpxiMy5unDpwXpeH9jLYiurtwfpump": {
+   "mint": "6XpQJ7nxm8c6jXYpxiMy5unDpwXpeH9jLYiurtwfpump",
+   "created": 1798603348,
+   "ts": 1798604030,
+   "grad": 682,
    "same_second": false,
-   "symbol": "$RICKZ",
-   "name": "RICKTANIUM",
-   "added": 1798603369,
-   "retry": 2
-  },
-  "vPPEypjFYnL8Nv3CK6dbxff4ancX28GX5hYGm3spump": {
-   "mint": "vPPEypjFYnL8Nv3CK6dbxff4ancX28GX5hYGm3spump",
-   "created": 1798603294,
-   "ts": 1798603853,
-   "grad": 559,
-   "same_second": false,
-   "symbol": "WHOSRIGHT",
-   "name": "SOWHOSRIGHT",
-   "added": 1798603986
+   "symbol": "DYOC",
+   "name": "DYOC DO YOUR OWN CRYPTO",
+   "added": 1798604280
   }
  },
  "seen": {
@@ -242,12 +231,14 @@
   "4uraqLajEmREGJwtaA4QW4FuwzowR413wc5zJJB8crau": 1798603087,
   "4dkXFwmVrCrZWvzUip7SFrL8JpmZjba5MgPw2zLDpump": 1798603369,
   "EQq41suC9rwjtSUFsyDbVnzRZLaB6Ps5mCwncmB6FXx7": 1798603657,
-  "8dW4qogiSSr43kq5cDyN1jgEckX3hwWqi8LebrCJpump": 1798603986
+  "8dW4qogiSSr43kq5cDyN1jgEckX3hwWqi8LebrCJpump": 1798603986,
+  "52QnjzJ9hm2QCtMmrE2Zzt9aqSwhBN7SX9ZeEfUApump": 1798604280,
+  "vPPEypjFYnL8Nv3CK6dbxff4ancX28GX5hYGm3spump": 1798604280
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 594,
-  "slow": 208,
+  "events": 595,
+  "slow": 209,
   "hits": 1,
   "hits_list": [
    {
@@ -265,8 +256,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 169,
-   "last_ms": 1798603980000
+   "bars": 173,
+   "last_ms": 1798604220000
   }
  }
 }
