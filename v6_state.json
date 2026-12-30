@@ -1,17 +1,6 @@
 {
- "cursor": 1798598225,
+ "cursor": 1798598289,
  "pending": {
-  "CkXZHT3p15rN8t5ZMJwjriGNeG1HgkH4kJqY6bJSpump": {
-   "mint": "CkXZHT3p15rN8t5ZMJwjriGNeG1HgkH4kJqY6bJSpump",
-   "created": 1798597331,
-   "ts": 1798597645,
-   "grad": 314,
-   "same_second": false,
-   "symbol": "SOOTS",
-   "name": "Suits",
-   "added": 1798597679,
-   "retry": 2
-  },
   "5r4VvtnAdQzn36AGz9yGt6wgQRLh6pHuWKM1Tngipump": {
    "mint": "5r4VvtnAdQzn36AGz9yGt6wgQRLh6pHuWKM1Tngipump",
    "created": 1798597430,
@@ -20,7 +9,8 @@
    "same_second": false,
    "symbol": "GANG",
    "name": "Gang Gang",
-   "added": 1798598270
+   "added": 1798598270,
+   "retry": 1
   }
  },
  "seen": {
@@ -213,11 +203,12 @@
   "JSBXcWWtt2y4hJeMfgyyqXaeLPeycpYKSeL4bzTpump": 1798596808,
   "4J3pGYYtoUv6eXfk3mN9t2mKxB3draV3fYLtNxW2pump": 1798597066,
   "mnss3nh9YDprzSJYBEMQpkw41jhm53PLkiN79Mfpump": 1798597066,
-  "GLSU1RdCbDT1DGcGCy9EZdheXeugfftvjibYHqoppump": 1798597970
+  "GLSU1RdCbDT1DGcGCy9EZdheXeugfftvjibYHqoppump": 1798597970,
+  "CkXZHT3p15rN8t5ZMJwjriGNeG1HgkH4kJqY6bJSpump": 1798598591
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 528,
+  "events": 530,
   "slow": 179,
   "hits": 1,
   "hits_list": [
@@ -236,8 +227,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 74,
-   "last_ms": 1798598220000
+   "bars": 80,
+   "last_ms": 1798598580000
   }
  }
 }
