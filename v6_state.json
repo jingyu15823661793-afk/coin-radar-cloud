@@ -1,6 +1,17 @@
 {
- "cursor": 1798604984,
- "pending": {},
+ "cursor": 1798605434,
+ "pending": {
+  "ErdGPdZuHQvAo3J6S8GzSfWhM9JpFczzdy2YZurX7SNG": {
+   "mint": "ErdGPdZuHQvAo3J6S8GzSfWhM9JpFczzdy2YZurX7SNG",
+   "created": 1798604358,
+   "ts": 1798605434,
+   "grad": 1076,
+   "same_second": false,
+   "symbol": "fomo",
+   "name": "Fomofamily | Official Team",
+   "added": 1798605453
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -227,8 +238,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 603,
-  "slow": 209,
+  "events": 605,
+  "slow": 210,
   "hits": 1,
   "hits_list": [
    {
@@ -246,8 +257,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 186,
-   "last_ms": 1798605120000
+   "bars": 191,
+   "last_ms": 1798605420000
   }
  }
 }
