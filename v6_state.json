@@ -1,15 +1,15 @@
 {
- "cursor": 1798660915,
+ "cursor": 1798661045,
  "pending": {
-  "GXjLKs7L9qjLPQDCWAfuQJih1BQDPTQss8hE2Ce6pump": {
-   "mint": "GXjLKs7L9qjLPQDCWAfuQJih1BQDPTQss8hE2Ce6pump",
-   "created": 1798660367,
-   "ts": 1798660739,
-   "grad": 372,
+  "HyWQV6CusVJtcpjobUyDvkHt8LakGJc99h6yH5s1pump": {
+   "mint": "HyWQV6CusVJtcpjobUyDvkHt8LakGJc99h6yH5s1pump",
+   "created": 1798660645,
+   "ts": 1798661045,
+   "grad": 400,
    "same_second": false,
-   "symbol": "NVIDINU",
-   "name": "NVIDIANU",
-   "added": 1798660941
+   "symbol": "y=0.6×eˣ",
+   "name": "y=0.6×eˣ",
+   "added": 1798661259
   }
  },
  "seen": {
@@ -416,12 +416,13 @@
   "Ct4pE5fsCRbMuHg6zfVx4tsob6i7WkqNzzSAurdXpump": 1798659756,
   "B9Rw3VX2YVxWxTfRpidmbRYFXoF5nddasxyf6GDGpump": 1798660336,
   "2JnCY9AYLXELdQufLeda2NCubNed5TbMEnUxugVipump": 1798660941,
-  "KPNjT7pHBPiFiWSvtacyyYKfrqxkxausDzMKDsopump": 1798660941
+  "KPNjT7pHBPiFiWSvtacyyYKfrqxkxausDzMKDsopump": 1798660941,
+  "GXjLKs7L9qjLPQDCWAfuQJih1BQDPTQss8hE2Ce6pump": 1798661259
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 216,
-  "slow": 72,
+  "events": 219,
+  "slow": 73,
   "hits": 0,
   "hits_list": []
  },
