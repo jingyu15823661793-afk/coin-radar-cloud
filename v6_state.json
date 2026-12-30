@@ -1,15 +1,25 @@
 {
- "cursor": 1798622653,
+ "cursor": 1798622920,
  "pending": {
-  "3LxzbCZAPPri1VHf1XoMVQY5GRVNxaWyWqcYXrsupump": {
-   "mint": "3LxzbCZAPPri1VHf1XoMVQY5GRVNxaWyWqcYXrsupump",
-   "created": 1798583663,
-   "ts": 1798622653,
-   "grad": 38990,
+  "7Maqdhr9Qg1vP7caC7VghPA99UVQZWtDkK4X2yXspump": {
+   "mint": "7Maqdhr9Qg1vP7caC7VghPA99UVQZWtDkK4X2yXspump",
+   "created": 1798621429,
+   "ts": 1798622897,
+   "grad": 1468,
    "same_second": false,
-   "symbol": "NOVA",
-   "name": "NOVA",
-   "added": 1798622800
+   "symbol": "INGOT",
+   "name": "Ingot Markets",
+   "added": 1798623097
+  },
+  "7EEFZdwwCQdJkeW6T9znQBHrk43avPvRaXeBkBx2pump": {
+   "mint": "7EEFZdwwCQdJkeW6T9znQBHrk43avPvRaXeBkBx2pump",
+   "created": 1798622500,
+   "ts": 1798622920,
+   "grad": 420,
+   "same_second": false,
+   "symbol": "Hinoki",
+   "name": "Hinoki",
+   "added": 1798623097
   }
  },
  "seen": {
@@ -291,12 +301,13 @@
   "4JSB5jhw3BpRSUqSEZqTW1DiNA6bQvwxbAeyEEaDpump": 1798620722,
   "3274hHjDLgztRZjq6GcsGCKZ1cyUrmjRgSoxY551pump": 1798622212,
   "6ztN42qMWvG2mPs3mgYY8RTBKGUgLkMbSzWnuPeApump": 1798622212,
-  "GbVJNyRA32JNmReP6JCTUgbbJyty8LqEYBfnc8byaWYT": 1798622800
+  "GbVJNyRA32JNmReP6JCTUgbbJyty8LqEYBfnc8byaWYT": 1798622800,
+  "3LxzbCZAPPri1VHf1XoMVQY5GRVNxaWyWqcYXrsupump": 1798623097
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 730,
-  "slow": 267,
+  "events": 732,
+  "slow": 269,
   "hits": 1,
   "hits_list": [
    {
@@ -314,8 +325,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 310,
-   "last_ms": 1798622460000
+   "bars": 314,
+   "last_ms": 1798623000000
   }
  }
 }
