@@ -9,7 +9,8 @@
    "same_second": false,
    "symbol": "NACHO",
    "name": "Spicy Nacho",
-   "added": 1798673818
+   "added": 1798673818,
+   "retry": 1
   }
  },
  "seen": {
@@ -513,8 +514,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 19,
-   "last_ms": 1798673760000
+   "bars": 25,
+   "last_ms": 1798674120000
   }
  }
 }
