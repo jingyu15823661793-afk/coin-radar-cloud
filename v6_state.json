@@ -1,6 +1,17 @@
 {
- "cursor": 1798616047,
- "pending": {},
+ "cursor": 1798616754,
+ "pending": {
+  "DKBEScwn2op1k1PvLH8ZdMGdE5awUmNcmxy2WLCNpump": {
+   "mint": "DKBEScwn2op1k1PvLH8ZdMGdE5awUmNcmxy2WLCNpump",
+   "created": 1798616257,
+   "ts": 1798616583,
+   "grad": 326,
+   "same_second": false,
+   "symbol": "USEDGTR",
+   "name": "A Gently Used 2021 Nissan GT-R",
+   "added": 1798616795
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -263,8 +274,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 689,
-  "slow": 245,
+  "events": 692,
+  "slow": 246,
   "hits": 1,
   "hits_list": [
    {
@@ -282,8 +293,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 289,
-   "last_ms": 1798616460000
+   "bars": 290,
+   "last_ms": 1798616640000
   }
  }
 }
