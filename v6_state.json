@@ -1,16 +1,45 @@
 {
- "cursor": 1798647958,
+ "cursor": 1798648634,
  "pending": {
-  "DfP4SreNKrPvYk2BHRg1LfKcEdjfHEism2ivprg7pump": {
-   "mint": "DfP4SreNKrPvYk2BHRg1LfKcEdjfHEism2ivprg7pump",
-   "created": 1798640598,
-   "ts": 1798647709,
-   "grad": 7111,
+  "cmpFtHXP2iEAjfkmtyozEtrX4MFxQS7ZDfinbHTpump": {
+   "mint": "cmpFtHXP2iEAjfkmtyozEtrX4MFxQS7ZDfinbHTpump",
+   "created": 1798647962,
+   "ts": 1798648357,
+   "grad": 395,
    "same_second": false,
-   "symbol": "SECU",
-   "name": "sēcūrus",
-   "added": 1798647724,
-   "retry": 2
+   "symbol": "貓",
+   "name": "Māo",
+   "added": 1798648660
+  },
+  "Db6EZJNZQDP3JefaQrJp4wYafCFEBksyEUam2Dwvpump": {
+   "mint": "Db6EZJNZQDP3JefaQrJp4wYafCFEBksyEUam2Dwvpump",
+   "created": 1798648031,
+   "ts": 1798648498,
+   "grad": 467,
+   "same_second": false,
+   "symbol": "犬",
+   "name": "Chinese Inu",
+   "added": 1798648660
+  },
+  "F7xGxwPjgvu4JVWUki986Y1SchwZsGydPDhnfGmmpump": {
+   "mint": "F7xGxwPjgvu4JVWUki986Y1SchwZsGydPDhnfGmmpump",
+   "created": 1798647751,
+   "ts": 1798648524,
+   "grad": 773,
+   "same_second": false,
+   "symbol": "FERSPE",
+   "name": "Feral Specter",
+   "added": 1798648660
+  },
+  "EzeUdn7BD9teiac3K4YMkZn82pg2tEEibYLfj9w1pump": {
+   "mint": "EzeUdn7BD9teiac3K4YMkZn82pg2tEEibYLfj9w1pump",
+   "created": 1798646831,
+   "ts": 1798648634,
+   "grad": 1803,
+   "same_second": false,
+   "symbol": "AITN",
+   "name": "AI Trenches Network",
+   "added": 1798648660
   }
  },
  "seen": {
@@ -350,12 +379,13 @@
   "7AUhpGBtAh6zUhaXh7E4C4yGvkPnGsnfhAiiEzUFpump": 1798647148,
   "7Yp4DXhnYBexitS7wqFWvR4tGSMH5Goi8VpKBH3Lpump": 1798647724,
   "13knVooD9fpt6U5mVzgD3MtqR5PvbnQ3WPPRQriYpump": 1798648065,
-  "55NALjggRCXTETKTq1q2nmeZFt3vacoAQW7Cxumhpump": 1798648355
+  "55NALjggRCXTETKTq1q2nmeZFt3vacoAQW7Cxumhpump": 1798648355,
+  "DfP4SreNKrPvYk2BHRg1LfKcEdjfHEism2ivprg7pump": 1798648660
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 13,
-  "slow": 5,
+  "events": 20,
+  "slow": 9,
   "hits": 0,
   "hits_list": []
  },
