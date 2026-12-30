@@ -1,29 +1,6 @@
 {
- "cursor": 1798633351,
- "pending": {
-  "Hj9GSf68jGzq3coAXUKCqVfGxMU9v6ZNzswXcvBcj3UZ": {
-   "mint": "Hj9GSf68jGzq3coAXUKCqVfGxMU9v6ZNzswXcvBcj3UZ",
-   "created": 1798608949,
-   "ts": 1798632823,
-   "grad": 23874,
-   "same_second": false,
-   "symbol": "NOVALUE",
-   "name": "Routing helper, do not buy",
-   "added": 1798633017,
-   "retry": 2
-  },
-  "5mm2QzD1kBpTVp65MjeS8bc5rgrrS9ai7U6nZ7CvZTyG": {
-   "mint": "5mm2QzD1kBpTVp65MjeS8bc5rgrrS9ai7U6nZ7CvZTyG",
-   "created": 1798580346,
-   "ts": 1798632937,
-   "grad": 52591,
-   "same_second": false,
-   "symbol": "CRUPUF",
-   "name": "CRUMBLY PUFFIN",
-   "added": 1798633017,
-   "retry": 2
-  }
- },
+ "cursor": 1798633728,
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -328,11 +305,13 @@
   "4GTiJCi9BwHeWboSTqEgbQ4o8M1kvTfkURPLgbaepump": 1798632422,
   "Cek3nCGzp74zvH45VAHxP1HU7Tfvwpm2waQaRFuPpump": 1798632718,
   "mBMwT9h9eqbApvwcUdd9sssTEZqcT7NfkUAdKHbuXao": 1798632718,
-  "DjogZNkPkirfXWRwdi1MJk1hkKAe2yo6FihAheMspump": 1798632718
+  "DjogZNkPkirfXWRwdi1MJk1hkKAe2yo6FihAheMspump": 1798632718,
+  "Hj9GSf68jGzq3coAXUKCqVfGxMU9v6ZNzswXcvBcj3UZ": 1798633902,
+  "5mm2QzD1kBpTVp65MjeS8bc5rgrrS9ai7U6nZ7CvZTyG": 1798633902
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 829,
+  "events": 832,
   "slow": 293,
   "hits": 1,
   "hits_list": [
@@ -351,8 +330,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 373,
-   "last_ms": 1798633500000
+   "bars": 376,
+   "last_ms": 1798633680000
   }
  }
 }
