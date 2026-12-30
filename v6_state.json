@@ -1,15 +1,25 @@
 {
- "cursor": 1798637013,
+ "cursor": 1798637472,
  "pending": {
-  "8WRFFkQmMEV3Zr8g4RFeP5XQ4WvmhYn4HQcYfZfthTrZ": {
-   "mint": "8WRFFkQmMEV3Zr8g4RFeP5XQ4WvmhYn4HQcYfZfthTrZ",
-   "created": 1798636224,
-   "ts": 1798636887,
-   "grad": 663,
+  "Hs2UqbwU8JH2dhrbsBX51m8jTT5xJLtGKN2HdZXGpxpo": {
+   "mint": "Hs2UqbwU8JH2dhrbsBX51m8jTT5xJLtGKN2HdZXGpxpo",
+   "created": 1798516902,
+   "ts": 1798637225,
+   "grad": 120323,
    "same_second": false,
-   "symbol": "fomo",
-   "name": "Fomofamily | Official Team",
-   "added": 1798636892
+   "symbol": "Terminus",
+   "name": "Terminus",
+   "added": 1798637487
+  },
+  "7LpRAe2eSVZeEtJkFJafofWxBL6w5Jt8ZqSLKey8pump": {
+   "mint": "7LpRAe2eSVZeEtJkFJafofWxBL6w5Jt8ZqSLKey8pump",
+   "created": 1798636637,
+   "ts": 1798637472,
+   "grad": 835,
+   "same_second": false,
+   "symbol": "MM",
+   "name": "Market Maker",
+   "added": 1798637487
   }
  },
  "seen": {
@@ -325,12 +335,13 @@
   "36h8e6Cz8EGTbggkafVmin8RbbA9kmF8vcz9pGC4EWLm": 1798636612,
   "DiA6WwQCbKxokubpB8aa4tFsp9ysMGcsjrWouAgKpump": 1798636612,
   "8n4N46Ru4mfiUY24x4p3SeZ6kGsHzFvCqGEhZF2Apump": 1798636612,
-  "HpwDHPhs7dgzmNe1VDEgvTHjGTeKHfbF6FdsS5L3pump": 1798636892
+  "HpwDHPhs7dgzmNe1VDEgvTHjGTeKHfbF6FdsS5L3pump": 1798636892,
+  "8WRFFkQmMEV3Zr8g4RFeP5XQ4WvmhYn4HQcYfZfthTrZ": 1798637487
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 862,
-  "slow": 301,
+  "events": 866,
+  "slow": 303,
   "hits": 1,
   "hits_list": [
    {
@@ -348,8 +359,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 400,
-   "last_ms": 1798637100000
+   "bars": 404,
+   "last_ms": 1798637460000
   }
  }
 }
