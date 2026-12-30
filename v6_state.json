@@ -1,17 +1,6 @@
 {
- "cursor": 1798663019,
+ "cursor": 1798663267,
  "pending": {
-  "FwxuKkLWwTd2DHYA3T8mAKHde3m1Z7igo8JtHqbRpump": {
-   "mint": "FwxuKkLWwTd2DHYA3T8mAKHde3m1Z7igo8JtHqbRpump",
-   "created": 1798661697,
-   "ts": 1798662278,
-   "grad": 581,
-   "same_second": false,
-   "symbol": "LIZU",
-   "name": "LIZU",
-   "added": 1798662466,
-   "retry": 2
-  },
   "6kkjmTY52YYbbAWwpmbzh4cmkpCc1CC93AsJ15Yvpump": {
    "mint": "6kkjmTY52YYbbAWwpmbzh4cmkpCc1CC93AsJ15Yvpump",
    "created": 1798662509,
@@ -20,27 +9,8 @@
    "same_second": false,
    "symbol": "THEWHITEROOM",
    "name": "The white room",
-   "added": 1798663068
-  },
-  "HJo4HNUE7GLhMWVKegkTcxyGvN2hxqiCtafoWJRGpump": {
-   "mint": "HJo4HNUE7GLhMWVKegkTcxyGvN2hxqiCtafoWJRGpump",
-   "created": 1798592813,
-   "ts": 1798662971,
-   "grad": 70158,
-   "same_second": false,
-   "symbol": "Crownwrit",
-   "name": "Crownwrit",
-   "added": 1798663068
-  },
-  "GvwEDyRGSowaH8v7n83EMyp62nUVsHHXcvBt19rDpump": {
-   "mint": "GvwEDyRGSowaH8v7n83EMyp62nUVsHHXcvBt19rDpump",
-   "created": 1798662374,
-   "ts": 1798663012,
-   "grad": 638,
-   "same_second": false,
-   "symbol": "Act C",
-   "name": "Act C: Cyber Chernobyl",
-   "added": 1798663068
+   "added": 1798663068,
+   "retry": 1
   },
   "4uBGqm1JAcv3g9hbyGAErUAReuYyCqPXRgdT214spump": {
    "mint": "4uBGqm1JAcv3g9hbyGAErUAReuYyCqPXRgdT214spump",
@@ -50,7 +20,18 @@
    "same_second": false,
    "symbol": "THEWHITEROOM",
    "name": "The white room",
-   "added": 1798663068
+   "added": 1798663068,
+   "retry": 1
+  },
+  "CA9qXKeZcEsKPFUUAFg2GyksiP116U9GHMCFgGq2pump": {
+   "mint": "CA9qXKeZcEsKPFUUAFg2GyksiP116U9GHMCFgGq2pump",
+   "created": 1798662510,
+   "ts": 1798663193,
+   "grad": 683,
+   "same_second": false,
+   "symbol": "THEWHITEROOM",
+   "name": "The white room",
+   "added": 1798663347
   }
  },
  "seen": {
@@ -465,12 +446,15 @@
   "45YecW8WmMRajtyP86o1F8jEwMWnHbvafbWSaFQupump": 1798662772,
   "GJQTvsarYUKemGhUdwZfJiLPKbLaoSjrQbWciZrLpump": 1798662772,
   "HAASnSYBt72BzUqty9eJi3Uy7uPFkHm16hjPkFUipump": 1798662772,
-  "7CgamxZZmpoEeV8gV1xfB99hRodyg5DXjFH11xWBpump": 1798663068
+  "7CgamxZZmpoEeV8gV1xfB99hRodyg5DXjFH11xWBpump": 1798663068,
+  "FwxuKkLWwTd2DHYA3T8mAKHde3m1Z7igo8JtHqbRpump": 1798663347,
+  "HJo4HNUE7GLhMWVKegkTcxyGvN2hxqiCtafoWJRGpump": 1798663347,
+  "GvwEDyRGSowaH8v7n83EMyp62nUVsHHXcvBt19rDpump": 1798663347
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 250,
-  "slow": 84,
+  "events": 252,
+  "slow": 85,
   "hits": 0,
   "hits_list": []
  },
@@ -481,8 +465,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 503,
-   "last_ms": 1798663020000
+   "bars": 504,
+   "last_ms": 1798663080000
   }
  }
 }
