@@ -1,26 +1,15 @@
 {
- "cursor": 1798625843,
+ "cursor": 1798626200,
  "pending": {
-  "Dep6t2EpmXrETYZAVuhM2EuJtvKmgsVLsEMbWr6ypump": {
-   "mint": "Dep6t2EpmXrETYZAVuhM2EuJtvKmgsVLsEMbWr6ypump",
-   "created": 1798623866,
-   "ts": 1798625226,
-   "grad": 1360,
+  "C9HrwpGby3EPcKqU6FbAhgso7emMF1dgdjBZQ9Ytpump": {
+   "mint": "C9HrwpGby3EPcKqU6FbAhgso7emMF1dgdjBZQ9Ytpump",
+   "created": 1798625103,
+   "ts": 1798626200,
+   "grad": 1097,
    "same_second": false,
-   "symbol": "MGOAT",
-   "name": "MoonGoat",
-   "added": 1798625537,
-   "retry": 2
-  },
-  "6mEXx4pSrxwnCM9RkRXHgiXvPMBpwdfxxNzm8FjTGokX": {
-   "mint": "6mEXx4pSrxwnCM9RkRXHgiXvPMBpwdfxxNzm8FjTGokX",
-   "created": 1798624984,
-   "ts": 1798625843,
-   "grad": 859,
-   "same_second": false,
-   "symbol": "RETIRE",
-   "name": "The Last Play",
-   "added": 1798625858
+   "symbol": "CARROT",
+   "name": "Carrot",
+   "added": 1798626400
   }
  },
  "seen": {
@@ -311,12 +300,14 @@
   "BDBF69xerFSnpnYqBmZcdsbpBXFv48JYfBB8BSrspump": 1798625225,
   "3SN4WNZpvir4jSEXu3vJcgvwFDvRCRRnKvZxaYqipump": 1798625537,
   "EMLGn41HyqUvzQc3HMu83AmUo6t2wHrNKWtUNSf9pump": 1798625537,
-  "AskxE2g3aXwpnbq4Q6HMUsX36TumbrdGu9WeMsevpump": 1798625858
+  "AskxE2g3aXwpnbq4Q6HMUsX36TumbrdGu9WeMsevpump": 1798625858,
+  "Dep6t2EpmXrETYZAVuhM2EuJtvKmgsVLsEMbWr6ypump": 1798626400,
+  "6mEXx4pSrxwnCM9RkRXHgiXvPMBpwdfxxNzm8FjTGokX": 1798626400
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 750,
-  "slow": 277,
+  "events": 751,
+  "slow": 278,
   "hits": 1,
   "hits_list": [
    {
@@ -334,8 +325,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 326,
-   "last_ms": 1798626060000
+   "bars": 327,
+   "last_ms": 1798626300000
   }
  }
 }
