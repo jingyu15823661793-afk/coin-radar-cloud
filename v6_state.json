@@ -1,26 +1,15 @@
 {
- "cursor": 1798642280,
+ "cursor": 1798642612,
  "pending": {
-  "A7nPnDK9JjgngSafqrtXxVu2sRS2JEPm3y8J16LaSjCh": {
-   "mint": "A7nPnDK9JjgngSafqrtXxVu2sRS2JEPm3y8J16LaSjCh",
-   "created": 1798577717,
-   "ts": 1798641566,
-   "grad": 63849,
+  "CZL1ZQH5mQocz9UNTAuCZmjR9579Gyv6NscdDLU6pump": {
+   "mint": "CZL1ZQH5mQocz9UNTAuCZmjR9579Gyv6NscdDLU6pump",
+   "created": 1798641624,
+   "ts": 1798642612,
+   "grad": 988,
    "same_second": false,
-   "symbol": "NOVALUE",
-   "name": "Routing helper, do not buy",
-   "added": 1798641726,
-   "retry": 2
-  },
-  "DLQhStV95umDfWV9byJw4wAzQPzR8VD4fbq7MhDLpump": {
-   "mint": "DLQhStV95umDfWV9byJw4wAzQPzR8VD4fbq7MhDLpump",
-   "created": 1798641130,
-   "ts": 1798642196,
-   "grad": 1066,
-   "same_second": false,
-   "symbol": "IQE",
-   "name": "Chain Quest",
-   "added": 1798642306
+   "symbol": "CNBAI",
+   "name": "CNBAI",
+   "added": 1798642621
   }
  },
  "seen": {
@@ -344,12 +333,14 @@
   "GeC8fomW9KXBCysazRVuvGduymV8f6nHSkDM92Mfpump": 1798638997,
   "ANq1ETQdqokRJ1QJb8gTqLAwnHZYgGqp22yUeiTypump": 1798638997,
   "H3pJ2eBxhgoKUEauHWv8rXHVMUKMcMpNHjy3pGShpump": 1798642019,
-  "5cR3u3ax99cVMWmkRBGHByueAhPaLohU2La6qzuBpump": 1798642019
+  "5cR3u3ax99cVMWmkRBGHByueAhPaLohU2La6qzuBpump": 1798642019,
+  "A7nPnDK9JjgngSafqrtXxVu2sRS2JEPm3y8J16LaSjCh": 1798642621,
+  "DLQhStV95umDfWV9byJw4wAzQPzR8VD4fbq7MhDLpump": 1798642621
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 898,
-  "slow": 310,
+  "events": 902,
+  "slow": 311,
   "hits": 1,
   "hits_list": [
    {
@@ -367,8 +358,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 436,
-   "last_ms": 1798641960000
+   "bars": 437,
+   "last_ms": 1798642500000
   }
  }
 }
