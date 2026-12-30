@@ -1,28 +1,6 @@
 {
- "cursor": 1798621718,
- "pending": {
-  "3274hHjDLgztRZjq6GcsGCKZ1cyUrmjRgSoxY551pump": {
-   "mint": "3274hHjDLgztRZjq6GcsGCKZ1cyUrmjRgSoxY551pump",
-   "created": 1798620278,
-   "ts": 1798621232,
-   "grad": 954,
-   "same_second": false,
-   "symbol": "$MOUSE",
-   "name": "Santa Mouse",
-   "added": 1798621309,
-   "retry": 2
-  },
-  "6ztN42qMWvG2mPs3mgYY8RTBKGUgLkMbSzWnuPeApump": {
-   "mint": "6ztN42qMWvG2mPs3mgYY8RTBKGUgLkMbSzWnuPeApump",
-   "created": 1798619945,
-   "ts": 1798621718,
-   "grad": 1773,
-   "same_second": false,
-   "symbol": "VERITY",
-   "name": "Verity",
-   "added": 1798621908
-  }
- },
+ "cursor": 1798622069,
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -299,11 +277,13 @@
   "7tXVvKQwCC147u7WSdJ1qAce3x8v8ffTosBG5Jaspump": 1798620126,
   "9xG9pVJ89avTeF2BCa2Gc5uoWKwH52oX8eoLt2Wi576h": 1798620437,
   "DYY7mCTUSH7SoX7hLnUQUMQswB7xeJSGhU33SKzt9hSh": 1798620437,
-  "4JSB5jhw3BpRSUqSEZqTW1DiNA6bQvwxbAeyEEaDpump": 1798620722
+  "4JSB5jhw3BpRSUqSEZqTW1DiNA6bQvwxbAeyEEaDpump": 1798620722,
+  "3274hHjDLgztRZjq6GcsGCKZ1cyUrmjRgSoxY551pump": 1798622212,
+  "6ztN42qMWvG2mPs3mgYY8RTBKGUgLkMbSzWnuPeApump": 1798622212
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 726,
+  "events": 727,
   "slow": 265,
   "hits": 1,
   "hits_list": [
