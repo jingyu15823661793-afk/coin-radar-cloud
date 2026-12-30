@@ -1,16 +1,6 @@
 {
- "cursor": 1798647709,
+ "cursor": 1798647958,
  "pending": {
-  "13knVooD9fpt6U5mVzgD3MtqR5PvbnQ3WPPRQriYpump": {
-   "mint": "13knVooD9fpt6U5mVzgD3MtqR5PvbnQ3WPPRQriYpump",
-   "created": 1798646605,
-   "ts": 1798647406,
-   "grad": 801,
-   "same_second": false,
-   "symbol": "HANDS",
-   "name": "TwoHands",
-   "added": 1798647429
-  },
   "DfP4SreNKrPvYk2BHRg1LfKcEdjfHEism2ivprg7pump": {
    "mint": "DfP4SreNKrPvYk2BHRg1LfKcEdjfHEism2ivprg7pump",
    "created": 1798640598,
@@ -19,7 +9,18 @@
    "same_second": false,
    "symbol": "SECU",
    "name": "sēcūrus",
-   "added": 1798647724
+   "added": 1798647724,
+   "retry": 1
+  },
+  "55NALjggRCXTETKTq1q2nmeZFt3vacoAQW7Cxumhpump": {
+   "mint": "55NALjggRCXTETKTq1q2nmeZFt3vacoAQW7Cxumhpump",
+   "created": 1798647651,
+   "ts": 1798647958,
+   "grad": 307,
+   "same_second": false,
+   "symbol": "Mort",
+   "name": "Mort",
+   "added": 1798648065
   }
  },
  "seen": {
@@ -357,12 +358,13 @@
   "Gv3QgP2CByLMvNRh2RNs1v176Zx8muTAp8pW5qKWpump": 1798646575,
   "Fdh2qpPMjLgoXFzhni87unVfRiZj5mT1JHRYDb1Zpump": 1798647148,
   "7AUhpGBtAh6zUhaXh7E4C4yGvkPnGsnfhAiiEzUFpump": 1798647148,
-  "7Yp4DXhnYBexitS7wqFWvR4tGSMH5Goi8VpKBH3Lpump": 1798647724
+  "7Yp4DXhnYBexitS7wqFWvR4tGSMH5Goi8VpKBH3Lpump": 1798647724,
+  "13knVooD9fpt6U5mVzgD3MtqR5PvbnQ3WPPRQriYpump": 1798648065
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 11,
-  "slow": 4,
+  "events": 13,
+  "slow": 5,
   "hits": 0,
   "hits_list": []
  },
