@@ -1,46 +1,45 @@
 {
- "cursor": 1798654890,
+ "cursor": 1798655223,
  "pending": {
-  "8rvFh6vdQhUZBcCkrZv1zMMJL5AZ6iHvz1g6HcXaTCxg": {
-   "mint": "8rvFh6vdQhUZBcCkrZv1zMMJL5AZ6iHvz1g6HcXaTCxg",
-   "created": 1798653667,
-   "ts": 1798654108,
-   "grad": 441,
+  "47zpDvYYGcTo3nFEoaLPvoQFuwd4eZ7nDyRLAWuJpump": {
+   "mint": "47zpDvYYGcTo3nFEoaLPvoQFuwd4eZ7nDyRLAWuJpump",
+   "created": 1798654657,
+   "ts": 1798654969,
+   "grad": 312,
+   "same_second": false,
+   "symbol": "Fubsey",
+   "name": "Fubsey Coin",
+   "added": 1798655253
+  },
+  "T6RRJC23tRVot2PfHnYf2bcSVtB9HuJJyzqsqtnpump": {
+   "mint": "T6RRJC23tRVot2PfHnYf2bcSVtB9HuJJyzqsqtnpump",
+   "created": 1798654700,
+   "ts": 1798655150,
+   "grad": 450,
+   "same_second": false,
+   "symbol": "יהודי",
+   "name": "מטבע יהודי",
+   "added": 1798655253
+  },
+  "4QPCNA9rQ7XdQVXahnkqTqn4L8XEjPDnAJnzFG2bs4iT": {
+   "mint": "4QPCNA9rQ7XdQVXahnkqTqn4L8XEjPDnAJnzFG2bs4iT",
+   "created": 1798654879,
+   "ts": 1798655190,
+   "grad": 311,
    "same_second": false,
    "symbol": "2027",
    "name": "Live Until 2027",
-   "added": 1798654363,
-   "retry": 2
+   "added": 1798655253
   },
-  "4k2Z5KGBuebYjZpZbZUWhMZKkHgyGVxXvAVvpMLxpump": {
-   "mint": "4k2Z5KGBuebYjZpZbZUWhMZKkHgyGVxXvAVvpMLxpump",
-   "created": 1798654170,
-   "ts": 1798654718,
-   "grad": 548,
+  "33qpiprrc8sTvJmFD8EWudxj7DZk5Qo12BJssgoZBkDd": {
+   "mint": "33qpiprrc8sTvJmFD8EWudxj7DZk5Qo12BJssgoZBkDd",
+   "created": 1798654915,
+   "ts": 1798655223,
+   "grad": 308,
    "same_second": false,
-   "symbol": "EAS",
-   "name": "Evil Attractor States",
-   "added": 1798654943
-  },
-  "7HmABE4jpRPL4qaiHvorT4kGBAj8XYJoXgXKDPPKpump": {
-   "mint": "7HmABE4jpRPL4qaiHvorT4kGBAj8XYJoXgXKDPPKpump",
-   "created": 1798653389,
-   "ts": 1798654773,
-   "grad": 1384,
-   "same_second": false,
-   "symbol": "Bagwork",
-   "name": "Bagwork",
-   "added": 1798654943
-  },
-  "A5fudG1urdRBGLit2kVif6iB3f1L25uMfD4Tnphxpump": {
-   "mint": "A5fudG1urdRBGLit2kVif6iB3f1L25uMfD4Tnphxpump",
-   "created": 1798646097,
-   "ts": 1798654814,
-   "grad": 8717,
-   "same_second": false,
-   "symbol": "SPUNK",
-   "name": "SOLPUNK",
-   "added": 1798654943
+   "symbol": "2027",
+   "name": "Live Until 2027",
+   "added": 1798655253
   }
  },
  "seen": {
@@ -416,12 +415,16 @@
   "361vdsotAGc2k5iGAapGa8yc4SzWaijrNyR9QzagVjCV": 1798654943,
   "4je6p3uZ7Gp7BrnbCJi94mASdDxhaY187PvvL8hGu5Bn": 1798654943,
   "NFnFSTQGt6ya2sMpkmAndZVSF7uRtXdxccen2iPpump": 1798654943,
-  "AbyrW8X4dvGL1Yd81QZRqb8dqJvY3eG5ojS1rh55JruL": 1798654943
+  "AbyrW8X4dvGL1Yd81QZRqb8dqJvY3eG5ojS1rh55JruL": 1798654943,
+  "8rvFh6vdQhUZBcCkrZv1zMMJL5AZ6iHvz1g6HcXaTCxg": 1798655253,
+  "4k2Z5KGBuebYjZpZbZUWhMZKkHgyGVxXvAVvpMLxpump": 1798655253,
+  "7HmABE4jpRPL4qaiHvorT4kGBAj8XYJoXgXKDPPKpump": 1798655253,
+  "A5fudG1urdRBGLit2kVif6iB3f1L25uMfD4Tnphxpump": 1798655253
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 116,
-  "slow": 44,
+  "events": 125,
+  "slow": 48,
   "hits": 0,
   "hits_list": []
  },
