@@ -1,28 +1,6 @@
 {
  "cursor": 1798646754,
- "pending": {
-  "Fdh2qpPMjLgoXFzhni87unVfRiZj5mT1JHRYDb1Zpump": {
-   "mint": "Fdh2qpPMjLgoXFzhni87unVfRiZj5mT1JHRYDb1Zpump",
-   "created": 1798642005,
-   "ts": 1798645952,
-   "grad": 3947,
-   "same_second": false,
-   "symbol": "2027",
-   "name": "2027",
-   "added": 1798646208,
-   "retry": 2
-  },
-  "7AUhpGBtAh6zUhaXh7E4C4yGvkPnGsnfhAiiEzUFpump": {
-   "mint": "7AUhpGBtAh6zUhaXh7E4C4yGvkPnGsnfhAiiEzUFpump",
-   "created": 1798644455,
-   "ts": 1798646754,
-   "grad": 2299,
-   "same_second": false,
-   "symbol": "LAYERED",
-   "name": "Layered",
-   "added": 1798646831
-  }
- },
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -355,7 +333,9 @@
   "G4y4HSzVzNGq4YxsYVvaz5wnuNMtP8ZpW4aQUDoRpump": 1798645619,
   "DT3s2HMj6pjHquvtT1bmk1gmSeuppf1n55nYnB3apump": 1798645951,
   "FpC2NgWpM8zuKunav8CXfj5G5YGYbDperZgd8zdspump": 1798645951,
-  "Gv3QgP2CByLMvNRh2RNs1v176Zx8muTAp8pW5qKWpump": 1798646575
+  "Gv3QgP2CByLMvNRh2RNs1v176Zx8muTAp8pW5qKWpump": 1798646575,
+  "Fdh2qpPMjLgoXFzhni87unVfRiZj5mT1JHRYDb1Zpump": 1798647148,
+  "7AUhpGBtAh6zUhaXh7E4C4yGvkPnGsnfhAiiEzUFpump": 1798647148
  },
  "stat": {
   "day": "2026-12-31",
@@ -371,8 +351,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 457,
-   "last_ms": 1798645920000
+   "bars": 459,
+   "last_ms": 1798647120000
   }
  }
 }
