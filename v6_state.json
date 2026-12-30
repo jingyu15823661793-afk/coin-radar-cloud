@@ -1,15 +1,15 @@
 {
- "cursor": 1798658237,
+ "cursor": 1798658549,
  "pending": {
-  "2okcdcu9kuX4vUhBPEkAif8HRjsoCd71JzbR7MXjpump": {
-   "mint": "2okcdcu9kuX4vUhBPEkAif8HRjsoCd71JzbR7MXjpump",
-   "created": 1798657700,
-   "ts": 1798658092,
-   "grad": 392,
+  "5mBGLdrByWdisWhEGB1J5BSAoTBzVZk5VhwyqM3y9h4K": {
+   "mint": "5mBGLdrByWdisWhEGB1J5BSAoTBzVZk5VhwyqM3y9h4K",
+   "created": 1798658191,
+   "ts": 1798658520,
+   "grad": 329,
    "same_second": false,
-   "symbol": "Greats",
-   "name": "Pumpfun Greats",
-   "added": 1798658246
+   "symbol": "$SLZRN",
+   "name": "SELZR INTERNAL",
+   "added": 1798658567
   }
  },
  "seen": {
@@ -410,12 +410,13 @@
   "Atpv8wEhKFMuFpkYwso1WiAtqGZxzRRSkFZonZzJ2ndk": 1798657630,
   "2kpHm8AdDzFQyGviL5DqjiVCnquJoe4YjPAKHm7Hpump": 1798657630,
   "7L8r8zMLZKWG3X5cgnh7oqZaVPN6HeU7tVmL86UL1EgC": 1798657967,
-  "6kB76iKMyvJq9zgUarevRVcWzLsE1ek6WQ37StfRpump": 1798657967
+  "6kB76iKMyvJq9zgUarevRVcWzLsE1ek6WQ37StfRpump": 1798657967,
+  "2okcdcu9kuX4vUhBPEkAif8HRjsoCd71JzbR7MXjpump": 1798658567
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 167,
-  "slow": 66,
+  "events": 179,
+  "slow": 67,
   "hits": 0,
   "hits_list": []
  },
