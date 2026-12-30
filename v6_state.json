@@ -1,17 +1,6 @@
 {
  "cursor": 1798616047,
- "pending": {
-  "B7v4wPYGSoTkVs7zUcfT8q3kMGzuLr9WyVhFyxbwQFBF": {
-   "mint": "B7v4wPYGSoTkVs7zUcfT8q3kMGzuLr9WyVhFyxbwQFBF",
-   "created": 1798604381,
-   "ts": 1798616047,
-   "grad": 11666,
-   "same_second": false,
-   "symbol": "fomo",
-   "name": "Fomofamily | Official Team",
-   "added": 1798616208
-  }
- },
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -269,7 +258,8 @@
   "6CVCrs6RzZVqSaEnS46oPShZZUGDLSmFSKpWbvKFpump": 1798614382,
   "s9BcNAm8saG41gBTJJguMZHaghvHaiTg3YrT6tCpump": 1798615337,
   "6ZtxsDfsJeLjWUuQee8oJ6FmLqXDLkFhUXs3FfTQpump": 1798615337,
-  "H6DxQog43ttA1fCwMEzXySuKhLkG9X8jgez3F2D4qo8Z": 1798615598
+  "H6DxQog43ttA1fCwMEzXySuKhLkG9X8jgez3F2D4qo8Z": 1798615598,
+  "B7v4wPYGSoTkVs7zUcfT8q3kMGzuLr9WyVhFyxbwQFBF": 1798616491
  },
  "stat": {
   "day": "2026-12-30",
@@ -292,8 +282,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 286,
-   "last_ms": 1798615920000
+   "bars": 289,
+   "last_ms": 1798616460000
   }
  }
 }
