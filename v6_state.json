@@ -1,17 +1,6 @@
 {
- "cursor": 1798600921,
+ "cursor": 1798601093,
  "pending": {
-  "3LjZ4E1KCx836tMLtM1y7RUZYSA5Qnj7bDyxK4wupump": {
-   "mint": "3LjZ4E1KCx836tMLtM1y7RUZYSA5Qnj7bDyxK4wupump",
-   "created": 1798598252,
-   "ts": 1798600211,
-   "grad": 1959,
-   "same_second": false,
-   "symbol": "FROM1$",
-   "name": "Historical",
-   "added": 1798600382,
-   "retry": 2
-  },
   "EN6hYWm7Nzeks4mG4yKNL92LfAsybGU6JoPXwqGTpump": {
    "mint": "EN6hYWm7Nzeks4mG4yKNL92LfAsybGU6JoPXwqGTpump",
    "created": 1798599789,
@@ -21,7 +10,7 @@
    "symbol": "MAX",
    "name": "MAX",
    "added": 1798600691,
-   "retry": 1
+   "retry": 2
   },
   "8vm6RAFXkUuX52k5JQLeEqj69xocKx2u48xqxdvRpump": {
    "mint": "8vm6RAFXkUuX52k5JQLeEqj69xocKx2u48xqxdvRpump",
@@ -31,7 +20,18 @@
    "same_second": false,
    "symbol": "punp fun",
    "name": "PUMP FUN 1000x coin 💥✅✅",
-   "added": 1798600993
+   "added": 1798600993,
+   "retry": 1
+  },
+  "CZ64ZhBrPsKH5sGc5UwBbwgFUQseAhaTi1aTuopopump": {
+   "mint": "CZ64ZhBrPsKH5sGc5UwBbwgFUQseAhaTi1aTuopopump",
+   "created": 1798522780,
+   "ts": 1798601093,
+   "grad": 78313,
+   "same_second": false,
+   "symbol": "Dittmann",
+   "name": "Dittmann fund",
+   "added": 1798601316
   }
  },
  "seen": {
@@ -233,12 +233,13 @@
   "BQEmZfuM7DETqeQf6dVdcP4hqj6CQwyfFrXQJNgrrgkG": 1798600089,
   "FoRiAppeL1u7F822Z87hSnRsiQrj2fAzbBE6L4PZpump": 1798600382,
   "DyHY4qAg6dSmHNMgySiaRZF828H3mFFLPV6FqJnxpump": 1798600382,
-  "6iEoA24gJtKdKN323DF3fZafVJSRccdikyx2k4srpump": 1798600691
+  "6iEoA24gJtKdKN323DF3fZafVJSRccdikyx2k4srpump": 1798600691,
+  "3LjZ4E1KCx836tMLtM1y7RUZYSA5Qnj7bDyxK4wupump": 1798601316
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 558,
-  "slow": 189,
+  "events": 560,
+  "slow": 190,
   "hits": 1,
   "hits_list": [
    {
@@ -256,8 +257,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 119,
-   "last_ms": 1798600920000
+   "bars": 125,
+   "last_ms": 1798601280000
   }
  }
 }
