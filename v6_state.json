@@ -1,16 +1,6 @@
 {
- "cursor": 1798670664,
+ "cursor": 1798670849,
  "pending": {
-  "HqFd7VT3reivCS3eSpmaLQoL37ghwAUW6UFJvr4Npump": {
-   "mint": "HqFd7VT3reivCS3eSpmaLQoL37ghwAUW6UFJvr4Npump",
-   "created": 1798670030,
-   "ts": 1798670514,
-   "grad": 484,
-   "same_second": false,
-   "symbol": "SPARROW",
-   "name": "Jack Sparrow",
-   "added": 1798670530
-  },
   "CGM7gfrVzhm8njYR6Cx41cQXyApQaSvYcmk97QfZpump": {
    "mint": "CGM7gfrVzhm8njYR6Cx41cQXyApQaSvYcmk97QfZpump",
    "created": 1798669240,
@@ -19,7 +9,8 @@
    "same_second": false,
    "symbol": "$AURA",
    "name": "AURACOIN",
-   "added": 1798670812
+   "added": 1798670812,
+   "retry": 1
   }
  },
  "seen": {
@@ -479,11 +470,12 @@
   "pacuiodP488zuq2nRCaunvZhnGGnPSaAUJTuxBCpump": 1798670530,
   "FT3ut7T7ywnwFFHfbXuJsz9fBNA7jpEAwnvNtdu9pump": 1798670530,
   "JAWZgS5v9dteH49KvRLroF3wCRggrnvasCTKV7KQpump": 1798670812,
-  "6NgUd7opb4QWCvegBrCFkoiiEdGwqYCscvtpujJNpump": 1798670812
+  "6NgUd7opb4QWCvegBrCFkoiiEdGwqYCscvtpujJNpump": 1798670812,
+  "HqFd7VT3reivCS3eSpmaLQoL37ghwAUW6UFJvr4Npump": 1798671128
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 347,
+  "events": 348,
   "slow": 126,
   "hits": 0,
   "hits_list": []
