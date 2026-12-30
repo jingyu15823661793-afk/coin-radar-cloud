@@ -1,17 +1,6 @@
 {
- "cursor": 1798618461,
+ "cursor": 1798618735,
  "pending": {
-  "H7E7yEXiNfwxEUuSMTZuo1wfKWP3AgG37bP1yBrv62Uc": {
-   "mint": "H7E7yEXiNfwxEUuSMTZuo1wfKWP3AgG37bP1yBrv62Uc",
-   "created": 1798570897,
-   "ts": 1798617740,
-   "grad": 46843,
-   "same_second": false,
-   "symbol": "LDYK",
-   "name": "lady kraomo",
-   "added": 1798618009,
-   "retry": 2
-  },
   "HitAbugbuB8rBJMBCt5SJSTHsyedFL4hGRBB62qFUde2": {
    "mint": "HitAbugbuB8rBJMBCt5SJSTHsyedFL4hGRBB62qFUde2",
    "created": 1798544133,
@@ -20,7 +9,38 @@
    "same_second": false,
    "symbol": "ZIMUR",
    "name": "ZIMURAWEX",
-   "added": 1798618589
+   "added": 1798618589,
+   "retry": 1
+  },
+  "4Kahjd3KGFqcrpVg7JbBiJqafqnp9dK4AxMMpH67ZWPY": {
+   "mint": "4Kahjd3KGFqcrpVg7JbBiJqafqnp9dK4AxMMpH67ZWPY",
+   "created": 1798554926,
+   "ts": 1798618607,
+   "grad": 63681,
+   "same_second": false,
+   "symbol": "SHIBPUP",
+   "name": "shibpup",
+   "added": 1798618888
+  },
+  "HDsAmRjk3op3Q7dduEwDmjrZrVsM49KeSdzJdSVVpump": {
+   "mint": "HDsAmRjk3op3Q7dduEwDmjrZrVsM49KeSdzJdSVVpump",
+   "created": 1798551799,
+   "ts": 1798618618,
+   "grad": 66819,
+   "same_second": false,
+   "symbol": "ALTANNAR",
+   "name": "Jebtsundamba Khutuktu",
+   "added": 1798618888
+  },
+  "9z1MGn2wpMkBPCcSLV83UDGXoSQUFwMPS2N8La43pump": {
+   "mint": "9z1MGn2wpMkBPCcSLV83UDGXoSQUFwMPS2N8La43pump",
+   "created": 1798577765,
+   "ts": 1798618735,
+   "grad": 40970,
+   "same_second": false,
+   "symbol": "Fox",
+   "name": "Megan Fox",
+   "added": 1798618888
   }
  },
  "seen": {
@@ -288,12 +308,13 @@
   "HzJ7t8a6JRqsQGm4MGAFi1uMVZ7UsiqQ5gYsTriXpump": 1798617699,
   "3PYgbbcTmubArktTgAgp9tf4riobawDGBk6wK3Zkpump": 1798618009,
   "8XpdzjgPoSvE2Hn9DHk1eVsWv76utEzh37WijHfapump": 1798618009,
-  "8ShgqtUBJKfhBx414QHX618GZ67qVPAkft8TgCdEpump": 1798618589
+  "8ShgqtUBJKfhBx414QHX618GZ67qVPAkft8TgCdEpump": 1798618589,
+  "H7E7yEXiNfwxEUuSMTZuo1wfKWP3AgG37bP1yBrv62Uc": 1798618888
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 706,
-  "slow": 254,
+  "events": 709,
+  "slow": 257,
   "hits": 1,
   "hits_list": [
    {
