@@ -1,17 +1,6 @@
 {
- "cursor": 1798630224,
- "pending": {
-  "4acJfjqD7eGPxm2QsRSpbr1WeeT5V3qX71eFawRtpump": {
-   "mint": "4acJfjqD7eGPxm2QsRSpbr1WeeT5V3qX71eFawRtpump",
-   "created": 1798629683,
-   "ts": 1798629996,
-   "grad": 313,
-   "same_second": false,
-   "symbol": "GTAPF",
-   "name": "First GTA VI on PF",
-   "added": 1798630281
-  }
- },
+ "cursor": 1798630347,
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -310,11 +299,12 @@
   "5CLevPkZuDjo66ew8Fs8m3Sm6nXtxnrtL35P21MTpump": 1798628786,
   "AhXUagGEMQcpVSjtVKesLEGyognRhAA37tBAYrfspump": 1798629405,
   "6vhc8Njf3zuq2xe6Jq2MXAZ4x5pvNZxnqHwpBEZapump": 1798630281,
-  "2gPsGpjE8xsf2E1BdL8JdsmQsYJKnXaLDoUQSfgJzEEX": 1798630281
+  "2gPsGpjE8xsf2E1BdL8JdsmQsYJKnXaLDoUQSfgJzEEX": 1798630281,
+  "4acJfjqD7eGPxm2QsRSpbr1WeeT5V3qX71eFawRtpump": 1798630597
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 776,
+  "events": 778,
   "slow": 286,
   "hits": 1,
   "hits_list": [
