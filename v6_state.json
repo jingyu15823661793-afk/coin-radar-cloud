@@ -10,7 +10,7 @@
    "symbol": "BPCATE",
    "name": "Looksmax CATE",
    "added": 1798617699,
-   "retry": 1
+   "retry": 2
   },
   "H7E7yEXiNfwxEUuSMTZuo1wfKWP3AgG37bP1yBrv62Uc": {
    "mint": "H7E7yEXiNfwxEUuSMTZuo1wfKWP3AgG37bP1yBrv62Uc",
@@ -20,7 +20,8 @@
    "same_second": false,
    "symbol": "LDYK",
    "name": "lady kraomo",
-   "added": 1798618009
+   "added": 1798618009,
+   "retry": 1
   }
  },
  "seen": {
@@ -291,7 +292,7 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 703,
+  "events": 704,
   "slow": 253,
   "hits": 1,
   "hits_list": [
