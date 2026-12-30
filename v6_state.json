@@ -9,17 +9,8 @@
    "same_second": false,
    "symbol": "HIPPO",
    "name": "Hippo",
-   "added": 1798595902
-  },
-  "6qVqJ69owCKmdUVz2w2wy1iaymdp1q8dbEjLSNmWH8au": {
-   "mint": "6qVqJ69owCKmdUVz2w2wy1iaymdp1q8dbEjLSNmWH8au",
-   "created": 1798592606,
-   "ts": 1798595853,
-   "grad": 3247,
-   "same_second": false,
-   "symbol": "fomo",
-   "name": "Fomofamily | Official Team",
-   "added": 1798595902
+   "added": 1798595902,
+   "retry": 1
   }
  },
  "seen": {
@@ -206,7 +197,8 @@
   "BQbQpzYiRkUFCAr4nA5CeRAFQEL1eFPXRGY9Shimpump": 1798595280,
   "8nibsiVFjr83MwCXe26xvwg1mZNCfh3P5Vq2MSytpump": 1798595619,
   "ExkLgkAb9VpoVUecoGpu2a7cfauAsR2PS3L8Xt5Upump": 1798595619,
-  "D7ivSqmYg698vbApnRKHhoLfa9RjBx3pEUfVBDxepump": 1798595902
+  "D7ivSqmYg698vbApnRKHhoLfa9RjBx3pEUfVBDxepump": 1798595902,
+  "6qVqJ69owCKmdUVz2w2wy1iaymdp1q8dbEjLSNmWH8au": 1798596184
  },
  "stat": {
   "day": "2026-12-30",
@@ -229,8 +221,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 35,
-   "last_ms": 1798595880000
+   "bars": 40,
+   "last_ms": 1798596180000
   }
  }
 }
