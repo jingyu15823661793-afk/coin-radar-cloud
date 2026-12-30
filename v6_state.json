@@ -1,6 +1,17 @@
 {
- "cursor": 1798652088,
- "pending": {},
+ "cursor": 1798652418,
+ "pending": {
+  "2UXA6ieZwUYdU5yRp9v9avC3aBV1jdAaVczEy4Z8pump": {
+   "mint": "2UXA6ieZwUYdU5yRp9v9avC3aBV1jdAaVczEy4Z8pump",
+   "created": 1798651092,
+   "ts": 1798652361,
+   "grad": 1269,
+   "same_second": false,
+   "symbol": "NEWYEAR",
+   "name": "New Year 2027",
+   "added": 1798652532
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -361,8 +372,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 61,
-  "slow": 23,
+  "events": 66,
+  "slow": 24,
   "hits": 0,
   "hits_list": []
  },
