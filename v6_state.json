@@ -1,5 +1,5 @@
 {
- "cursor": 1798609551,
+ "cursor": 1798609805,
  "pending": {
   "HBw6QDCL1SnAZBsSsf7HF85Uyo377hnhvPFBC8mavFqZ": {
    "mint": "HBw6QDCL1SnAZBsSsf7HF85Uyo377hnhvPFBC8mavFqZ",
@@ -10,17 +10,17 @@
    "symbol": "SPARK",
    "name": "Midnight Doge",
    "added": 1798609292,
-   "retry": 1
+   "retry": 2
   },
-  "JBtjJqSg7ZzLYGbtJCvNK4GGbaU9gw596tDZFgUgnkYn": {
-   "mint": "JBtjJqSg7ZzLYGbtJCvNK4GGbaU9gw596tDZFgUgnkYn",
-   "created": 1798604375,
-   "ts": 1798609551,
-   "grad": 5176,
+  "GE3RVeYmXumzm8sNNLmrxamYVLCiocsMyrePJH3gpump": {
+   "mint": "GE3RVeYmXumzm8sNNLmrxamYVLCiocsMyrePJH3gpump",
+   "created": 1798609341,
+   "ts": 1798609713,
+   "grad": 372,
    "same_second": false,
-   "symbol": "fomo",
-   "name": "Fomofamily | Official Team",
-   "added": 1798609587
+   "symbol": "SAMU",
+   "name": "SAMURAI COIN",
+   "added": 1798609890
   }
  },
  "seen": {
@@ -259,12 +259,13 @@
   "7TeqXzCkxNwKAraZp85EEcMA9M8M75gy5QV2H8d3pump": 1798609016,
   "QELXueomDXyhxqS9xn7R7zAQhvzxta1t3yjenQFpump": 1798609016,
   "35SDi62EWGhVWThbRa4i93PkQuXc3FAWasZFuzA7pump": 1798609292,
-  "FqiKxN63B63igz7e4pFHXaiFNUQWQez9i9rjx3xrpump": 1798609587
+  "FqiKxN63B63igz7e4pFHXaiFNUQWQez9i9rjx3xrpump": 1798609587,
+  "JBtjJqSg7ZzLYGbtJCvNK4GGbaU9gw596tDZFgUgnkYn": 1798609890
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 638,
-  "slow": 225,
+  "events": 640,
+  "slow": 226,
   "hits": 1,
   "hits_list": [
    {
@@ -282,8 +283,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 240,
-   "last_ms": 1798609500000
+   "bars": 242,
+   "last_ms": 1798609680000
   }
  }
 }
