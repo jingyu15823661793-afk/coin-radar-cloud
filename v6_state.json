@@ -1,5 +1,5 @@
 {
- "cursor": 1798617330,
+ "cursor": 1798617526,
  "pending": {
   "3PYgbbcTmubArktTgAgp9tf4riobawDGBk6wK3Zkpump": {
    "mint": "3PYgbbcTmubArktTgAgp9tf4riobawDGBk6wK3Zkpump",
@@ -10,27 +10,27 @@
    "symbol": "GOAT27",
    "name": "Red Fire Goat",
    "added": 1798617108,
-   "retry": 1
+   "retry": 2
   },
-  "4KDt9Yx3dMiZn8hUuXmKuRpDxgfX5DJtymW8VGKvpump": {
-   "mint": "4KDt9Yx3dMiZn8hUuXmKuRpDxgfX5DJtymW8VGKvpump",
-   "created": 1798616541,
-   "ts": 1798617239,
-   "grad": 698,
+  "8XpdzjgPoSvE2Hn9DHk1eVsWv76utEzh37WijHfapump": {
+   "mint": "8XpdzjgPoSvE2Hn9DHk1eVsWv76utEzh37WijHfapump",
+   "created": 1798616570,
+   "ts": 1798617474,
+   "grad": 904,
    "same_second": false,
-   "symbol": "BOGD",
-   "name": "Bogd Gegeen",
-   "added": 1798617400
+   "symbol": "Coin",
+   "name": "Coin",
+   "added": 1798617699
   },
-  "HzJ7t8a6JRqsQGm4MGAFi1uMVZ7UsiqQ5gYsTriXpump": {
-   "mint": "HzJ7t8a6JRqsQGm4MGAFi1uMVZ7UsiqQ5gYsTriXpump",
-   "created": 1798615894,
-   "ts": 1798617330,
-   "grad": 1436,
+  "8ShgqtUBJKfhBx414QHX618GZ67qVPAkft8TgCdEpump": {
+   "mint": "8ShgqtUBJKfhBx414QHX618GZ67qVPAkft8TgCdEpump",
+   "created": 1798616988,
+   "ts": 1798617526,
+   "grad": 538,
    "same_second": false,
-   "symbol": "RUSH",
-   "name": "Memes Rush",
-   "added": 1798617400
+   "symbol": "BPCATE",
+   "name": "Looksmax CATE",
+   "added": 1798617699
   }
  },
  "seen": {
@@ -293,12 +293,14 @@
   "H6DxQog43ttA1fCwMEzXySuKhLkG9X8jgez3F2D4qo8Z": 1798615598,
   "B7v4wPYGSoTkVs7zUcfT8q3kMGzuLr9WyVhFyxbwQFBF": 1798616491,
   "DKBEScwn2op1k1PvLH8ZdMGdE5awUmNcmxy2WLCNpump": 1798617108,
-  "NjNVvnsVm9g16Ut1jtWEgA8Sn5cAb1pLzLdvWXHhYrG": 1798617400
+  "NjNVvnsVm9g16Ut1jtWEgA8Sn5cAb1pLzLdvWXHhYrG": 1798617400,
+  "4KDt9Yx3dMiZn8hUuXmKuRpDxgfX5DJtymW8VGKvpump": 1798617699,
+  "HzJ7t8a6JRqsQGm4MGAFi1uMVZ7UsiqQ5gYsTriXpump": 1798617699
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 698,
-  "slow": 250,
+  "events": 701,
+  "slow": 252,
   "hits": 1,
   "hits_list": [
    {
@@ -316,8 +318,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 292,
-   "last_ms": 1798617360000
+   "bars": 293,
+   "last_ms": 1798617660000
   }
  }
 }
