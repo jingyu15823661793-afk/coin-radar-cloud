@@ -1,5 +1,5 @@
 {
- "cursor": 1798662728,
+ "cursor": 1798663019,
  "pending": {
   "FwxuKkLWwTd2DHYA3T8mAKHde3m1Z7igo8JtHqbRpump": {
    "mint": "FwxuKkLWwTd2DHYA3T8mAKHde3m1Z7igo8JtHqbRpump",
@@ -10,17 +10,47 @@
    "symbol": "LIZU",
    "name": "LIZU",
    "added": 1798662466,
-   "retry": 1
+   "retry": 2
   },
-  "7CgamxZZmpoEeV8gV1xfB99hRodyg5DXjFH11xWBpump": {
-   "mint": "7CgamxZZmpoEeV8gV1xfB99hRodyg5DXjFH11xWBpump",
-   "created": 1798598392,
-   "ts": 1798662609,
-   "grad": 64217,
+  "6kkjmTY52YYbbAWwpmbzh4cmkpCc1CC93AsJ15Yvpump": {
+   "mint": "6kkjmTY52YYbbAWwpmbzh4cmkpCc1CC93AsJ15Yvpump",
+   "created": 1798662509,
+   "ts": 1798662833,
+   "grad": 324,
    "same_second": false,
-   "symbol": "2027",
-   "name": "2027 HAPPY NEW YEAR",
-   "added": 1798662772
+   "symbol": "THEWHITEROOM",
+   "name": "The white room",
+   "added": 1798663068
+  },
+  "HJo4HNUE7GLhMWVKegkTcxyGvN2hxqiCtafoWJRGpump": {
+   "mint": "HJo4HNUE7GLhMWVKegkTcxyGvN2hxqiCtafoWJRGpump",
+   "created": 1798592813,
+   "ts": 1798662971,
+   "grad": 70158,
+   "same_second": false,
+   "symbol": "Crownwrit",
+   "name": "Crownwrit",
+   "added": 1798663068
+  },
+  "GvwEDyRGSowaH8v7n83EMyp62nUVsHHXcvBt19rDpump": {
+   "mint": "GvwEDyRGSowaH8v7n83EMyp62nUVsHHXcvBt19rDpump",
+   "created": 1798662374,
+   "ts": 1798663012,
+   "grad": 638,
+   "same_second": false,
+   "symbol": "Act C",
+   "name": "Act C: Cyber Chernobyl",
+   "added": 1798663068
+  },
+  "4uBGqm1JAcv3g9hbyGAErUAReuYyCqPXRgdT214spump": {
+   "mint": "4uBGqm1JAcv3g9hbyGAErUAReuYyCqPXRgdT214spump",
+   "created": 1798662497,
+   "ts": 1798663019,
+   "grad": 522,
+   "same_second": false,
+   "symbol": "THEWHITEROOM",
+   "name": "The white room",
+   "added": 1798663068
   }
  },
  "seen": {
@@ -434,12 +464,13 @@
   "4Nrs7CusJG4TdpNzNTUzYbcdqq5W9PJKc3pZ3Uedpump": 1798662466,
   "45YecW8WmMRajtyP86o1F8jEwMWnHbvafbWSaFQupump": 1798662772,
   "GJQTvsarYUKemGhUdwZfJiLPKbLaoSjrQbWciZrLpump": 1798662772,
-  "HAASnSYBt72BzUqty9eJi3Uy7uPFkHm16hjPkFUipump": 1798662772
+  "HAASnSYBt72BzUqty9eJi3Uy7uPFkHm16hjPkFUipump": 1798662772,
+  "7CgamxZZmpoEeV8gV1xfB99hRodyg5DXjFH11xWBpump": 1798663068
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 244,
-  "slow": 80,
+  "events": 250,
+  "slow": 84,
   "hits": 0,
   "hits_list": []
  },
@@ -450,8 +481,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 501,
-   "last_ms": 1798662600000
+   "bars": 503,
+   "last_ms": 1798663020000
   }
  }
 }
