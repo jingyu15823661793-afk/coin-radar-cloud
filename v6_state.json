@@ -1,26 +1,45 @@
 {
- "cursor": 1798591956,
+ "cursor": 1798592470,
  "pending": {
-  "3hbFpaGuP3r5b3QxrKvYk7rZwSpJwuE5TqyX9RjNpump": {
-   "mint": "3hbFpaGuP3r5b3QxrKvYk7rZwSpJwuE5TqyX9RjNpump",
-   "created": 1798583175,
-   "ts": 1798591429,
-   "grad": 8254,
+  "GrNV2ubsYxKB7HgSYkpPtKu2y1Ez3x2XvjDQ1hjQpump": {
+   "mint": "GrNV2ubsYxKB7HgSYkpPtKu2y1Ez3x2XvjDQ1hjQpump",
+   "created": 1798591923,
+   "ts": 1798592271,
+   "grad": 348,
    "same_second": false,
-   "symbol": "QONC",
-   "name": "QuranOnCrypto",
-   "added": 1798591665,
-   "retry": 2
+   "symbol": "ULTRA",
+   "name": "ULTRAPAID",
+   "added": 1798592567
   },
-  "9DTj5qbvM25zXspa7qSGUW7L8fmn54YnhTvUb2bapump": {
-   "mint": "9DTj5qbvM25zXspa7qSGUW7L8fmn54YnhTvUb2bapump",
-   "created": 1798591002,
-   "ts": 1798591956,
-   "grad": 954,
+  "B7HoQSTMwS5jaXE1N1dxvfbei7pB9p2tmEGBCNNnpump": {
+   "mint": "B7HoQSTMwS5jaXE1N1dxvfbei7pB9p2tmEGBCNNnpump",
+   "created": 1798591040,
+   "ts": 1798592420,
+   "grad": 1380,
    "same_second": false,
-   "symbol": "INU",
-   "name": "Meme of the Year",
-   "added": 1798591965
+   "symbol": "COCKI",
+   "name": "CockCoin",
+   "added": 1798592567
+  },
+  "H8rwzmZNxcmtbEybwneZzjDQj7TmwZs4VsjgqcHfPKob": {
+   "mint": "H8rwzmZNxcmtbEybwneZzjDQj7TmwZs4VsjgqcHfPKob",
+   "created": 1798572943,
+   "ts": 1798592421,
+   "grad": 19478,
+   "same_second": false,
+   "symbol": "BEAR",
+   "name": "Luffy bear",
+   "added": 1798592567
+  },
+  "DimAvrBWU113C9Am9v1SSmw3HnqzsXEVhnqpKo8zBRVo": {
+   "mint": "DimAvrBWU113C9Am9v1SSmw3HnqzsXEVhnqpKo8zBRVo",
+   "created": 1798592040,
+   "ts": 1798592425,
+   "grad": 385,
+   "same_second": false,
+   "symbol": "DOGZ",
+   "name": "Dogz Radio",
+   "added": 1798592567
   }
  },
  "seen": {
@@ -189,12 +208,14 @@
   "Pbm4DdEsRwqdgECRPonxuusgboq2fu7eTJbkwi8pump": 1798591068,
   "HdfwLerU7mrqaFS3Z8TTcP3WM1PS6r613gcAtKmnpump": 1798591068,
   "B15BeikanNLQ79HQUBYjFuUN3o4sfBtpHj4oSevHpump": 1798591665,
-  "taUpBCZr8Ak9TeuVmTbx1zfg6eYvnotbF5XH3cnpump": 1798591665
+  "taUpBCZr8Ak9TeuVmTbx1zfg6eYvnotbF5XH3cnpump": 1798591665,
+  "3hbFpaGuP3r5b3QxrKvYk7rZwSpJwuE5TqyX9RjNpump": 1798592567,
+  "9DTj5qbvM25zXspa7qSGUW7L8fmn54YnhTvUb2bapump": 1798592567
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 464,
-  "slow": 155,
+  "events": 471,
+  "slow": 159,
   "hits": 0,
   "hits_list": []
  },
