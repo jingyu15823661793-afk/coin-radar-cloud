@@ -1,17 +1,6 @@
 {
  "cursor": 1798620256,
- "pending": {
-  "4JSB5jhw3BpRSUqSEZqTW1DiNA6bQvwxbAeyEEaDpump": {
-   "mint": "4JSB5jhw3BpRSUqSEZqTW1DiNA6bQvwxbAeyEEaDpump",
-   "created": 1798602162,
-   "ts": 1798620190,
-   "grad": 18028,
-   "same_second": false,
-   "symbol": "FTB",
-   "name": "fuck that bitch",
-   "added": 1798620437
-  }
- },
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -287,11 +276,12 @@
   "FtcucfQaQyKNAr1EJ8tEGTAK8QYU8HXc8JMrUS47yc3A": 1798620126,
   "7tXVvKQwCC147u7WSdJ1qAce3x8v8ffTosBG5Jaspump": 1798620126,
   "9xG9pVJ89avTeF2BCa2Gc5uoWKwH52oX8eoLt2Wi576h": 1798620437,
-  "DYY7mCTUSH7SoX7hLnUQUMQswB7xeJSGhU33SKzt9hSh": 1798620437
+  "DYY7mCTUSH7SoX7hLnUQUMQswB7xeJSGhU33SKzt9hSh": 1798620437,
+  "4JSB5jhw3BpRSUqSEZqTW1DiNA6bQvwxbAeyEEaDpump": 1798620722
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 719,
+  "events": 720,
   "slow": 263,
   "hits": 1,
   "hits_list": [
@@ -310,8 +300,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 300,
-   "last_ms": 1798620060000
+   "bars": 301,
+   "last_ms": 1798620540000
   }
  }
 }
