@@ -1,17 +1,6 @@
 {
- "cursor": 1798608381,
+ "cursor": 1798608674,
  "pending": {
-  "69QdxZBD6vSiz4gB7y6sAu1NFCFf3CCXKL2pMi62pump": {
-   "mint": "69QdxZBD6vSiz4gB7y6sAu1NFCFf3CCXKL2pMi62pump",
-   "created": 1798563207,
-   "ts": 1798607488,
-   "grad": 44281,
-   "same_second": false,
-   "symbol": "OTTER",
-   "name": "OTTERPRENEUR",
-   "added": 1798607505,
-   "retry": 2
-  },
   "7TeqXzCkxNwKAraZp85EEcMA9M8M75gy5QV2H8d3pump": {
    "mint": "7TeqXzCkxNwKAraZp85EEcMA9M8M75gy5QV2H8d3pump",
    "created": 1798565161,
@@ -21,7 +10,27 @@
    "symbol": "cap",
    "name": "dog wif cap",
    "added": 1798608081,
-   "retry": 1
+   "retry": 2
+  },
+  "QELXueomDXyhxqS9xn7R7zAQhvzxta1t3yjenQFpump": {
+   "mint": "QELXueomDXyhxqS9xn7R7zAQhvzxta1t3yjenQFpump",
+   "created": 1798605756,
+   "ts": 1798608484,
+   "grad": 2728,
+   "same_second": false,
+   "symbol": "Marcel",
+   "name": "Pope Leo XIV Cat",
+   "added": 1798608686
+  },
+  "FqiKxN63B63igz7e4pFHXaiFNUQWQez9i9rjx3xrpump": {
+   "mint": "FqiKxN63B63igz7e4pFHXaiFNUQWQez9i9rjx3xrpump",
+   "created": 1798608174,
+   "ts": 1798608674,
+   "grad": 500,
+   "same_second": false,
+   "symbol": "Bar",
+   "name": "Bar~",
+   "added": 1798608686
   }
  },
  "seen": {
@@ -255,12 +264,13 @@
   "JCTHN5z3cwAHQuK1GGHDjMm1kooJYufP5w2gtqdpKcLt": 1798606889,
   "CaoaBoxrZuNNnBF3hrtfjJZSdHigDKF6KBpbdeUWqSqD": 1798607505,
   "9E3f9KR2DpCEmPgN7Jzvs92b1KDNTaZFTeC5GpwSpump": 1798607505,
-  "F4jWyYBgL6hz6284WJpgZXHWsf7ijKqnMQyijLWupump": 1798607505
+  "F4jWyYBgL6hz6284WJpgZXHWsf7ijKqnMQyijLWupump": 1798607505,
+  "69QdxZBD6vSiz4gB7y6sAu1NFCFf3CCXKL2pMi62pump": 1798608686
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 630,
-  "slow": 220,
+  "events": 633,
+  "slow": 222,
   "hits": 1,
   "hits_list": [
    {
@@ -278,8 +288,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 226,
-   "last_ms": 1798608300000
+   "bars": 230,
+   "last_ms": 1798608600000
   }
  }
 }
