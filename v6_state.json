@@ -1,5 +1,5 @@
 {
- "cursor": 1798589548,
+ "cursor": 1798589786,
  "pending": {
   "E3ej5KHpZLku6xEDQosh56ykRwvL8CP1NDtoQ25qpump": {
    "mint": "E3ej5KHpZLku6xEDQosh56ykRwvL8CP1NDtoQ25qpump",
@@ -10,7 +10,7 @@
    "symbol": "vrl",
    "name": "VRL",
    "added": 1798589290,
-   "retry": 1
+   "retry": 2
   },
   "GUGZcnK3SW93jhVjGiGkuaLcywF9B2u32Ayn8hy5pump": {
    "mint": "GUGZcnK3SW93jhVjGiGkuaLcywF9B2u32Ayn8hy5pump",
@@ -21,27 +21,27 @@
    "symbol": "TOAD",
    "name": "The Toad Cat",
    "added": 1798589290,
-   "retry": 1
+   "retry": 2
   },
-  "BDuoxkANtohtpLpsra97eZ96eMr9rmWY46u5Actkpump": {
-   "mint": "BDuoxkANtohtpLpsra97eZ96eMr9rmWY46u5Actkpump",
-   "created": 1798587361,
-   "ts": 1798589270,
-   "grad": 1909,
+  "5iseZ8wMUsPoERUGKrT6haMKJanymuCP8vf9f5Dx5nBE": {
+   "mint": "5iseZ8wMUsPoERUGKrT6haMKJanymuCP8vf9f5Dx5nBE",
+   "created": 1798589271,
+   "ts": 1798589678,
+   "grad": 407,
    "same_second": false,
-   "symbol": "AI",
-   "name": "Alien Inu ",
-   "added": 1798589290
+   "symbol": "Bolt",
+   "name": "Bolt",
+   "added": 1798589896
   },
-  "EiLs4YwH7k4qUh8dwpXTZg2VxfNpnzaSz46y6K5pump": {
-   "mint": "EiLs4YwH7k4qUh8dwpXTZg2VxfNpnzaSz46y6K5pump",
-   "created": 1798588179,
-   "ts": 1798589340,
-   "grad": 1161,
+  "7ecFWDTC5ReafGqsuMDty8W2rKeBpSERnpwGTHu3pump": {
+   "mint": "7ecFWDTC5ReafGqsuMDty8W2rKeBpSERnpwGTHu3pump",
+   "created": 1798588546,
+   "ts": 1798589786,
+   "grad": 1240,
    "same_second": false,
-   "symbol": "CNN",
-   "name": "CNN Cat",
-   "added": 1798589570
+   "symbol": "$HUSS",
+   "name": "HUSS HUSS HUSS",
+   "added": 1798589896
   }
  },
  "seen": {
@@ -199,12 +199,14 @@
   "9L9PXib18595acYmqkWiYAg8vMsJSCC4hVcDkJJo4vk1": 1798589290,
   "4W4tVm9EFc4aqDu7HxcDKqVNfNogsrVrLX2WY3ozpump": 1798589290,
   "2mMFKQaqhCeSUAuAksmx6RBJDFSxqtjzo57GSAu6pump": 1798589290,
-  "AqVaCBbzUbgxEpP5ww7s9M171MA971524vtBjHUapump": 1798589570
+  "AqVaCBbzUbgxEpP5ww7s9M171MA971524vtBjHUapump": 1798589570,
+  "BDuoxkANtohtpLpsra97eZ96eMr9rmWY46u5Actkpump": 1798589896,
+  "EiLs4YwH7k4qUh8dwpXTZg2VxfNpnzaSz46y6K5pump": 1798589896
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 431,
-  "slow": 146,
+  "events": 435,
+  "slow": 148,
   "hits": 0,
   "hits_list": []
  },
