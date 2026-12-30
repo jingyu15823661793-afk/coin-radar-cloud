@@ -1,16 +1,6 @@
 {
- "cursor": 1798667218,
+ "cursor": 1798667437,
  "pending": {
-  "Gug9hFh8UqKsags3DzNXFGmtLe1e4SBbBA3YsnzNpump": {
-   "mint": "Gug9hFh8UqKsags3DzNXFGmtLe1e4SBbBA3YsnzNpump",
-   "created": 1798666806,
-   "ts": 1798667123,
-   "grad": 317,
-   "same_second": false,
-   "symbol": "🔥",
-   "name": "🔥",
-   "added": 1798667224
-  },
   "2m6pMxGJEHpTrwr22kpj1SpPj6sRkc1BETUJEfU4pump": {
    "mint": "2m6pMxGJEHpTrwr22kpj1SpPj6sRkc1BETUJEfU4pump",
    "created": 1798666830,
@@ -464,11 +454,12 @@
   "HdZ9Naj8ViKovz3mAYFSrgdcLYNocji2WXV8Hbsspump": 1798666918,
   "PF6g3DwLzdo7tQRd2Rf29Exh6tzpzbHifSW9P6upump": 1798666918,
   "GhTWrN6PWWFsEwVN5fM3b49UASs2GPH4HmMEsJiVpump": 1798667224,
-  "Ct8QzpmVXueRG9b3HPut2uKwUtouidMm33hCjMFnpump": 1798667224
+  "Ct8QzpmVXueRG9b3HPut2uKwUtouidMm33hCjMFnpump": 1798667224,
+  "Gug9hFh8UqKsags3DzNXFGmtLe1e4SBbBA3YsnzNpump": 1798667520
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 300,
+  "events": 303,
   "slow": 111,
   "hits": 0,
   "hits_list": []
