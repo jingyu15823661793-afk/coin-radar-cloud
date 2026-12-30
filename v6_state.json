@@ -1,18 +1,6 @@
 {
  "cursor": 1798628147,
- "pending": {
-  "5CLevPkZuDjo66ew8Fs8m3Sm6nXtxnrtL35P21MTpump": {
-   "mint": "5CLevPkZuDjo66ew8Fs8m3Sm6nXtxnrtL35P21MTpump",
-   "created": 1798627466,
-   "ts": 1798627777,
-   "grad": 311,
-   "same_second": false,
-   "symbol": "ch",
-   "name": "chair",
-   "added": 1798627894,
-   "retry": 2
-  }
- },
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -307,7 +295,8 @@
   "C9HrwpGby3EPcKqU6FbAhgso7emMF1dgdjBZQ9Ytpump": 1798626679,
   "EEbEqdJxBVKAFfEAmUKAsVgXL5NTvSC2QBXjUAbhpump": 1798626998,
   "H5794sRZFstJkfk7kZTeH75nWnfE4bUznTbTV2bhpump": 1798627894,
-  "8oYkyaGfWJA9fLf7Qp4Yhceq6PZgCgauAzzSEHuTpump": 1798628481
+  "8oYkyaGfWJA9fLf7Qp4Yhceq6PZgCgauAzzSEHuTpump": 1798628481,
+  "5CLevPkZuDjo66ew8Fs8m3Sm6nXtxnrtL35P21MTpump": 1798628786
  },
  "stat": {
   "day": "2026-12-30",
