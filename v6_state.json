@@ -1,17 +1,6 @@
 {
- "cursor": 1798611165,
+ "cursor": 1798611607,
  "pending": {
-  "9QvVTA4fq3yDAfJYDuivCXsqkwGV9qeQGRmbzkutpump": {
-   "mint": "9QvVTA4fq3yDAfJYDuivCXsqkwGV9qeQGRmbzkutpump",
-   "created": 1798608399,
-   "ts": 1798610676,
-   "grad": 2277,
-   "same_second": false,
-   "symbol": "MGC",
-   "name": "Mountain Coin",
-   "added": 1798610810,
-   "retry": 2
-  },
   "CJftBtR5DnYFne7r4SignugAEvamrMDAqFSW87YGpump": {
    "mint": "CJftBtR5DnYFne7r4SignugAEvamrMDAqFSW87YGpump",
    "created": 1798610276,
@@ -21,17 +10,17 @@
    "symbol": "RETIRE",
    "name": "Retire Before 2027",
    "added": 1798611092,
-   "retry": 1
+   "retry": 2
   },
-  "2c9P1qnDdtaQs14RVawFotDaJ5Rzv6KwpRdjKPRPpump": {
-   "mint": "2c9P1qnDdtaQs14RVawFotDaJ5Rzv6KwpRdjKPRPpump",
-   "created": 1798609419,
-   "ts": 1798611165,
-   "grad": 1746,
+  "27xJHWptynSuRf2ncqudcrGaT6jYMmext8mcmE5dpump": {
+   "mint": "27xJHWptynSuRf2ncqudcrGaT6jYMmext8mcmE5dpump",
+   "created": 1798610951,
+   "ts": 1798611499,
+   "grad": 548,
    "same_second": false,
-   "symbol": "68",
-   "name": "68coin",
-   "added": 1798611427
+   "symbol": "SNO",
+   "name": "Snow Cat",
+   "added": 1798611691
   }
  },
  "seen": {
@@ -277,12 +266,14 @@
   "8xab2xMFLCSVdAjTkACoCGb7Z8KSQRxgJnTK2aerpump": 1798611092,
   "4QAGerCDFgmqK4Zt7d6zBhxPRCkj1zm53g2L9zkspump": 1798611427,
   "hDpn6kRdqTn6AgdDc1UAgL6uhjjjfpXPJh7hLqnpump": 1798611427,
-  "4jsoKVbHXgb2ywD9dnHUwwPXSGxTeSB81XmDSzx3pump": 1798611427
+  "4jsoKVbHXgb2ywD9dnHUwwPXSGxTeSB81XmDSzx3pump": 1798611427,
+  "9QvVTA4fq3yDAfJYDuivCXsqkwGV9qeQGRmbzkutpump": 1798611691,
+  "2c9P1qnDdtaQs14RVawFotDaJ5Rzv6KwpRdjKPRPpump": 1798611691
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 653,
-  "slow": 233,
+  "events": 656,
+  "slow": 234,
   "hits": 1,
   "hits_list": [
    {
@@ -300,8 +291,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 251,
-   "last_ms": 1798611120000
+   "bars": 254,
+   "last_ms": 1798611660000
   }
  }
 }
