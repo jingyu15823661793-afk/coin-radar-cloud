@@ -1,28 +1,6 @@
 {
- "cursor": 1798670199,
+ "cursor": 1798670514,
  "pending": {
-  "pacuiodP488zuq2nRCaunvZhnGGnPSaAUJTuxBCpump": {
-   "mint": "pacuiodP488zuq2nRCaunvZhnGGnPSaAUJTuxBCpump",
-   "created": 1798656583,
-   "ts": 1798669406,
-   "grad": 12823,
-   "same_second": false,
-   "symbol": "$SUSDUCK",
-   "name": "SUS DUCK 🦆",
-   "added": 1798669638,
-   "retry": 2
-  },
-  "FT3ut7T7ywnwFFHfbXuJsz9fBNA7jpEAwnvNtdu9pump": {
-   "mint": "FT3ut7T7ywnwFFHfbXuJsz9fBNA7jpEAwnvNtdu9pump",
-   "created": 1798668933,
-   "ts": 1798669407,
-   "grad": 474,
-   "same_second": false,
-   "symbol": "NAPCEO",
-   "name": "Chief Nap Officer",
-   "added": 1798669638,
-   "retry": 2
-  },
   "JAWZgS5v9dteH49KvRLroF3wCRggrnvasCTKV7KQpump": {
    "mint": "JAWZgS5v9dteH49KvRLroF3wCRggrnvasCTKV7KQpump",
    "created": 1798662027,
@@ -32,7 +10,27 @@
    "symbol": "P27",
    "name": "PROJECT2027",
    "added": 1798669933,
-   "retry": 1
+   "retry": 2
+  },
+  "6NgUd7opb4QWCvegBrCFkoiiEdGwqYCscvtpujJNpump": {
+   "mint": "6NgUd7opb4QWCvegBrCFkoiiEdGwqYCscvtpujJNpump",
+   "created": 1798670172,
+   "ts": 1798670481,
+   "grad": 309,
+   "same_second": false,
+   "symbol": "PFN",
+   "name": "Pumpfun news",
+   "added": 1798670530
+  },
+  "HqFd7VT3reivCS3eSpmaLQoL37ghwAUW6UFJvr4Npump": {
+   "mint": "HqFd7VT3reivCS3eSpmaLQoL37ghwAUW6UFJvr4Npump",
+   "created": 1798670030,
+   "ts": 1798670514,
+   "grad": 484,
+   "same_second": false,
+   "symbol": "SPARROW",
+   "name": "Jack Sparrow",
+   "added": 1798670530
   }
  },
  "seen": {
@@ -488,12 +486,14 @@
   "3pbemTY41A6u6h46eWDwE8uXQqNYMxuNTYrXcUaS9aHr": 1798669638,
   "Gcm2aFY8r8cGpZZNRva6J7pUEiKyCifCkqVNqwBwpump": 1798669933,
   "E3TWBcUb467SZP7HTUttDyhBakqrzbz1PA9Lyp1vRkdm": 1798670268,
-  "4jWBwWG6T4K99RbMtACWsXvmGVqsvSJmfDVBbF2Mpump": 1798670268
+  "4jWBwWG6T4K99RbMtACWsXvmGVqsvSJmfDVBbF2Mpump": 1798670268,
+  "pacuiodP488zuq2nRCaunvZhnGGnPSaAUJTuxBCpump": 1798670530,
+  "FT3ut7T7ywnwFFHfbXuJsz9fBNA7jpEAwnvNtdu9pump": 1798670530
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 343,
-  "slow": 123,
+  "events": 346,
+  "slow": 125,
   "hits": 0,
   "hits_list": []
  },
