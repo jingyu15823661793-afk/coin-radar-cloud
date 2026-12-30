@@ -1,17 +1,6 @@
 {
- "cursor": 1798674319,
+ "cursor": 1798674693,
  "pending": {
-  "AQu4RJYC7Vfg7dp8pBekDSFhfpx3ixhcDQCWovMD6kJk": {
-   "mint": "AQu4RJYC7Vfg7dp8pBekDSFhfpx3ixhcDQCWovMD6kJk",
-   "created": 1798673338,
-   "ts": 1798673768,
-   "grad": 430,
-   "same_second": false,
-   "symbol": "NACHO",
-   "name": "Spicy Nacho",
-   "added": 1798673818,
-   "retry": 2
-  },
   "6ubomHirT9YJD4TDhFpkmByn1E4NfBtZsV98XADbpump": {
    "mint": "6ubomHirT9YJD4TDhFpkmByn1E4NfBtZsV98XADbpump",
    "created": 1798672709,
@@ -20,17 +9,18 @@
    "same_second": false,
    "symbol": "MGOAT",
    "name": "MoonGoat",
-   "added": 1798674421
+   "added": 1798674421,
+   "retry": 1
   },
-  "vUAbvsjytEvnBbSSVYyZUe2oRS4nH4ZnqaniMJBxFi9": {
-   "mint": "vUAbvsjytEvnBbSSVYyZUe2oRS4nH4ZnqaniMJBxFi9",
-   "created": 1798652954,
-   "ts": 1798674248,
-   "grad": 21294,
+  "3ncovMmTbzbHv2P9HYYuFpGHxyAG7My4b9cvSfDWSBjA": {
+   "mint": "3ncovMmTbzbHv2P9HYYuFpGHxyAG7My4b9cvSfDWSBjA",
+   "created": 1798674113,
+   "ts": 1798674693,
+   "grad": 580,
    "same_second": false,
-   "symbol": "SosCuba",
-   "name": "#SOSCuba",
-   "added": 1798674421
+   "symbol": "泵人生",
+   "name": "泵人生",
+   "added": 1798674723
   }
  },
  "seen": {
@@ -502,12 +492,14 @@
   "6g8DQJDobwYgCcx7msFuuNYqydMwNc26Rc99bruhpump": 1798672955,
   "4PZzHhLsLFJcskmVmqA3rED7Lfrft3kbaAQiVTRTpump": 1798673235,
   "JBWbK21cZgChc11XH22EarBnQCizFSyPoCXZJ3M1pump": 1798673558,
-  "9C4k38fH285k2xQEUhWZY23rZtvNSWKQrmkfAV78nGhr": 1798673818
+  "9C4k38fH285k2xQEUhWZY23rZtvNSWKQrmkfAV78nGhr": 1798673818,
+  "AQu4RJYC7Vfg7dp8pBekDSFhfpx3ixhcDQCWovMD6kJk": 1798674723,
+  "vUAbvsjytEvnBbSSVYyZUe2oRS4nH4ZnqaniMJBxFi9": 1798674723
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 374,
-  "slow": 139,
+  "events": 377,
+  "slow": 140,
   "hits": 1,
   "hits_list": [
    {
@@ -534,8 +526,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 30,
-   "last_ms": 1798674420000
+   "bars": 35,
+   "last_ms": 1798674720000
   }
  }
 }
