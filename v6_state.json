@@ -1,25 +1,25 @@
 {
- "cursor": 1798672549,
+ "cursor": 1798672938,
  "pending": {
-  "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
-   "mint": "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump",
-   "created": 1798672044,
-   "ts": 1798672396,
-   "grad": 352,
+  "4PZzHhLsLFJcskmVmqA3rED7Lfrft3kbaAQiVTRTpump": {
+   "mint": "4PZzHhLsLFJcskmVmqA3rED7Lfrft3kbaAQiVTRTpump",
+   "created": 1798671627,
+   "ts": 1798672648,
+   "grad": 1021,
    "same_second": false,
-   "symbol": "CRYPTOK",
-   "name": "Cryptok",
-   "added": 1798672600
+   "symbol": "FINALS",
+   "name": "NBA Finals 2027",
+   "added": 1798672955
   },
-  "6g8DQJDobwYgCcx7msFuuNYqydMwNc26Rc99bruhpump": {
-   "mint": "6g8DQJDobwYgCcx7msFuuNYqydMwNc26Rc99bruhpump",
-   "created": 1798672215,
-   "ts": 1798672549,
-   "grad": 334,
+  "JBWbK21cZgChc11XH22EarBnQCizFSyPoCXZJ3M1pump": {
+   "mint": "JBWbK21cZgChc11XH22EarBnQCizFSyPoCXZJ3M1pump",
+   "created": 1798493443,
+   "ts": 1798672938,
+   "grad": 179495,
    "same_second": false,
-   "symbol": "SHIP",
-   "name": "Ship",
-   "added": 1798672600
+   "symbol": "grug",
+   "name": "GRUG",
+   "added": 1798672955
   }
  },
  "seen": {
@@ -486,14 +486,23 @@
   "4q7YxjYiAcvF51PHZEyrLnYXEKhZoQnvoRPpLs6ypump": 1798672047,
   "99LoWoXZuuiUeX9YYR1KT62eebaRG1EEFTQedmjeicsU": 1798672327,
   "HJJ19HYd9BDBpJZmZhv63q9iBf8syt4hohBWFjhpump": 1798672327,
-  "F44yNBhnimGASBt5285FQmdxdNDd387P8ZZgaR1Zpump": 1798672600
+  "F44yNBhnimGASBt5285FQmdxdNDd387P8ZZgaR1Zpump": 1798672600,
+  "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": 1798672955,
+  "6g8DQJDobwYgCcx7msFuuNYqydMwNc26Rc99bruhpump": 1798672955
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 360,
-  "slow": 133,
-  "hits": 0,
-  "hits_list": []
+  "events": 363,
+  "slow": 135,
+  "hits": 1,
+  "hits_list": [
+   {
+    "mint": "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump",
+    "symbol": "CRYPTOK",
+    "mcap_g5": 116464.51,
+    "ts": 1798672955
+   }
+  ]
  },
  "track": {
   "8z55XXNPSr6XDAuEyDgaVYgqvMmeVAgpTexAXLGzpump": {
@@ -504,6 +513,15 @@
    "added": 1798594091,
    "bars": 510,
    "last_ms": 1798672380000
+  },
+  "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
+   "sym": "CRYPTOK",
+   "entry_ts": 1798672696,
+   "mcap_g5": 116464.51,
+   "until": 1798759096,
+   "added": 1798672955,
+   "bars": 5,
+   "last_ms": 1798672920000
   }
  }
 }
