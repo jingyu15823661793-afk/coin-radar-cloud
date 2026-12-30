@@ -1,28 +1,6 @@
 {
- "cursor": 1798595163,
+ "cursor": 1798595599,
  "pending": {
-  "8nibsiVFjr83MwCXe26xvwg1mZNCfh3P5Vq2MSytpump": {
-   "mint": "8nibsiVFjr83MwCXe26xvwg1mZNCfh3P5Vq2MSytpump",
-   "created": 1798594038,
-   "ts": 1798594400,
-   "grad": 362,
-   "same_second": false,
-   "symbol": "100M",
-   "name": "100M Before 2027",
-   "added": 1798594680,
-   "retry": 2
-  },
-  "ExkLgkAb9VpoVUecoGpu2a7cfauAsR2PS3L8Xt5Upump": {
-   "mint": "ExkLgkAb9VpoVUecoGpu2a7cfauAsR2PS3L8Xt5Upump",
-   "created": 1798590510,
-   "ts": 1798594519,
-   "grad": 4009,
-   "same_second": false,
-   "symbol": "XRPCB",
-   "name": "XRP CROSS BORDER",
-   "added": 1798594680,
-   "retry": 2
-  },
   "D7ivSqmYg698vbApnRKHhoLfa9RjBx3pEUfVBDxepump": {
    "mint": "D7ivSqmYg698vbApnRKHhoLfa9RjBx3pEUfVBDxepump",
    "created": 1798594408,
@@ -32,7 +10,7 @@
    "symbol": "Skynet",
    "name": "SKYNET",
    "added": 1798594969,
-   "retry": 1
+   "retry": 2
   }
  },
  "seen": {
@@ -216,11 +194,13 @@
   "G3Y5bAAwVAbwsQoQF2RqcNcTJr15ERsfmUwJVvP6pump": 1798594680,
   "E55Nzqcobk7YU8tE3YpgbGAJT1Meh2Jg8evfbsbUpump": 1798595280,
   "32ssA5BTUBhobKaxmJm2RH6gN1rwF1rjDwoocK3Npump": 1798595280,
-  "BQbQpzYiRkUFCAr4nA5CeRAFQEL1eFPXRGY9Shimpump": 1798595280
+  "BQbQpzYiRkUFCAr4nA5CeRAFQEL1eFPXRGY9Shimpump": 1798595280,
+  "8nibsiVFjr83MwCXe26xvwg1mZNCfh3P5Vq2MSytpump": 1798595619,
+  "ExkLgkAb9VpoVUecoGpu2a7cfauAsR2PS3L8Xt5Upump": 1798595619
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 505,
+  "events": 508,
   "slow": 171,
   "hits": 1,
   "hits_list": [
@@ -239,8 +219,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 24,
-   "last_ms": 1798595220000
+   "bars": 30,
+   "last_ms": 1798595580000
   }
  }
 }
