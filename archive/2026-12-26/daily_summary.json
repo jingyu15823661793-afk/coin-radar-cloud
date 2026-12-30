@@ -1,0 +1,174 @@
+{
+  "label": "12-24 15:22 ~ 12-25 15:22（北京·全满24h）",
+  "start_ts": 1798096935,
+  "end_ts": 1798183335,
+  "pushed": {
+    "n": 56,
+    "settled": 0,
+    "win": 0,
+    "loss": 0,
+    "win_pct": 0,
+    "loss_pct": 0,
+    "net": 0,
+    "avg": 0,
+    "big10": 0,
+    "big100": 0,
+    "peak_max": 0
+  },
+  "missed": {
+    "n": 55,
+    "settled": 55,
+    "win": 27,
+    "loss": 28,
+    "win_pct": 49.1,
+    "loss_pct": 50.9,
+    "net": 25,
+    "avg": 0.45,
+    "big10": 9,
+    "big100": 3,
+    "peak_max": 353.4
+  },
+  "big3": 17,
+  "big10": 9,
+  "big100": 3,
+  "reason_cnt": {
+    "未判": 9,
+    "毕业<200秒(瞬拉出货)": 4,
+    "毕业200~300秒(灰区)": 2,
+    "毕业<200秒(瞬拉出货);推送价>2.2万(太贵)": 1,
+    "生死关·一秒买光": 1
+  },
+  "top_missed": [
+    {
+      "mint": "3Qn9FfUGfmp9WEgtR2v1KgSzNe9XtwD7XxYAceSRnARa",
+      "symbol": "WITCH",
+      "pm": 353.42138364779873,
+      "mcap5": 1.59,
+      "grad": 2485.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "38UNr5aXkvtWt5BnCkZPytCwA6vKEwb2oxuAxQ87pump",
+      "symbol": "PUNCHBOII",
+      "pm": 236.25675675675677,
+      "mcap5": 1.48,
+      "grad": 37316.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "6bctRewKLjwwx8GqeRB1iywLgQz2HZGVjKKMNouZpump",
+      "symbol": "GOAT",
+      "pm": 112.62249804108846,
+      "mcap5": 2156.81,
+      "grad": 76059.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "S4SrgM8TFpEchUCcDDQ6Qf69pjqxmernW1HJLg2pump",
+      "symbol": "Anthropic",
+      "pm": 69.15740167280993,
+      "mcap5": 1663.07,
+      "grad": 65966.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "HRn5oQzYwF34Ho83eSnTKo3vyoqkGDzjCro4Gk5duwxb",
+      "symbol": "Coca-Cola",
+      "pm": 35.132901517658745,
+      "mcap5": 1692.08,
+      "grad": 76672.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "rr8y7p1cEP3bZekTnTW1kU7uzZedxB2w3YSb8qipump",
+      "symbol": "Anthropic",
+      "pm": 25.091998463090146,
+      "mcap5": 1665.68,
+      "grad": 65860.0,
+      "dec": "推送",
+      "reasons": []
+    },
+    {
+      "mint": "2FimStHzEEKVLBs9Z5iH8sthENYadHQMNJhzzkASpump",
+      "symbol": "KEKIUS",
+      "pm": 16.32100001318538,
+      "mcap5": 117554.45,
+      "grad": 0.0,
+      "dec": "不推送",
+      "reasons": [
+        "生死关·一秒买光"
+      ]
+    },
+    {
+      "mint": "55rEtV7TBfkbdparyhovSAUY2a8fQ5MpWdgtA2R4SL8y",
+      "symbol": "FLY",
+      "pm": 11.71641791044776,
+      "mcap5": 0.67,
+      "grad": 178.0,
+      "dec": "不推送",
+      "reasons": [
+        "毕业<200秒(瞬拉出货)"
+      ]
+    },
+    {
+      "mint": "CYqsJ3WtxHnjPEr5r2tt4AG71gPsJtPu2DoNBy9D4yts",
+      "symbol": "TOOTH",
+      "pm": 11.173333333333334,
+      "mcap5": 1.5,
+      "grad": 130.0,
+      "dec": "不推送",
+      "reasons": [
+        "毕业<200秒(瞬拉出货)"
+      ]
+    },
+    {
+      "mint": "EVpgJMGtGDThZkrvcQbNZXvBq3yTQEP9Qg9dRJcjpump",
+      "symbol": "Ross",
+      "pm": 7.856952761144378,
+      "mcap5": 15.03,
+      "grad": 33609.0,
+      "dec": "推送",
+      "reasons": []
+    }
+  ],
+  "archive": {
+    "runs": 3,
+    "coins": 25,
+    "records": 158,
+    "calls": 204,
+    "ptkey": false,
+    "limited": false
+  },
+  "table_health": {
+    "checked_at": 1798269390,
+    "tables_as_of": "2026-12-26T00:39:11Z",
+    "lag_min": 397,
+    "fresh": false,
+    "paused": false,
+    "price_source": "self_mcap5",
+    "grad_source": "self_grad",
+    "self_mcap5_min": 1000.0,
+    "self_mcap5_count": 14134,
+    "reason": "数据商补账滞后，已由自记第5分真价接管；推前活着检查=开(现价<自记价70%或塌池不推)",
+    "mode": "live"
+  },
+  "table_health_line": "价源=自记第5分真价（近24小时有效 14134 币，不足1000刀不推）；数据商慢账停在 12-26 08:39（落后 397 分钟），不影响推送",
+  "cloud_health": {
+    "ok_main": true,
+    "ok_m5": true,
+    "ok_fast": true,
+    "hb_age": 5,
+    "m5_age": 6,
+    "fast_age": 6,
+    "checks_24h": 204,
+    "alerts_24h": 28
+  },
+  "cloud_health_line": "主轮回写正常（5分钟前）·自记价正常（6分钟前）·推后快查在线（6分钟前），近24h复查 204 次、塌池提醒 28 条",
+  "coin_fix_calls": 120,
+  "version": "v4.2-20261224"
+}
