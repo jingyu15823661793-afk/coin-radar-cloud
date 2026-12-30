@@ -1,37 +1,6 @@
 {
- "cursor": 1798590766,
- "pending": {
-  "9D1vMKCHxfQBju7bqTCMuYQTetGdkRZT4NZ3buHUpump": {
-   "mint": "9D1vMKCHxfQBju7bqTCMuYQTetGdkRZT4NZ3buHUpump",
-   "created": 1798589919,
-   "ts": 1798590490,
-   "grad": 571,
-   "same_second": false,
-   "symbol": "SIR",
-   "name": "Self-Improving Replicator",
-   "added": 1798590778
-  },
-  "Pbm4DdEsRwqdgECRPonxuusgboq2fu7eTJbkwi8pump": {
-   "mint": "Pbm4DdEsRwqdgECRPonxuusgboq2fu7eTJbkwi8pump",
-   "created": 1798588390,
-   "ts": 1798590563,
-   "grad": 2173,
-   "same_second": false,
-   "symbol": "oracle",
-   "name": "oracle",
-   "added": 1798590778
-  },
-  "HdfwLerU7mrqaFS3Z8TTcP3WM1PS6r613gcAtKmnpump": {
-   "mint": "HdfwLerU7mrqaFS3Z8TTcP3WM1PS6r613gcAtKmnpump",
-   "created": 1798590328,
-   "ts": 1798590725,
-   "grad": 397,
-   "same_second": false,
-   "symbol": "Bolt",
-   "name": "Bolt",
-   "added": 1798590778
-  }
- },
+ "cursor": 1798590841,
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -193,11 +162,14 @@
   "E3ej5KHpZLku6xEDQosh56ykRwvL8CP1NDtoQ25qpump": 1798590198,
   "GUGZcnK3SW93jhVjGiGkuaLcywF9B2u32Ayn8hy5pump": 1798590198,
   "5iseZ8wMUsPoERUGKrT6haMKJanymuCP8vf9f5Dx5nBE": 1798590198,
-  "7ecFWDTC5ReafGqsuMDty8W2rKeBpSERnpwGTHu3pump": 1798590778
+  "7ecFWDTC5ReafGqsuMDty8W2rKeBpSERnpwGTHu3pump": 1798590778,
+  "9D1vMKCHxfQBju7bqTCMuYQTetGdkRZT4NZ3buHUpump": 1798591068,
+  "Pbm4DdEsRwqdgECRPonxuusgboq2fu7eTJbkwi8pump": 1798591068,
+  "HdfwLerU7mrqaFS3Z8TTcP3WM1PS6r613gcAtKmnpump": 1798591068
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 449,
+  "events": 452,
   "slow": 151,
   "hits": 0,
   "hits_list": []
