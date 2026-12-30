@@ -1,16 +1,6 @@
 {
- "cursor": 1798648634,
+ "cursor": 1798648872,
  "pending": {
-  "cmpFtHXP2iEAjfkmtyozEtrX4MFxQS7ZDfinbHTpump": {
-   "mint": "cmpFtHXP2iEAjfkmtyozEtrX4MFxQS7ZDfinbHTpump",
-   "created": 1798647962,
-   "ts": 1798648357,
-   "grad": 395,
-   "same_second": false,
-   "symbol": "貓",
-   "name": "Māo",
-   "added": 1798648660
-  },
   "Db6EZJNZQDP3JefaQrJp4wYafCFEBksyEUam2Dwvpump": {
    "mint": "Db6EZJNZQDP3JefaQrJp4wYafCFEBksyEUam2Dwvpump",
    "created": 1798648031,
@@ -19,7 +9,8 @@
    "same_second": false,
    "symbol": "犬",
    "name": "Chinese Inu",
-   "added": 1798648660
+   "added": 1798648660,
+   "retry": 1
   },
   "F7xGxwPjgvu4JVWUki986Y1SchwZsGydPDhnfGmmpump": {
    "mint": "F7xGxwPjgvu4JVWUki986Y1SchwZsGydPDhnfGmmpump",
@@ -29,7 +20,8 @@
    "same_second": false,
    "symbol": "FERSPE",
    "name": "Feral Specter",
-   "added": 1798648660
+   "added": 1798648660,
+   "retry": 1
   },
   "EzeUdn7BD9teiac3K4YMkZn82pg2tEEibYLfj9w1pump": {
    "mint": "EzeUdn7BD9teiac3K4YMkZn82pg2tEEibYLfj9w1pump",
@@ -40,6 +32,26 @@
    "symbol": "AITN",
    "name": "AI Trenches Network",
    "added": 1798648660
+  },
+  "4LAf8x7NWoW4miCJwgCS2by6w5M2MEsfMEvbZFospump": {
+   "mint": "4LAf8x7NWoW4miCJwgCS2by6w5M2MEsfMEvbZFospump",
+   "created": 1798636393,
+   "ts": 1798648870,
+   "grad": 12477,
+   "same_second": false,
+   "symbol": "Neinhorn",
+   "name": "Neinhorn",
+   "added": 1798648937
+  },
+  "7xbEjhSgKS1gv1CAhYFBsQ91Q7cpqTnj43gB8CmHpump": {
+   "mint": "7xbEjhSgKS1gv1CAhYFBsQ91Q7cpqTnj43gB8CmHpump",
+   "created": 1798643379,
+   "ts": 1798648872,
+   "grad": 5493,
+   "same_second": false,
+   "symbol": "FLAPITO",
+   "name": "FLAPITO",
+   "added": 1798648937
   }
  },
  "seen": {
@@ -380,12 +392,13 @@
   "7Yp4DXhnYBexitS7wqFWvR4tGSMH5Goi8VpKBH3Lpump": 1798647724,
   "13knVooD9fpt6U5mVzgD3MtqR5PvbnQ3WPPRQriYpump": 1798648065,
   "55NALjggRCXTETKTq1q2nmeZFt3vacoAQW7Cxumhpump": 1798648355,
-  "DfP4SreNKrPvYk2BHRg1LfKcEdjfHEism2ivprg7pump": 1798648660
+  "DfP4SreNKrPvYk2BHRg1LfKcEdjfHEism2ivprg7pump": 1798648660,
+  "cmpFtHXP2iEAjfkmtyozEtrX4MFxQS7ZDfinbHTpump": 1798648937
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 20,
-  "slow": 9,
+  "events": 25,
+  "slow": 11,
   "hits": 0,
   "hits_list": []
  },
