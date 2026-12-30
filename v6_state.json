@@ -1,15 +1,15 @@
 {
- "cursor": 1798628978,
+ "cursor": 1798629185,
  "pending": {
-  "AhXUagGEMQcpVSjtVKesLEGyognRhAA37tBAYrfspump": {
-   "mint": "AhXUagGEMQcpVSjtVKesLEGyognRhAA37tBAYrfspump",
-   "created": 1798626843,
-   "ts": 1798628793,
-   "grad": 1950,
+  "6vhc8Njf3zuq2xe6Jq2MXAZ4x5pvNZxnqHwpBEZapump": {
+   "mint": "6vhc8Njf3zuq2xe6Jq2MXAZ4x5pvNZxnqHwpBEZapump",
+   "created": 1798626709,
+   "ts": 1798629104,
+   "grad": 2395,
    "same_second": false,
-   "symbol": "testosterone",
-   "name": "testosterone",
-   "added": 1798629092
+   "symbol": "$ABU",
+   "name": "ABU SPIDER",
+   "added": 1798629405
   }
  },
  "seen": {
@@ -307,12 +307,13 @@
   "EEbEqdJxBVKAFfEAmUKAsVgXL5NTvSC2QBXjUAbhpump": 1798626998,
   "H5794sRZFstJkfk7kZTeH75nWnfE4bUznTbTV2bhpump": 1798627894,
   "8oYkyaGfWJA9fLf7Qp4Yhceq6PZgCgauAzzSEHuTpump": 1798628481,
-  "5CLevPkZuDjo66ew8Fs8m3Sm6nXtxnrtL35P21MTpump": 1798628786
+  "5CLevPkZuDjo66ew8Fs8m3Sm6nXtxnrtL35P21MTpump": 1798628786,
+  "AhXUagGEMQcpVSjtVKesLEGyognRhAA37tBAYrfspump": 1798629405
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 763,
-  "slow": 283,
+  "events": 766,
+  "slow": 284,
   "hits": 1,
   "hits_list": [
    {
@@ -330,8 +331,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 339,
-   "last_ms": 1798629060000
+   "bars": 340,
+   "last_ms": 1798629300000
   }
  }
 }
