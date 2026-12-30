@@ -1,16 +1,15 @@
 {
- "cursor": 1798660016,
+ "cursor": 1798660304,
  "pending": {
-  "B9Rw3VX2YVxWxTfRpidmbRYFXoF5nddasxyf6GDGpump": {
-   "mint": "B9Rw3VX2YVxWxTfRpidmbRYFXoF5nddasxyf6GDGpump",
-   "created": 1798658651,
-   "ts": 1798659233,
-   "grad": 582,
+  "2JnCY9AYLXELdQufLeda2NCubNed5TbMEnUxugVipump": {
+   "mint": "2JnCY9AYLXELdQufLeda2NCubNed5TbMEnUxugVipump",
+   "created": 1798658869,
+   "ts": 1798660304,
+   "grad": 1435,
    "same_second": false,
-   "symbol": "SILO27",
-   "name": "SILO27",
-   "added": 1798659449,
-   "retry": 2
+   "symbol": "ISLANDERS",
+   "name": "Islanders",
+   "added": 1798660336
   }
  },
  "seen": {
@@ -414,12 +413,13 @@
   "6kB76iKMyvJq9zgUarevRVcWzLsE1ek6WQ37StfRpump": 1798657967,
   "2okcdcu9kuX4vUhBPEkAif8HRjsoCd71JzbR7MXjpump": 1798658567,
   "5mBGLdrByWdisWhEGB1J5BSAoTBzVZk5VhwyqM3y9h4K": 1798659756,
-  "Ct4pE5fsCRbMuHg6zfVx4tsob6i7WkqNzzSAurdXpump": 1798659756
+  "Ct4pE5fsCRbMuHg6zfVx4tsob6i7WkqNzzSAurdXpump": 1798659756,
+  "B9Rw3VX2YVxWxTfRpidmbRYFXoF5nddasxyf6GDGpump": 1798660336
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 209,
-  "slow": 69,
+  "events": 212,
+  "slow": 70,
   "hits": 0,
   "hits_list": []
  },
@@ -430,8 +430,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 494,
-   "last_ms": 1798659960000
+   "bars": 495,
+   "last_ms": 1798660260000
   }
  }
 }
