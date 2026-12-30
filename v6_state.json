@@ -1,26 +1,25 @@
 {
- "cursor": 1798596235,
+ "cursor": 1798596644,
  "pending": {
-  "BkEZhKygy674emmurSuCmzRHDMzqkrCnR1RUy4QCE6gq": {
-   "mint": "BkEZhKygy674emmurSuCmzRHDMzqkrCnR1RUy4QCE6gq",
-   "created": 1798595349,
-   "ts": 1798595829,
-   "grad": 480,
+  "4J3pGYYtoUv6eXfk3mN9t2mKxB3draV3fYLtNxW2pump": {
+   "mint": "4J3pGYYtoUv6eXfk3mN9t2mKxB3draV3fYLtNxW2pump",
+   "created": 1798595439,
+   "ts": 1798596559,
+   "grad": 1120,
    "same_second": false,
-   "symbol": "HIPPO",
-   "name": "Hippo",
-   "added": 1798595902,
-   "retry": 2
+   "symbol": "Bill",
+   "name": "Bill",
+   "added": 1798596808
   },
-  "JSBXcWWtt2y4hJeMfgyyqXaeLPeycpYKSeL4bzTpump": {
-   "mint": "JSBXcWWtt2y4hJeMfgyyqXaeLPeycpYKSeL4bzTpump",
-   "created": 1798595801,
-   "ts": 1798596235,
-   "grad": 434,
+  "mnss3nh9YDprzSJYBEMQpkw41jhm53PLkiN79Mfpump": {
+   "mint": "mnss3nh9YDprzSJYBEMQpkw41jhm53PLkiN79Mfpump",
+   "created": 1798595934,
+   "ts": 1798596604,
+   "grad": 670,
    "same_second": false,
-   "symbol": "GUAPO",
-   "name": "My Little Pony",
-   "added": 1798596505
+   "symbol": "QUANT",
+   "name": "QUANTPERP",
+   "added": 1798596808
   }
  },
  "seen": {
@@ -208,12 +207,14 @@
   "8nibsiVFjr83MwCXe26xvwg1mZNCfh3P5Vq2MSytpump": 1798595619,
   "ExkLgkAb9VpoVUecoGpu2a7cfauAsR2PS3L8Xt5Upump": 1798595619,
   "D7ivSqmYg698vbApnRKHhoLfa9RjBx3pEUfVBDxepump": 1798595902,
-  "6qVqJ69owCKmdUVz2w2wy1iaymdp1q8dbEjLSNmWH8au": 1798596184
+  "6qVqJ69owCKmdUVz2w2wy1iaymdp1q8dbEjLSNmWH8au": 1798596184,
+  "BkEZhKygy674emmurSuCmzRHDMzqkrCnR1RUy4QCE6gq": 1798596808,
+  "JSBXcWWtt2y4hJeMfgyyqXaeLPeycpYKSeL4bzTpump": 1798596808
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 513,
-  "slow": 174,
+  "events": 516,
+  "slow": 176,
   "hits": 1,
   "hits_list": [
    {
@@ -231,8 +232,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 45,
-   "last_ms": 1798596480000
+   "bars": 50,
+   "last_ms": 1798596780000
   }
  }
 }
