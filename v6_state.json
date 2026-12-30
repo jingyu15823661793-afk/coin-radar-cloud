@@ -1,6 +1,27 @@
 {
- "cursor": 1798645904,
- "pending": {},
+ "cursor": 1798646094,
+ "pending": {
+  "Fdh2qpPMjLgoXFzhni87unVfRiZj5mT1JHRYDb1Zpump": {
+   "mint": "Fdh2qpPMjLgoXFzhni87unVfRiZj5mT1JHRYDb1Zpump",
+   "created": 1798642005,
+   "ts": 1798645952,
+   "grad": 3947,
+   "same_second": false,
+   "symbol": "2027",
+   "name": "2027",
+   "added": 1798646208
+  },
+  "Gv3QgP2CByLMvNRh2RNs1v176Zx8muTAp8pW5qKWpump": {
+   "mint": "Gv3QgP2CByLMvNRh2RNs1v176Zx8muTAp8pW5qKWpump",
+   "created": 1798645636,
+   "ts": 1798646083,
+   "grad": 447,
+   "same_second": false,
+   "symbol": "SLASH",
+   "name": "SLASH",
+   "added": 1798646208
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -336,8 +357,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 936,
-  "slow": 318,
+  "events": 941,
+  "slow": 320,
   "hits": 1,
   "hits_list": [
    {
@@ -355,8 +376,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 456,
-   "last_ms": 1798645680000
+   "bars": 457,
+   "last_ms": 1798645920000
   }
  }
 }
