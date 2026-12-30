@@ -1,5 +1,5 @@
 {
- "cursor": 1798673768,
+ "cursor": 1798674319,
  "pending": {
   "AQu4RJYC7Vfg7dp8pBekDSFhfpx3ixhcDQCWovMD6kJk": {
    "mint": "AQu4RJYC7Vfg7dp8pBekDSFhfpx3ixhcDQCWovMD6kJk",
@@ -10,7 +10,27 @@
    "symbol": "NACHO",
    "name": "Spicy Nacho",
    "added": 1798673818,
-   "retry": 1
+   "retry": 2
+  },
+  "6ubomHirT9YJD4TDhFpkmByn1E4NfBtZsV98XADbpump": {
+   "mint": "6ubomHirT9YJD4TDhFpkmByn1E4NfBtZsV98XADbpump",
+   "created": 1798672709,
+   "ts": 1798674246,
+   "grad": 1537,
+   "same_second": false,
+   "symbol": "MGOAT",
+   "name": "MoonGoat",
+   "added": 1798674421
+  },
+  "vUAbvsjytEvnBbSSVYyZUe2oRS4nH4ZnqaniMJBxFi9": {
+   "mint": "vUAbvsjytEvnBbSSVYyZUe2oRS4nH4ZnqaniMJBxFi9",
+   "created": 1798652954,
+   "ts": 1798674248,
+   "grad": 21294,
+   "same_second": false,
+   "symbol": "SosCuba",
+   "name": "#SOSCuba",
+   "added": 1798674421
   }
  },
  "seen": {
@@ -486,8 +506,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 370,
-  "slow": 137,
+  "events": 374,
+  "slow": 139,
   "hits": 1,
   "hits_list": [
    {
@@ -514,8 +534,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 25,
-   "last_ms": 1798674120000
+   "bars": 30,
+   "last_ms": 1798674420000
   }
  }
 }
