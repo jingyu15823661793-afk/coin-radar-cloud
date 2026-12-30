@@ -1,5 +1,5 @@
 {
- "cursor": 1798655509,
+ "cursor": 1798655700,
  "pending": {
   "4QPCNA9rQ7XdQVXahnkqTqn4L8XEjPDnAJnzFG2bs4iT": {
    "mint": "4QPCNA9rQ7XdQVXahnkqTqn4L8XEjPDnAJnzFG2bs4iT",
@@ -10,7 +10,7 @@
    "symbol": "2027",
    "name": "Live Until 2027",
    "added": 1798655253,
-   "retry": 1
+   "retry": 2
   },
   "33qpiprrc8sTvJmFD8EWudxj7DZk5Qo12BJssgoZBkDd": {
    "mint": "33qpiprrc8sTvJmFD8EWudxj7DZk5Qo12BJssgoZBkDd",
@@ -20,7 +20,8 @@
    "same_second": false,
    "symbol": "2027",
    "name": "Live Until 2027",
-   "added": 1798655253
+   "added": 1798655253,
+   "retry": 1
   },
   "6fs82xR7DAdg3FxiSzgwkGbZMXRVy1yTZg9ibMEja5Lx": {
    "mint": "6fs82xR7DAdg3FxiSzgwkGbZMXRVy1yTZg9ibMEja5Lx",
@@ -30,7 +31,8 @@
    "same_second": false,
    "symbol": "2027",
    "name": "Live Until 2027",
-   "added": 1798655538
+   "added": 1798655538,
+   "retry": 1
   },
   "GpFvFqgRXjFG4e6K1qkqS1y4Li18EGJvdMurpzUFgXV3": {
    "mint": "GpFvFqgRXjFG4e6K1qkqS1y4Li18EGJvdMurpzUFgXV3",
@@ -40,7 +42,8 @@
    "same_second": false,
    "symbol": "2027",
    "name": "Live Until 2027",
-   "added": 1798655538
+   "added": 1798655538,
+   "retry": 1
   },
   "LnkBexzHUwoXz1Z4rECHs4cG6wABU6BZ9n3cmV7GvtU": {
    "mint": "LnkBexzHUwoXz1Z4rECHs4cG6wABU6BZ9n3cmV7GvtU",
@@ -50,7 +53,8 @@
    "same_second": false,
    "symbol": "Rob78",
    "name": "Robot Attention",
-   "added": 1798655538
+   "added": 1798655538,
+   "retry": 1
   },
   "8LKwbn1SQuMG5mSyo4qHn6ZS6ifTw6PLSHq7MpnxWkmb": {
    "mint": "8LKwbn1SQuMG5mSyo4qHn6ZS6ifTw6PLSHq7MpnxWkmb",
@@ -60,7 +64,8 @@
    "same_second": false,
    "symbol": "2027",
    "name": "Live Until 2027",
-   "added": 1798655538
+   "added": 1798655538,
+   "retry": 1
   },
   "8RukeLFrgN87hkeHm2DyzKJM8ULisv8XwFWohzNMpump": {
    "mint": "8RukeLFrgN87hkeHm2DyzKJM8ULisv8XwFWohzNMpump",
@@ -70,7 +75,18 @@
    "same_second": false,
    "symbol": "MONY",
    "name": "MONEYY",
-   "added": 1798655538
+   "added": 1798655538,
+   "retry": 1
+  },
+  "HHoKYggvyDZ88bnNM3EYudy5MTSn6CmpgxRV3RGvf1CQ": {
+   "mint": "HHoKYggvyDZ88bnNM3EYudy5MTSn6CmpgxRV3RGvf1CQ",
+   "created": 1798654888,
+   "ts": 1798655700,
+   "grad": 812,
+   "same_second": false,
+   "symbol": "2027",
+   "name": "Live Until 2027",
+   "added": 1798655811
   }
  },
  "seen": {
@@ -456,8 +472,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 132,
-  "slow": 53,
+  "events": 134,
+  "slow": 54,
   "hits": 0,
   "hits_list": []
  },
@@ -468,8 +484,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 483,
-   "last_ms": 1798654440000
+   "bars": 484,
+   "last_ms": 1798655700000
   }
  }
 }
