@@ -1,5 +1,5 @@
 {
- "cursor": 1798653109,
+ "cursor": 1798653158,
  "pending": {
   "HiJ4wyx1DZx1ZfZMPGNvWF7eKcqPX4FG1qdE1YbLpump": {
    "mint": "HiJ4wyx1DZx1ZfZMPGNvWF7eKcqPX4FG1qdE1YbLpump",
@@ -10,7 +10,7 @@
    "symbol": "BITCOINER",
    "name": "Bitcoiner",
    "added": 1798652838,
-   "retry": 1
+   "retry": 2
   },
   "3GkbmLjCVdkFx88Th8XYwDWaf2KL43TnvTaSVgQepump": {
    "mint": "3GkbmLjCVdkFx88Th8XYwDWaf2KL43TnvTaSVgQepump",
@@ -21,7 +21,7 @@
    "symbol": "BITCOINER",
    "name": "Bitcoiner",
    "added": 1798652838,
-   "retry": 1
+   "retry": 2
   },
   "UoyQ7ZnYqRgUjH1y5oe6z3S5vmu11u3qJqCJw1xpump": {
    "mint": "UoyQ7ZnYqRgUjH1y5oe6z3S5vmu11u3qJqCJw1xpump",
@@ -31,17 +31,8 @@
    "same_second": false,
    "symbol": "BITCOINER",
    "name": "Bitcoiner",
-   "added": 1798653122
-  },
-  "6EuogL2N41ZJeKG4uj58kjafCP1a741k54FHHa6pump": {
-   "mint": "6EuogL2N41ZJeKG4uj58kjafCP1a741k54FHHa6pump",
-   "created": 1798650856,
-   "ts": 1798652977,
-   "grad": 2121,
-   "same_second": false,
-   "symbol": "2027",
-   "name": "Live Until 2027",
-   "added": 1798653122
+   "added": 1798653122,
+   "retry": 1
   },
   "AfbUanVC5J2u4JBymVQkfeegtJxG1pKyEFju1xqdpump": {
    "mint": "AfbUanVC5J2u4JBymVQkfeegtJxG1pKyEFju1xqdpump",
@@ -51,7 +42,18 @@
    "same_second": false,
    "symbol": "BB",
    "name": "Badabooo",
-   "added": 1798653122
+   "added": 1798653122,
+   "retry": 1
+  },
+  "D965Gn9K2WcAHvNjaWN6rWJiiC9GPztRX6TDgdnrpump": {
+   "mint": "D965Gn9K2WcAHvNjaWN6rWJiiC9GPztRX6TDgdnrpump",
+   "created": 1798652727,
+   "ts": 1798653158,
+   "grad": 431,
+   "same_second": false,
+   "symbol": "GUT",
+   "name": "Gut",
+   "added": 1798653458
   }
  },
  "seen": {
@@ -412,12 +414,13 @@
   "76SHQsjrFQJwBqZegT52QWSgCpnCLzL6TrZ4K3aKpump": 1798652252,
   "HTKbHAt5fMq2cAkAjebtB5EecGF2xeCTMWT4bpbpump": 1798652252,
   "2UXA6ieZwUYdU5yRp9v9avC3aBV1jdAaVczEy4Z8pump": 1798652838,
-  "FEC8zVtkKwEfkxEARGnQ41i1i8oQWdH4ishwBfnBpump": 1798653122
+  "FEC8zVtkKwEfkxEARGnQ41i1i8oQWdH4ishwBfnBpump": 1798653122,
+  "6EuogL2N41ZJeKG4uj58kjafCP1a741k54FHHa6pump": 1798653458
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 80,
-  "slow": 30,
+  "events": 81,
+  "slow": 31,
   "hits": 0,
   "hits_list": []
  },
