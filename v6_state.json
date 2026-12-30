@@ -1,17 +1,6 @@
 {
- "cursor": 1798589270,
+ "cursor": 1798589548,
  "pending": {
-  "AqVaCBbzUbgxEpP5ww7s9M171MA971524vtBjHUapump": {
-   "mint": "AqVaCBbzUbgxEpP5ww7s9M171MA971524vtBjHUapump",
-   "created": 1798578255,
-   "ts": 1798588511,
-   "grad": 10256,
-   "same_second": false,
-   "symbol": "HTW",
-   "name": "Hold To Win",
-   "added": 1798588699,
-   "retry": 2
-  },
   "E3ej5KHpZLku6xEDQosh56ykRwvL8CP1NDtoQ25qpump": {
    "mint": "E3ej5KHpZLku6xEDQosh56ykRwvL8CP1NDtoQ25qpump",
    "created": 1798588541,
@@ -20,7 +9,8 @@
    "same_second": false,
    "symbol": "vrl",
    "name": "VRL",
-   "added": 1798589290
+   "added": 1798589290,
+   "retry": 1
   },
   "GUGZcnK3SW93jhVjGiGkuaLcywF9B2u32Ayn8hy5pump": {
    "mint": "GUGZcnK3SW93jhVjGiGkuaLcywF9B2u32Ayn8hy5pump",
@@ -30,7 +20,8 @@
    "same_second": false,
    "symbol": "TOAD",
    "name": "The Toad Cat",
-   "added": 1798589290
+   "added": 1798589290,
+   "retry": 1
   },
   "BDuoxkANtohtpLpsra97eZ96eMr9rmWY46u5Actkpump": {
    "mint": "BDuoxkANtohtpLpsra97eZ96eMr9rmWY46u5Actkpump",
@@ -41,6 +32,16 @@
    "symbol": "AI",
    "name": "Alien Inu ",
    "added": 1798589290
+  },
+  "EiLs4YwH7k4qUh8dwpXTZg2VxfNpnzaSz46y6K5pump": {
+   "mint": "EiLs4YwH7k4qUh8dwpXTZg2VxfNpnzaSz46y6K5pump",
+   "created": 1798588179,
+   "ts": 1798589340,
+   "grad": 1161,
+   "same_second": false,
+   "symbol": "CNN",
+   "name": "CNN Cat",
+   "added": 1798589570
   }
  },
  "seen": {
@@ -197,12 +198,13 @@
   "7METQZWR3Tdr5YPVd8womXqeLd6jyCosKK9Ry5apRPZe": 1798589290,
   "9L9PXib18595acYmqkWiYAg8vMsJSCC4hVcDkJJo4vk1": 1798589290,
   "4W4tVm9EFc4aqDu7HxcDKqVNfNogsrVrLX2WY3ozpump": 1798589290,
-  "2mMFKQaqhCeSUAuAksmx6RBJDFSxqtjzo57GSAu6pump": 1798589290
+  "2mMFKQaqhCeSUAuAksmx6RBJDFSxqtjzo57GSAu6pump": 1798589290,
+  "AqVaCBbzUbgxEpP5ww7s9M171MA971524vtBjHUapump": 1798589570
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 428,
-  "slow": 145,
+  "events": 431,
+  "slow": 146,
   "hits": 0,
   "hits_list": []
  },
