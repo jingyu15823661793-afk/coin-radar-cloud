@@ -1,15 +1,15 @@
 {
- "cursor": 1798672938,
+ "cursor": 1798673466,
  "pending": {
-  "JBWbK21cZgChc11XH22EarBnQCizFSyPoCXZJ3M1pump": {
-   "mint": "JBWbK21cZgChc11XH22EarBnQCizFSyPoCXZJ3M1pump",
-   "created": 1798493443,
-   "ts": 1798672938,
-   "grad": 179495,
+  "9C4k38fH285k2xQEUhWZY23rZtvNSWKQrmkfAV78nGhr": {
+   "mint": "9C4k38fH285k2xQEUhWZY23rZtvNSWKQrmkfAV78nGhr",
+   "created": 1798672067,
+   "ts": 1798673466,
+   "grad": 1399,
    "same_second": false,
-   "symbol": "grug",
-   "name": "GRUG",
-   "added": 1798672955
+   "symbol": "LOOKSMAX",
+   "name": "looksmax.org",
+   "added": 1798673558
   }
  },
  "seen": {
@@ -479,12 +479,13 @@
   "F44yNBhnimGASBt5285FQmdxdNDd387P8ZZgaR1Zpump": 1798672600,
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": 1798672955,
   "6g8DQJDobwYgCcx7msFuuNYqydMwNc26Rc99bruhpump": 1798672955,
-  "4PZzHhLsLFJcskmVmqA3rED7Lfrft3kbaAQiVTRTpump": 1798673235
+  "4PZzHhLsLFJcskmVmqA3rED7Lfrft3kbaAQiVTRTpump": 1798673235,
+  "JBWbK21cZgChc11XH22EarBnQCizFSyPoCXZJ3M1pump": 1798673558
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 363,
-  "slow": 135,
+  "events": 367,
+  "slow": 136,
   "hits": 1,
   "hits_list": [
    {
@@ -511,8 +512,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 10,
-   "last_ms": 1798673220000
+   "bars": 15,
+   "last_ms": 1798673520000
   }
  }
 }
