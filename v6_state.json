@@ -1,28 +1,6 @@
 {
- "cursor": 1798654559,
+ "cursor": 1798654890,
  "pending": {
-  "361vdsotAGc2k5iGAapGa8yc4SzWaijrNyR9QzagVjCV": {
-   "mint": "361vdsotAGc2k5iGAapGa8yc4SzWaijrNyR9QzagVjCV",
-   "created": 1798651729,
-   "ts": 1798653829,
-   "grad": 2100,
-   "same_second": false,
-   "symbol": "DOLPHIN",
-   "name": "Lucky Dolphin",
-   "added": 1798654066,
-   "retry": 2
-  },
-  "4je6p3uZ7Gp7BrnbCJi94mASdDxhaY187PvvL8hGu5Bn": {
-   "mint": "4je6p3uZ7Gp7BrnbCJi94mASdDxhaY187PvvL8hGu5Bn",
-   "created": 1798642105,
-   "ts": 1798653938,
-   "grad": 11833,
-   "same_second": false,
-   "symbol": "Didaa",
-   "name": "Makemerich DIDAA That",
-   "added": 1798654066,
-   "retry": 2
-  },
   "8rvFh6vdQhUZBcCkrZv1zMMJL5AZ6iHvz1g6HcXaTCxg": {
    "mint": "8rvFh6vdQhUZBcCkrZv1zMMJL5AZ6iHvz1g6HcXaTCxg",
    "created": 1798653667,
@@ -32,27 +10,37 @@
    "symbol": "2027",
    "name": "Live Until 2027",
    "added": 1798654363,
-   "retry": 1
+   "retry": 2
   },
-  "NFnFSTQGt6ya2sMpkmAndZVSF7uRtXdxccen2iPpump": {
-   "mint": "NFnFSTQGt6ya2sMpkmAndZVSF7uRtXdxccen2iPpump",
-   "created": 1798654142,
-   "ts": 1798654451,
-   "grad": 309,
+  "4k2Z5KGBuebYjZpZbZUWhMZKkHgyGVxXvAVvpMLxpump": {
+   "mint": "4k2Z5KGBuebYjZpZbZUWhMZKkHgyGVxXvAVvpMLxpump",
+   "created": 1798654170,
+   "ts": 1798654718,
+   "grad": 548,
    "same_second": false,
-   "symbol": "GOO",
-   "name": "Quantum Goo",
-   "added": 1798654636
+   "symbol": "EAS",
+   "name": "Evil Attractor States",
+   "added": 1798654943
   },
-  "AbyrW8X4dvGL1Yd81QZRqb8dqJvY3eG5ojS1rh55JruL": {
-   "mint": "AbyrW8X4dvGL1Yd81QZRqb8dqJvY3eG5ojS1rh55JruL",
-   "created": 1798653143,
-   "ts": 1798654559,
-   "grad": 1416,
+  "7HmABE4jpRPL4qaiHvorT4kGBAj8XYJoXgXKDPPKpump": {
+   "mint": "7HmABE4jpRPL4qaiHvorT4kGBAj8XYJoXgXKDPPKpump",
+   "created": 1798653389,
+   "ts": 1798654773,
+   "grad": 1384,
    "same_second": false,
-   "symbol": "SOCK",
-   "name": "SockCoin",
-   "added": 1798654636
+   "symbol": "Bagwork",
+   "name": "Bagwork",
+   "added": 1798654943
+  },
+  "A5fudG1urdRBGLit2kVif6iB3f1L25uMfD4Tnphxpump": {
+   "mint": "A5fudG1urdRBGLit2kVif6iB3f1L25uMfD4Tnphxpump",
+   "created": 1798646097,
+   "ts": 1798654814,
+   "grad": 8717,
+   "same_second": false,
+   "symbol": "SPUNK",
+   "name": "SOLPUNK",
+   "added": 1798654943
   }
  },
  "seen": {
@@ -424,12 +412,16 @@
   "9tmSx7DmMoRbsmpoeTfhB3BJgLGgcNZtvZ5JNqUcpump": 1798654636,
   "ESX6foBrNC9D1fQPfw8Zzj2WxpCd7bWKnx84EqA3dUqG": 1798654636,
   "EDXnMEY7YiUCneYEyapTNpya8g3o14dSy6q8xhphpump": 1798654636,
-  "14ThXrup2CpkTyaPtES4D2DbkNctsaGAFD1Q3mbWpump": 1798654636
+  "14ThXrup2CpkTyaPtES4D2DbkNctsaGAFD1Q3mbWpump": 1798654636,
+  "361vdsotAGc2k5iGAapGa8yc4SzWaijrNyR9QzagVjCV": 1798654943,
+  "4je6p3uZ7Gp7BrnbCJi94mASdDxhaY187PvvL8hGu5Bn": 1798654943,
+  "NFnFSTQGt6ya2sMpkmAndZVSF7uRtXdxccen2iPpump": 1798654943,
+  "AbyrW8X4dvGL1Yd81QZRqb8dqJvY3eG5ojS1rh55JruL": 1798654943
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 107,
-  "slow": 41,
+  "events": 116,
+  "slow": 44,
   "hits": 0,
   "hits_list": []
  },
