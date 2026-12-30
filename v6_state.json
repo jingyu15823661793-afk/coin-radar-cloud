@@ -1,5 +1,5 @@
 {
- "cursor": 1798600633,
+ "cursor": 1798600921,
  "pending": {
   "3LjZ4E1KCx836tMLtM1y7RUZYSA5Qnj7bDyxK4wupump": {
    "mint": "3LjZ4E1KCx836tMLtM1y7RUZYSA5Qnj7bDyxK4wupump",
@@ -10,7 +10,7 @@
    "symbol": "FROM1$",
    "name": "Historical",
    "added": 1798600382,
-   "retry": 1
+   "retry": 2
   },
   "EN6hYWm7Nzeks4mG4yKNL92LfAsybGU6JoPXwqGTpump": {
    "mint": "EN6hYWm7Nzeks4mG4yKNL92LfAsybGU6JoPXwqGTpump",
@@ -20,7 +20,18 @@
    "same_second": false,
    "symbol": "MAX",
    "name": "MAX",
-   "added": 1798600691
+   "added": 1798600691,
+   "retry": 1
+  },
+  "8vm6RAFXkUuX52k5JQLeEqj69xocKx2u48xqxdvRpump": {
+   "mint": "8vm6RAFXkUuX52k5JQLeEqj69xocKx2u48xqxdvRpump",
+   "created": 1798599971,
+   "ts": 1798600859,
+   "grad": 888,
+   "same_second": false,
+   "symbol": "punp fun",
+   "name": "PUMP FUN 1000x coin 💥✅✅",
+   "added": 1798600993
   }
  },
  "seen": {
@@ -226,8 +237,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 555,
-  "slow": 188,
+  "events": 558,
+  "slow": 189,
   "hits": 1,
   "hits_list": [
    {
@@ -245,8 +256,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 115,
-   "last_ms": 1798600680000
+   "bars": 119,
+   "last_ms": 1798600920000
   }
  }
 }
