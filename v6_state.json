@@ -1,5 +1,5 @@
 {
- "cursor": 1798607959,
+ "cursor": 1798608381,
  "pending": {
   "69QdxZBD6vSiz4gB7y6sAu1NFCFf3CCXKL2pMi62pump": {
    "mint": "69QdxZBD6vSiz4gB7y6sAu1NFCFf3CCXKL2pMi62pump",
@@ -10,7 +10,7 @@
    "symbol": "OTTER",
    "name": "OTTERPRENEUR",
    "added": 1798607505,
-   "retry": 1
+   "retry": 2
   },
   "7TeqXzCkxNwKAraZp85EEcMA9M8M75gy5QV2H8d3pump": {
    "mint": "7TeqXzCkxNwKAraZp85EEcMA9M8M75gy5QV2H8d3pump",
@@ -20,7 +20,8 @@
    "same_second": false,
    "symbol": "cap",
    "name": "dog wif cap",
-   "added": 1798608081
+   "added": 1798608081,
+   "retry": 1
   }
  },
  "seen": {
@@ -258,7 +259,7 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 626,
+  "events": 630,
   "slow": 220,
   "hits": 1,
   "hits_list": [
@@ -277,8 +278,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 221,
-   "last_ms": 1798607760000
+   "bars": 226,
+   "last_ms": 1798608300000
   }
  }
 }
