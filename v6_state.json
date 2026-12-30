@@ -1,5 +1,5 @@
 {
- "cursor": 1798660304,
+ "cursor": 1798660497,
  "pending": {
   "2JnCY9AYLXELdQufLeda2NCubNed5TbMEnUxugVipump": {
    "mint": "2JnCY9AYLXELdQufLeda2NCubNed5TbMEnUxugVipump",
@@ -10,6 +10,16 @@
    "symbol": "ISLANDERS",
    "name": "Islanders",
    "added": 1798660336
+  },
+  "KPNjT7pHBPiFiWSvtacyyYKfrqxkxausDzMKDsopump": {
+   "mint": "KPNjT7pHBPiFiWSvtacyyYKfrqxkxausDzMKDsopump",
+   "created": 1798660048,
+   "ts": 1798660497,
+   "grad": 449,
+   "same_second": false,
+   "symbol": "10M",
+   "name": "Speedrun to 10M",
+   "added": 1798660619
   }
  },
  "seen": {
@@ -418,8 +428,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 212,
-  "slow": 70,
+  "events": 214,
+  "slow": 71,
   "hits": 0,
   "hits_list": []
  },
@@ -430,8 +440,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 495,
-   "last_ms": 1798660260000
+   "bars": 496,
+   "last_ms": 1798660560000
   }
  }
 }
