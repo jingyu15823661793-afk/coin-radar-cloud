@@ -1,6 +1,27 @@
 {
- "cursor": 1798646754,
- "pending": {},
+ "cursor": 1798647406,
+ "pending": {
+  "7Yp4DXhnYBexitS7wqFWvR4tGSMH5Goi8VpKBH3Lpump": {
+   "mint": "7Yp4DXhnYBexitS7wqFWvR4tGSMH5Goi8VpKBH3Lpump",
+   "created": 1798646797,
+   "ts": 1798647243,
+   "grad": 446,
+   "same_second": false,
+   "symbol": "Artec",
+   "name": "Artec",
+   "added": 1798647429
+  },
+  "13knVooD9fpt6U5mVzgD3MtqR5PvbnQ3WPPRQriYpump": {
+   "mint": "13knVooD9fpt6U5mVzgD3MtqR5PvbnQ3WPPRQriYpump",
+   "created": 1798646605,
+   "ts": 1798647406,
+   "grad": 801,
+   "same_second": false,
+   "symbol": "HANDS",
+   "name": "TwoHands",
+   "added": 1798647429
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -339,8 +360,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 7,
-  "slow": 1,
+  "events": 10,
+  "slow": 3,
   "hits": 0,
   "hits_list": []
  },
@@ -351,8 +372,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 459,
-   "last_ms": 1798647120000
+   "bars": 460,
+   "last_ms": 1798647300000
   }
  }
 }
