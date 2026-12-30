@@ -1,6 +1,17 @@
 {
- "cursor": 1798644507,
- "pending": {},
+ "cursor": 1798644955,
+ "pending": {
+  "DT3s2HMj6pjHquvtT1bmk1gmSeuppf1n55nYnB3apump": {
+   "mint": "DT3s2HMj6pjHquvtT1bmk1gmSeuppf1n55nYnB3apump",
+   "created": 1798644372,
+   "ts": 1798644955,
+   "grad": 583,
+   "same_second": false,
+   "symbol": "DICE",
+   "name": "DICE",
+   "added": 1798645035
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -333,8 +344,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 926,
-  "slow": 315,
+  "events": 930,
+  "slow": 316,
   "hits": 1,
   "hits_list": [
    {
@@ -352,8 +363,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 450,
-   "last_ms": 1798644660000
+   "bars": 452,
+   "last_ms": 1798645020000
   }
  }
 }
