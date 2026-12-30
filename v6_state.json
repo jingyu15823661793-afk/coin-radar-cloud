@@ -1,28 +1,6 @@
 {
- "cursor": 1798651842,
- "pending": {
-  "76SHQsjrFQJwBqZegT52QWSgCpnCLzL6TrZ4K3aKpump": {
-   "mint": "76SHQsjrFQJwBqZegT52QWSgCpnCLzL6TrZ4K3aKpump",
-   "created": 1798650285,
-   "ts": 1798651134,
-   "grad": 849,
-   "same_second": false,
-   "symbol": "QUANT",
-   "name": "Quant",
-   "added": 1798651357,
-   "retry": 2
-  },
-  "HTKbHAt5fMq2cAkAjebtB5EecGF2xeCTMWT4bpbpump": {
-   "mint": "HTKbHAt5fMq2cAkAjebtB5EecGF2xeCTMWT4bpbpump",
-   "created": 1798651303,
-   "ts": 1798651663,
-   "grad": 360,
-   "same_second": false,
-   "symbol": "Max",
-   "name": "Pope Leo XIV Dog",
-   "added": 1798651935
-  }
- },
+ "cursor": 1798652088,
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -377,11 +355,13 @@
   "3rAUVyEoMLTPUQh7jBE5vc5J7FSa33yqPx7Tp3prpump": 1798651357,
   "AjUo9YQ73uDvDU4bCRef5x21fU9iEPZawMhjELFEpump": 1798651935,
   "Erp3CGSVyuaGUaBkjKLkCkvL4AejgMZJ1cpYqx1apump": 1798651935,
-  "An89KP7TkD3aTnGFx1tds1DL5MJyJ7p7KuLALRD5pump": 1798651935
+  "An89KP7TkD3aTnGFx1tds1DL5MJyJ7p7KuLALRD5pump": 1798651935,
+  "76SHQsjrFQJwBqZegT52QWSgCpnCLzL6TrZ4K3aKpump": 1798652252,
+  "HTKbHAt5fMq2cAkAjebtB5EecGF2xeCTMWT4bpbpump": 1798652252
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 57,
+  "events": 61,
   "slow": 23,
   "hits": 0,
   "hits_list": []
