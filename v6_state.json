@@ -1,27 +1,6 @@
 {
- "cursor": 1798617526,
+ "cursor": 1798617868,
  "pending": {
-  "3PYgbbcTmubArktTgAgp9tf4riobawDGBk6wK3Zkpump": {
-   "mint": "3PYgbbcTmubArktTgAgp9tf4riobawDGBk6wK3Zkpump",
-   "created": 1798613028,
-   "ts": 1798616995,
-   "grad": 3967,
-   "same_second": false,
-   "symbol": "GOAT27",
-   "name": "Red Fire Goat",
-   "added": 1798617108,
-   "retry": 2
-  },
-  "8XpdzjgPoSvE2Hn9DHk1eVsWv76utEzh37WijHfapump": {
-   "mint": "8XpdzjgPoSvE2Hn9DHk1eVsWv76utEzh37WijHfapump",
-   "created": 1798616570,
-   "ts": 1798617474,
-   "grad": 904,
-   "same_second": false,
-   "symbol": "Coin",
-   "name": "Coin",
-   "added": 1798617699
-  },
   "8ShgqtUBJKfhBx414QHX618GZ67qVPAkft8TgCdEpump": {
    "mint": "8ShgqtUBJKfhBx414QHX618GZ67qVPAkft8TgCdEpump",
    "created": 1798616988,
@@ -30,7 +9,18 @@
    "same_second": false,
    "symbol": "BPCATE",
    "name": "Looksmax CATE",
-   "added": 1798617699
+   "added": 1798617699,
+   "retry": 1
+  },
+  "H7E7yEXiNfwxEUuSMTZuo1wfKWP3AgG37bP1yBrv62Uc": {
+   "mint": "H7E7yEXiNfwxEUuSMTZuo1wfKWP3AgG37bP1yBrv62Uc",
+   "created": 1798570897,
+   "ts": 1798617740,
+   "grad": 46843,
+   "same_second": false,
+   "symbol": "LDYK",
+   "name": "lady kraomo",
+   "added": 1798618009
   }
  },
  "seen": {
@@ -295,12 +285,14 @@
   "DKBEScwn2op1k1PvLH8ZdMGdE5awUmNcmxy2WLCNpump": 1798617108,
   "NjNVvnsVm9g16Ut1jtWEgA8Sn5cAb1pLzLdvWXHhYrG": 1798617400,
   "4KDt9Yx3dMiZn8hUuXmKuRpDxgfX5DJtymW8VGKvpump": 1798617699,
-  "HzJ7t8a6JRqsQGm4MGAFi1uMVZ7UsiqQ5gYsTriXpump": 1798617699
+  "HzJ7t8a6JRqsQGm4MGAFi1uMVZ7UsiqQ5gYsTriXpump": 1798617699,
+  "3PYgbbcTmubArktTgAgp9tf4riobawDGBk6wK3Zkpump": 1798618009,
+  "8XpdzjgPoSvE2Hn9DHk1eVsWv76utEzh37WijHfapump": 1798618009
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 701,
-  "slow": 252,
+  "events": 703,
+  "slow": 253,
   "hits": 1,
   "hits_list": [
    {
