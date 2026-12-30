@@ -1,5 +1,5 @@
 {
- "cursor": 1798671498,
+ "cursor": 1798671947,
  "pending": {
   "99LoWoXZuuiUeX9YYR1KT62eebaRG1EEFTQedmjeicsU": {
    "mint": "99LoWoXZuuiUeX9YYR1KT62eebaRG1EEFTQedmjeicsU",
@@ -10,17 +10,17 @@
    "symbol": "RKLMPTRB",
    "name": "Rukelomp Turbine Satinu",
    "added": 1798671423,
-   "retry": 1
+   "retry": 2
   },
-  "4q7YxjYiAcvF51PHZEyrLnYXEKhZoQnvoRPpLs6ypump": {
-   "mint": "4q7YxjYiAcvF51PHZEyrLnYXEKhZoQnvoRPpLs6ypump",
-   "created": 1798671030,
-   "ts": 1798671498,
-   "grad": 468,
+  "HJJ19HYd9BDBpJZmZhv63q9iBf8syt4hohBWFjhpump": {
+   "mint": "HJJ19HYd9BDBpJZmZhv63q9iBf8syt4hohBWFjhpump",
+   "created": 1798671582,
+   "ts": 1798671947,
+   "grad": 365,
    "same_second": false,
-   "symbol": "BENTO",
-   "name": "Bento The Monkey",
-   "added": 1798671741
+   "symbol": "aihall",
+   "name": "AI Hall",
+   "added": 1798672047
   }
  },
  "seen": {
@@ -483,12 +483,13 @@
   "6NgUd7opb4QWCvegBrCFkoiiEdGwqYCscvtpujJNpump": 1798670812,
   "HqFd7VT3reivCS3eSpmaLQoL37ghwAUW6UFJvr4Npump": 1798671128,
   "CGM7gfrVzhm8njYR6Cx41cQXyApQaSvYcmk97QfZpump": 1798671741,
-  "51XNvpcnruRGVdJWat4vaedmbXEKo7Z7V5ficJGUpump": 1798671741
+  "51XNvpcnruRGVdJWat4vaedmbXEKo7Z7V5ficJGUpump": 1798671741,
+  "4q7YxjYiAcvF51PHZEyrLnYXEKhZoQnvoRPpLs6ypump": 1798672047
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 354,
-  "slow": 129,
+  "events": 356,
+  "slow": 130,
   "hits": 0,
   "hits_list": []
  },
