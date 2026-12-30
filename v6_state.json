@@ -1,5 +1,5 @@
 {
- "cursor": 1798632937,
+ "cursor": 1798633199,
  "pending": {
   "Hj9GSf68jGzq3coAXUKCqVfGxMU9v6ZNzswXcvBcj3UZ": {
    "mint": "Hj9GSf68jGzq3coAXUKCqVfGxMU9v6ZNzswXcvBcj3UZ",
@@ -9,7 +9,8 @@
    "same_second": false,
    "symbol": "NOVALUE",
    "name": "Routing helper, do not buy",
-   "added": 1798633017
+   "added": 1798633017,
+   "retry": 1
   },
   "5mm2QzD1kBpTVp65MjeS8bc5rgrrS9ai7U6nZ7CvZTyG": {
    "mint": "5mm2QzD1kBpTVp65MjeS8bc5rgrrS9ai7U6nZ7CvZTyG",
@@ -19,7 +20,8 @@
    "same_second": false,
    "symbol": "CRUPUF",
    "name": "CRUMBLY PUFFIN",
-   "added": 1798633017
+   "added": 1798633017,
+   "retry": 1
   }
  },
  "seen": {
@@ -330,7 +332,7 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 825,
+  "events": 827,
   "slow": 293,
   "hits": 1,
   "hits_list": [
@@ -349,8 +351,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 368,
-   "last_ms": 1798632900000
+   "bars": 370,
+   "last_ms": 1798633200000
   }
  }
 }
