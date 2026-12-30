@@ -2,7 +2,8 @@ name: 新币雷达 · 云端只读存档（自驱续采）
 
 # 用户 2026-12-24 同意：云端收集数据再存本地，供日后用真数据回测找原因找规律。
 # 本 workflow 完全独立：不推送、不交易、不登录 OKX、不修改任何现有推送脚本或状态文件。
-# 只往 archive/YYYY-MM-DD/ 追加原始 JSON，并随本步提交回仓库。
+# 数据落盘到 archive/YYYY-MM-DD/ 后，随本轮打成 gz 资产传到 GitHub Release（tag=arch-YYYY-MM-DD），
+# 不再提交进 git 仓库（2026-12-30 搬家：仓库已被旧 archive 撑到约 590MB，每轮 checkout 都要拉一遍）。
 #
 # 2026-12-24 修复两处：
 #   1) 原每30分钟定时调度被 GitHub 削峰跳过（12-24 10:30 后停摆），改为和盯盘一样的「自驱接力」，
@@ -35,6 +36,12 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: 从 Release 拉回当天已有存档（续采去重靠它；仓库里不再放 archive）
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python data_warehouse/archive_shipper.py pull 1
+
       - name: 只读采集近24h全币原始字段并落盘（限速+多钥匙轮换+调用预算）
         env:
           PTKEY_POOL: ${{ secrets.PTKEY_POOL }}
@@ -43,25 +50,12 @@ jobs:
         run: |
           python data_warehouse/cloud_archive.py 30 70
 
-      - name: 仅提交 archive 目录
+      - name: 本轮新增数据传 Release 资产（不再提交进仓库，避免仓库继续膨胀）
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "coin-radar-archive-bot"
-          git config user.email "coin-radar-archive-bot@users.noreply.github.com"
-          git add archive/
-          if git diff --cached --quiet; then
-            echo "无新存档数据"
-            exit 0
-          fi
-          git commit -m "chore: daily raw archive [skip ci]"
-          PUSHED=0
-          for i in 1 2 3; do
-            git fetch origin main -q
-            git rebase origin/main -q || { git rebase --abort 2>/dev/null || true; sleep 2; continue; }
-            if git push origin HEAD:main; then PUSHED=1; break; fi
-            sleep 2
-          done
-          [ "$PUSHED" = "1" ] || { echo "存档 push 失败（已重试3次）"; exit 1; }
-          echo "云端存档已保存"
+          python data_warehouse/archive_shipper.py push
 
       - name: 自驱接力 - 排下一次存档（绕开 GitHub 定时削峰）
         if: always()
