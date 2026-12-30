@@ -1,5 +1,5 @@
 {
- "cursor": 1798613412,
+ "cursor": 1798613557,
  "pending": {
   "DPqxZqGQbk6uxMtFt68XeFFReh2HMTu9jHLqkUS1pump": {
    "mint": "DPqxZqGQbk6uxMtFt68XeFFReh2HMTu9jHLqkUS1pump",
@@ -9,7 +9,8 @@
    "same_second": false,
    "symbol": "22M",
    "name": "22 Million Dollars In 3 Hours",
-   "added": 1798613501
+   "added": 1798613501,
+   "retry": 1
   },
   "6CVCrs6RzZVqSaEnS46oPShZZUGDLSmFSKpWbvKFpump": {
    "mint": "6CVCrs6RzZVqSaEnS46oPShZZUGDLSmFSKpWbvKFpump",
@@ -19,7 +20,28 @@
    "same_second": false,
    "symbol": "sol",
    "name": "goku coin",
-   "added": 1798613501
+   "added": 1798613501,
+   "retry": 1
+  },
+  "7QbkYmzbdfDVzoR1NKwYEr5mQdQ3FoUMqw1ChUjeNDyR": {
+   "mint": "7QbkYmzbdfDVzoR1NKwYEr5mQdQ3FoUMqw1ChUjeNDyR",
+   "created": 1798613163,
+   "ts": 1798613548,
+   "grad": 385,
+   "same_second": false,
+   "symbol": "STF",
+   "name": "Slice That Fish",
+   "added": 1798613787
+  },
+  "AkoTPE9jjbYurpqrkDaFJMH9BfVyfSaKVt67JdXpcXBm": {
+   "mint": "AkoTPE9jjbYurpqrkDaFJMH9BfVyfSaKVt67JdXpcXBm",
+   "created": 1798613248,
+   "ts": 1798613557,
+   "grad": 309,
+   "same_second": false,
+   "symbol": "AINN",
+   "name": "AI News Network",
+   "added": 1798613787
   }
  },
  "seen": {
@@ -276,8 +298,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 671,
-  "slow": 239,
+  "events": 673,
+  "slow": 241,
   "hits": 1,
   "hits_list": [
    {
@@ -295,8 +317,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 270,
-   "last_ms": 1798613040000
+   "bars": 271,
+   "last_ms": 1798613520000
   }
  }
 }
