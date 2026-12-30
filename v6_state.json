@@ -1,5 +1,5 @@
 {
- "cursor": 1798609805,
+ "cursor": 1798610298,
  "pending": {
   "GE3RVeYmXumzm8sNNLmrxamYVLCiocsMyrePJH3gpump": {
    "mint": "GE3RVeYmXumzm8sNNLmrxamYVLCiocsMyrePJH3gpump",
@@ -10,7 +10,17 @@
    "symbol": "SAMU",
    "name": "SAMURAI COIN",
    "added": 1798609890,
-   "retry": 1
+   "retry": 2
+  },
+  "4QAGerCDFgmqK4Zt7d6zBhxPRCkj1zm53g2L9zkspump": {
+   "mint": "4QAGerCDFgmqK4Zt7d6zBhxPRCkj1zm53g2L9zkspump",
+   "created": 1798607826,
+   "ts": 1798610298,
+   "grad": 2472,
+   "same_second": false,
+   "symbol": "2027",
+   "name": "live till 2027",
+   "added": 1798610488
   }
  },
  "seen": {
@@ -255,8 +265,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 641,
-  "slow": 226,
+  "events": 643,
+  "slow": 227,
   "hits": 1,
   "hits_list": [
    {
@@ -274,8 +284,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 243,
-   "last_ms": 1798609920000
+   "bars": 245,
+   "last_ms": 1798610400000
   }
  }
 }
