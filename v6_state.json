@@ -1,17 +1,6 @@
 {
- "cursor": 1798669803,
+ "cursor": 1798670199,
  "pending": {
-  "E3TWBcUb467SZP7HTUttDyhBakqrzbz1PA9Lyp1vRkdm": {
-   "mint": "E3TWBcUb467SZP7HTUttDyhBakqrzbz1PA9Lyp1vRkdm",
-   "created": 1798583108,
-   "ts": 1798669080,
-   "grad": 85972,
-   "same_second": false,
-   "symbol": "NOVALUE",
-   "name": "Routing helper, do not buy",
-   "added": 1798669333,
-   "retry": 2
-  },
   "pacuiodP488zuq2nRCaunvZhnGGnPSaAUJTuxBCpump": {
    "mint": "pacuiodP488zuq2nRCaunvZhnGGnPSaAUJTuxBCpump",
    "created": 1798656583,
@@ -21,7 +10,7 @@
    "symbol": "$SUSDUCK",
    "name": "SUS DUCK 🦆",
    "added": 1798669638,
-   "retry": 1
+   "retry": 2
   },
   "FT3ut7T7ywnwFFHfbXuJsz9fBNA7jpEAwnvNtdu9pump": {
    "mint": "FT3ut7T7ywnwFFHfbXuJsz9fBNA7jpEAwnvNtdu9pump",
@@ -32,17 +21,7 @@
    "symbol": "NAPCEO",
    "name": "Chief Nap Officer",
    "added": 1798669638,
-   "retry": 1
-  },
-  "4jWBwWG6T4K99RbMtACWsXvmGVqsvSJmfDVBbF2Mpump": {
-   "mint": "4jWBwWG6T4K99RbMtACWsXvmGVqsvSJmfDVBbF2Mpump",
-   "created": 1798668783,
-   "ts": 1798669695,
-   "grad": 912,
-   "same_second": false,
-   "symbol": "BABYMAX",
-   "name": "Baby Pope Leo XIV Dog",
-   "added": 1798669933
+   "retry": 2
   },
   "JAWZgS5v9dteH49KvRLroF3wCRggrnvasCTKV7KQpump": {
    "mint": "JAWZgS5v9dteH49KvRLroF3wCRggrnvasCTKV7KQpump",
@@ -52,7 +31,8 @@
    "same_second": false,
    "symbol": "P27",
    "name": "PROJECT2027",
-   "added": 1798669933
+   "added": 1798669933,
+   "retry": 1
   }
  },
  "seen": {
@@ -506,11 +486,13 @@
   "5fQSS3pQK1EbC6bwaa5TS7b8FmPzFxWKz9drg621Zsez": 1798669333,
   "DH1cX1e8PMHHCMC77FCsschEH4TLYaNsBSCLXfp3hz5h": 1798669333,
   "3pbemTY41A6u6h46eWDwE8uXQqNYMxuNTYrXcUaS9aHr": 1798669638,
-  "Gcm2aFY8r8cGpZZNRva6J7pUEiKyCifCkqVNqwBwpump": 1798669933
+  "Gcm2aFY8r8cGpZZNRva6J7pUEiKyCifCkqVNqwBwpump": 1798669933,
+  "E3TWBcUb467SZP7HTUttDyhBakqrzbz1PA9Lyp1vRkdm": 1798670268,
+  "4jWBwWG6T4K99RbMtACWsXvmGVqsvSJmfDVBbF2Mpump": 1798670268
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 339,
+  "events": 343,
   "slow": 123,
   "hits": 0,
   "hits_list": []
