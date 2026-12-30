@@ -1,28 +1,6 @@
 {
- "cursor": 1798653661,
+ "cursor": 1798653981,
  "pending": {
-  "UoyQ7ZnYqRgUjH1y5oe6z3S5vmu11u3qJqCJw1xpump": {
-   "mint": "UoyQ7ZnYqRgUjH1y5oe6z3S5vmu11u3qJqCJw1xpump",
-   "created": 1798576167,
-   "ts": 1798652976,
-   "grad": 76809,
-   "same_second": false,
-   "symbol": "BITCOINER",
-   "name": "Bitcoiner",
-   "added": 1798653122,
-   "retry": 2
-  },
-  "AfbUanVC5J2u4JBymVQkfeegtJxG1pKyEFju1xqdpump": {
-   "mint": "AfbUanVC5J2u4JBymVQkfeegtJxG1pKyEFju1xqdpump",
-   "created": 1798649368,
-   "ts": 1798653109,
-   "grad": 3741,
-   "same_second": false,
-   "symbol": "BB",
-   "name": "Badabooo",
-   "added": 1798653122,
-   "retry": 2
-  },
   "9tmSx7DmMoRbsmpoeTfhB3BJgLGgcNZtvZ5JNqUcpump": {
    "mint": "9tmSx7DmMoRbsmpoeTfhB3BJgLGgcNZtvZ5JNqUcpump",
    "created": 1798653260,
@@ -31,7 +9,8 @@
    "same_second": false,
    "symbol": "AX",
    "name": "AXCoin",
-   "added": 1798653710
+   "added": 1798653710,
+   "retry": 1
   },
   "ESX6foBrNC9D1fQPfw8Zzj2WxpCd7bWKnx84EqA3dUqG": {
    "mint": "ESX6foBrNC9D1fQPfw8Zzj2WxpCd7bWKnx84EqA3dUqG",
@@ -41,7 +20,38 @@
    "same_second": false,
    "symbol": "TEAPO",
    "name": "Drowsy Teapot",
-   "added": 1798653710
+   "added": 1798653710,
+   "retry": 1
+  },
+  "361vdsotAGc2k5iGAapGa8yc4SzWaijrNyR9QzagVjCV": {
+   "mint": "361vdsotAGc2k5iGAapGa8yc4SzWaijrNyR9QzagVjCV",
+   "created": 1798651729,
+   "ts": 1798653829,
+   "grad": 2100,
+   "same_second": false,
+   "symbol": "DOLPHIN",
+   "name": "Lucky Dolphin",
+   "added": 1798654066
+  },
+  "Cn4V1WCaGkd9VmHUjxjoDxGgoYKSeij6NmeL4SXhHYvs": {
+   "mint": "Cn4V1WCaGkd9VmHUjxjoDxGgoYKSeij6NmeL4SXhHYvs",
+   "created": 1798652949,
+   "ts": 1798653849,
+   "grad": 900,
+   "same_second": false,
+   "symbol": "SosCuba",
+   "name": "#SOSCuba",
+   "added": 1798654066
+  },
+  "4je6p3uZ7Gp7BrnbCJi94mASdDxhaY187PvvL8hGu5Bn": {
+   "mint": "4je6p3uZ7Gp7BrnbCJi94mASdDxhaY187PvvL8hGu5Bn",
+   "created": 1798642105,
+   "ts": 1798653938,
+   "grad": 11833,
+   "same_second": false,
+   "symbol": "Didaa",
+   "name": "Makemerich DIDAA That",
+   "added": 1798654066
   }
  },
  "seen": {
@@ -406,12 +416,14 @@
   "6EuogL2N41ZJeKG4uj58kjafCP1a741k54FHHa6pump": 1798653458,
   "HiJ4wyx1DZx1ZfZMPGNvWF7eKcqPX4FG1qdE1YbLpump": 1798653710,
   "3GkbmLjCVdkFx88Th8XYwDWaf2KL43TnvTaSVgQepump": 1798653710,
-  "D965Gn9K2WcAHvNjaWN6rWJiiC9GPztRX6TDgdnrpump": 1798653710
+  "D965Gn9K2WcAHvNjaWN6rWJiiC9GPztRX6TDgdnrpump": 1798653710,
+  "UoyQ7ZnYqRgUjH1y5oe6z3S5vmu11u3qJqCJw1xpump": 1798654066,
+  "AfbUanVC5J2u4JBymVQkfeegtJxG1pKyEFju1xqdpump": 1798654066
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 88,
-  "slow": 33,
+  "events": 99,
+  "slow": 36,
   "hits": 0,
   "hits_list": []
  },
@@ -422,8 +434,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 480,
-   "last_ms": 1798653540000
+   "bars": 481,
+   "last_ms": 1798653840000
   }
  }
 }
