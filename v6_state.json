@@ -1,28 +1,6 @@
 {
- "cursor": 1798654277,
+ "cursor": 1798654559,
  "pending": {
-  "9tmSx7DmMoRbsmpoeTfhB3BJgLGgcNZtvZ5JNqUcpump": {
-   "mint": "9tmSx7DmMoRbsmpoeTfhB3BJgLGgcNZtvZ5JNqUcpump",
-   "created": 1798653260,
-   "ts": 1798653645,
-   "grad": 385,
-   "same_second": false,
-   "symbol": "AX",
-   "name": "AXCoin",
-   "added": 1798653710,
-   "retry": 2
-  },
-  "ESX6foBrNC9D1fQPfw8Zzj2WxpCd7bWKnx84EqA3dUqG": {
-   "mint": "ESX6foBrNC9D1fQPfw8Zzj2WxpCd7bWKnx84EqA3dUqG",
-   "created": 1798581355,
-   "ts": 1798653652,
-   "grad": 72297,
-   "same_second": false,
-   "symbol": "TEAPO",
-   "name": "Drowsy Teapot",
-   "added": 1798653710,
-   "retry": 2
-  },
   "361vdsotAGc2k5iGAapGa8yc4SzWaijrNyR9QzagVjCV": {
    "mint": "361vdsotAGc2k5iGAapGa8yc4SzWaijrNyR9QzagVjCV",
    "created": 1798651729,
@@ -32,7 +10,7 @@
    "symbol": "DOLPHIN",
    "name": "Lucky Dolphin",
    "added": 1798654066,
-   "retry": 1
+   "retry": 2
   },
   "4je6p3uZ7Gp7BrnbCJi94mASdDxhaY187PvvL8hGu5Bn": {
    "mint": "4je6p3uZ7Gp7BrnbCJi94mASdDxhaY187PvvL8hGu5Bn",
@@ -43,7 +21,7 @@
    "symbol": "Didaa",
    "name": "Makemerich DIDAA That",
    "added": 1798654066,
-   "retry": 1
+   "retry": 2
   },
   "8rvFh6vdQhUZBcCkrZv1zMMJL5AZ6iHvz1g6HcXaTCxg": {
    "mint": "8rvFh6vdQhUZBcCkrZv1zMMJL5AZ6iHvz1g6HcXaTCxg",
@@ -53,27 +31,28 @@
    "same_second": false,
    "symbol": "2027",
    "name": "Live Until 2027",
-   "added": 1798654363
+   "added": 1798654363,
+   "retry": 1
   },
-  "EDXnMEY7YiUCneYEyapTNpya8g3o14dSy6q8xhphpump": {
-   "mint": "EDXnMEY7YiUCneYEyapTNpya8g3o14dSy6q8xhphpump",
-   "created": 1798651322,
-   "ts": 1798654132,
-   "grad": 2810,
+  "NFnFSTQGt6ya2sMpkmAndZVSF7uRtXdxccen2iPpump": {
+   "mint": "NFnFSTQGt6ya2sMpkmAndZVSF7uRtXdxccen2iPpump",
+   "created": 1798654142,
+   "ts": 1798654451,
+   "grad": 309,
    "same_second": false,
-   "symbol": "2027",
-   "name": "2027 Coin",
-   "added": 1798654363
+   "symbol": "GOO",
+   "name": "Quantum Goo",
+   "added": 1798654636
   },
-  "14ThXrup2CpkTyaPtES4D2DbkNctsaGAFD1Q3mbWpump": {
-   "mint": "14ThXrup2CpkTyaPtES4D2DbkNctsaGAFD1Q3mbWpump",
-   "created": 1798651331,
-   "ts": 1798654277,
-   "grad": 2946,
+  "AbyrW8X4dvGL1Yd81QZRqb8dqJvY3eG5ojS1rh55JruL": {
+   "mint": "AbyrW8X4dvGL1Yd81QZRqb8dqJvY3eG5ojS1rh55JruL",
+   "created": 1798653143,
+   "ts": 1798654559,
+   "grad": 1416,
    "same_second": false,
-   "symbol": "Max",
-   "name": "Pope Leo XIV Dog",
-   "added": 1798654363
+   "symbol": "SOCK",
+   "name": "SockCoin",
+   "added": 1798654636
   }
  },
  "seen": {
@@ -441,12 +420,16 @@
   "D965Gn9K2WcAHvNjaWN6rWJiiC9GPztRX6TDgdnrpump": 1798653710,
   "UoyQ7ZnYqRgUjH1y5oe6z3S5vmu11u3qJqCJw1xpump": 1798654066,
   "AfbUanVC5J2u4JBymVQkfeegtJxG1pKyEFju1xqdpump": 1798654066,
-  "Cn4V1WCaGkd9VmHUjxjoDxGgoYKSeij6NmeL4SXhHYvs": 1798654363
+  "Cn4V1WCaGkd9VmHUjxjoDxGgoYKSeij6NmeL4SXhHYvs": 1798654363,
+  "9tmSx7DmMoRbsmpoeTfhB3BJgLGgcNZtvZ5JNqUcpump": 1798654636,
+  "ESX6foBrNC9D1fQPfw8Zzj2WxpCd7bWKnx84EqA3dUqG": 1798654636,
+  "EDXnMEY7YiUCneYEyapTNpya8g3o14dSy6q8xhphpump": 1798654636,
+  "14ThXrup2CpkTyaPtES4D2DbkNctsaGAFD1Q3mbWpump": 1798654636
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 104,
-  "slow": 39,
+  "events": 107,
+  "slow": 41,
   "hits": 0,
   "hits_list": []
  },
@@ -457,8 +440,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 481,
-   "last_ms": 1798653840000
+   "bars": 483,
+   "last_ms": 1798654440000
   }
  }
 }
