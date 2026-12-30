@@ -1,16 +1,15 @@
 {
- "cursor": 1798636258,
+ "cursor": 1798636887,
  "pending": {
-  "HpwDHPhs7dgzmNe1VDEgvTHjGTeKHfbF6FdsS5L3pump": {
-   "mint": "HpwDHPhs7dgzmNe1VDEgvTHjGTeKHfbF6FdsS5L3pump",
-   "created": 1798629135,
-   "ts": 1798635715,
-   "grad": 6580,
+  "8WRFFkQmMEV3Zr8g4RFeP5XQ4WvmhYn4HQcYfZfthTrZ": {
+   "mint": "8WRFFkQmMEV3Zr8g4RFeP5XQ4WvmhYn4HQcYfZfthTrZ",
+   "created": 1798636224,
+   "ts": 1798636887,
+   "grad": 663,
    "same_second": false,
-   "symbol": "WORTHLESS",
-   "name": "Worthless Coin",
-   "added": 1798635992,
-   "retry": 2
+   "symbol": "fomo",
+   "name": "Fomofamily | Official Team",
+   "added": 1798636892
   }
  },
  "seen": {
@@ -325,12 +324,13 @@
   "FV25DQGsqYEbrMmpeMZFb5UvYmNPxqW4fDXsS4D4pump": 1798636290,
   "36h8e6Cz8EGTbggkafVmin8RbbA9kmF8vcz9pGC4EWLm": 1798636612,
   "DiA6WwQCbKxokubpB8aa4tFsp9ysMGcsjrWouAgKpump": 1798636612,
-  "8n4N46Ru4mfiUY24x4p3SeZ6kGsHzFvCqGEhZF2Apump": 1798636612
+  "8n4N46Ru4mfiUY24x4p3SeZ6kGsHzFvCqGEhZF2Apump": 1798636612,
+  "HpwDHPhs7dgzmNe1VDEgvTHjGTeKHfbF6FdsS5L3pump": 1798636892
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 858,
-  "slow": 300,
+  "events": 861,
+  "slow": 301,
   "hits": 1,
   "hits_list": [
    {
@@ -348,8 +348,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 396,
-   "last_ms": 1798636440000
+   "bars": 398,
+   "last_ms": 1798636860000
   }
  }
 }
