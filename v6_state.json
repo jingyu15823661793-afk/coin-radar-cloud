@@ -1,5 +1,5 @@
 {
- "cursor": 1798651134,
+ "cursor": 1798651539,
  "pending": {
   "AjUo9YQ73uDvDU4bCRef5x21fU9iEPZawMhjELFEpump": {
    "mint": "AjUo9YQ73uDvDU4bCRef5x21fU9iEPZawMhjELFEpump",
@@ -10,7 +10,7 @@
    "symbol": "SAMURAI",
    "name": "SAMURAI",
    "added": 1798651023,
-   "retry": 1
+   "retry": 2
   },
   "76SHQsjrFQJwBqZegT52QWSgCpnCLzL6TrZ4K3aKpump": {
    "mint": "76SHQsjrFQJwBqZegT52QWSgCpnCLzL6TrZ4K3aKpump",
@@ -20,7 +20,28 @@
    "same_second": false,
    "symbol": "QUANT",
    "name": "Quant",
-   "added": 1798651357
+   "added": 1798651357,
+   "retry": 1
+  },
+  "Erp3CGSVyuaGUaBkjKLkCkvL4AejgMZJ1cpYqx1apump": {
+   "mint": "Erp3CGSVyuaGUaBkjKLkCkvL4AejgMZJ1cpYqx1apump",
+   "created": 1798649862,
+   "ts": 1798651377,
+   "grad": 1515,
+   "same_second": false,
+   "symbol": "ASS",
+   "name": "Automatic Sending System",
+   "added": 1798651648
+  },
+  "An89KP7TkD3aTnGFx1tds1DL5MJyJ7p7KuLALRD5pump": {
+   "mint": "An89KP7TkD3aTnGFx1tds1DL5MJyJ7p7KuLALRD5pump",
+   "created": 1798650833,
+   "ts": 1798651539,
+   "grad": 706,
+   "same_second": false,
+   "symbol": "2027",
+   "name": "2027 Coin",
+   "added": 1798651648
   }
  },
  "seen": {
@@ -378,8 +399,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 53,
-  "slow": 20,
+  "events": 55,
+  "slow": 22,
   "hits": 0,
   "hits_list": []
  },
@@ -390,8 +411,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 475,
-   "last_ms": 1798651260000
+   "bars": 476,
+   "last_ms": 1798651560000
   }
  }
 }
