@@ -1,12 +1,12 @@
 {
- "checked_at": 1798670530,
- "checked_cn": "12-31 06:42",
+ "checked_at": 1798670812,
+ "checked_cn": "12-31 06:46",
  "mode": "live",
- "cursor": 1798670514,
- "pending": 3,
+ "cursor": 1798670664,
+ "pending": 2,
  "tracking": 1,
- "today_events": 346,
- "today_slow": 125,
+ "today_events": 347,
+ "today_slow": 126,
  "today_hits": 0,
  "today_hits_list": [],
  "rule": "same_second=false & graduated_after_s>=300 & mcap@grad+300s>=100000"
