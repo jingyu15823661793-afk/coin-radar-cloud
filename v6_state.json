@@ -1,15 +1,15 @@
 {
- "cursor": 1798644010,
+ "cursor": 1798644369,
  "pending": {
-  "EqmSLaGx14eSco4QznnYocVZCYkK5zLgmMu6kRaoQZnw": {
-   "mint": "EqmSLaGx14eSco4QznnYocVZCYkK5zLgmMu6kRaoQZnw",
-   "created": 1798643650,
-   "ts": 1798644010,
-   "grad": 360,
+  "8yanAZRxzDJjb28MowqNjeGVnpqBy1ZNwkDwuAY4pump": {
+   "mint": "8yanAZRxzDJjb28MowqNjeGVnpqBy1ZNwkDwuAY4pump",
+   "created": 1798643854,
+   "ts": 1798644344,
+   "grad": 490,
    "same_second": false,
-   "symbol": "fomo",
-   "name": "Fomofamily | Official Team",
-   "added": 1798644112
+   "symbol": "Noelle",
+   "name": "Noellecoin",
+   "added": 1798644429
   }
  },
  "seen": {
@@ -338,12 +338,13 @@
   "DLQhStV95umDfWV9byJw4wAzQPzR8VD4fbq7MhDLpump": 1798642621,
   "CZL1ZQH5mQocz9UNTAuCZmjR9579Gyv6NscdDLU6pump": 1798643235,
   "4oYY6syDP4yr89guEXruyjCQCkHfGnKvy3DXfwqGRdpB": 1798643235,
-  "6FZvZgXhGD4yTGjnx4bTdEP3qwTsi4BzLMCtQeoRpump": 1798643826
+  "6FZvZgXhGD4yTGjnx4bTdEP3qwTsi4BzLMCtQeoRpump": 1798643826,
+  "EqmSLaGx14eSco4QznnYocVZCYkK5zLgmMu6kRaoQZnw": 1798644429
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 921,
-  "slow": 314,
+  "events": 924,
+  "slow": 315,
   "hits": 1,
   "hits_list": [
    {
@@ -361,8 +362,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 446,
-   "last_ms": 1798643940000
+   "bars": 447,
+   "last_ms": 1798644240000
   }
  }
 }
