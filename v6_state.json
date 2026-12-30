@@ -1,5 +1,5 @@
 {
- "cursor": 1798602748,
+ "cursor": 1798602999,
  "pending": {
   "4dkXFwmVrCrZWvzUip7SFrL8JpmZjba5MgPw2zLDpump": {
    "mint": "4dkXFwmVrCrZWvzUip7SFrL8JpmZjba5MgPw2zLDpump",
@@ -10,27 +10,7 @@
    "symbol": "FCR",
    "name": "Federal Crypto Reserve 🔥🔥",
    "added": 1798602433,
-   "retry": 1
-  },
-  "A8R5jv7vewX14uSsqsK3scRdDpVxSkNntvdv9NjWpump": {
-   "mint": "A8R5jv7vewX14uSsqsK3scRdDpVxSkNntvdv9NjWpump",
-   "created": 1798602015,
-   "ts": 1798602614,
-   "grad": 599,
-   "same_second": false,
-   "symbol": "0",
-   "name": "0 to hero",
-   "added": 1798602780
-  },
-  "4uraqLajEmREGJwtaA4QW4FuwzowR413wc5zJJB8crau": {
-   "mint": "4uraqLajEmREGJwtaA4QW4FuwzowR413wc5zJJB8crau",
-   "created": 1798585133,
-   "ts": 1798602748,
-   "grad": 17615,
-   "same_second": false,
-   "symbol": "FEE",
-   "name": "Feeform",
-   "added": 1798602780
+   "retry": 2
   }
  },
  "seen": {
@@ -247,11 +227,13 @@
   "5s1pZKVJ4SwUzj6cS5BrWVdykH57QNpWRb4THFuftQJe": 1798602164,
   "H8apeMbddLi7uBzr6FJerHFkfgbs91yQFzjYYZaEo2aW": 1798602164,
   "A4dQPUGuP8w7VyHrdS6EFPLckAMzi6cKCxWexapSpump": 1798602164,
-  "DsYLMcxH97nFMKHp1zir5xdQqBQws5JFFGgfkdwwpump": 1798602433
+  "DsYLMcxH97nFMKHp1zir5xdQqBQws5JFFGgfkdwwpump": 1798602433,
+  "A8R5jv7vewX14uSsqsK3scRdDpVxSkNntvdv9NjWpump": 1798603087,
+  "4uraqLajEmREGJwtaA4QW4FuwzowR413wc5zJJB8crau": 1798603087
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 583,
+  "events": 586,
   "slow": 204,
   "hits": 1,
   "hits_list": [
@@ -270,8 +252,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 148,
-   "last_ms": 1798602720000
+   "bars": 153,
+   "last_ms": 1798603020000
   }
  }
 }
