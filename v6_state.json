@@ -1,15 +1,15 @@
 {
- "cursor": 1798622354,
+ "cursor": 1798622653,
  "pending": {
-  "GbVJNyRA32JNmReP6JCTUgbbJyty8LqEYBfnc8byaWYT": {
-   "mint": "GbVJNyRA32JNmReP6JCTUgbbJyty8LqEYBfnc8byaWYT",
-   "created": 1798621773,
-   "ts": 1798622354,
-   "grad": 581,
+  "3LxzbCZAPPri1VHf1XoMVQY5GRVNxaWyWqcYXrsupump": {
+   "mint": "3LxzbCZAPPri1VHf1XoMVQY5GRVNxaWyWqcYXrsupump",
+   "created": 1798583663,
+   "ts": 1798622653,
+   "grad": 38990,
    "same_second": false,
-   "symbol": "WHOSRIGHT",
-   "name": "SOWHOSRIGHT",
-   "added": 1798622515
+   "symbol": "NOVA",
+   "name": "NOVA",
+   "added": 1798622800
   }
  },
  "seen": {
@@ -290,12 +290,13 @@
   "DYY7mCTUSH7SoX7hLnUQUMQswB7xeJSGhU33SKzt9hSh": 1798620437,
   "4JSB5jhw3BpRSUqSEZqTW1DiNA6bQvwxbAeyEEaDpump": 1798620722,
   "3274hHjDLgztRZjq6GcsGCKZ1cyUrmjRgSoxY551pump": 1798622212,
-  "6ztN42qMWvG2mPs3mgYY8RTBKGUgLkMbSzWnuPeApump": 1798622212
+  "6ztN42qMWvG2mPs3mgYY8RTBKGUgLkMbSzWnuPeApump": 1798622212,
+  "GbVJNyRA32JNmReP6JCTUgbbJyty8LqEYBfnc8byaWYT": 1798622800
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 729,
-  "slow": 266,
+  "events": 730,
+  "slow": 267,
   "hits": 1,
   "hits_list": [
    {
