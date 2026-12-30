@@ -1,5 +1,5 @@
 {
- "cursor": 1798662107,
+ "cursor": 1798662431,
  "pending": {
   "45YecW8WmMRajtyP86o1F8jEwMWnHbvafbWSaFQupump": {
    "mint": "45YecW8WmMRajtyP86o1F8jEwMWnHbvafbWSaFQupump",
@@ -10,17 +10,37 @@
    "symbol": "wuz",
    "name": "wE wUz iNdIaNs & sHeEiIt ",
    "added": 1798661866,
-   "retry": 1
+   "retry": 2
   },
-  "4Nrs7CusJG4TdpNzNTUzYbcdqq5W9PJKc3pZ3Uedpump": {
-   "mint": "4Nrs7CusJG4TdpNzNTUzYbcdqq5W9PJKc3pZ3Uedpump",
-   "created": 1798661482,
-   "ts": 1798662077,
-   "grad": 595,
+  "FwxuKkLWwTd2DHYA3T8mAKHde3m1Z7igo8JtHqbRpump": {
+   "mint": "FwxuKkLWwTd2DHYA3T8mAKHde3m1Z7igo8JtHqbRpump",
+   "created": 1798661697,
+   "ts": 1798662278,
+   "grad": 581,
    "same_second": false,
-   "symbol": "CRIMEYEAR",
-   "name": "Crime Year",
-   "added": 1798662161
+   "symbol": "LIZU",
+   "name": "LIZU",
+   "added": 1798662466
+  },
+  "GJQTvsarYUKemGhUdwZfJiLPKbLaoSjrQbWciZrLpump": {
+   "mint": "GJQTvsarYUKemGhUdwZfJiLPKbLaoSjrQbWciZrLpump",
+   "created": 1798660962,
+   "ts": 1798662316,
+   "grad": 1354,
+   "same_second": false,
+   "symbol": "If ",
+   "name": "What If ",
+   "added": 1798662466
+  },
+  "HAASnSYBt72BzUqty9eJi3Uy7uPFkHm16hjPkFUipump": {
+   "mint": "HAASnSYBt72BzUqty9eJi3Uy7uPFkHm16hjPkFUipump",
+   "created": 1798657391,
+   "ts": 1798662394,
+   "grad": 5003,
+   "same_second": false,
+   "symbol": "MogOffs",
+   "name": "Mog Offs",
+   "added": 1798662466
   }
  },
  "seen": {
@@ -430,12 +450,13 @@
   "KPNjT7pHBPiFiWSvtacyyYKfrqxkxausDzMKDsopump": 1798660941,
   "GXjLKs7L9qjLPQDCWAfuQJih1BQDPTQss8hE2Ce6pump": 1798661259,
   "HyWQV6CusVJtcpjobUyDvkHt8LakGJc99h6yH5s1pump": 1798661560,
-  "5GStATMtqqLpyHTQXYoMAD84hwXnnkD9HdsFvvkVpump": 1798661866
+  "5GStATMtqqLpyHTQXYoMAD84hwXnnkD9HdsFvvkVpump": 1798661866,
+  "4Nrs7CusJG4TdpNzNTUzYbcdqq5W9PJKc3pZ3Uedpump": 1798662466
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 229,
-  "slow": 76,
+  "events": 238,
+  "slow": 79,
   "hits": 0,
   "hits_list": []
  },
@@ -446,8 +467,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 499,
-   "last_ms": 1798662000000
+   "bars": 500,
+   "last_ms": 1798662240000
   }
  }
 }
