@@ -1,15 +1,25 @@
 {
- "cursor": 1798672133,
+ "cursor": 1798672549,
  "pending": {
-  "F44yNBhnimGASBt5285FQmdxdNDd387P8ZZgaR1Zpump": {
-   "mint": "F44yNBhnimGASBt5285FQmdxdNDd387P8ZZgaR1Zpump",
-   "created": 1798671678,
-   "ts": 1798672133,
-   "grad": 455,
+  "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
+   "mint": "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump",
+   "created": 1798672044,
+   "ts": 1798672396,
+   "grad": 352,
    "same_second": false,
-   "symbol": "柴犬",
-   "name": "柴犬",
-   "added": 1798672327
+   "symbol": "CRYPTOK",
+   "name": "Cryptok",
+   "added": 1798672600
+  },
+  "6g8DQJDobwYgCcx7msFuuNYqydMwNc26Rc99bruhpump": {
+   "mint": "6g8DQJDobwYgCcx7msFuuNYqydMwNc26Rc99bruhpump",
+   "created": 1798672215,
+   "ts": 1798672549,
+   "grad": 334,
+   "same_second": false,
+   "symbol": "SHIP",
+   "name": "Ship",
+   "added": 1798672600
   }
  },
  "seen": {
@@ -475,12 +485,13 @@
   "51XNvpcnruRGVdJWat4vaedmbXEKo7Z7V5ficJGUpump": 1798671741,
   "4q7YxjYiAcvF51PHZEyrLnYXEKhZoQnvoRPpLs6ypump": 1798672047,
   "99LoWoXZuuiUeX9YYR1KT62eebaRG1EEFTQedmjeicsU": 1798672327,
-  "HJJ19HYd9BDBpJZmZhv63q9iBf8syt4hohBWFjhpump": 1798672327
+  "HJJ19HYd9BDBpJZmZhv63q9iBf8syt4hohBWFjhpump": 1798672327,
+  "F44yNBhnimGASBt5285FQmdxdNDd387P8ZZgaR1Zpump": 1798672600
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 358,
-  "slow": 131,
+  "events": 360,
+  "slow": 133,
   "hits": 0,
   "hits_list": []
  },
@@ -491,8 +502,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 509,
-   "last_ms": 1798671360000
+   "bars": 510,
+   "last_ms": 1798672380000
   }
  }
 }
