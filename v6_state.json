@@ -1,5 +1,5 @@
 {
- "cursor": 1798658786,
+ "cursor": 1798659076,
  "pending": {
   "5mBGLdrByWdisWhEGB1J5BSAoTBzVZk5VhwyqM3y9h4K": {
    "mint": "5mBGLdrByWdisWhEGB1J5BSAoTBzVZk5VhwyqM3y9h4K",
@@ -9,7 +9,8 @@
    "same_second": false,
    "symbol": "$SLZRN",
    "name": "SELZR INTERNAL",
-   "added": 1798658567
+   "added": 1798658567,
+   "retry": 1
   }
  },
  "seen": {
@@ -415,7 +416,7 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 185,
+  "events": 193,
   "slow": 67,
   "hits": 0,
   "hits_list": []
