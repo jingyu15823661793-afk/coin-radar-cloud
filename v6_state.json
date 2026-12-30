@@ -1,17 +1,6 @@
 {
  "cursor": 1798612278,
  "pending": {
-  "27xJHWptynSuRf2ncqudcrGaT6jYMmext8mcmE5dpump": {
-   "mint": "27xJHWptynSuRf2ncqudcrGaT6jYMmext8mcmE5dpump",
-   "created": 1798610951,
-   "ts": 1798611499,
-   "grad": 548,
-   "same_second": false,
-   "symbol": "SNO",
-   "name": "Snow Cat",
-   "added": 1798611691,
-   "retry": 2
-  },
   "5XSqkW2CJkJqfJv3oououagHSeJeYYXDCY9EiWqEbHS8": {
    "mint": "5XSqkW2CJkJqfJv3oououagHSeJeYYXDCY9EiWqEbHS8",
    "created": 1798610549,
@@ -20,7 +9,8 @@
    "same_second": false,
    "symbol": "Lrdslw",
    "name": "Lord SELWEX Dog",
-   "added": 1798612292
+   "added": 1798612292,
+   "retry": 1
   },
   "BC7x3ziffpFNcsoEpUXJb3T7cUFaFQJMtzynNFg8pump": {
    "mint": "BC7x3ziffpFNcsoEpUXJb3T7cUFaFQJMtzynNFg8pump",
@@ -279,7 +269,8 @@
   "4jsoKVbHXgb2ywD9dnHUwwPXSGxTeSB81XmDSzx3pump": 1798611427,
   "9QvVTA4fq3yDAfJYDuivCXsqkwGV9qeQGRmbzkutpump": 1798611691,
   "2c9P1qnDdtaQs14RVawFotDaJ5Rzv6KwpRdjKPRPpump": 1798611691,
-  "CJftBtR5DnYFne7r4SignugAEvamrMDAqFSW87YGpump": 1798611997
+  "CJftBtR5DnYFne7r4SignugAEvamrMDAqFSW87YGpump": 1798611997,
+  "27xJHWptynSuRf2ncqudcrGaT6jYMmext8mcmE5dpump": 1798612576
  },
  "stat": {
   "day": "2026-12-30",
@@ -302,8 +293,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 259,
-   "last_ms": 1798612140000
+   "bars": 263,
+   "last_ms": 1798612500000
   }
  }
 }
