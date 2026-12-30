@@ -1,5 +1,5 @@
 {
- "cursor": 1798637845,
+ "cursor": 1798638297,
  "pending": {
   "GeC8fomW9KXBCysazRVuvGduymV8f6nHSkDM92Mfpump": {
    "mint": "GeC8fomW9KXBCysazRVuvGduymV8f6nHSkDM92Mfpump",
@@ -9,7 +9,8 @@
    "same_second": false,
    "symbol": "OTTER",
    "name": "OTTERPRENEUR",
-   "added": 1798638083
+   "added": 1798638083,
+   "retry": 1
   },
   "ANq1ETQdqokRJ1QJb8gTqLAwnHZYgGqp22yUeiTypump": {
    "mint": "ANq1ETQdqokRJ1QJb8gTqLAwnHZYgGqp22yUeiTypump",
@@ -19,7 +20,18 @@
    "same_second": false,
    "symbol": "Dawg",
    "name": "Can I Pet That Dawg",
-   "added": 1798638083
+   "added": 1798638083,
+   "retry": 1
+  },
+  "E3mMeG8QcZE8FEqBicTt4BmN4zXUx5qFHNfqMfX3EkB2": {
+   "mint": "E3mMeG8QcZE8FEqBicTt4BmN4zXUx5qFHNfqMfX3EkB2",
+   "created": 1798637369,
+   "ts": 1798638297,
+   "grad": 928,
+   "same_second": false,
+   "symbol": "WHOSRIGHT",
+   "name": "SOWHOSRIGHT",
+   "added": 1798638396
   }
  },
  "seen": {
@@ -342,8 +354,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 870,
-  "slow": 305,
+  "events": 871,
+  "slow": 306,
   "hits": 1,
   "hits_list": [
    {
@@ -361,8 +373,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 409,
-   "last_ms": 1798638060000
+   "bars": 411,
+   "last_ms": 1798638240000
   }
  }
 }
