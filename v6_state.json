@@ -1,16 +1,35 @@
 {
- "cursor": 1798605950,
+ "cursor": 1798606525,
  "pending": {
-  "EKAQZiQKh7FqNBfcpWDzfj6E9aBZASv2EZfHBLcppump": {
-   "mint": "EKAQZiQKh7FqNBfcpWDzfj6E9aBZASv2EZfHBLcppump",
-   "created": 1798604714,
-   "ts": 1798605521,
-   "grad": 807,
+  "CaoaBoxrZuNNnBF3hrtfjJZSdHigDKF6KBpbdeUWqSqD": {
+   "mint": "CaoaBoxrZuNNnBF3hrtfjJZSdHigDKF6KBpbdeUWqSqD",
+   "created": 1798565170,
+   "ts": 1798606352,
+   "grad": 41182,
    "same_second": false,
-   "symbol": "Pill",
-   "name": "Pill Bot",
-   "added": 1798605736,
-   "retry": 2
+   "symbol": "MASKO",
+   "name": "Masko Owl",
+   "added": 1798606598
+  },
+  "JCTHN5z3cwAHQuK1GGHDjMm1kooJYufP5w2gtqdpKcLt": {
+   "mint": "JCTHN5z3cwAHQuK1GGHDjMm1kooJYufP5w2gtqdpKcLt",
+   "created": 1798588465,
+   "ts": 1798606372,
+   "grad": 17907,
+   "same_second": false,
+   "symbol": "HACKTRON",
+   "name": "Hacktron",
+   "added": 1798606598
+  },
+  "9E3f9KR2DpCEmPgN7Jzvs92b1KDNTaZFTeC5GpwSpump": {
+   "mint": "9E3f9KR2DpCEmPgN7Jzvs92b1KDNTaZFTeC5GpwSpump",
+   "created": 1798519979,
+   "ts": 1798606378,
+   "grad": 86399,
+   "same_second": false,
+   "symbol": "DERP",
+   "name": "DERPCAT",
+   "added": 1798606598
   }
  },
  "seen": {
@@ -239,12 +258,13 @@
   "ErdGPdZuHQvAo3J6S8GzSfWhM9JpFczzdy2YZurX7SNG": 1798606071,
   "BGkfbWA35ZfaQUyFWEXS1rbDYFYTZ6FCQXzEojkdpump": 1798606071,
   "2nCsnQdHUUgu1xvjcUeiWQd4ucEP4NgdUM7DTcqJpump": 1798606071,
-  "FkvFAAnWUC41umCx2RtLszerAKGDaNJM4tMaHVUoBURN": 1798606071
+  "FkvFAAnWUC41umCx2RtLszerAKGDaNJM4tMaHVUoBURN": 1798606071,
+  "EKAQZiQKh7FqNBfcpWDzfj6E9aBZASv2EZfHBLcppump": 1798606598
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 611,
-  "slow": 214,
+  "events": 617,
+  "slow": 217,
   "hits": 1,
   "hits_list": [
    {
@@ -262,8 +282,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 203,
-   "last_ms": 1798606200000
+   "bars": 206,
+   "last_ms": 1798606440000
   }
  }
 }
