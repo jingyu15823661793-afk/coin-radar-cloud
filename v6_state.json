@@ -1,17 +1,6 @@
 {
- "cursor": 1798664905,
+ "cursor": 1798665341,
  "pending": {
-  "FnFEr5df1tJ6JCm41iCAXoadhcsFTXWEJVe2r5cBpump": {
-   "mint": "FnFEr5df1tJ6JCm41iCAXoadhcsFTXWEJVe2r5cBpump",
-   "created": 1798664073,
-   "ts": 1798664406,
-   "grad": 333,
-   "same_second": false,
-   "symbol": "QUANTUMGOO",
-   "name": "Quantum Goo",
-   "added": 1798664550,
-   "retry": 2
-  },
   "7jdxWi3LLdtZwyb1tU56smRAcQBTVxpWk2qaW3p3pump": {
    "mint": "7jdxWi3LLdtZwyb1tU56smRAcQBTVxpWk2qaW3p3pump",
    "created": 1798664073,
@@ -21,7 +10,7 @@
    "symbol": "QUANTUMGOO",
    "name": "Quantum Goo",
    "added": 1798664840,
-   "retry": 1
+   "retry": 2
   },
   "ARyWFX5tviGuwXsQvBrGmdBZdUgwNhD8mcQpG29Vpump": {
    "mint": "ARyWFX5tviGuwXsQvBrGmdBZdUgwNhD8mcQpG29Vpump",
@@ -32,7 +21,7 @@
    "symbol": "THEWHITEROOM",
    "name": "The white room",
    "added": 1798664840,
-   "retry": 1
+   "retry": 2
   },
   "GT8v64ZjrDEWdZsvcZ343uiQDWq767EyxWMRpsqXpump": {
    "mint": "GT8v64ZjrDEWdZsvcZ343uiQDWq767EyxWMRpsqXpump",
@@ -42,7 +31,48 @@
    "same_second": false,
    "symbol": "THEWHITEROOM",
    "name": "The white room",
-   "added": 1798665130
+   "added": 1798665130,
+   "retry": 1
+  },
+  "JA4gwFDozzirJ4dp5b8EBm56vJARd1iMKd6hphpBoX8P": {
+   "mint": "JA4gwFDozzirJ4dp5b8EBm56vJARd1iMKd6hphpBoX8P",
+   "created": 1798664793,
+   "ts": 1798665129,
+   "grad": 336,
+   "same_second": false,
+   "symbol": "cy25",
+   "name": "cyborg white",
+   "added": 1798665434
+  },
+  "HJnttPSv3o3A9EH9wKNN1MD6ps9XQcW7PpzJUF19pump": {
+   "mint": "HJnttPSv3o3A9EH9wKNN1MD6ps9XQcW7PpzJUF19pump",
+   "created": 1798662017,
+   "ts": 1798665193,
+   "grad": 3176,
+   "same_second": false,
+   "symbol": "Chew ",
+   "name": "Chinese Jew ",
+   "added": 1798665434
+  },
+  "J8u4uHUqg5hnWWCTkXCvtbDzdPptMdZtrz2hugZapump": {
+   "mint": "J8u4uHUqg5hnWWCTkXCvtbDzdPptMdZtrz2hugZapump",
+   "created": 1798664741,
+   "ts": 1798665282,
+   "grad": 541,
+   "same_second": false,
+   "symbol": "🔥",
+   "name": "🔥",
+   "added": 1798665434
+  },
+  "EJSKCW9CYCczt1xHpFUwbpwKCun2DMX46KwAoEbmBgsV": {
+   "mint": "EJSKCW9CYCczt1xHpFUwbpwKCun2DMX46KwAoEbmBgsV",
+   "created": 1798664722,
+   "ts": 1798665341,
+   "grad": 619,
+   "same_second": false,
+   "symbol": "fomo",
+   "name": "Fomofamily | Official Team",
+   "added": 1798665434
   }
  },
  "seen": {
@@ -473,12 +503,13 @@
   "DUU9id33tAsH3WefSCioeZKXAKiw9eeqZwd2Jhoapump": 1798664550,
   "FfGgRpgRwCyrRj4NUyuGmqVum7ZHCvzgTZoKRRpqpump": 1798664550,
   "8ztqqoejERKz7pSieu44QCQr5ErVXx6NB1nfXbq2pump": 1798664840,
-  "FiwQV4q1TN63uPg4exjT2LQ6w5hsta6Z3bi9U25mh2Kk": 1798665130
+  "FiwQV4q1TN63uPg4exjT2LQ6w5hsta6Z3bi9U25mh2Kk": 1798665130,
+  "FnFEr5df1tJ6JCm41iCAXoadhcsFTXWEJVe2r5cBpump": 1798665434
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 278,
-  "slow": 99,
+  "events": 283,
+  "slow": 103,
   "hits": 0,
   "hits_list": []
  },
