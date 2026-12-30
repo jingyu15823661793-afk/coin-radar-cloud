@@ -1,5 +1,5 @@
 {
- "cursor": 1798588638,
+ "cursor": 1798588937,
  "pending": {
   "7METQZWR3Tdr5YPVd8womXqeLd6jyCosKK9Ry5apRPZe": {
    "mint": "7METQZWR3Tdr5YPVd8womXqeLd6jyCosKK9Ry5apRPZe",
@@ -10,7 +10,7 @@
    "symbol": "cshhrm",
    "name": "cash harmonica chillz",
    "added": 1798588388,
-   "retry": 1
+   "retry": 2
   },
   "9L9PXib18595acYmqkWiYAg8vMsJSCC4hVcDkJJo4vk1": {
    "mint": "9L9PXib18595acYmqkWiYAg8vMsJSCC4hVcDkJJo4vk1",
@@ -21,7 +21,7 @@
    "symbol": "RIBBIT",
    "name": "siren gill",
    "added": 1798588388,
-   "retry": 1
+   "retry": 2
   },
   "AqVaCBbzUbgxEpP5ww7s9M171MA971524vtBjHUapump": {
    "mint": "AqVaCBbzUbgxEpP5ww7s9M171MA971524vtBjHUapump",
@@ -31,17 +31,28 @@
    "same_second": false,
    "symbol": "HTW",
    "name": "Hold To Win",
-   "added": 1798588699
+   "added": 1798588699,
+   "retry": 1
   },
-  "4R9zQwkdNHEVN4BmnL7uutDu3aUPKNALhigskeompump": {
-   "mint": "4R9zQwkdNHEVN4BmnL7uutDu3aUPKNALhigskeompump",
-   "created": 1798587787,
-   "ts": 1798588570,
-   "grad": 783,
+  "4W4tVm9EFc4aqDu7HxcDKqVNfNogsrVrLX2WY3ozpump": {
+   "mint": "4W4tVm9EFc4aqDu7HxcDKqVNfNogsrVrLX2WY3ozpump",
+   "created": 1798588251,
+   "ts": 1798588739,
+   "grad": 488,
    "same_second": false,
-   "symbol": "GG",
-   "name": "Gym Guide",
-   "added": 1798588699
+   "symbol": "CRASHERS",
+   "name": "Market Crashers",
+   "added": 1798588977
+  },
+  "2mMFKQaqhCeSUAuAksmx6RBJDFSxqtjzo57GSAu6pump": {
+   "mint": "2mMFKQaqhCeSUAuAksmx6RBJDFSxqtjzo57GSAu6pump",
+   "created": 1798550672,
+   "ts": 1798588937,
+   "grad": 38265,
+   "same_second": false,
+   "symbol": "KLEBER",
+   "name": "Kleber Côrrea",
+   "added": 1798588977
   }
  },
  "seen": {
@@ -193,12 +204,13 @@
   "oE8L5BkgfmnVWCy63vHeARqDhVdrD3xTxBBEKKZpump": 1798586302,
   "8AsSsQVYMdGg3pkjLG1ibuYMmyjya5991bCabgjwordy": 1798586302,
   "HeUJ5xnSozWG49MhMbQjuYQDrP6J57BjqjwdLxgwpump": 1798586878,
-  "CEc9GDPkb5HtYJmAYhXTvVhgUQG5tf7Z3tpwedMzpump": 1798587198
+  "CEc9GDPkb5HtYJmAYhXTvVhgUQG5tf7Z3tpwedMzpump": 1798587198,
+  "4R9zQwkdNHEVN4BmnL7uutDu3aUPKNALhigskeompump": 1798588977
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 420,
-  "slow": 140,
+  "events": 424,
+  "slow": 142,
   "hits": 0,
   "hits_list": []
  },
