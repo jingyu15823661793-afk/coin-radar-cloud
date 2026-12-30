@@ -1,28 +1,6 @@
 {
- "cursor": 1798619469,
+ "cursor": 1798619760,
  "pending": {
-  "4Kahjd3KGFqcrpVg7JbBiJqafqnp9dK4AxMMpH67ZWPY": {
-   "mint": "4Kahjd3KGFqcrpVg7JbBiJqafqnp9dK4AxMMpH67ZWPY",
-   "created": 1798554926,
-   "ts": 1798618607,
-   "grad": 63681,
-   "same_second": false,
-   "symbol": "SHIBPUP",
-   "name": "shibpup",
-   "added": 1798618888,
-   "retry": 2
-  },
-  "9z1MGn2wpMkBPCcSLV83UDGXoSQUFwMPS2N8La43pump": {
-   "mint": "9z1MGn2wpMkBPCcSLV83UDGXoSQUFwMPS2N8La43pump",
-   "created": 1798577765,
-   "ts": 1798618735,
-   "grad": 40970,
-   "same_second": false,
-   "symbol": "Fox",
-   "name": "Megan Fox",
-   "added": 1798618888,
-   "retry": 2
-  },
   "FtcucfQaQyKNAr1EJ8tEGTAK8QYU8HXc8JMrUS47yc3A": {
    "mint": "FtcucfQaQyKNAr1EJ8tEGTAK8QYU8HXc8JMrUS47yc3A",
    "created": 1798569674,
@@ -32,7 +10,7 @@
    "symbol": "PR43",
    "name": "processor guy cat money",
    "added": 1798619206,
-   "retry": 1
+   "retry": 2
   },
   "9xG9pVJ89avTeF2BCa2Gc5uoWKwH52oX8eoLt2Wi576h": {
    "mint": "9xG9pVJ89avTeF2BCa2Gc5uoWKwH52oX8eoLt2Wi576h",
@@ -42,7 +20,18 @@
    "same_second": false,
    "symbol": "PANDA",
    "name": "Golden Panda",
-   "added": 1798619552
+   "added": 1798619552,
+   "retry": 1
+  },
+  "7tXVvKQwCC147u7WSdJ1qAce3x8v8ffTosBG5Jaspump": {
+   "mint": "7tXVvKQwCC147u7WSdJ1qAce3x8v8ffTosBG5Jaspump",
+   "created": 1798617582,
+   "ts": 1798619760,
+   "grad": 2178,
+   "same_second": false,
+   "symbol": "SNIBBU",
+   "name": "Snibbu",
+   "added": 1798619856
   }
  },
  "seen": {
@@ -314,12 +303,14 @@
   "H7E7yEXiNfwxEUuSMTZuo1wfKWP3AgG37bP1yBrv62Uc": 1798618888,
   "HDsAmRjk3op3Q7dduEwDmjrZrVsM49KeSdzJdSVVpump": 1798619206,
   "HitAbugbuB8rBJMBCt5SJSTHsyedFL4hGRBB62qFUde2": 1798619552,
-  "9EbFkSd1nXVoQ2iFxk6Jr1WXGGkAVXhZpZH4NYAgpump": 1798619552
+  "9EbFkSd1nXVoQ2iFxk6Jr1WXGGkAVXhZpZH4NYAgpump": 1798619552,
+  "4Kahjd3KGFqcrpVg7JbBiJqafqnp9dK4AxMMpH67ZWPY": 1798619856,
+  "9z1MGn2wpMkBPCcSLV83UDGXoSQUFwMPS2N8La43pump": 1798619856
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 715,
-  "slow": 260,
+  "events": 716,
+  "slow": 261,
   "hits": 1,
   "hits_list": [
    {
@@ -337,8 +328,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 297,
-   "last_ms": 1798619400000
+   "bars": 298,
+   "last_ms": 1798619760000
   }
  }
 }
