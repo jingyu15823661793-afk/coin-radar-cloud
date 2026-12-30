@@ -1,5 +1,5 @@
 {
- "cursor": 1798626661,
+ "cursor": 1798627146,
  "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
@@ -297,7 +297,7 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 752,
+  "events": 753,
   "slow": 279,
   "hits": 1,
   "hits_list": [
@@ -316,8 +316,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 332,
-   "last_ms": 1798626900000
+   "bars": 333,
+   "last_ms": 1798627140000
   }
  }
 }
