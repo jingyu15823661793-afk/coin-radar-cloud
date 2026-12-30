@@ -1,5 +1,5 @@
 {
- "cursor": 1798663267,
+ "cursor": 1798663612,
  "pending": {
   "6kkjmTY52YYbbAWwpmbzh4cmkpCc1CC93AsJ15Yvpump": {
    "mint": "6kkjmTY52YYbbAWwpmbzh4cmkpCc1CC93AsJ15Yvpump",
@@ -10,7 +10,7 @@
    "symbol": "THEWHITEROOM",
    "name": "The white room",
    "added": 1798663068,
-   "retry": 1
+   "retry": 2
   },
   "4uBGqm1JAcv3g9hbyGAErUAReuYyCqPXRgdT214spump": {
    "mint": "4uBGqm1JAcv3g9hbyGAErUAReuYyCqPXRgdT214spump",
@@ -21,7 +21,7 @@
    "symbol": "THEWHITEROOM",
    "name": "The white room",
    "added": 1798663068,
-   "retry": 1
+   "retry": 2
   },
   "CA9qXKeZcEsKPFUUAFg2GyksiP116U9GHMCFgGq2pump": {
    "mint": "CA9qXKeZcEsKPFUUAFg2GyksiP116U9GHMCFgGq2pump",
@@ -31,7 +31,28 @@
    "same_second": false,
    "symbol": "THEWHITEROOM",
    "name": "The white room",
-   "added": 1798663347
+   "added": 1798663347,
+   "retry": 1
+  },
+  "6JWvPD3rbMn4eQBLePors7txtskdP3dpRUN3G1U3pump": {
+   "mint": "6JWvPD3rbMn4eQBLePors7txtskdP3dpRUN3G1U3pump",
+   "created": 1798662736,
+   "ts": 1798663413,
+   "grad": 677,
+   "same_second": false,
+   "symbol": "MMM",
+   "name": "Market Making Minds",
+   "added": 1798663657
+  },
+  "2YEJ51znpSD5M4dfcKnANvWYgEWQexxBCGTv8Aqzpump": {
+   "mint": "2YEJ51znpSD5M4dfcKnANvWYgEWQexxBCGTv8Aqzpump",
+   "created": 1798662497,
+   "ts": 1798663612,
+   "grad": 1115,
+   "same_second": false,
+   "symbol": "THEWHITEROOM",
+   "name": "The white room",
+   "added": 1798663657
   }
  },
  "seen": {
@@ -453,8 +474,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 252,
-  "slow": 85,
+  "events": 258,
+  "slow": 87,
   "hits": 0,
   "hits_list": []
  },
@@ -465,8 +486,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 504,
-   "last_ms": 1798663080000
+   "bars": 505,
+   "last_ms": 1798663320000
   }
  }
 }
