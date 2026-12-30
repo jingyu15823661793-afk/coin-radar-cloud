@@ -1,17 +1,6 @@
 {
  "cursor": 1798615277,
- "pending": {
-  "H6DxQog43ttA1fCwMEzXySuKhLkG9X8jgez3F2D4qo8Z": {
-   "mint": "H6DxQog43ttA1fCwMEzXySuKhLkG9X8jgez3F2D4qo8Z",
-   "created": 1798614390,
-   "ts": 1798615277,
-   "grad": 887,
-   "same_second": false,
-   "symbol": "פלסטין",
-   "name": "לשחרר את פלסטין",
-   "added": 1798615337
-  }
- },
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -268,7 +257,8 @@
   "DPqxZqGQbk6uxMtFt68XeFFReh2HMTu9jHLqkUS1pump": 1798614382,
   "6CVCrs6RzZVqSaEnS46oPShZZUGDLSmFSKpWbvKFpump": 1798614382,
   "s9BcNAm8saG41gBTJJguMZHaghvHaiTg3YrT6tCpump": 1798615337,
-  "6ZtxsDfsJeLjWUuQee8oJ6FmLqXDLkFhUXs3FfTQpump": 1798615337
+  "6ZtxsDfsJeLjWUuQee8oJ6FmLqXDLkFhUXs3FfTQpump": 1798615337,
+  "H6DxQog43ttA1fCwMEzXySuKhLkG9X8jgez3F2D4qo8Z": 1798615598
  },
  "stat": {
   "day": "2026-12-30",
@@ -291,8 +281,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 282,
-   "last_ms": 1798615200000
+   "bars": 284,
+   "last_ms": 1798615500000
   }
  }
 }
