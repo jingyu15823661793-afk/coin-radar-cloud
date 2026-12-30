@@ -1,16 +1,25 @@
 {
- "cursor": 1798595599,
+ "cursor": 1798595853,
  "pending": {
-  "D7ivSqmYg698vbApnRKHhoLfa9RjBx3pEUfVBDxepump": {
-   "mint": "D7ivSqmYg698vbApnRKHhoLfa9RjBx3pEUfVBDxepump",
-   "created": 1798594408,
-   "ts": 1798594804,
-   "grad": 396,
+  "BkEZhKygy674emmurSuCmzRHDMzqkrCnR1RUy4QCE6gq": {
+   "mint": "BkEZhKygy674emmurSuCmzRHDMzqkrCnR1RUy4QCE6gq",
+   "created": 1798595349,
+   "ts": 1798595829,
+   "grad": 480,
    "same_second": false,
-   "symbol": "Skynet",
-   "name": "SKYNET",
-   "added": 1798594969,
-   "retry": 2
+   "symbol": "HIPPO",
+   "name": "Hippo",
+   "added": 1798595902
+  },
+  "6qVqJ69owCKmdUVz2w2wy1iaymdp1q8dbEjLSNmWH8au": {
+   "mint": "6qVqJ69owCKmdUVz2w2wy1iaymdp1q8dbEjLSNmWH8au",
+   "created": 1798592606,
+   "ts": 1798595853,
+   "grad": 3247,
+   "same_second": false,
+   "symbol": "fomo",
+   "name": "Fomofamily | Official Team",
+   "added": 1798595902
   }
  },
  "seen": {
@@ -196,12 +205,13 @@
   "32ssA5BTUBhobKaxmJm2RH6gN1rwF1rjDwoocK3Npump": 1798595280,
   "BQbQpzYiRkUFCAr4nA5CeRAFQEL1eFPXRGY9Shimpump": 1798595280,
   "8nibsiVFjr83MwCXe26xvwg1mZNCfh3P5Vq2MSytpump": 1798595619,
-  "ExkLgkAb9VpoVUecoGpu2a7cfauAsR2PS3L8Xt5Upump": 1798595619
+  "ExkLgkAb9VpoVUecoGpu2a7cfauAsR2PS3L8Xt5Upump": 1798595619,
+  "D7ivSqmYg698vbApnRKHhoLfa9RjBx3pEUfVBDxepump": 1798595902
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 508,
-  "slow": 171,
+  "events": 512,
+  "slow": 173,
   "hits": 1,
   "hits_list": [
    {
@@ -219,8 +229,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 30,
-   "last_ms": 1798595580000
+   "bars": 35,
+   "last_ms": 1798595880000
   }
  }
 }
