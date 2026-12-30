@@ -1,6 +1,37 @@
 {
- "cursor": 1798640893,
- "pending": {},
+ "cursor": 1798641599,
+ "pending": {
+  "H3pJ2eBxhgoKUEauHWv8rXHVMUKMcMpNHjy3pGShpump": {
+   "mint": "H3pJ2eBxhgoKUEauHWv8rXHVMUKMcMpNHjy3pGShpump",
+   "created": 1798640585,
+   "ts": 1798641409,
+   "grad": 824,
+   "same_second": false,
+   "symbol": "Eve",
+   "name": "Eve",
+   "added": 1798641726
+  },
+  "5cR3u3ax99cVMWmkRBGHByueAhPaLohU2La6qzuBpump": {
+   "mint": "5cR3u3ax99cVMWmkRBGHByueAhPaLohU2La6qzuBpump",
+   "created": 1798590908,
+   "ts": 1798641430,
+   "grad": 50522,
+   "same_second": false,
+   "symbol": "ZMASK",
+   "name": "The Mask Of Z",
+   "added": 1798641726
+  },
+  "A7nPnDK9JjgngSafqrtXxVu2sRS2JEPm3y8J16LaSjCh": {
+   "mint": "A7nPnDK9JjgngSafqrtXxVu2sRS2JEPm3y8J16LaSjCh",
+   "created": 1798577717,
+   "ts": 1798641566,
+   "grad": 63849,
+   "same_second": false,
+   "symbol": "NOVALUE",
+   "name": "Routing helper, do not buy",
+   "added": 1798641726
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -324,8 +355,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 885,
-  "slow": 306,
+  "events": 891,
+  "slow": 309,
   "hits": 1,
   "hits_list": [
    {
@@ -343,8 +374,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 431,
-   "last_ms": 1798641120000
+   "bars": 432,
+   "last_ms": 1798641660000
   }
  }
 }
