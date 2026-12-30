@@ -1,25 +1,15 @@
 {
- "cursor": 1798614854,
+ "cursor": 1798615277,
  "pending": {
-  "s9BcNAm8saG41gBTJJguMZHaghvHaiTg3YrT6tCpump": {
-   "mint": "s9BcNAm8saG41gBTJJguMZHaghvHaiTg3YrT6tCpump",
-   "created": 1798602781,
-   "ts": 1798614772,
-   "grad": 11991,
+  "H6DxQog43ttA1fCwMEzXySuKhLkG9X8jgez3F2D4qo8Z": {
+   "mint": "H6DxQog43ttA1fCwMEzXySuKhLkG9X8jgez3F2D4qo8Z",
+   "created": 1798614390,
+   "ts": 1798615277,
+   "grad": 887,
    "same_second": false,
-   "symbol": "Dittmann",
-   "name": "Dittmann fund",
-   "added": 1798614992
-  },
-  "6ZtxsDfsJeLjWUuQee8oJ6FmLqXDLkFhUXs3FfTQpump": {
-   "mint": "6ZtxsDfsJeLjWUuQee8oJ6FmLqXDLkFhUXs3FfTQpump",
-   "created": 1798614123,
-   "ts": 1798614854,
-   "grad": 731,
-   "same_second": false,
-   "symbol": "USEDGTR",
-   "name": "A Gently Used 2021 Nissan GT-R",
-   "added": 1798614992
+   "symbol": "פלסטין",
+   "name": "לשחרר את פלסטין",
+   "added": 1798615337
   }
  },
  "seen": {
@@ -276,12 +266,14 @@
   "7QbkYmzbdfDVzoR1NKwYEr5mQdQ3FoUMqw1ChUjeNDyR": 1798614102,
   "AkoTPE9jjbYurpqrkDaFJMH9BfVyfSaKVt67JdXpcXBm": 1798614102,
   "DPqxZqGQbk6uxMtFt68XeFFReh2HMTu9jHLqkUS1pump": 1798614382,
-  "6CVCrs6RzZVqSaEnS46oPShZZUGDLSmFSKpWbvKFpump": 1798614382
+  "6CVCrs6RzZVqSaEnS46oPShZZUGDLSmFSKpWbvKFpump": 1798614382,
+  "s9BcNAm8saG41gBTJJguMZHaghvHaiTg3YrT6tCpump": 1798615337,
+  "6ZtxsDfsJeLjWUuQee8oJ6FmLqXDLkFhUXs3FfTQpump": 1798615337
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 681,
-  "slow": 243,
+  "events": 685,
+  "slow": 244,
   "hits": 1,
   "hits_list": [
    {
@@ -299,8 +291,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 279,
-   "last_ms": 1798614900000
+   "bars": 282,
+   "last_ms": 1798615200000
   }
  }
 }
