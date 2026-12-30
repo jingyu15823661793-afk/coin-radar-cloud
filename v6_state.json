@@ -1,5 +1,5 @@
 {
- "cursor": 1798642612,
+ "cursor": 1798642864,
  "pending": {
   "CZL1ZQH5mQocz9UNTAuCZmjR9579Gyv6NscdDLU6pump": {
    "mint": "CZL1ZQH5mQocz9UNTAuCZmjR9579Gyv6NscdDLU6pump",
@@ -10,6 +10,26 @@
    "symbol": "CNBAI",
    "name": "CNBAI",
    "added": 1798642621
+  },
+  "4oYY6syDP4yr89guEXruyjCQCkHfGnKvy3DXfwqGRdpB": {
+   "mint": "4oYY6syDP4yr89guEXruyjCQCkHfGnKvy3DXfwqGRdpB",
+   "created": 1798638952,
+   "ts": 1798642621,
+   "grad": 3669,
+   "same_second": false,
+   "symbol": "NIFE",
+   "name": "Near is for everyone",
+   "added": 1798642925
+  },
+  "6FZvZgXhGD4yTGjnx4bTdEP3qwTsi4BzLMCtQeoRpump": {
+   "mint": "6FZvZgXhGD4yTGjnx4bTdEP3qwTsi4BzLMCtQeoRpump",
+   "created": 1798641988,
+   "ts": 1798642739,
+   "grad": 751,
+   "same_second": false,
+   "symbol": "WORTHLESS",
+   "name": "Worthless Coin",
+   "added": 1798642925
   }
  },
  "seen": {
@@ -339,8 +359,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 902,
-  "slow": 311,
+  "events": 906,
+  "slow": 313,
   "hits": 1,
   "hits_list": [
    {
@@ -358,8 +378,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 437,
-   "last_ms": 1798642500000
+   "bars": 440,
+   "last_ms": 1798642860000
   }
  }
 }
