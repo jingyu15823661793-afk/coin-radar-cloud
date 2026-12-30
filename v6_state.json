@@ -10,7 +10,7 @@
    "symbol": "Pill",
    "name": "Pill Bot",
    "added": 1798605736,
-   "retry": 1
+   "retry": 2
   }
  },
  "seen": {
@@ -243,7 +243,7 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 610,
+  "events": 611,
   "slow": 214,
   "hits": 1,
   "hits_list": [
@@ -262,8 +262,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 199,
-   "last_ms": 1798605960000
+   "bars": 203,
+   "last_ms": 1798606200000
   }
  }
 }
