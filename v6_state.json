@@ -1,5 +1,5 @@
 {
- "cursor": 1798599031,
+ "cursor": 1798599485,
  "pending": {
   "89gYa4SLUoCWAwK7oPxckEqz4TNDkwzTSPa22hEmpump": {
    "mint": "89gYa4SLUoCWAwK7oPxckEqz4TNDkwzTSPa22hEmpump",
@@ -10,7 +10,7 @@
    "symbol": "FCR",
    "name": "Federal Crypto Reserve 🔥🔥",
    "added": 1798599193,
-   "retry": 1
+   "retry": 2
   },
   "HicAU3FuCo1fa1MmVsjb8ykjXV3QE67bB7DMt9Gqpump": {
    "mint": "HicAU3FuCo1fa1MmVsjb8ykjXV3QE67bB7DMt9Gqpump",
@@ -20,7 +20,18 @@
    "same_second": false,
    "symbol": "Lockedd ",
    "name": "Lockedd In",
-   "added": 1798599193
+   "added": 1798599193,
+   "retry": 1
+  },
+  "FoRiAppeL1u7F822Z87hSnRsiQrj2fAzbBE6L4PZpump": {
+   "mint": "FoRiAppeL1u7F822Z87hSnRsiQrj2fAzbBE6L4PZpump",
+   "created": 1798598959,
+   "ts": 1798599446,
+   "grad": 487,
+   "same_second": false,
+   "symbol": "FCR",
+   "name": "Federal Crypto Reserve 🔥🔥",
+   "added": 1798599493
   }
  },
  "seen": {
@@ -220,8 +231,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 537,
-  "slow": 182,
+  "events": 541,
+  "slow": 183,
   "hits": 1,
   "hits_list": [
    {
@@ -239,8 +250,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 90,
-   "last_ms": 1798599180000
+   "bars": 95,
+   "last_ms": 1798599480000
   }
  }
 }
