@@ -1,5 +1,5 @@
 {
- "cursor": 1798593542,
+ "cursor": 1798594082,
  "pending": {
   "EmPrKFSByYvnNE3QLAX6sm7oxECtmvR6Zwx8LSVzpump": {
    "mint": "EmPrKFSByYvnNE3QLAX6sm7oxECtmvR6Zwx8LSVzpump",
@@ -10,7 +10,7 @@
    "symbol": "LaMisery",
    "name": "La Misery",
    "added": 1798593479,
-   "retry": 1
+   "retry": 2
   },
   "7DamQjwsxHCKRsTv6th5kcBoS7BAW9tad3YTyUHtpump": {
    "mint": "7DamQjwsxHCKRsTv6th5kcBoS7BAW9tad3YTyUHtpump",
@@ -20,17 +20,28 @@
    "same_second": false,
    "symbol": "CHICAT",
    "name": "Chinese New Year Cat",
-   "added": 1798593785
+   "added": 1798593785,
+   "retry": 1
   },
-  "8z55XXNPSr6XDAuEyDgaVYgqvMmeVAgpTexAXLGzpump": {
-   "mint": "8z55XXNPSr6XDAuEyDgaVYgqvMmeVAgpTexAXLGzpump",
-   "created": 1798593222,
-   "ts": 1798593542,
-   "grad": 320,
+  "HcjgcsgaYxHLavfVQXfnTgwdnPBErJs2Xu9rVsfbpump": {
+   "mint": "HcjgcsgaYxHLavfVQXfnTgwdnPBErJs2Xu9rVsfbpump",
+   "created": 1798552756,
+   "ts": 1798594027,
+   "grad": 41271,
    "same_second": false,
-   "symbol": "BALL",
-   "name": "Ball Drop 2027",
-   "added": 1798593785
+   "symbol": "Proton",
+   "name": "Pope Leo XIV Horse",
+   "added": 1798594091
+  },
+  "E55Nzqcobk7YU8tE3YpgbGAJT1Meh2Jg8evfbsbUpump": {
+   "mint": "E55Nzqcobk7YU8tE3YpgbGAJT1Meh2Jg8evfbsbUpump",
+   "created": 1798593733,
+   "ts": 1798594082,
+   "grad": 349,
+   "same_second": false,
+   "symbol": "BRAINROT",
+   "name": "BRAINROT COIN",
+   "added": 1798594091
   }
  },
  "seen": {
@@ -206,14 +217,32 @@
   "GrNV2ubsYxKB7HgSYkpPtKu2y1Ez3x2XvjDQ1hjQpump": 1798593479,
   "B7HoQSTMwS5jaXE1N1dxvfbei7pB9p2tmEGBCNNnpump": 1798593479,
   "DimAvrBWU113C9Am9v1SSmw3HnqzsXEVhnqpKo8zBRVo": 1798593479,
-  "CPmzyJcUnW5HnNsxANNdo8WUihyPTjrKvdT8zQ1Qpump": 1798593479
+  "CPmzyJcUnW5HnNsxANNdo8WUihyPTjrKvdT8zQ1Qpump": 1798593479,
+  "8z55XXNPSr6XDAuEyDgaVYgqvMmeVAgpTexAXLGzpump": 1798594091
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 485,
-  "slow": 163,
-  "hits": 0,
-  "hits_list": []
+  "events": 492,
+  "slow": 165,
+  "hits": 1,
+  "hits_list": [
+   {
+    "mint": "8z55XXNPSr6XDAuEyDgaVYgqvMmeVAgpTexAXLGzpump",
+    "symbol": "BALL",
+    "mcap_g5": 293419.02,
+    "ts": 1798594091
+   }
+  ]
  },
- "track": {}
+ "track": {
+  "8z55XXNPSr6XDAuEyDgaVYgqvMmeVAgpTexAXLGzpump": {
+   "sym": "BALL",
+   "entry_ts": 1798593842,
+   "mcap_g5": 293419.02,
+   "until": 1798680242,
+   "added": 1798594091,
+   "bars": 5,
+   "last_ms": 1798594080000
+  }
+ }
 }
