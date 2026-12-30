@@ -1,17 +1,6 @@
 {
- "cursor": 1798610298,
+ "cursor": 1798610739,
  "pending": {
-  "GE3RVeYmXumzm8sNNLmrxamYVLCiocsMyrePJH3gpump": {
-   "mint": "GE3RVeYmXumzm8sNNLmrxamYVLCiocsMyrePJH3gpump",
-   "created": 1798609341,
-   "ts": 1798609713,
-   "grad": 372,
-   "same_second": false,
-   "symbol": "SAMU",
-   "name": "SAMURAI COIN",
-   "added": 1798609890,
-   "retry": 2
-  },
   "4QAGerCDFgmqK4Zt7d6zBhxPRCkj1zm53g2L9zkspump": {
    "mint": "4QAGerCDFgmqK4Zt7d6zBhxPRCkj1zm53g2L9zkspump",
    "created": 1798607826,
@@ -20,7 +9,28 @@
    "same_second": false,
    "symbol": "2027",
    "name": "live till 2027",
-   "added": 1798610488
+   "added": 1798610488,
+   "retry": 1
+  },
+  "8xab2xMFLCSVdAjTkACoCGb7Z8KSQRxgJnTK2aerpump": {
+   "mint": "8xab2xMFLCSVdAjTkACoCGb7Z8KSQRxgJnTK2aerpump",
+   "created": 1798610008,
+   "ts": 1798610614,
+   "grad": 606,
+   "same_second": false,
+   "symbol": "Hovericius",
+   "name": "Vinícius Hoverboard",
+   "added": 1798610810
+  },
+  "9QvVTA4fq3yDAfJYDuivCXsqkwGV9qeQGRmbzkutpump": {
+   "mint": "9QvVTA4fq3yDAfJYDuivCXsqkwGV9qeQGRmbzkutpump",
+   "created": 1798608399,
+   "ts": 1798610676,
+   "grad": 2277,
+   "same_second": false,
+   "symbol": "MGC",
+   "name": "Mountain Coin",
+   "added": 1798610810
   }
  },
  "seen": {
@@ -261,12 +271,13 @@
   "35SDi62EWGhVWThbRa4i93PkQuXc3FAWasZFuzA7pump": 1798609292,
   "FqiKxN63B63igz7e4pFHXaiFNUQWQez9i9rjx3xrpump": 1798609587,
   "JBtjJqSg7ZzLYGbtJCvNK4GGbaU9gw596tDZFgUgnkYn": 1798609890,
-  "HBw6QDCL1SnAZBsSsf7HF85Uyo377hnhvPFBC8mavFqZ": 1798610188
+  "HBw6QDCL1SnAZBsSsf7HF85Uyo377hnhvPFBC8mavFqZ": 1798610188,
+  "GE3RVeYmXumzm8sNNLmrxamYVLCiocsMyrePJH3gpump": 1798610810
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 643,
-  "slow": 227,
+  "events": 647,
+  "slow": 229,
   "hits": 1,
   "hits_list": [
    {
@@ -284,8 +295,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 245,
-   "last_ms": 1798610400000
+   "bars": 248,
+   "last_ms": 1798610760000
   }
  }
 }
