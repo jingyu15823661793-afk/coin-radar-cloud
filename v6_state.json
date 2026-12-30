@@ -1,5 +1,5 @@
 {
- "cursor": 1798624867,
+ "cursor": 1798625188,
  "pending": {
   "AskxE2g3aXwpnbq4Q6HMUsX36TumbrdGu9WeMsevpump": {
    "mint": "AskxE2g3aXwpnbq4Q6HMUsX36TumbrdGu9WeMsevpump",
@@ -9,17 +9,28 @@
    "same_second": false,
    "symbol": "solana",
    "name": "100 MILLION BEFORE NEW YEAR2027",
-   "added": 1798624888
+   "added": 1798624888,
+   "retry": 1
   },
-  "BDBF69xerFSnpnYqBmZcdsbpBXFv48JYfBB8BSrspump": {
-   "mint": "BDBF69xerFSnpnYqBmZcdsbpBXFv48JYfBB8BSrspump",
-   "created": 1798623804,
-   "ts": 1798624867,
-   "grad": 1063,
+  "3SN4WNZpvir4jSEXu3vJcgvwFDvRCRRnKvZxaYqipump": {
+   "mint": "3SN4WNZpvir4jSEXu3vJcgvwFDvRCRRnKvZxaYqipump",
+   "created": 1798618873,
+   "ts": 1798625003,
+   "grad": 6130,
    "same_second": false,
-   "symbol": "BURGER",
-   "name": "BURGER",
-   "added": 1798624888
+   "symbol": "PERMA",
+   "name": "Perma",
+   "added": 1798625225
+  },
+  "EMLGn41HyqUvzQc3HMu83AmUo6t2wHrNKWtUNSf9pump": {
+   "mint": "EMLGn41HyqUvzQc3HMu83AmUo6t2wHrNKWtUNSf9pump",
+   "created": 1798623114,
+   "ts": 1798625188,
+   "grad": 2074,
+   "same_second": false,
+   "symbol": "gut",
+   "name": "gut says",
+   "added": 1798625225
   }
  },
  "seen": {
@@ -306,12 +317,13 @@
   "7Maqdhr9Qg1vP7caC7VghPA99UVQZWtDkK4X2yXspump": 1798623391,
   "7EEFZdwwCQdJkeW6T9znQBHrk43avPvRaXeBkBx2pump": 1798623391,
   "HaqXzCfeyUma4QZdXdGoWNGvW73jY7R47nvotJ3Epump": 1798623684,
-  "HMH9wTBiSgbuT1QKGxwvoeH2USKykzUrNx6u4mSAN49D": 1798624583
+  "HMH9wTBiSgbuT1QKGxwvoeH2USKykzUrNx6u4mSAN49D": 1798624583,
+  "BDBF69xerFSnpnYqBmZcdsbpBXFv48JYfBB8BSrspump": 1798625225
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 745,
-  "slow": 273,
+  "events": 747,
+  "slow": 275,
   "hits": 1,
   "hits_list": [
    {
@@ -329,8 +341,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 321,
-   "last_ms": 1798624860000
+   "bars": 322,
+   "last_ms": 1798625160000
   }
  }
 }
