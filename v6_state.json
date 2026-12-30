@@ -1,6 +1,17 @@
 {
- "cursor": 1798667822,
- "pending": {},
+ "cursor": 1798668066,
+ "pending": {
+  "4cjrmwr6dZ4DhkeRuLMMtbJvR6UVBSeUgN9ThxeZpump": {
+   "mint": "4cjrmwr6dZ4DhkeRuLMMtbJvR6UVBSeUgN9ThxeZpump",
+   "created": 1798667724,
+   "ts": 1798668066,
+   "grad": 342,
+   "same_second": false,
+   "symbol": "bCat",
+   "name": "Blessed Cat",
+   "added": 1798668148
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -449,8 +460,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 307,
-  "slow": 111,
+  "events": 311,
+  "slow": 112,
   "hits": 0,
   "hits_list": []
  },
