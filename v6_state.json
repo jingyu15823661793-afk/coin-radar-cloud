@@ -1,29 +1,6 @@
 {
- "cursor": 1798613557,
- "pending": {
-  "DPqxZqGQbk6uxMtFt68XeFFReh2HMTu9jHLqkUS1pump": {
-   "mint": "DPqxZqGQbk6uxMtFt68XeFFReh2HMTu9jHLqkUS1pump",
-   "created": 1798572973,
-   "ts": 1798613238,
-   "grad": 40265,
-   "same_second": false,
-   "symbol": "22M",
-   "name": "22 Million Dollars In 3 Hours",
-   "added": 1798613501,
-   "retry": 2
-  },
-  "6CVCrs6RzZVqSaEnS46oPShZZUGDLSmFSKpWbvKFpump": {
-   "mint": "6CVCrs6RzZVqSaEnS46oPShZZUGDLSmFSKpWbvKFpump",
-   "created": 1798611958,
-   "ts": 1798613412,
-   "grad": 1454,
-   "same_second": false,
-   "symbol": "sol",
-   "name": "goku coin",
-   "added": 1798613501,
-   "retry": 2
-  }
- },
+ "cursor": 1798614238,
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -276,11 +253,13 @@
   "5XSqkW2CJkJqfJv3oououagHSeJeYYXDCY9EiWqEbHS8": 1798613184,
   "DGBShjYyR5cFTJaEzj47vxkfithvH6fqUxDVK6v1bLG5": 1798613184,
   "7QbkYmzbdfDVzoR1NKwYEr5mQdQ3FoUMqw1ChUjeNDyR": 1798614102,
-  "AkoTPE9jjbYurpqrkDaFJMH9BfVyfSaKVt67JdXpcXBm": 1798614102
+  "AkoTPE9jjbYurpqrkDaFJMH9BfVyfSaKVt67JdXpcXBm": 1798614102,
+  "DPqxZqGQbk6uxMtFt68XeFFReh2HMTu9jHLqkUS1pump": 1798614382,
+  "6CVCrs6RzZVqSaEnS46oPShZZUGDLSmFSKpWbvKFpump": 1798614382
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 673,
+  "events": 674,
   "slow": 241,
   "hits": 1,
   "hits_list": [
@@ -299,8 +278,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 273,
-   "last_ms": 1798614000000
+   "bars": 275,
+   "last_ms": 1798614300000
   }
  }
 }
