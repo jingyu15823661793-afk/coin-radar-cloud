@@ -1,5 +1,5 @@
 {
- "cursor": 1798644955,
+ "cursor": 1798645248,
  "pending": {
   "DT3s2HMj6pjHquvtT1bmk1gmSeuppf1n55nYnB3apump": {
    "mint": "DT3s2HMj6pjHquvtT1bmk1gmSeuppf1n55nYnB3apump",
@@ -9,7 +9,18 @@
    "same_second": false,
    "symbol": "DICE",
    "name": "DICE",
-   "added": 1798645035
+   "added": 1798645035,
+   "retry": 1
+  },
+  "G4y4HSzVzNGq4YxsYVvaz5wnuNMtP8ZpW4aQUDoRpump": {
+   "mint": "G4y4HSzVzNGq4YxsYVvaz5wnuNMtP8ZpW4aQUDoRpump",
+   "created": 1798644818,
+   "ts": 1798645201,
+   "grad": 383,
+   "same_second": false,
+   "symbol": "Elon",
+   "name": "Elon The Thief",
+   "added": 1798645330
   }
  },
  "seen": {
@@ -344,8 +355,8 @@
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 930,
-  "slow": 316,
+  "events": 932,
+  "slow": 317,
   "hits": 1,
   "hits_list": [
    {
@@ -363,8 +374,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 452,
-   "last_ms": 1798645020000
+   "bars": 455,
+   "last_ms": 1798645260000
   }
  }
 }
