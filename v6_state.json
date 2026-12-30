@@ -1,17 +1,6 @@
 {
- "cursor": 1798664769,
+ "cursor": 1798664905,
  "pending": {
-  "FiwQV4q1TN63uPg4exjT2LQ6w5hsta6Z3bi9U25mh2Kk": {
-   "mint": "FiwQV4q1TN63uPg4exjT2LQ6w5hsta6Z3bi9U25mh2Kk",
-   "created": 1798663554,
-   "ts": 1798663941,
-   "grad": 387,
-   "same_second": false,
-   "symbol": "EGGPLANT",
-   "name": "Tiny Eggplant",
-   "added": 1798663970,
-   "retry": 2
-  },
   "FnFEr5df1tJ6JCm41iCAXoadhcsFTXWEJVe2r5cBpump": {
    "mint": "FnFEr5df1tJ6JCm41iCAXoadhcsFTXWEJVe2r5cBpump",
    "created": 1798664073,
@@ -21,7 +10,7 @@
    "symbol": "QUANTUMGOO",
    "name": "Quantum Goo",
    "added": 1798664550,
-   "retry": 1
+   "retry": 2
   },
   "7jdxWi3LLdtZwyb1tU56smRAcQBTVxpWk2qaW3p3pump": {
    "mint": "7jdxWi3LLdtZwyb1tU56smRAcQBTVxpWk2qaW3p3pump",
@@ -31,7 +20,8 @@
    "same_second": false,
    "symbol": "QUANTUMGOO",
    "name": "Quantum Goo",
-   "added": 1798664840
+   "added": 1798664840,
+   "retry": 1
   },
   "ARyWFX5tviGuwXsQvBrGmdBZdUgwNhD8mcQpG29Vpump": {
    "mint": "ARyWFX5tviGuwXsQvBrGmdBZdUgwNhD8mcQpG29Vpump",
@@ -41,7 +31,18 @@
    "same_second": false,
    "symbol": "THEWHITEROOM",
    "name": "The white room",
-   "added": 1798664840
+   "added": 1798664840,
+   "retry": 1
+  },
+  "GT8v64ZjrDEWdZsvcZ343uiQDWq767EyxWMRpsqXpump": {
+   "mint": "GT8v64ZjrDEWdZsvcZ343uiQDWq767EyxWMRpsqXpump",
+   "created": 1798662497,
+   "ts": 1798664905,
+   "grad": 2408,
+   "same_second": false,
+   "symbol": "THEWHITEROOM",
+   "name": "The white room",
+   "added": 1798665130
   }
  },
  "seen": {
@@ -471,12 +472,13 @@
   "AoXyCtmDL8PqUJyEbewJXLpWzqZuXUZYPYyVw7AMu7pr": 1798664550,
   "DUU9id33tAsH3WefSCioeZKXAKiw9eeqZwd2Jhoapump": 1798664550,
   "FfGgRpgRwCyrRj4NUyuGmqVum7ZHCvzgTZoKRRpqpump": 1798664550,
-  "8ztqqoejERKz7pSieu44QCQr5ErVXx6NB1nfXbq2pump": 1798664840
+  "8ztqqoejERKz7pSieu44QCQr5ErVXx6NB1nfXbq2pump": 1798664840,
+  "FiwQV4q1TN63uPg4exjT2LQ6w5hsta6Z3bi9U25mh2Kk": 1798665130
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 277,
-  "slow": 98,
+  "events": 278,
+  "slow": 99,
   "hits": 0,
   "hits_list": []
  },
@@ -487,8 +489,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 505,
-   "last_ms": 1798663320000
+   "bars": 506,
+   "last_ms": 1798665000000
   }
  }
 }
