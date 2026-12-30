@@ -1,36 +1,15 @@
 {
- "cursor": 1798666000,
+ "cursor": 1798666059,
  "pending": {
-  "JA4gwFDozzirJ4dp5b8EBm56vJARd1iMKd6hphpBoX8P": {
-   "mint": "JA4gwFDozzirJ4dp5b8EBm56vJARd1iMKd6hphpBoX8P",
-   "created": 1798664793,
-   "ts": 1798665129,
-   "grad": 336,
+  "GhTWrN6PWWFsEwVN5fM3b49UASs2GPH4HmMEsJiVpump": {
+   "mint": "GhTWrN6PWWFsEwVN5fM3b49UASs2GPH4HmMEsJiVpump",
+   "created": 1798663974,
+   "ts": 1798666059,
+   "grad": 2085,
    "same_second": false,
-   "symbol": "cy25",
-   "name": "cyborg white",
-   "added": 1798665434,
-   "retry": 2
-  },
-  "FEnmCjkitWZTJq1mJYxVd2myEG9qaEGSGuRT73UXpump": {
-   "mint": "FEnmCjkitWZTJq1mJYxVd2myEG9qaEGSGuRT73UXpump",
-   "created": 1798665047,
-   "ts": 1798665745,
-   "grad": 698,
-   "same_second": false,
-   "symbol": "MEMECOINER",
-   "name": "Memecoiner",
-   "added": 1798666023
-  },
-  "CH5yzqtw7snzHwPqsSEUy57o4HJNw41X442f4jaKpump": {
-   "mint": "CH5yzqtw7snzHwPqsSEUy57o4HJNw41X442f4jaKpump",
-   "created": 1798665138,
-   "ts": 1798665880,
-   "grad": 742,
-   "same_second": false,
-   "symbol": "ROOM",
-   "name": "The White Room Experiment",
-   "added": 1798666023
+   "symbol": "Tcario",
+   "name": "Trumpcario 2027",
+   "added": 1798666334
   }
  },
  "seen": {
@@ -468,12 +447,15 @@
   "HJnttPSv3o3A9EH9wKNN1MD6ps9XQcW7PpzJUF19pump": 1798665734,
   "J8u4uHUqg5hnWWCTkXCvtbDzdPptMdZtrz2hugZapump": 1798665734,
   "EJSKCW9CYCczt1xHpFUwbpwKCun2DMX46KwAoEbmBgsV": 1798665734,
-  "GT8v64ZjrDEWdZsvcZ343uiQDWq767EyxWMRpsqXpump": 1798666023
+  "GT8v64ZjrDEWdZsvcZ343uiQDWq767EyxWMRpsqXpump": 1798666023,
+  "JA4gwFDozzirJ4dp5b8EBm56vJARd1iMKd6hphpBoX8P": 1798666334,
+  "FEnmCjkitWZTJq1mJYxVd2myEG9qaEGSGuRT73UXpump": 1798666334,
+  "CH5yzqtw7snzHwPqsSEUy57o4HJNw41X442f4jaKpump": 1798666334
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 289,
-  "slow": 105,
+  "events": 291,
+  "slow": 106,
   "hits": 0,
   "hits_list": []
  },
