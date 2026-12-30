@@ -1,5 +1,5 @@
 {
- "cursor": 1798618735,
+ "cursor": 1798619200,
  "pending": {
   "HitAbugbuB8rBJMBCt5SJSTHsyedFL4hGRBB62qFUde2": {
    "mint": "HitAbugbuB8rBJMBCt5SJSTHsyedFL4hGRBB62qFUde2",
@@ -10,7 +10,7 @@
    "symbol": "ZIMUR",
    "name": "ZIMURAWEX",
    "added": 1798618589,
-   "retry": 1
+   "retry": 2
   },
   "4Kahjd3KGFqcrpVg7JbBiJqafqnp9dK4AxMMpH67ZWPY": {
    "mint": "4Kahjd3KGFqcrpVg7JbBiJqafqnp9dK4AxMMpH67ZWPY",
@@ -20,17 +20,8 @@
    "same_second": false,
    "symbol": "SHIBPUP",
    "name": "shibpup",
-   "added": 1798618888
-  },
-  "HDsAmRjk3op3Q7dduEwDmjrZrVsM49KeSdzJdSVVpump": {
-   "mint": "HDsAmRjk3op3Q7dduEwDmjrZrVsM49KeSdzJdSVVpump",
-   "created": 1798551799,
-   "ts": 1798618618,
-   "grad": 66819,
-   "same_second": false,
-   "symbol": "ALTANNAR",
-   "name": "Jebtsundamba Khutuktu",
-   "added": 1798618888
+   "added": 1798618888,
+   "retry": 1
   },
   "9z1MGn2wpMkBPCcSLV83UDGXoSQUFwMPS2N8La43pump": {
    "mint": "9z1MGn2wpMkBPCcSLV83UDGXoSQUFwMPS2N8La43pump",
@@ -40,7 +31,28 @@
    "same_second": false,
    "symbol": "Fox",
    "name": "Megan Fox",
-   "added": 1798618888
+   "added": 1798618888,
+   "retry": 1
+  },
+  "FtcucfQaQyKNAr1EJ8tEGTAK8QYU8HXc8JMrUS47yc3A": {
+   "mint": "FtcucfQaQyKNAr1EJ8tEGTAK8QYU8HXc8JMrUS47yc3A",
+   "created": 1798569674,
+   "ts": 1798618936,
+   "grad": 49262,
+   "same_second": false,
+   "symbol": "PR43",
+   "name": "processor guy cat money",
+   "added": 1798619206
+  },
+  "9EbFkSd1nXVoQ2iFxk6Jr1WXGGkAVXhZpZH4NYAgpump": {
+   "mint": "9EbFkSd1nXVoQ2iFxk6Jr1WXGGkAVXhZpZH4NYAgpump",
+   "created": 1798616243,
+   "ts": 1798619098,
+   "grad": 2855,
+   "same_second": false,
+   "symbol": "Riftbreaker",
+   "name": "Riftbreaker",
+   "added": 1798619206
   }
  },
  "seen": {
@@ -309,12 +321,13 @@
   "3PYgbbcTmubArktTgAgp9tf4riobawDGBk6wK3Zkpump": 1798618009,
   "8XpdzjgPoSvE2Hn9DHk1eVsWv76utEzh37WijHfapump": 1798618009,
   "8ShgqtUBJKfhBx414QHX618GZ67qVPAkft8TgCdEpump": 1798618589,
-  "H7E7yEXiNfwxEUuSMTZuo1wfKWP3AgG37bP1yBrv62Uc": 1798618888
+  "H7E7yEXiNfwxEUuSMTZuo1wfKWP3AgG37bP1yBrv62Uc": 1798618888,
+  "HDsAmRjk3op3Q7dduEwDmjrZrVsM49KeSdzJdSVVpump": 1798619206
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 709,
-  "slow": 257,
+  "events": 712,
+  "slow": 259,
   "hits": 1,
   "hits_list": [
    {
@@ -332,8 +345,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 293,
-   "last_ms": 1798617660000
+   "bars": 294,
+   "last_ms": 1798619100000
   }
  }
 }
