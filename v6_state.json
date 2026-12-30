@@ -1,48 +1,15 @@
 {
- "cursor": 1798593045,
+ "cursor": 1798593464,
  "pending": {
-  "GrNV2ubsYxKB7HgSYkpPtKu2y1Ez3x2XvjDQ1hjQpump": {
-   "mint": "GrNV2ubsYxKB7HgSYkpPtKu2y1Ez3x2XvjDQ1hjQpump",
-   "created": 1798591923,
-   "ts": 1798592271,
-   "grad": 348,
+  "EmPrKFSByYvnNE3QLAX6sm7oxECtmvR6Zwx8LSVzpump": {
+   "mint": "EmPrKFSByYvnNE3QLAX6sm7oxECtmvR6Zwx8LSVzpump",
+   "created": 1798592765,
+   "ts": 1798593387,
+   "grad": 622,
    "same_second": false,
-   "symbol": "ULTRA",
-   "name": "ULTRAPAID",
-   "added": 1798592567,
-   "retry": 2
-  },
-  "B7HoQSTMwS5jaXE1N1dxvfbei7pB9p2tmEGBCNNnpump": {
-   "mint": "B7HoQSTMwS5jaXE1N1dxvfbei7pB9p2tmEGBCNNnpump",
-   "created": 1798591040,
-   "ts": 1798592420,
-   "grad": 1380,
-   "same_second": false,
-   "symbol": "COCKI",
-   "name": "CockCoin",
-   "added": 1798592567,
-   "retry": 2
-  },
-  "DimAvrBWU113C9Am9v1SSmw3HnqzsXEVhnqpKo8zBRVo": {
-   "mint": "DimAvrBWU113C9Am9v1SSmw3HnqzsXEVhnqpKo8zBRVo",
-   "created": 1798592040,
-   "ts": 1798592425,
-   "grad": 385,
-   "same_second": false,
-   "symbol": "DOGZ",
-   "name": "Dogz Radio",
-   "added": 1798592567,
-   "retry": 2
-  },
-  "CPmzyJcUnW5HnNsxANNdo8WUihyPTjrKvdT8zQ1Qpump": {
-   "mint": "CPmzyJcUnW5HnNsxANNdo8WUihyPTjrKvdT8zQ1Qpump",
-   "created": 1798592304,
-   "ts": 1798592969,
-   "grad": 665,
-   "same_second": false,
-   "symbol": "neko",
-   "name": "neko",
-   "added": 1798593171
+   "symbol": "LaMisery",
+   "name": "La Misery",
+   "added": 1798593479
   }
  },
  "seen": {
@@ -214,12 +181,16 @@
   "taUpBCZr8Ak9TeuVmTbx1zfg6eYvnotbF5XH3cnpump": 1798591665,
   "3hbFpaGuP3r5b3QxrKvYk7rZwSpJwuE5TqyX9RjNpump": 1798592567,
   "9DTj5qbvM25zXspa7qSGUW7L8fmn54YnhTvUb2bapump": 1798592567,
-  "H8rwzmZNxcmtbEybwneZzjDQj7TmwZs4VsjgqcHfPKob": 1798592853
+  "H8rwzmZNxcmtbEybwneZzjDQj7TmwZs4VsjgqcHfPKob": 1798592853,
+  "GrNV2ubsYxKB7HgSYkpPtKu2y1Ez3x2XvjDQ1hjQpump": 1798593479,
+  "B7HoQSTMwS5jaXE1N1dxvfbei7pB9p2tmEGBCNNnpump": 1798593479,
+  "DimAvrBWU113C9Am9v1SSmw3HnqzsXEVhnqpKo8zBRVo": 1798593479,
+  "CPmzyJcUnW5HnNsxANNdo8WUihyPTjrKvdT8zQ1Qpump": 1798593479
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 476,
-  "slow": 160,
+  "events": 481,
+  "slow": 161,
   "hits": 0,
   "hits_list": []
  },
