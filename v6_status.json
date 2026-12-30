@@ -1,20 +1,13 @@
 {
- "checked_at": 1798646208,
- "checked_cn": "12-30 23:56",
+ "checked_at": 1798646575,
+ "checked_cn": "12-31 00:02",
  "mode": "live",
- "cursor": 1798646094,
- "pending": 2,
+ "cursor": 1798646266,
+ "pending": 1,
  "tracking": 1,
- "today_events": 941,
- "today_slow": 320,
- "today_hits": 1,
- "today_hits_list": [
-  {
-   "mint": "8z55XXNPSr6XDAuEyDgaVYgqvMmeVAgpTexAXLGzpump",
-   "symbol": "BALL",
-   "mcap_g5": 293419.02,
-   "ts": 1798594091
-  }
- ],
+ "today_events": 4,
+ "today_slow": 0,
+ "today_hits": 0,
+ "today_hits_list": [],
  "rule": "same_second=false & graduated_after_s>=300 & mcap@grad+300s>=100000"
 }
