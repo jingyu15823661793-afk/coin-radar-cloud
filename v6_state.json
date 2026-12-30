@@ -9,7 +9,8 @@
    "same_second": false,
    "symbol": "ULTRA",
    "name": "ULTRAPAID",
-   "added": 1798592567
+   "added": 1798592567,
+   "retry": 1
   },
   "B7HoQSTMwS5jaXE1N1dxvfbei7pB9p2tmEGBCNNnpump": {
    "mint": "B7HoQSTMwS5jaXE1N1dxvfbei7pB9p2tmEGBCNNnpump",
@@ -19,17 +20,8 @@
    "same_second": false,
    "symbol": "COCKI",
    "name": "CockCoin",
-   "added": 1798592567
-  },
-  "H8rwzmZNxcmtbEybwneZzjDQj7TmwZs4VsjgqcHfPKob": {
-   "mint": "H8rwzmZNxcmtbEybwneZzjDQj7TmwZs4VsjgqcHfPKob",
-   "created": 1798572943,
-   "ts": 1798592421,
-   "grad": 19478,
-   "same_second": false,
-   "symbol": "BEAR",
-   "name": "Luffy bear",
-   "added": 1798592567
+   "added": 1798592567,
+   "retry": 1
   },
   "DimAvrBWU113C9Am9v1SSmw3HnqzsXEVhnqpKo8zBRVo": {
    "mint": "DimAvrBWU113C9Am9v1SSmw3HnqzsXEVhnqpKo8zBRVo",
@@ -39,7 +31,8 @@
    "same_second": false,
    "symbol": "DOGZ",
    "name": "Dogz Radio",
-   "added": 1798592567
+   "added": 1798592567,
+   "retry": 1
   }
  },
  "seen": {
@@ -210,11 +203,12 @@
   "B15BeikanNLQ79HQUBYjFuUN3o4sfBtpHj4oSevHpump": 1798591665,
   "taUpBCZr8Ak9TeuVmTbx1zfg6eYvnotbF5XH3cnpump": 1798591665,
   "3hbFpaGuP3r5b3QxrKvYk7rZwSpJwuE5TqyX9RjNpump": 1798592567,
-  "9DTj5qbvM25zXspa7qSGUW7L8fmn54YnhTvUb2bapump": 1798592567
+  "9DTj5qbvM25zXspa7qSGUW7L8fmn54YnhTvUb2bapump": 1798592567,
+  "H8rwzmZNxcmtbEybwneZzjDQj7TmwZs4VsjgqcHfPKob": 1798592853
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 471,
+  "events": 472,
   "slow": 159,
   "hits": 0,
   "hits_list": []
