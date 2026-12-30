@@ -1,17 +1,6 @@
 {
- "cursor": 1798669600,
+ "cursor": 1798669803,
  "pending": {
-  "Gcm2aFY8r8cGpZZNRva6J7pUEiKyCifCkqVNqwBwpump": {
-   "mint": "Gcm2aFY8r8cGpZZNRva6J7pUEiKyCifCkqVNqwBwpump",
-   "created": 1798668036,
-   "ts": 1798668818,
-   "grad": 782,
-   "same_second": false,
-   "symbol": "simonlook",
-   "name": "Looksmax CAT",
-   "added": 1798669018,
-   "retry": 2
-  },
   "E3TWBcUb467SZP7HTUttDyhBakqrzbz1PA9Lyp1vRkdm": {
    "mint": "E3TWBcUb467SZP7HTUttDyhBakqrzbz1PA9Lyp1vRkdm",
    "created": 1798583108,
@@ -21,7 +10,7 @@
    "symbol": "NOVALUE",
    "name": "Routing helper, do not buy",
    "added": 1798669333,
-   "retry": 1
+   "retry": 2
   },
   "pacuiodP488zuq2nRCaunvZhnGGnPSaAUJTuxBCpump": {
    "mint": "pacuiodP488zuq2nRCaunvZhnGGnPSaAUJTuxBCpump",
@@ -31,7 +20,8 @@
    "same_second": false,
    "symbol": "$SUSDUCK",
    "name": "SUS DUCK 🦆",
-   "added": 1798669638
+   "added": 1798669638,
+   "retry": 1
   },
   "FT3ut7T7ywnwFFHfbXuJsz9fBNA7jpEAwnvNtdu9pump": {
    "mint": "FT3ut7T7ywnwFFHfbXuJsz9fBNA7jpEAwnvNtdu9pump",
@@ -41,7 +31,28 @@
    "same_second": false,
    "symbol": "NAPCEO",
    "name": "Chief Nap Officer",
-   "added": 1798669638
+   "added": 1798669638,
+   "retry": 1
+  },
+  "4jWBwWG6T4K99RbMtACWsXvmGVqsvSJmfDVBbF2Mpump": {
+   "mint": "4jWBwWG6T4K99RbMtACWsXvmGVqsvSJmfDVBbF2Mpump",
+   "created": 1798668783,
+   "ts": 1798669695,
+   "grad": 912,
+   "same_second": false,
+   "symbol": "BABYMAX",
+   "name": "Baby Pope Leo XIV Dog",
+   "added": 1798669933
+  },
+  "JAWZgS5v9dteH49KvRLroF3wCRggrnvasCTKV7KQpump": {
+   "mint": "JAWZgS5v9dteH49KvRLroF3wCRggrnvasCTKV7KQpump",
+   "created": 1798662027,
+   "ts": 1798669803,
+   "grad": 7776,
+   "same_second": false,
+   "symbol": "P27",
+   "name": "PROJECT2027",
+   "added": 1798669933
   }
  },
  "seen": {
@@ -494,12 +505,13 @@
   "7CMmqMLwb4yEGauw8ck8qsBobG71MqXLrEhhdfKDawhk": 1798669333,
   "5fQSS3pQK1EbC6bwaa5TS7b8FmPzFxWKz9drg621Zsez": 1798669333,
   "DH1cX1e8PMHHCMC77FCsschEH4TLYaNsBSCLXfp3hz5h": 1798669333,
-  "3pbemTY41A6u6h46eWDwE8uXQqNYMxuNTYrXcUaS9aHr": 1798669638
+  "3pbemTY41A6u6h46eWDwE8uXQqNYMxuNTYrXcUaS9aHr": 1798669638,
+  "Gcm2aFY8r8cGpZZNRva6J7pUEiKyCifCkqVNqwBwpump": 1798669933
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 335,
-  "slow": 121,
+  "events": 339,
+  "slow": 123,
   "hits": 0,
   "hits_list": []
  },
