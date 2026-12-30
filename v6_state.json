@@ -1,17 +1,6 @@
 {
  "cursor": 1798609805,
  "pending": {
-  "HBw6QDCL1SnAZBsSsf7HF85Uyo377hnhvPFBC8mavFqZ": {
-   "mint": "HBw6QDCL1SnAZBsSsf7HF85Uyo377hnhvPFBC8mavFqZ",
-   "created": 1798608612,
-   "ts": 1798609019,
-   "grad": 407,
-   "same_second": false,
-   "symbol": "SPARK",
-   "name": "Midnight Doge",
-   "added": 1798609292,
-   "retry": 2
-  },
   "GE3RVeYmXumzm8sNNLmrxamYVLCiocsMyrePJH3gpump": {
    "mint": "GE3RVeYmXumzm8sNNLmrxamYVLCiocsMyrePJH3gpump",
    "created": 1798609341,
@@ -20,7 +9,8 @@
    "same_second": false,
    "symbol": "SAMU",
    "name": "SAMURAI COIN",
-   "added": 1798609890
+   "added": 1798609890,
+   "retry": 1
   }
  },
  "seen": {
@@ -260,11 +250,12 @@
   "QELXueomDXyhxqS9xn7R7zAQhvzxta1t3yjenQFpump": 1798609016,
   "35SDi62EWGhVWThbRa4i93PkQuXc3FAWasZFuzA7pump": 1798609292,
   "FqiKxN63B63igz7e4pFHXaiFNUQWQez9i9rjx3xrpump": 1798609587,
-  "JBtjJqSg7ZzLYGbtJCvNK4GGbaU9gw596tDZFgUgnkYn": 1798609890
+  "JBtjJqSg7ZzLYGbtJCvNK4GGbaU9gw596tDZFgUgnkYn": 1798609890,
+  "HBw6QDCL1SnAZBsSsf7HF85Uyo377hnhvPFBC8mavFqZ": 1798610188
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 640,
+  "events": 641,
   "slow": 226,
   "hits": 1,
   "hits_list": [
@@ -283,8 +274,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 242,
-   "last_ms": 1798609680000
+   "bars": 243,
+   "last_ms": 1798609920000
   }
  }
 }
