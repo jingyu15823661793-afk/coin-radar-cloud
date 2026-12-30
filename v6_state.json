@@ -1,17 +1,6 @@
 {
- "cursor": 1798625226,
+ "cursor": 1798625843,
  "pending": {
-  "AskxE2g3aXwpnbq4Q6HMUsX36TumbrdGu9WeMsevpump": {
-   "mint": "AskxE2g3aXwpnbq4Q6HMUsX36TumbrdGu9WeMsevpump",
-   "created": 1798624251,
-   "ts": 1798624628,
-   "grad": 377,
-   "same_second": false,
-   "symbol": "solana",
-   "name": "100 MILLION BEFORE NEW YEAR2027",
-   "added": 1798624888,
-   "retry": 2
-  },
   "Dep6t2EpmXrETYZAVuhM2EuJtvKmgsVLsEMbWr6ypump": {
    "mint": "Dep6t2EpmXrETYZAVuhM2EuJtvKmgsVLsEMbWr6ypump",
    "created": 1798623866,
@@ -20,7 +9,18 @@
    "same_second": false,
    "symbol": "MGOAT",
    "name": "MoonGoat",
-   "added": 1798625537
+   "added": 1798625537,
+   "retry": 1
+  },
+  "6mEXx4pSrxwnCM9RkRXHgiXvPMBpwdfxxNzm8FjTGokX": {
+   "mint": "6mEXx4pSrxwnCM9RkRXHgiXvPMBpwdfxxNzm8FjTGokX",
+   "created": 1798624984,
+   "ts": 1798625843,
+   "grad": 859,
+   "same_second": false,
+   "symbol": "RETIRE",
+   "name": "The Last Play",
+   "added": 1798625858
   }
  },
  "seen": {
@@ -310,12 +310,13 @@
   "HMH9wTBiSgbuT1QKGxwvoeH2USKykzUrNx6u4mSAN49D": 1798624583,
   "BDBF69xerFSnpnYqBmZcdsbpBXFv48JYfBB8BSrspump": 1798625225,
   "3SN4WNZpvir4jSEXu3vJcgvwFDvRCRRnKvZxaYqipump": 1798625537,
-  "EMLGn41HyqUvzQc3HMu83AmUo6t2wHrNKWtUNSf9pump": 1798625537
+  "EMLGn41HyqUvzQc3HMu83AmUo6t2wHrNKWtUNSf9pump": 1798625537,
+  "AskxE2g3aXwpnbq4Q6HMUsX36TumbrdGu9WeMsevpump": 1798625858
  },
  "stat": {
   "day": "2026-12-30",
-  "events": 748,
-  "slow": 276,
+  "events": 750,
+  "slow": 277,
   "hits": 1,
   "hits_list": [
    {
