@@ -1,5 +1,5 @@
 {
- "cursor": 1798711200,
+ "cursor": 1798711511,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -187,8 +187,21 @@
    "buyers10s": null,
    "top": null,
    "added": 1798710410,
-   "retry": 1,
-   "next": 1798711315
+   "retry": 2,
+   "next": 1798713403
+  },
+  "Bfs3SF5ECNo9pydUKXFer2DxDzi95ehrYBbSDLPhpump": {
+   "mint": "Bfs3SF5ECNo9pydUKXFer2DxDzi95ehrYBbSDLPhpump",
+   "created": 1798711199,
+   "ts": 1798711511,
+   "grad": 312,
+   "same_second": false,
+   "symbol": "FIRST",
+   "name": "First Coin of The Year",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798711603
   }
  },
  "seen": {
@@ -765,8 +778,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 675,
-  "slow": 252,
+  "events": 677,
+  "slow": 253,
   "hits": 1,
   "hits_list": [
    {
@@ -776,7 +789,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1033,
+  "recon": 1048,
   "shadow": 0
  },
  "track": {
