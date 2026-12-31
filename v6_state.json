@@ -129,7 +129,9 @@
    "same_second": false,
    "symbol": "PEE27",
    "name": "PEE 2027",
-   "added": 1798702648
+   "added": 1798702648,
+   "retry": 1,
+   "next": 1798703505
   }
  },
  "seen": {
@@ -691,7 +693,7 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 629,
+  "events": 630,
   "slow": 233,
   "hits": 1,
   "hits_list": [
@@ -702,7 +704,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 751
+  "recon": 784
  },
  "track": {
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
@@ -711,8 +713,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 267,
-   "last_ms": 1798702620000
+   "bars": 268,
+   "last_ms": 1798702680000
   }
  }
 }
