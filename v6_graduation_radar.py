@@ -25,6 +25,13 @@
   · 测不到价不丢：K 线无价且 /now 也没数（或 target 已过 15 分钟、/now 不再代表第 5 分钟市值）
     → 留在 pending 按 RETRY_DELAYS 退避重试（10分/30分/2小时/6小时/12小时），用尽才记死盘到 v6_unmeasured.jsonl。
 
+规则B（2026-12-31 用户拍板：先开影子，只记不推，微信别爆）：
+  慢毕业 1~24 小时（3600 <= graduated_after_s < 86400）+ 毕业后第 5 分钟市值 $3,000~8,000
+  + 捆绑盘占比 bundle 0.2~0.4 + 前 10 秒买家数 buyers10s 5~20（5 <= n < 20）。
+  命中只写 v6_shadow.jsonl（pass=true/false 都记，含未过原因）+ 进 24h 路径跟踪，
+  绝不推送微信、不进 v6_push_log。只有 v6 主规则没命中时才评规则B。
+  字段来源：since 流不带 bundle/buyers，按毕业生日从 /graduations/{UTC日}.json 补齐。
+
 用法：
   python v6_graduation_radar.py --shadow   # 影子：只记账不推送（默认，workflow 现在跑这个）
   python v6_graduation_radar.py --live     # 真推（还需环境变量 V6_PUSH_ENABLED=1）
@@ -59,6 +66,13 @@ SEEN_TTL = 30 * 86400
 RECON_WINDOW = 3 * 3600        # 按日毕业名单回扫最近 3 小时（名单约晚 1 小时齐，兜底 since 流漏掉的慢毕业）
 NOW_FALLBACK_MAX_AGE = 900     # 只有 target 后 15 分钟内才允许 /now 兜底（延迟补测时 /now 已不是第 5 分钟市值）
 RETRY_DELAYS = [600, 1800, 7200, 21600, 43200]   # 测不到价后的重试间隔：10分/30分/2小时/6小时/12小时
+
+# 规则B（影子记账，只记不推；2026-12-31 用户拍板）
+SHADOW_LOG = os.path.join(BASE_DIR, "v6_shadow.jsonl")  # 规则B影子记录（每行=一个进窗候选，pass=true/false）
+B_GRAD_MIN, B_GRAD_MAX = 3600, 86400      # 慢毕业 1~24 小时
+B_MCAP_MIN, B_MCAP_MAX = 3000.0, 8000.0   # 毕业后第 5 分钟市值 $3,000~8,000
+B_BUNDLE_MIN, B_BUNDLE_MAX = 0.2, 0.4     # bundle 0.2~0.4
+B_BUYERS_MIN, B_BUYERS_MAX = 5, 20        # 前 10 秒买家数 5~20（5 <= n < 20）
 
 TZ = datetime.timezone(datetime.timedelta(hours=8))
 
@@ -137,6 +151,9 @@ def norm_event(g):
         "same_second": bool(g.get("same_second")),
         "symbol": g.get("symbol") or "",
         "name": g.get("name") or "",
+        "bundle": g.get("bundle_supply_share"),
+        "buyers10s": g.get("buyers_first_10s"),
+        "top": g.get("top_buyer_share"),
     }
 
 
@@ -184,6 +201,9 @@ def fetch_from_day_files(from_ts, to_ts):
                         "same_second": bool(r.get("same_second")),
                         "symbol": "",
                         "name": "",
+                        "bundle": r.get("bundle_supply_share"),
+                        "buyers10s": r.get("buyers_first_10s"),
+                        "top": r.get("top_buyer_share"),
                     })
         day += datetime.timedelta(days=1)
     return out
@@ -215,9 +235,100 @@ def fetch_day_slow(from_ts, to_ts):
                     "same_second": False,
                     "symbol": "",
                     "name": "",
+                    "bundle": r.get("bundle_supply_share"),
+                    "buyers10s": r.get("buyers_first_10s"),
+                    "top": r.get("top_buyer_share"),
                 })
         day += datetime.timedelta(days=1)
     return out
+
+
+_DAY_CACHE = {}
+
+
+def day_rows(day_iso):
+    """按 UTC 日拉毕业名单并缓存（本轮内复用）：mint -> 该行 dict。"""
+    if day_iso in _DAY_CACHE:
+        return _DAY_CACHE[day_iso]
+    rows = {}
+    d = hget_retry("%s/graduations/%s.json" % (URL, day_iso))
+    if d:
+        cols = d.get("columns") or []
+        for row in d.get("graduations") or []:
+            r = dict(zip(cols, row))
+            if r.get("mint"):
+                rows[r["mint"]] = r
+    _DAY_CACHE[day_iso] = rows
+    return rows
+
+
+def lookup_early(mint, grad_ts):
+    """since 流不带 bundle/买家数，按毕业生日从日名单补：返回 bundle/buyers10s/top 或 None。"""
+    d = datetime.datetime.fromtimestamp(int(grad_ts or 0), datetime.timezone.utc).date()
+    for off in (0, 1):
+        r = day_rows((d + datetime.timedelta(days=off)).isoformat()).get(mint)
+        if r and (r.get("bundle_supply_share") is not None or r.get("buyers_first_10s") is not None):
+            return {"bundle": r.get("bundle_supply_share"),
+                    "buyers10s": r.get("buyers_first_10s"),
+                    "top": r.get("top_buyer_share")}
+    return None
+
+
+def eval_shadow_b(p, mcap, now):
+    """规则B影子判定（只记账不推送，不进 v6_push_log）：
+    慢毕业 1~24h + 毕业第5分钟市值 $3,000~8,000 的候选逐条记下 bundle/买家数；
+    pass=两个软条件（bundle 0.2~0.4、前10秒买家 5~20）都过，不过的记 fail 原因。
+    返回 dict（待写 v6_shadow.jsonl），不在窗口内返回 None。"""
+    grad = int(p.get("grad") or 0)
+    if not (B_GRAD_MIN <= grad < B_GRAD_MAX) or not (B_MCAP_MIN <= mcap < B_MCAP_MAX):
+        return None
+    mint = p["mint"]
+    bundle = p.get("bundle")
+    buyers = p.get("buyers10s")
+    top = p.get("top")
+    if bundle is None or buyers is None:
+        lu = lookup_early(mint, int(p.get("ts") or 0))
+        if lu:
+            if bundle is None:
+                bundle = lu.get("bundle")
+            if buyers is None:
+                buyers = lu.get("buyers10s")
+            if top is None:
+                top = lu.get("top")
+    try:
+        b = float(bundle) if bundle is not None else None
+    except Exception:
+        b = None
+    try:
+        y = int(buyers) if buyers is not None else None
+    except Exception:
+        y = None
+    fails = []
+    if b is None:
+        fails.append("bundle_na")
+    elif not (B_BUNDLE_MIN <= b < B_BUNDLE_MAX):
+        fails.append("bundle_out")
+    if y is None:
+        fails.append("buyers_na")
+    elif not (B_BUYERS_MIN <= y < B_BUYERS_MAX):
+        fails.append("buyers_out")
+    return {
+        "ts": now,
+        "iso": bj(now),
+        "rule": "B",
+        "mode": "shadow",
+        "pass": not fails,
+        "fail": fails,
+        "mint": mint,
+        "symbol": p.get("symbol") or "",
+        "created": p.get("created"),
+        "graduated_at": p.get("ts"),
+        "grad_after_s": p.get("grad"),
+        "mcap_g5": round(mcap, 2),
+        "bundle": b,
+        "buyers10s": y,
+        "top": top,
+    }
 
 
 def collect_events(cursor, now):
@@ -307,6 +418,7 @@ def update_tracks(st, now, dry):
                 if not dry:
                     with open(PATH_LOG, "a", encoding="utf-8") as f:
                         f.write(json.dumps({"mint": mint, "sym": t.get("sym") or "",
+                                            "rule": t.get("rule") or "A",
                                             "entry_ts": int(t["entry_ts"]),
                                             "mcap_g5": t.get("mcap_g5"),
                                             "until": until, "got": int(now),
@@ -395,6 +507,7 @@ def main():
 
     # 2) 到期（毕业后 5 分钟）的币逐个测市值
     hits = []
+    shadow_recs = []
     for mint, p in list(st["pending"].items()):
         target = int(p["ts"]) + GRAD_PLUS_S
         if now < target + 20 or now < int(p.get("next") or 0):
@@ -442,15 +555,42 @@ def main():
             entry_ts = int(p.get("ts") or 0) + GRAD_PLUS_S
             st["track"].setdefault(mint, {
                 "sym": rec["symbol"],
+                "rule": "A",
                 "entry_ts": entry_ts,
                 "mcap_g5": round(mcap, 2),
                 "until": entry_ts + TRACK_S,
                 "added": now,
                 "bars": 0,
             })
+        # 规则B（影子，只记不推）：主规则没命中时，看是否进「慢1~24h + 第5分钟市值 3000~8000」窗口
+        if not hit:
+            srec = eval_shadow_b(p, mcap, now)
+            if srec is not None:
+                shadow_recs.append(srec)
+                if srec["pass"]:
+                    entry_ts = int(p.get("ts") or 0) + GRAD_PLUS_S
+                    st["track"].setdefault(mint, {
+                        "sym": rec["symbol"],
+                        "rule": "B",
+                        "entry_ts": entry_ts,
+                        "mcap_g5": round(mcap, 2),
+                        "until": entry_ts + TRACK_S,
+                        "added": now,
+                        "bars": 0,
+                    })
+                print("[v6][shadowB] %s %s grad=%ss mcap5=%s bundle=%s buyers=%s -> %s %s" % (
+                    mint[:8], rec["symbol"] or "?", p.get("grad"), money(mcap),
+                    srec["bundle"], srec["buyers10s"], "PASS" if srec["pass"] else "-",
+                    ",".join(srec["fail"])), flush=True)
         if not dry:
             with open(LOG, "a", encoding="utf-8") as f:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+    # 2b) 规则B影子记录落盘（只记不推；攒 2~3 周用 24h 路径对账后再决定要不要真推）
+    for srec in shadow_recs:
+        if not dry:
+            with open(SHADOW_LOG, "a", encoding="utf-8") as f:
+                f.write(json.dumps(srec, ensure_ascii=False) + "\n")
 
     # 3) 命中 → 推送（shadow 只记账）
     for rec, p, mcap in hits:
@@ -474,7 +614,8 @@ def main():
     day = datetime.datetime.fromtimestamp(now, TZ).strftime("%Y-%m-%d")
     stat = st.get("stat") or {}
     if stat.get("day") != day:
-        stat = {"day": day, "events": 0, "slow": 0, "hits": 0, "hits_list": [], "recon": 0}
+        stat = {"day": day, "events": 0, "slow": 0, "hits": 0, "hits_list": [], "recon": 0,
+                "shadow": 0, "shadow_hits": 0, "shadow_list": []}
     stat["events"] = int(stat.get("events", 0)) + n_new
     stat["slow"] = int(stat.get("slow", 0)) + n_slow
     stat["recon"] = int(stat.get("recon", 0)) + n_recon
@@ -482,6 +623,13 @@ def main():
         stat["hits"] = int(stat.get("hits", 0)) + 1
         stat["hits_list"] = (stat.get("hits_list") or [])[-20:] + [{"mint": rec["mint"], "symbol": rec["symbol"],
                                                                   "mcap_g5": rec["mcap_g5"], "ts": now}]
+    stat["shadow"] = int(stat.get("shadow", 0)) + len(shadow_recs)
+    for srec in shadow_recs:
+        if srec["pass"]:
+            stat["shadow_hits"] = int(stat.get("shadow_hits", 0)) + 1
+            stat["shadow_list"] = (stat.get("shadow_list") or [])[-20:] + [{
+                "mint": srec["mint"], "symbol": srec["symbol"], "mcap_g5": srec["mcap_g5"],
+                "bundle": srec["bundle"], "buyers10s": srec["buyers10s"], "ts": now}]
     st["stat"] = stat
     if not dry:
         save_json(STATE, st)
@@ -498,6 +646,10 @@ def main():
             "today_slow": stat.get("slow"),
             "today_hits": stat.get("hits", 0),
             "today_hits_list": stat.get("hits_list"),
+            "shadow_today": stat.get("shadow", 0),
+            "shadow_hits_today": stat.get("shadow_hits", 0),
+            "shadow_pass_list": stat.get("shadow_list") or [],
+            "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
             "rule": "same_second=false & graduated_after_s>=300 & mcap@grad+300s>=100000",
         })
     print("[v6] 事件 %d（慢毕业 %d，日名单回扫 +%d） 待评测 %d 命中 %d 今日命中 %d" %
