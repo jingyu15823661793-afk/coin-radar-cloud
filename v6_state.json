@@ -1,5 +1,5 @@
 {
- "cursor": 1798728132,
+ "cursor": 1798728405,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -247,8 +247,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798717893,
-   "retry": 3,
-   "next": 1798728419
+   "retry": 4,
+   "next": 1798750034
   },
   "5T4yNP1nBsRjFMZBZMUjkzFHk7JkgBN7iiv7RXgt1XrX": {
    "mint": "5T4yNP1nBsRjFMZBZMUjkzFHk7JkgBN7iiv7RXgt1XrX",
@@ -262,8 +262,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798718205,
-   "retry": 3,
-   "next": 1798728419
+   "retry": 4,
+   "next": 1798750034
   },
   "9kotSH7PqAj5vFHCupuF7hC4x5WCCAxB2GqUG7tPpump": {
    "mint": "9kotSH7PqAj5vFHCupuF7hC4x5WCCAxB2GqUG7tPpump",
@@ -427,8 +427,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798725695,
-   "retry": 2,
-   "next": 1798728410
+   "retry": 3,
+   "next": 1798735634
   },
   "Gfq2qmbkrYahDe3QuKducYDMSsi4wzwE8AQBxwmmpump": {
    "mint": "Gfq2qmbkrYahDe3QuKducYDMSsi4wzwE8AQBxwmmpump",
@@ -714,19 +714,6 @@
    "added": 1798727845,
    "retry": 1,
    "next": 1798728745
-  },
-  "CBSU8LCi1NQnaKUHG5ZjVPrxan1UGeNp19kgm1spump": {
-   "mint": "CBSU8LCi1NQnaKUHG5ZjVPrxan1UGeNp19kgm1spump",
-   "created": 1798719452,
-   "ts": 1798727922,
-   "grad": 8470,
-   "same_second": false,
-   "symbol": "FUN",
-   "name": "fun",
-   "bundle": null,
-   "buyers10s": null,
-   "top": null,
-   "added": 1798728145
   },
   "BUNuc2u8NuDLQKXs7jefQJdJ2c5UzmeSNwq8tpLQLRrc": {
    "mint": "BUNuc2u8NuDLQKXs7jefQJdJ2c5UzmeSNwq8tpLQLRrc",
@@ -1348,11 +1335,12 @@
   "4e3YNCosf8VaqBcJ2u2RXEXbqtU2jBYqGLXAd4VfxbAK": 1798727208,
   "6YcKP3NMjUpGKZRDhCsf78YYYiMqM9qjXrcwrcQcSBQj": 1798727530,
   "ARLb6ko64C63L9ybTQRTvjTdVshp9r98oXLNFqiQpump": 1798727845,
-  "BirVLhHntL97ZBrWSsnLUeLpeELNRc5XUT2DnGZV67C7": 1798728145
+  "BirVLhHntL97ZBrWSsnLUeLpeELNRc5XUT2DnGZV67C7": 1798728145,
+  "CBSU8LCi1NQnaKUHG5ZjVPrxan1UGeNp19kgm1spump": 1798728434
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 848,
+  "events": 850,
   "slow": 325,
   "hits": 1,
   "hits_list": [
@@ -1363,7 +1351,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 2264,
+  "recon": 2313,
   "shadow": 2,
   "shadow_hits": 1,
   "shadow_list": [
@@ -1377,7 +1365,7 @@
     "fix": true
    }
   ],
-  "near": 202,
+  "near": 203,
   "near_done": 56,
   "near_pushed": 1
  },
@@ -1388,8 +1376,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 354,
-   "last_ms": 1798727640000
+   "bars": 355,
+   "last_ms": 1798728360000
   },
   "5YsFn3NgHDDmCPsxRaQUEzDMe5aRPyXbjQk1atjDQZdh": {
    "sym": "TENEO",
@@ -3450,6 +3438,20 @@
    "bundle": null,
    "buyers10s": null,
    "top": null
+  },
+  "CBSU8LCi1NQnaKUHG5ZjVPrxan1UGeNp19kgm1spump": {
+   "mint": "CBSU8LCi1NQnaKUHG5ZjVPrxan1UGeNp19kgm1spump",
+   "sym": "FUN",
+   "entry_ts": 1798728222,
+   "mcap_g5": 30225.96,
+   "graduated_at": 1798727922,
+   "grad_after_s": 8470,
+   "due": 1798814622,
+   "added": 1798728434,
+   "tries": 0,
+   "bundle": null,
+   "buyers10s": null,
+   "top": null
   }
  },
  "near_watch": {
@@ -3482,10 +3484,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798727208,
-   "last_mcap": 38677.0,
-   "peak_mcap": 38677.0,
-   "polls": 4,
-   "last_poll": 1798728145
+   "last_mcap": 40544.0,
+   "peak_mcap": 40544.0,
+   "polls": 5,
+   "last_poll": 1798728434
   },
   "ARLb6ko64C63L9ybTQRTvjTdVshp9r98oXLNFqiQpump": {
    "mint": "ARLb6ko64C63L9ybTQRTvjTdVshp9r98oXLNFqiQpump",
@@ -3499,10 +3501,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798727845,
-   "last_mcap": 12037.0,
+   "last_mcap": 11751.0,
    "peak_mcap": 13185.88,
-   "polls": 2,
-   "last_poll": 1798728145
+   "polls": 3,
+   "last_poll": 1798728434
   },
   "BirVLhHntL97ZBrWSsnLUeLpeELNRc5XUT2DnGZV67C7": {
    "mint": "BirVLhHntL97ZBrWSsnLUeLpeELNRc5XUT2DnGZV67C7",
@@ -3520,6 +3522,23 @@
    "peak_mcap": 35108.9,
    "polls": 0,
    "last_poll": 0
+  },
+  "CBSU8LCi1NQnaKUHG5ZjVPrxan1UGeNp19kgm1spump": {
+   "mint": "CBSU8LCi1NQnaKUHG5ZjVPrxan1UGeNp19kgm1spump",
+   "sym": "FUN",
+   "name": "fun",
+   "entry_ts": 1798728222,
+   "mcap_g5": 30225.96,
+   "created": 1798719452,
+   "grad_after_s": 8470,
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798728434,
+   "last_mcap": 50035.0,
+   "peak_mcap": 50035.0,
+   "polls": 1,
+   "last_poll": 1798728434
   }
  }
 }
