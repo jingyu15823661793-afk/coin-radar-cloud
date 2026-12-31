@@ -1,15 +1,25 @@
 {
- "cursor": 1798683913,
+ "cursor": 1798684293,
  "pending": {
-  "HCqB46RYLeCtpVMU94NzFhuRrMaghsR3VCzUEXMtpump": {
-   "mint": "HCqB46RYLeCtpVMU94NzFhuRrMaghsR3VCzUEXMtpump",
-   "created": 1798679569,
-   "ts": 1798683913,
-   "grad": 4344,
+  "35huCBZGjNFEGzcKAAA5KFLtLFeGj8H3151wBW8RQuTv": {
+   "mint": "35huCBZGjNFEGzcKAAA5KFLtLFeGj8H3151wBW8RQuTv",
+   "created": 1798680119,
+   "ts": 1798684206,
+   "grad": 4087,
    "same_second": false,
-   "symbol": "land",
-   "name": "landcoin",
-   "added": 1798684068
+   "symbol": "54514",
+   "name": "EDEN WAS DELETED",
+   "added": 1798684347
+  },
+  "G1fGEQaqu6PeonauCqCJEvKSrwJUtmdngzL9Uxpmpump": {
+   "mint": "G1fGEQaqu6PeonauCqCJEvKSrwJUtmdngzL9Uxpmpump",
+   "created": 1798683852,
+   "ts": 1798684293,
+   "grad": 441,
+   "same_second": false,
+   "symbol": "PETE",
+   "name": "Pension Pete",
+   "added": 1798684347
   }
  },
  "seen": {
@@ -513,12 +523,13 @@
   "Ht6YUSsVQdd3vfMXBPXETAPJB57JhhgYStXhg4YTpump": 1798683428,
   "DozsicyZfQvS1VJf3PVunTWyDQVoaoBxtgwsCdt8pump": 1798683724,
   "4D9aFteDxe7p146RfzX5JyybudKN2kDHz9ZojAKSpump": 1798683724,
-  "5kHvtJxFEwsCTvNPTDAy7Gpa4vrcHY8prjQSwCNvpump": 1798684068
+  "5kHvtJxFEwsCTvNPTDAy7Gpa4vrcHY8prjQSwCNvpump": 1798684068,
+  "HCqB46RYLeCtpVMU94NzFhuRrMaghsR3VCzUEXMtpump": 1798684347
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 485,
-  "slow": 169,
+  "events": 488,
+  "slow": 171,
   "hits": 1,
   "hits_list": [
    {
@@ -536,8 +547,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 165,
-   "last_ms": 1798683900000
+   "bars": 166,
+   "last_ms": 1798684140000
   }
  }
 }
