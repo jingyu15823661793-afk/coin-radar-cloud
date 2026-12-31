@@ -1,6 +1,6 @@
 {
  "date": "2026-12-31",
- "generated_at": "2026-12-31 23:47:31",
+ "generated_at": "2026-12-31 23:52:46",
  "version": "v5.2-20261229",
  "strategy": "15分买/20-30分离散点检查/+50%止盈/-20%止损/30分强退（5分钟粒度，未计滑点）",
  "shadow": {
@@ -15,7 +15,7 @@
   "stop": 14,
   "deadline": 4,
   "confirm_pass": 48,
-  "confirm_pass_per_hour": 2.02
+  "confirm_pass_per_hour": 2.01
  },
  "live": {
   "pushed": 0,
