@@ -1,17 +1,6 @@
 {
- "cursor": 1798683040,
+ "cursor": 1798683270,
  "pending": {
-  "JkyhvQU4sq5vEGVc4v4ffEyQqHxBy8NNPFuN5K4pump": {
-   "mint": "JkyhvQU4sq5vEGVc4v4ffEyQqHxBy8NNPFuN5K4pump",
-   "created": 1798676962,
-   "ts": 1798682257,
-   "grad": 5295,
-   "same_second": false,
-   "symbol": "$FIX",
-   "name": "ICanFixIt",
-   "added": 1798682543,
-   "retry": 2
-  },
   "DozsicyZfQvS1VJf3PVunTWyDQVoaoBxtgwsCdt8pump": {
    "mint": "DozsicyZfQvS1VJf3PVunTWyDQVoaoBxtgwsCdt8pump",
    "created": 1798682116,
@@ -21,17 +10,17 @@
    "symbol": "BGZ",
    "name": "Bailey Girls",
    "added": 1798682825,
-   "retry": 1
+   "retry": 2
   },
-  "Ht6YUSsVQdd3vfMXBPXETAPJB57JhhgYStXhg4YTpump": {
-   "mint": "Ht6YUSsVQdd3vfMXBPXETAPJB57JhhgYStXhg4YTpump",
-   "created": 1798669660,
-   "ts": 1798683006,
-   "grad": 13346,
+  "4D9aFteDxe7p146RfzX5JyybudKN2kDHz9ZojAKSpump": {
+   "mint": "4D9aFteDxe7p146RfzX5JyybudKN2kDHz9ZojAKSpump",
+   "created": 1798681815,
+   "ts": 1798683270,
+   "grad": 1455,
    "same_second": false,
-   "symbol": "POOTIN",
-   "name": "Vludimir Pootin",
-   "added": 1798683143
+   "symbol": "Priv/Acc",
+   "name": "Priv/Acc",
+   "added": 1798683428
   }
  },
  "seen": {
@@ -530,12 +519,14 @@
   "DN5Fianwws8vNvLNJRA6tm5p5ccR8aocbFjXt4Mppump": 1798682543,
   "FpQTNyknSUmUYeCWxJHqNAWYqbMeojGS6NCpErfTpump": 1798682825,
   "3gU1cYiqQkLcAYPNqYKf4Hrg321KhiPaAfNj18vipump": 1798683143,
-  "EoWGqAMuabpQEVACSrPdafAXx5c5ME9kEdg5cN4bpump": 1798683143
+  "EoWGqAMuabpQEVACSrPdafAXx5c5ME9kEdg5cN4bpump": 1798683143,
+  "JkyhvQU4sq5vEGVc4v4ffEyQqHxBy8NNPFuN5K4pump": 1798683428,
+  "Ht6YUSsVQdd3vfMXBPXETAPJB57JhhgYStXhg4YTpump": 1798683428
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 474,
-  "slow": 166,
+  "events": 478,
+  "slow": 167,
   "hits": 1,
   "hits_list": [
    {
@@ -553,8 +544,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 159,
-   "last_ms": 1798683120000
+   "bars": 161,
+   "last_ms": 1798683360000
   }
  }
 }
