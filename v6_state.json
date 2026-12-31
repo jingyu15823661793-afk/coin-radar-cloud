@@ -1,5 +1,5 @@
 {
- "cursor": 1798677914,
+ "cursor": 1798678170,
  "pending": {
   "AfhFnTKYVNkBSzk1MHpGgDbXLTuGBYy2zEHo18ndpump": {
    "mint": "AfhFnTKYVNkBSzk1MHpGgDbXLTuGBYy2zEHo18ndpump",
@@ -10,17 +10,7 @@
    "symbol": "PEACE27",
    "name": "STOP WAR 2027",
    "added": 1798677771,
-   "retry": 1
-  },
-  "Fe1ZLparhc7GZ3bdiALCJuLQncDGpZUxHrVKUxvfpump": {
-   "mint": "Fe1ZLparhc7GZ3bdiALCJuLQncDGpZUxHrVKUxvfpump",
-   "created": 1798677362,
-   "ts": 1798677914,
-   "grad": 552,
-   "same_second": false,
-   "symbol": "3words",
-   "name": "3 words",
-   "added": 1798678029
+   "retry": 2
   }
  },
  "seen": {
@@ -504,11 +494,12 @@
   "DNL51fDgvsX2ftqcik5ZrWXBWRfnpYiH298JgiQeeVr6": 1798677136,
   "C13bR7wuCWrKUzh66ndqCNg98ums2pmMZf3bAQ9kpump": 1798677136,
   "8PRjr3JR17AHhfJcpSDwBmTqN6xr6AEqN8pqRJXSpump": 1798677411,
-  "Dn1rZ15qQ9bM2e212MZBVFe6bXptZDThozVetkAE4E5b": 1798678029
+  "Dn1rZ15qQ9bM2e212MZBVFe6bXptZDThozVetkAE4E5b": 1798678029,
+  "Fe1ZLparhc7GZ3bdiALCJuLQncDGpZUxHrVKUxvfpump": 1798678338
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 416,
+  "events": 418,
   "slow": 150,
   "hits": 1,
   "hits_list": [
@@ -536,8 +527,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 90,
-   "last_ms": 1798678020000
+   "bars": 95,
+   "last_ms": 1798678320000
   }
  }
 }
