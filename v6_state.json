@@ -10,27 +10,7 @@
    "symbol": "FRONTBUTT",
    "name": "Front Butt Wet",
    "added": 1798676550,
-   "retry": 1
-  },
-  "DNL51fDgvsX2ftqcik5ZrWXBWRfnpYiH298JgiQeeVr6": {
-   "mint": "DNL51fDgvsX2ftqcik5ZrWXBWRfnpYiH298JgiQeeVr6",
-   "created": 1798676256,
-   "ts": 1798676633,
-   "grad": 377,
-   "same_second": false,
-   "symbol": "fomo",
-   "name": "Fomofamily | Official Team",
-   "added": 1798676848
-  },
-  "C13bR7wuCWrKUzh66ndqCNg98ums2pmMZf3bAQ9kpump": {
-   "mint": "C13bR7wuCWrKUzh66ndqCNg98ums2pmMZf3bAQ9kpump",
-   "created": 1798676352,
-   "ts": 1798676652,
-   "grad": 300,
-   "same_second": false,
-   "symbol": "YOTSUBA",
-   "name": "よつば",
-   "added": 1798676848
+   "retry": 2
   }
  },
  "seen": {
@@ -510,7 +490,9 @@
   "DQpwL8wSFpkWwrwFhyty1oSUk3yLDHSanzJScXUGpump": 1798675632,
   "678kQDx9TThjnEkgPWJvfDVZLAumzTvKHYJghadQpump": 1798675973,
   "HSDJ3yESeEL8nbbe6ZQhpcXYViLGTmbv46KgKS1Apump": 1798676550,
-  "vE6joLEedq58feSREL45u7goFtMVpiymjdHZ23ypump": 1798676848
+  "vE6joLEedq58feSREL45u7goFtMVpiymjdHZ23ypump": 1798676848,
+  "DNL51fDgvsX2ftqcik5ZrWXBWRfnpYiH298JgiQeeVr6": 1798677136,
+  "C13bR7wuCWrKUzh66ndqCNg98ums2pmMZf3bAQ9kpump": 1798677136
  },
  "stat": {
   "day": "2026-12-31",
@@ -533,8 +515,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 511,
-   "last_ms": 1798676520000
+   "bars": 512,
+   "last_ms": 1798676880000
   },
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
    "sym": "CRYPTOK",
@@ -542,8 +524,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 70,
-   "last_ms": 1798676820000
+   "bars": 75,
+   "last_ms": 1798677120000
   }
  }
 }
