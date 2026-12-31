@@ -1,5 +1,5 @@
 {
- "cursor": 1798696775,
+ "cursor": 1798697002,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -10,8 +10,8 @@
    "symbol": "PingFu",
    "name": "PANDA FORTUNE",
    "added": 1798694797,
-   "retry": 2,
-   "next": 1798697194
+   "retry": 3,
+   "next": 1798704421
   },
   "DgaHQjqvJctomQzNZbJXJhVUqsMn3LE5tgneytkCpump": {
    "mint": "DgaHQjqvJctomQzNZbJXJhVUqsMn3LE5tgneytkCpump",
@@ -21,17 +21,19 @@
    "same_second": false,
    "symbol": "EVIL",
    "name": "EVILcoin",
-   "added": 1798696894
+   "added": 1798696894,
+   "retry": 1,
+   "next": 1798697821
   },
-  "6M88dZGF3aKeLAoW4THsSB8aSQkq2kT121bA6dnSpump": {
-   "mint": "6M88dZGF3aKeLAoW4THsSB8aSQkq2kT121bA6dnSpump",
-   "created": 1798694943,
-   "ts": 1798696775,
-   "grad": 1832,
+  "HiS4SqUoNAgXntYybmVqnfwYgpeaiyQ4SDUHXfgBTRgo": {
+   "mint": "HiS4SqUoNAgXntYybmVqnfwYgpeaiyQ4SDUHXfgBTRgo",
+   "created": 1798696691,
+   "ts": 1798697002,
+   "grad": 311,
    "same_second": false,
-   "symbol": "CLAUDE",
-   "name": "claude-market-maker",
-   "added": 1798696894
+   "symbol": "HACKTRON",
+   "name": "Hacktron",
+   "added": 1798697221
   }
  },
  "seen": {
@@ -578,12 +580,13 @@
   "J3McNte2oikkXqiRYthyQpDKzuifkmGQoHkfp6L4bc1s": 1798695113,
   "14JL8j9Dee6JDptydAdCcNRangeNNpvbj4T2cYxxhKnJ": 1798695707,
   "Ed7MRurceBZxgvgiuZADTbFEkT3XZTRJ2uuLSoU2Z89K": 1798696001,
-  "BBgAtHmS6xjnUMdRTnNSnF3qwePLrQMVvEsEizUrpump": 1798696618
+  "BBgAtHmS6xjnUMdRTnNSnF3qwePLrQMVvEsEizUrpump": 1798696618,
+  "6M88dZGF3aKeLAoW4THsSB8aSQkq2kT121bA6dnSpump": 1798697221
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 589,
-  "slow": 214,
+  "events": 590,
+  "slow": 215,
   "hits": 1,
   "hits_list": [
    {
@@ -593,7 +596,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 128
+  "recon": 155
  },
  "track": {
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
@@ -602,8 +605,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 242,
-   "last_ms": 1798696860000
+   "bars": 244,
+   "last_ms": 1798697160000
   }
  }
 }
