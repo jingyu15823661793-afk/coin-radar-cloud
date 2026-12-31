@@ -1,5 +1,5 @@
 {
- "cursor": 1798725345,
+ "cursor": 1798725588,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -322,8 +322,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798723035,
-   "retry": 2,
-   "next": 1798725688
+   "retry": 3,
+   "next": 1798732895
   },
   "AxQ2Yk7HiHeZvsN8LfE5VdEA6nTobcGKVqPsV1Twpump": {
    "mint": "AxQ2Yk7HiHeZvsN8LfE5VdEA6nTobcGKVqPsV1Twpump",
@@ -337,8 +337,8 @@
    "buyers10s": 3,
    "top": 0.00955,
    "added": 1798723035,
-   "retry": 2,
-   "next": 1798725688
+   "retry": 3,
+   "next": 1798732895
   },
   "34iWZ7AzyjVbUm84rn1h5ZKWDwC17UqamVo4RMUnDtUp": {
    "mint": "34iWZ7AzyjVbUm84rn1h5ZKWDwC17UqamVo4RMUnDtUp",
@@ -352,8 +352,8 @@
    "buyers10s": 0,
    "top": null,
    "added": 1798723035,
-   "retry": 2,
-   "next": 1798725688
+   "retry": 3,
+   "next": 1798732895
   },
   "AVSQruQzj8rnvHrSo4yPyMyThcLuHkKeoXCHys3xpump": {
    "mint": "AVSQruQzj8rnvHrSo4yPyMyThcLuHkKeoXCHys3xpump",
@@ -382,8 +382,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798724817,
-   "retry": 1,
-   "next": 1798725678
+   "retry": 2,
+   "next": 1798727495
   },
   "B58PtGyeVJdrjb1mRQHBz87pn7afrzS1TFdXcBW58szt": {
    "mint": "B58PtGyeVJdrjb1mRQHBz87pn7afrzS1TFdXcBW58szt",
@@ -414,6 +414,32 @@
    "added": 1798725078,
    "retry": 1,
    "next": 1798725991
+  },
+  "B4KRVyNGnQbnLqphChwqh9KUhuVEGz71VHWRGwWHpump": {
+   "mint": "B4KRVyNGnQbnLqphChwqh9KUhuVEGz71VHWRGwWHpump",
+   "created": 1798724693,
+   "ts": 1798725465,
+   "grad": 772,
+   "same_second": false,
+   "symbol": "AIRTIME",
+   "name": "Airtime",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798725695
+  },
+  "H6YSxUKFxeTaNMeM1od6D8uure2sCzJD5gMDoAxeN7XW": {
+   "mint": "H6YSxUKFxeTaNMeM1od6D8uure2sCzJD5gMDoAxeN7XW",
+   "created": 1798692574,
+   "ts": 1798725588,
+   "grad": 33014,
+   "same_second": false,
+   "symbol": "VELB",
+   "name": "VELBAKA",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798725695
   }
  },
  "seen": {
@@ -1020,8 +1046,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 805,
-  "slow": 297,
+  "events": 813,
+  "slow": 299,
   "hits": 1,
   "hits_list": [
    {
@@ -1031,7 +1057,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1931,
+  "recon": 1953,
   "shadow": 2,
   "shadow_hits": 1,
   "shadow_list": [
