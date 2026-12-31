@@ -1,6 +1,27 @@
 {
- "cursor": 1798681317,
- "pending": {},
+ "cursor": 1798681532,
+ "pending": {
+  "Gk1JHkunguKPVYCQ5nij2vs3p7QVU2ZWHgyuNrtppump": {
+   "mint": "Gk1JHkunguKPVYCQ5nij2vs3p7QVU2ZWHgyuNrtppump",
+   "created": 1798679716,
+   "ts": 1798681356,
+   "grad": 1640,
+   "same_second": false,
+   "symbol": "Holdyear",
+   "name": "Holdyear",
+   "added": 1798681660
+  },
+  "9ZiYr8WAYi8aKioGi3GrJB4mz91644e3MaPqLWKGpump": {
+   "mint": "9ZiYr8WAYi8aKioGi3GrJB4mz91644e3MaPqLWKGpump",
+   "created": 1798681182,
+   "ts": 1798681532,
+   "grad": 350,
+   "same_second": false,
+   "symbol": "LORIA",
+   "name": "Project Loria",
+   "added": 1798681660
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -494,8 +515,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 451,
-  "slow": 156,
+  "events": 454,
+  "slow": 158,
   "hits": 1,
   "hits_list": [
    {
@@ -522,8 +543,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 139,
-   "last_ms": 1798681200000
+   "bars": 142,
+   "last_ms": 1798681560000
   }
  }
 }
