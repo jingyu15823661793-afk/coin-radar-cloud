@@ -1,27 +1,6 @@
 {
- "cursor": 1798684732,
+ "cursor": 1798685196,
  "pending": {
-  "35huCBZGjNFEGzcKAAA5KFLtLFeGj8H3151wBW8RQuTv": {
-   "mint": "35huCBZGjNFEGzcKAAA5KFLtLFeGj8H3151wBW8RQuTv",
-   "created": 1798680119,
-   "ts": 1798684206,
-   "grad": 4087,
-   "same_second": false,
-   "symbol": "54514",
-   "name": "EDEN WAS DELETED",
-   "added": 1798684347,
-   "retry": 2
-  },
-  "DctE8FDkSJRUAGzjcsKcL9hK42H2FRKmBsKTiXB41m1d": {
-   "mint": "DctE8FDkSJRUAGzjcsKcL9hK42H2FRKmBsKTiXB41m1d",
-   "created": 1798684167,
-   "ts": 1798684711,
-   "grad": 544,
-   "same_second": false,
-   "symbol": "1M",
-   "name": "1 MILLION 1 DAY",
-   "added": 1798684922
-  },
   "J3aMpRmt7Q1jkSoHEPrhgmwv4gY39qkznNd9A83vHfU3": {
    "mint": "J3aMpRmt7Q1jkSoHEPrhgmwv4gY39qkznNd9A83vHfU3",
    "created": 1798679463,
@@ -30,7 +9,18 @@
    "same_second": false,
    "symbol": "NOVALUE",
    "name": "Routing helper, do not buy",
-   "added": 1798684922
+   "added": 1798684922,
+   "retry": 1
+  },
+  "59rhEiJ8sxHApa7ckcivaXsbrReueFgePHtvTfyPpump": {
+   "mint": "59rhEiJ8sxHApa7ckcivaXsbrReueFgePHtvTfyPpump",
+   "created": 1798684494,
+   "ts": 1798685196,
+   "grad": 702,
+   "same_second": false,
+   "symbol": "INUX",
+   "name": "Alien Shiba Inux",
+   "added": 1798685210
   }
  },
  "seen": {
@@ -537,12 +527,14 @@
   "5kHvtJxFEwsCTvNPTDAy7Gpa4vrcHY8prjQSwCNvpump": 1798684068,
   "HCqB46RYLeCtpVMU94NzFhuRrMaghsR3VCzUEXMtpump": 1798684347,
   "G1fGEQaqu6PeonauCqCJEvKSrwJUtmdngzL9Uxpmpump": 1798684618,
-  "2YQqGbehWG1nHcTvNZQnBUAT5MWhcjjhB6LfdRvTpump": 1798684922
+  "2YQqGbehWG1nHcTvNZQnBUAT5MWhcjjhB6LfdRvTpump": 1798684922,
+  "35huCBZGjNFEGzcKAAA5KFLtLFeGj8H3151wBW8RQuTv": 1798685210,
+  "DctE8FDkSJRUAGzjcsKcL9hK42H2FRKmBsKTiXB41m1d": 1798685210
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 491,
-  "slow": 174,
+  "events": 495,
+  "slow": 175,
   "hits": 1,
   "hits_list": [
    {
@@ -560,8 +552,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 173,
-   "last_ms": 1798684860000
+   "bars": 176,
+   "last_ms": 1798685160000
   }
  }
 }
