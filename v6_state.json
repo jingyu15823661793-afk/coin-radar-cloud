@@ -25,16 +25,6 @@
    "retry": 2,
    "next": 1798699904
   },
-  "6Hk8DBCo4XBVBVQSCcLEDZfTqU6bRdP6GxL5pVtVpump": {
-   "mint": "6Hk8DBCo4XBVBVQSCcLEDZfTqU6bRdP6GxL5pVtVpump",
-   "created": 1798696984,
-   "ts": 1798698030,
-   "grad": 1046,
-   "same_second": false,
-   "symbol": "faucet",
-   "name": "self-replicating faucet",
-   "added": 1798698104
-  },
   "AeDA5LF8n2pw6gVzjN89xwS25ZeaqbcfH7LxatyWpump": {
    "mint": "AeDA5LF8n2pw6gVzjN89xwS25ZeaqbcfH7LxatyWpump",
    "created": 1797806610,
@@ -630,7 +620,8 @@
   "Ed7MRurceBZxgvgiuZADTbFEkT3XZTRJ2uuLSoU2Z89K": 1798696001,
   "BBgAtHmS6xjnUMdRTnNSnF3qwePLrQMVvEsEizUrpump": 1798696618,
   "6M88dZGF3aKeLAoW4THsSB8aSQkq2kT121bA6dnSpump": 1798697221,
-  "HiS4SqUoNAgXntYybmVqnfwYgpeaiyQ4SDUHXfgBTRgo": 1798697513
+  "HiS4SqUoNAgXntYybmVqnfwYgpeaiyQ4SDUHXfgBTRgo": 1798697513,
+  "6Hk8DBCo4XBVBVQSCcLEDZfTqU6bRdP6GxL5pVtVpump": 1798698390
  },
  "stat": {
   "day": "2026-12-31",
@@ -645,7 +636,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 245
+  "recon": 284
  },
  "track": {
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
@@ -654,8 +645,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 246,
-   "last_ms": 1798698000000
+   "bars": 248,
+   "last_ms": 1798698300000
   }
  }
 }
