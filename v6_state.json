@@ -1,18 +1,6 @@
 {
- "cursor": 1798676652,
- "pending": {
-  "8PRjr3JR17AHhfJcpSDwBmTqN6xr6AEqN8pqRJXSpump": {
-   "mint": "8PRjr3JR17AHhfJcpSDwBmTqN6xr6AEqN8pqRJXSpump",
-   "created": 1798669787,
-   "ts": 1798676309,
-   "grad": 6522,
-   "same_second": false,
-   "symbol": "FRONTBUTT",
-   "name": "Front Butt Wet",
-   "added": 1798676550,
-   "retry": 2
-  }
- },
+ "cursor": 1798677311,
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -492,11 +480,12 @@
   "HSDJ3yESeEL8nbbe6ZQhpcXYViLGTmbv46KgKS1Apump": 1798676550,
   "vE6joLEedq58feSREL45u7goFtMVpiymjdHZ23ypump": 1798676848,
   "DNL51fDgvsX2ftqcik5ZrWXBWRfnpYiH298JgiQeeVr6": 1798677136,
-  "C13bR7wuCWrKUzh66ndqCNg98ums2pmMZf3bAQ9kpump": 1798677136
+  "C13bR7wuCWrKUzh66ndqCNg98ums2pmMZf3bAQ9kpump": 1798677136,
+  "8PRjr3JR17AHhfJcpSDwBmTqN6xr6AEqN8pqRJXSpump": 1798677411
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 406,
+  "events": 409,
   "slow": 147,
   "hits": 1,
   "hits_list": [
@@ -524,8 +513,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 75,
-   "last_ms": 1798677120000
+   "bars": 79,
+   "last_ms": 1798677360000
   }
  }
 }
