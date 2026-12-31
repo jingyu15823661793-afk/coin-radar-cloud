@@ -1,5 +1,5 @@
 {
- "cursor": 1798681823,
+ "cursor": 1798682038,
  "pending": {
   "FpQTNyknSUmUYeCWxJHqNAWYqbMeojGS6NCpErfTpump": {
    "mint": "FpQTNyknSUmUYeCWxJHqNAWYqbMeojGS6NCpErfTpump",
@@ -9,7 +9,48 @@
    "same_second": false,
    "symbol": "BRUH",
    "name": "brah",
-   "added": 1798681933
+   "added": 1798681933,
+   "retry": 1
+  },
+  "fvfBHRjkoxF9EAEbyzGA3qhHv8XRV9s8ZbSUmcNpump": {
+   "mint": "fvfBHRjkoxF9EAEbyzGA3qhHv8XRV9s8ZbSUmcNpump",
+   "created": 1798630290,
+   "ts": 1798681944,
+   "grad": 51654,
+   "same_second": false,
+   "symbol": "Serengueti",
+   "name": "Serengueti",
+   "added": 1798682226
+  },
+  "3gU1cYiqQkLcAYPNqYKf4Hrg321KhiPaAfNj18vipump": {
+   "mint": "3gU1cYiqQkLcAYPNqYKf4Hrg321KhiPaAfNj18vipump",
+   "created": 1798681007,
+   "ts": 1798682001,
+   "grad": 994,
+   "same_second": false,
+   "symbol": "GOJO",
+   "name": "Gojo",
+   "added": 1798682226
+  },
+  "EoWGqAMuabpQEVACSrPdafAXx5c5ME9kEdg5cN4bpump": {
+   "mint": "EoWGqAMuabpQEVACSrPdafAXx5c5ME9kEdg5cN4bpump",
+   "created": 1798680672,
+   "ts": 1798682008,
+   "grad": 1336,
+   "same_second": false,
+   "symbol": "SAVPIR",
+   "name": "Savage Piranha",
+   "added": 1798682226
+  },
+  "DN5Fianwws8vNvLNJRA6tm5p5ccR8aocbFjXt4Mppump": {
+   "mint": "DN5Fianwws8vNvLNJRA6tm5p5ccR8aocbFjXt4Mppump",
+   "created": 1798680884,
+   "ts": 1798682015,
+   "grad": 1131,
+   "same_second": false,
+   "symbol": "dih",
+   "name": "hold this dih",
+   "added": 1798682226
   }
  },
  "seen": {
@@ -507,8 +548,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 455,
-  "slow": 159,
+  "events": 460,
+  "slow": 163,
   "hits": 1,
   "hits_list": [
    {
@@ -520,23 +561,14 @@
   ]
  },
  "track": {
-  "8z55XXNPSr6XDAuEyDgaVYgqvMmeVAgpTexAXLGzpump": {
-   "sym": "BALL",
-   "entry_ts": 1798593842,
-   "mcap_g5": 293419.02,
-   "until": 1798680242,
-   "added": 1798594091,
-   "bars": 518,
-   "last_ms": 1798680840000
-  },
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
    "sym": "CRYPTOK",
    "entry_ts": 1798672696,
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 144,
-   "last_ms": 1798681860000
+   "bars": 147,
+   "last_ms": 1798682100000
   }
  }
 }
