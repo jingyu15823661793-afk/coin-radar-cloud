@@ -1,5 +1,5 @@
 {
- "cursor": 1798721057,
+ "cursor": 1798721521,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -294,19 +294,6 @@
    "added": 1798720884,
    "retry": 1,
    "next": 1798721819
-  },
-  "5BiNZFKEQQUepYmoo5usenkLMNnXMcrxtmajM9V8pump": {
-   "mint": "5BiNZFKEQQUepYmoo5usenkLMNnXMcrxtmajM9V8pump",
-   "created": 1798719988,
-   "ts": 1798721057,
-   "grad": 1069,
-   "same_second": false,
-   "symbol": "Signal",
-   "name": "Signal",
-   "bundle": null,
-   "buyers10s": null,
-   "top": null,
-   "added": 1798721219
   }
  },
  "seen": {
@@ -896,11 +883,12 @@
   "5EhtvHrCDcnvKDQNAjuLpR7vETabATV3F5a4kUqWpump": 1798719726,
   "EndBs2Z3LSwUNjitUTmWsG7GXZHpBBngYoJrvbpTpump": 1798720046,
   "HE1eE6AGYC4f7wrRUSdzSqGK9x1AsnCPA85jjP9Fpump": 1798720046,
-  "GHqNQf6A3fucJKexoGEajW9eyxH5GEALJXAYV25adqHC": 1798720046
+  "GHqNQf6A3fucJKexoGEajW9eyxH5GEALJXAYV25adqHC": 1798720046,
+  "5BiNZFKEQQUepYmoo5usenkLMNnXMcrxtmajM9V8pump": 1798721550
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 757,
+  "events": 759,
   "slow": 277,
   "hits": 1,
   "hits_list": [
@@ -911,7 +899,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1636,
+  "recon": 1653,
   "shadow": 2,
   "shadow_hits": 1,
   "shadow_list": [
@@ -933,8 +921,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 335,
-   "last_ms": 1798720560000
+   "bars": 336,
+   "last_ms": 1798721220000
   },
   "5YsFn3NgHDDmCPsxRaQUEzDMe5aRPyXbjQk1atjDQZdh": {
    "sym": "TENEO",
