@@ -872,7 +872,7 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 751,
+  "events": 752,
   "slow": 275,
   "hits": 1,
   "hits_list": [
@@ -883,7 +883,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1581,
+  "recon": 1600,
   "shadow": 2,
   "shadow_hits": 1,
   "shadow_list": [
@@ -905,8 +905,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 333,
-   "last_ms": 1798720260000
+   "bars": 334,
+   "last_ms": 1798720440000
   },
   "5YsFn3NgHDDmCPsxRaQUEzDMe5aRPyXbjQk1atjDQZdh": {
    "sym": "TENEO",
