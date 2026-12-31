@@ -144,16 +144,6 @@
    "added": 1798703483,
    "retry": 1,
    "next": 1798704395
-  },
-  "C2gnMi4ZEhRmgtwvMvmZ1FVDtpmZAV1TxX9jR1C2pump": {
-   "mint": "C2gnMi4ZEhRmgtwvMvmZ1FVDtpmZAV1TxX9jR1C2pump",
-   "created": 1798703558,
-   "ts": 1798704006,
-   "grad": 448,
-   "same_second": false,
-   "symbol": "bob",
-   "name": "bob",
-   "added": 1798704088
   }
  },
  "seen": {
@@ -713,7 +703,8 @@
   "6wf1t9VuFnT5J5Vt919TjGew95W75wK3aMFEM2XASTRA": 1798701398,
   "4uV6MUjrjH6uJkM1kHEWDr5B3d8gfDR9dFtxaK3nEyMQ": 1798702648,
   "Epj9btVP61yvKF3EmabVhTzUh95ag7cPMbEMoAfaXpvo": 1798703795,
-  "28f3hcfHngoJN1KCKkYrpnKn3fyZ6q1vuMQXcyC2pump": 1798703795
+  "28f3hcfHngoJN1KCKkYrpnKn3fyZ6q1vuMQXcyC2pump": 1798703795,
+  "C2gnMi4ZEhRmgtwvMvmZ1FVDtpmZAV1TxX9jR1C2pump": 1798704392
  },
  "stat": {
   "day": "2026-12-31",
@@ -728,7 +719,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 890
+  "recon": 914
  },
  "track": {
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
@@ -737,8 +728,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 272,
-   "last_ms": 1798703820000
+   "bars": 273,
+   "last_ms": 1798704060000
   }
  }
 }
