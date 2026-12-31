@@ -1,17 +1,6 @@
 {
- "cursor": 1798679782,
- "pending": {
-  "2DQEKuW4UqKpZmyCWUaYX6HUt8A4UrmGMSiW8NcEpump": {
-   "mint": "2DQEKuW4UqKpZmyCWUaYX6HUt8A4UrmGMSiW8NcEpump",
-   "created": 1798679313,
-   "ts": 1798679782,
-   "grad": 469,
-   "same_second": false,
-   "symbol": "Trust",
-   "name": "Trust COIN",
-   "added": 1798679847
-  }
- },
+ "cursor": 1798680061,
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -498,11 +487,12 @@
   "AfhFnTKYVNkBSzk1MHpGgDbXLTuGBYy2zEHo18ndpump": 1798678639,
   "WkoPpJWMB8V4TwTqg2G3g71VdanaqgGKnRgZRzrRXNN": 1798678954,
   "GzXReQbtjW7bVpEND2dwNj8T4bZYfYUs3Hz7Lemspump": 1798679533,
-  "nrfVTkgJy96HSDqSLk1Sv6AB5fMURDYVUW3W3h5pump": 1798679847
+  "nrfVTkgJy96HSDqSLk1Sv6AB5fMURDYVUW3W3h5pump": 1798679847,
+  "2DQEKuW4UqKpZmyCWUaYX6HUt8A4UrmGMSiW8NcEpump": 1798680134
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 435,
+  "events": 439,
   "slow": 154,
   "hits": 1,
   "hits_list": [
@@ -530,8 +520,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 118,
-   "last_ms": 1798679760000
+   "bars": 122,
+   "last_ms": 1798680060000
   }
  }
 }
