@@ -1,15 +1,15 @@
 {
- "cursor": 1798683706,
+ "cursor": 1798683913,
  "pending": {
-  "5kHvtJxFEwsCTvNPTDAy7Gpa4vrcHY8prjQSwCNvpump": {
-   "mint": "5kHvtJxFEwsCTvNPTDAy7Gpa4vrcHY8prjQSwCNvpump",
-   "created": 1798683312,
-   "ts": 1798683706,
-   "grad": 394,
+  "HCqB46RYLeCtpVMU94NzFhuRrMaghsR3VCzUEXMtpump": {
+   "mint": "HCqB46RYLeCtpVMU94NzFhuRrMaghsR3VCzUEXMtpump",
+   "created": 1798679569,
+   "ts": 1798683913,
+   "grad": 4344,
    "same_second": false,
-   "symbol": "MINE",
-   "name": "Mememines",
-   "added": 1798683724
+   "symbol": "land",
+   "name": "landcoin",
+   "added": 1798684068
   }
  },
  "seen": {
@@ -512,12 +512,13 @@
   "JkyhvQU4sq5vEGVc4v4ffEyQqHxBy8NNPFuN5K4pump": 1798683428,
   "Ht6YUSsVQdd3vfMXBPXETAPJB57JhhgYStXhg4YTpump": 1798683428,
   "DozsicyZfQvS1VJf3PVunTWyDQVoaoBxtgwsCdt8pump": 1798683724,
-  "4D9aFteDxe7p146RfzX5JyybudKN2kDHz9ZojAKSpump": 1798683724
+  "4D9aFteDxe7p146RfzX5JyybudKN2kDHz9ZojAKSpump": 1798683724,
+  "5kHvtJxFEwsCTvNPTDAy7Gpa4vrcHY8prjQSwCNvpump": 1798684068
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 482,
-  "slow": 168,
+  "events": 485,
+  "slow": 169,
   "hits": 1,
   "hits_list": [
    {
@@ -535,8 +536,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 164,
-   "last_ms": 1798683600000
+   "bars": 165,
+   "last_ms": 1798683900000
   }
  }
 }
