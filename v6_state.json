@@ -1,17 +1,6 @@
 {
- "cursor": 1798680912,
- "pending": {
-  "6sEZY5wxHqs6qE4TygpvVUD6eMs7wNdH73PovzfNxtnZ": {
-   "mint": "6sEZY5wxHqs6qE4TygpvVUD6eMs7wNdH73PovzfNxtnZ",
-   "created": 1798680313,
-   "ts": 1798680912,
-   "grad": 599,
-   "same_second": false,
-   "symbol": "Anthropig",
-   "name": "Anthropig",
-   "added": 1798681042
-  }
- },
+ "cursor": 1798681317,
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -500,11 +489,12 @@
   "GzXReQbtjW7bVpEND2dwNj8T4bZYfYUs3Hz7Lemspump": 1798679533,
   "nrfVTkgJy96HSDqSLk1Sv6AB5fMURDYVUW3W3h5pump": 1798679847,
   "2DQEKuW4UqKpZmyCWUaYX6HUt8A4UrmGMSiW8NcEpump": 1798680134,
-  "7foePXjsyhza3BQZSA1mKaxTdB9ZWQXJcHTRtHt5pump": 1798681042
+  "7foePXjsyhza3BQZSA1mKaxTdB9ZWQXJcHTRtHt5pump": 1798681042,
+  "6sEZY5wxHqs6qE4TygpvVUD6eMs7wNdH73PovzfNxtnZ": 1798681325
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 449,
+  "events": 451,
   "slow": 156,
   "hits": 1,
   "hits_list": [
@@ -532,8 +522,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 136,
-   "last_ms": 1798680960000
+   "bars": 139,
+   "last_ms": 1798681200000
   }
  }
 }
