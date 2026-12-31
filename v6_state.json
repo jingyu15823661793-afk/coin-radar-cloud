@@ -1,18 +1,6 @@
 {
- "cursor": 1798675544,
- "pending": {
-  "678kQDx9TThjnEkgPWJvfDVZLAumzTvKHYJghadQpump": {
-   "mint": "678kQDx9TThjnEkgPWJvfDVZLAumzTvKHYJghadQpump",
-   "created": 1798672902,
-   "ts": 1798674774,
-   "grad": 1872,
-   "same_second": false,
-   "symbol": "LOLA",
-   "name": "LOLANA",
-   "added": 1798675022,
-   "retry": 2
-  }
- },
+ "cursor": 1798675904,
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -487,11 +475,12 @@
   "vUAbvsjytEvnBbSSVYyZUe2oRS4nH4ZnqaniMJBxFi9": 1798674723,
   "3ncovMmTbzbHv2P9HYYuFpGHxyAG7My4b9cvSfDWSBjA": 1798675022,
   "6ubomHirT9YJD4TDhFpkmByn1E4NfBtZsV98XADbpump": 1798675344,
-  "DQpwL8wSFpkWwrwFhyty1oSUk3yLDHSanzJScXUGpump": 1798675632
+  "DQpwL8wSFpkWwrwFhyty1oSUk3yLDHSanzJScXUGpump": 1798675632,
+  "678kQDx9TThjnEkgPWJvfDVZLAumzTvKHYJghadQpump": 1798675973
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 386,
+  "events": 390,
   "slow": 142,
   "hits": 1,
   "hits_list": [
@@ -519,8 +508,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 50,
-   "last_ms": 1798675620000
+   "bars": 55,
+   "last_ms": 1798675920000
   }
  }
 }
