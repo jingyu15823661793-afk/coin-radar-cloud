@@ -1,5 +1,5 @@
 {
- "cursor": 1798711749,
+ "cursor": 1798712070,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -106,8 +106,8 @@
    "symbol": "RUNKU",
    "name": "Runku Frog",
    "added": 1798701712,
-   "retry": 3,
-   "next": 1798711912
+   "retry": 4,
+   "next": 1798733838
   },
   "D7wUbkc7nxf59erapkFwEHavBqW8YZw5Pu9AnuXpump": {
    "mint": "D7wUbkc7nxf59erapkFwEHavBqW8YZw5Pu9AnuXpump",
@@ -118,8 +118,8 @@
    "symbol": "",
    "name": "",
    "added": 1798701712,
-   "retry": 3,
-   "next": 1798711912
+   "retry": 4,
+   "next": 1798733838
   },
   "4UiSknfatGcmzCncXPmXLQsDif8JMmLmnK99rgK9pump": {
    "mint": "4UiSknfatGcmzCncXPmXLQsDif8JMmLmnK99rgK9pump",
@@ -190,18 +190,18 @@
    "retry": 2,
    "next": 1798713403
   },
-  "J33b5uCL98eKCkyQnXkbEtkDfViPsE1e5UHcRdtGtN9Y": {
-   "mint": "J33b5uCL98eKCkyQnXkbEtkDfViPsE1e5UHcRdtGtN9Y",
-   "created": 1798711199,
-   "ts": 1798711691,
-   "grad": 492,
+  "BKirAEGwnrH6w2n5xbZZN7H6MFQrp3x2JnpTDAYBtrnh": {
+   "mint": "BKirAEGwnrH6w2n5xbZZN7H6MFQrp3x2JnpTDAYBtrnh",
+   "created": 1798711331,
+   "ts": 1798711928,
+   "grad": 597,
    "same_second": false,
-   "symbol": "2027",
-   "name": "2027 coin",
+   "symbol": "TRENCHIES",
+   "name": "Trenchies",
    "bundle": null,
    "buyers10s": null,
    "top": null,
-   "added": 1798711904
+   "added": 1798712238
   }
  },
  "seen": {
@@ -775,12 +775,13 @@
   "HcweHzJq8AHmTSqPbBNNcNPq2C1EzcTpSKdcwvPpdzjC": 1798709890,
   "9Hdoy4PCdnSi2rHhdqxh9df49Zr3qu6acWZQKoPxLgaq": 1798710113,
   "6zot1r6GyUjkWrNBrZMtonCjuLBqp3krPEDKcXv9MBX": 1798710715,
-  "Bfs3SF5ECNo9pydUKXFer2DxDzi95ehrYBbSDLPhpump": 1798711904
+  "Bfs3SF5ECNo9pydUKXFer2DxDzi95ehrYBbSDLPhpump": 1798711904,
+  "J33b5uCL98eKCkyQnXkbEtkDfViPsE1e5UHcRdtGtN9Y": 1798712238
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 679,
-  "slow": 254,
+  "events": 683,
+  "slow": 255,
   "hits": 1,
   "hits_list": [
    {
@@ -790,7 +791,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1062,
+  "recon": 1076,
   "shadow": 0
  },
  "track": {
@@ -800,8 +801,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 302,
-   "last_ms": 1798711560000
+   "bars": 303,
+   "last_ms": 1798711980000
   }
  }
 }
