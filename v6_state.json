@@ -1,5 +1,5 @@
 {
- "cursor": 1798695694,
+ "cursor": 1798696191,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -12,6 +12,16 @@
    "added": 1798694797,
    "retry": 2,
    "next": 1798697194
+  },
+  "BBgAtHmS6xjnUMdRTnNSnF3qwePLrQMVvEsEizUrpump": {
+   "mint": "BBgAtHmS6xjnUMdRTnNSnF3qwePLrQMVvEsEizUrpump",
+   "created": 1798694573,
+   "ts": 1798696191,
+   "grad": 1618,
+   "same_second": false,
+   "symbol": "BIGCHUNGUS",
+   "name": "BIG CHUNGUS",
+   "added": 1798696338
   }
  },
  "seen": {
@@ -561,8 +571,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 585,
-  "slow": 211,
+  "events": 587,
+  "slow": 212,
   "hits": 1,
   "hits_list": [
    {
@@ -572,7 +582,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 45
+  "recon": 74
  },
  "track": {
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
