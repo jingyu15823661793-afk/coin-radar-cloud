@@ -12,16 +12,6 @@
    "added": 1798694797,
    "retry": 2,
    "next": 1798697194
-  },
-  "BBgAtHmS6xjnUMdRTnNSnF3qwePLrQMVvEsEizUrpump": {
-   "mint": "BBgAtHmS6xjnUMdRTnNSnF3qwePLrQMVvEsEizUrpump",
-   "created": 1798694573,
-   "ts": 1798696191,
-   "grad": 1618,
-   "same_second": false,
-   "symbol": "BIGCHUNGUS",
-   "name": "BIG CHUNGUS",
-   "added": 1798696338
   }
  },
  "seen": {
@@ -567,7 +557,8 @@
   "4Spw9vY3LaQ9BDdamaKVp9dys9x3t79SPWTqLK5apump": 1798694514,
   "J3McNte2oikkXqiRYthyQpDKzuifkmGQoHkfp6L4bc1s": 1798695113,
   "14JL8j9Dee6JDptydAdCcNRangeNNpvbj4T2cYxxhKnJ": 1798695707,
-  "Ed7MRurceBZxgvgiuZADTbFEkT3XZTRJ2uuLSoU2Z89K": 1798696001
+  "Ed7MRurceBZxgvgiuZADTbFEkT3XZTRJ2uuLSoU2Z89K": 1798696001,
+  "BBgAtHmS6xjnUMdRTnNSnF3qwePLrQMVvEsEizUrpump": 1798696618
  },
  "stat": {
   "day": "2026-12-31",
@@ -582,7 +573,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 74
+  "recon": 101
  },
  "track": {
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
@@ -591,8 +582,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 240,
-   "last_ms": 1798695660000
+   "bars": 241,
+   "last_ms": 1798696500000
   }
  }
 }
