@@ -1,5 +1,5 @@
 {
- "cursor": 1798725812,
+ "cursor": 1798726377,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -217,8 +217,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798716091,
-   "retry": 3,
-   "next": 1798726600
+   "retry": 4,
+   "next": 1798748210
   },
   "D2vZrEP9kTND8d9rodML8tfgQoKoRv6ekjLud6QBpump": {
    "mint": "D2vZrEP9kTND8d9rodML8tfgQoKoRv6ekjLud6QBpump",
@@ -232,8 +232,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798716419,
-   "retry": 3,
-   "next": 1798726600
+   "retry": 4,
+   "next": 1798748210
   },
   "EYUCQbq3LTRXqXcvxLBWVSM1crLAq1Bz45H83MyjmdHo": {
    "mint": "EYUCQbq3LTRXqXcvxLBWVSM1crLAq1Bz45H83MyjmdHo",
@@ -427,8 +427,34 @@
    "buyers10s": null,
    "top": null,
    "added": 1798725695,
-   "retry": 1,
-   "next": 1798726602
+   "retry": 2,
+   "next": 1798728410
+  },
+  "9v3mpiuAcq3wo8xHb2bZCoZ2EM2szpH7ZcQLuKa8Y5KD": {
+   "mint": "9v3mpiuAcq3wo8xHb2bZCoZ2EM2szpH7ZcQLuKa8Y5KD",
+   "created": 1798717834,
+   "ts": 1798726340,
+   "grad": 8506,
+   "same_second": false,
+   "symbol": "SOLC",
+   "name": "Solana Classic",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798726610
+  },
+  "Gfq2qmbkrYahDe3QuKducYDMSsi4wzwE8AQBxwmmpump": {
+   "mint": "Gfq2qmbkrYahDe3QuKducYDMSsi4wzwE8AQBxwmmpump",
+   "created": 1798725787,
+   "ts": 1798726377,
+   "grad": 590,
+   "same_second": false,
+   "symbol": "NY2027",
+   "name": "New Year INU",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798726610
   }
  },
  "seen": {
@@ -1036,8 +1062,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 816,
-  "slow": 299,
+  "events": 819,
+  "slow": 301,
   "hits": 1,
   "hits_list": [
    {
@@ -1047,7 +1073,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1997,
+  "recon": 2018,
   "shadow": 2,
   "shadow_hits": 1,
   "shadow_list": [
@@ -1072,8 +1098,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 346,
-   "last_ms": 1798725720000
+   "bars": 347,
+   "last_ms": 1798726500000
   },
   "5YsFn3NgHDDmCPsxRaQUEzDMe5aRPyXbjQk1atjDQZdh": {
    "sym": "TENEO",
