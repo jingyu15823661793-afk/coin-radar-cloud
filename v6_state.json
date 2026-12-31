@@ -1,5 +1,5 @@
 {
- "cursor": 1798698919,
+ "cursor": 1798699183,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -81,17 +81,19 @@
    "same_second": false,
    "symbol": "CAPINU",
    "name": "Capricorn Inu",
-   "added": 1798699035
+   "added": 1798699035,
+   "retry": 1,
+   "next": 1798699908
   },
-  "CGp3sqq6GK1xDCv2Pu3WYueyFfuCYC7fpsfqGvWRnNDc": {
-   "mint": "CGp3sqq6GK1xDCv2Pu3WYueyFfuCYC7fpsfqGvWRnNDc",
-   "created": 1798697855,
-   "ts": 1798698919,
-   "grad": 1064,
+  "3yRNXm5LHHAvcBrBSxG3h525EWBudUHBTcrAcMmvpump": {
+   "mint": "3yRNXm5LHHAvcBrBSxG3h525EWBudUHBTcrAcMmvpump",
+   "created": 1798698157,
+   "ts": 1798699087,
+   "grad": 930,
    "same_second": false,
-   "symbol": "fomo",
-   "name": "Fomofamily | Official Team",
-   "added": 1798699035
+   "symbol": "mmrich",
+   "name": "makemerich",
+   "added": 1798699308
   }
  },
  "seen": {
@@ -642,12 +644,13 @@
   "6M88dZGF3aKeLAoW4THsSB8aSQkq2kT121bA6dnSpump": 1798697221,
   "HiS4SqUoNAgXntYybmVqnfwYgpeaiyQ4SDUHXfgBTRgo": 1798697513,
   "6Hk8DBCo4XBVBVQSCcLEDZfTqU6bRdP6GxL5pVtVpump": 1798698390,
-  "Bca2EjsApZC2i2aNcGEfHNsLCNcUF7LyhyhMrUCnpump": 1798699035
+  "Bca2EjsApZC2i2aNcGEfHNsLCNcUF7LyhyhMrUCnpump": 1798699035,
+  "CGp3sqq6GK1xDCv2Pu3WYueyFfuCYC7fpsfqGvWRnNDc": 1798699308
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 602,
-  "slow": 223,
+  "events": 604,
+  "slow": 224,
   "hits": 1,
   "hits_list": [
    {
@@ -657,7 +660,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 359
+  "recon": 396
  },
  "track": {
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
