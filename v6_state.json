@@ -1,6 +1,37 @@
 {
- "cursor": 1798691104,
- "pending": {},
+ "cursor": 1798691628,
+ "pending": {
+  "Fem73SKZVUEdvzo711VjoK4T8MMRqyQkiiM1ecWEUVYs": {
+   "mint": "Fem73SKZVUEdvzo711VjoK4T8MMRqyQkiiM1ecWEUVYs",
+   "created": 1798683230,
+   "ts": 1798691603,
+   "grad": 8373,
+   "same_second": false,
+   "symbol": "NOVALUE",
+   "name": "Routing helper, do not buy",
+   "added": 1798691800
+  },
+  "JVHAFR8dd6tJfkF5pP1pMo7WgFxCJevHWV1thZGnCSD": {
+   "mint": "JVHAFR8dd6tJfkF5pP1pMo7WgFxCJevHWV1thZGnCSD",
+   "created": 1798683236,
+   "ts": 1798691608,
+   "grad": 8372,
+   "same_second": false,
+   "symbol": "NOVALUE",
+   "name": "Routing helper, do not buy",
+   "added": 1798691800
+  },
+  "Bctd6BfjpGrpdgd9PmVBDp8sSq2c3ePGdx9NE4yHvyRU": {
+   "mint": "Bctd6BfjpGrpdgd9PmVBDp8sSq2c3ePGdx9NE4yHvyRU",
+   "created": 1798683333,
+   "ts": 1798691628,
+   "grad": 8295,
+   "same_second": false,
+   "symbol": "wbQH",
+   "name": "wbQHr3q7",
+   "added": 1798691800
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -530,8 +561,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 541,
-  "slow": 192,
+  "events": 544,
+  "slow": 195,
   "hits": 1,
   "hits_list": [
    {
@@ -549,8 +580,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 214,
-   "last_ms": 1798691220000
+   "bars": 215,
+   "last_ms": 1798691580000
   }
  }
 }
