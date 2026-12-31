@@ -1,5 +1,5 @@
 {
- "cursor": 1798723586,
+ "cursor": 1798724294,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -369,6 +369,19 @@
    "added": 1798723298,
    "retry": 2,
    "next": 1798726005
+  },
+  "54fi1369ADjygAFZ8isizfSqYGNQxts4mEh6Tm3wpump": {
+   "mint": "54fi1369ADjygAFZ8isizfSqYGNQxts4mEh6Tm3wpump",
+   "created": 1798723578,
+   "ts": 1798724294,
+   "grad": 716,
+   "same_second": false,
+   "symbol": "SOLTUBE",
+   "name": "SolTube",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798724491
   }
  },
  "seen": {
@@ -974,8 +987,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 787,
-  "slow": 293,
+  "events": 789,
+  "slow": 294,
   "hits": 1,
   "hits_list": [
    {
@@ -985,7 +998,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1835,
+  "recon": 1859,
   "shadow": 2,
   "shadow_hits": 1,
   "shadow_list": [
