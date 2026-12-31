@@ -1,5 +1,5 @@
 {
- "cursor": 1798715618,
+ "cursor": 1798716080,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -202,21 +202,47 @@
    "buyers10s": null,
    "top": null,
    "added": 1798714898,
-   "retry": 1,
-   "next": 1798715798
+   "retry": 2,
+   "next": 1798717891
   },
-  "GYDZrHLa4zTqNAjKJtUKXYW78yL27dphHGJfbLWqpump": {
-   "mint": "GYDZrHLa4zTqNAjKJtUKXYW78yL27dphHGJfbLWqpump",
-   "created": 1798715004,
-   "ts": 1798715618,
-   "grad": 614,
+  "MAKE1NxJWFJSPubvTfiyQyWyoSP8SbtWWAhdDCN184N": {
+   "mint": "MAKE1NxJWFJSPubvTfiyQyWyoSP8SbtWWAhdDCN184N",
+   "created": 1798715223,
+   "ts": 1798715932,
+   "grad": 709,
    "same_second": false,
-   "symbol": "SAM",
-   "name": "Self Aware Meme",
+   "symbol": "MAKER",
+   "name": "Maker",
    "bundle": null,
    "buyers10s": null,
    "top": null,
-   "added": 1798715796
+   "added": 1798716091
+  },
+  "2CexLCPpVPXfcgn58wXQCkfHDT48qGmqDAUvnDN2pump": {
+   "mint": "2CexLCPpVPXfcgn58wXQCkfHDT48qGmqDAUvnDN2pump",
+   "created": 1798714305,
+   "ts": 1798715943,
+   "grad": 1638,
+   "same_second": false,
+   "symbol": "wApe",
+   "name": "SantaMausMelania",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798716091
+  },
+  "DfFx4HqBvchDGmGgtJHn6yzM2HFaPtgoADdNARCyD3BA": {
+   "mint": "DfFx4HqBvchDGmGgtJHn6yzM2HFaPtgoADdNARCyD3BA",
+   "created": 1798693672,
+   "ts": 1798716080,
+   "grad": 22408,
+   "same_second": false,
+   "symbol": "Anthropic",
+   "name": "Anthropic | Official Team",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798716091
   }
  },
  "seen": {
@@ -797,12 +823,13 @@
   "5SjmsjbzWzeEESVP3UCmjxZBm4mvdeyUXvB7PGcTpump": 1798713167,
   "7BcZn29T2e9YeosytSzbWmxKnQv6hC2h4DrFNvohpump": 1798714006,
   "5YsFn3NgHDDmCPsxRaQUEzDMe5aRPyXbjQk1atjDQZdh": 1798714006,
-  "FeBG3gDpRWijuDKPpnDQAEeB9c9eJ7jAzqaxxH3vpump": 1798715198
+  "FeBG3gDpRWijuDKPpnDQAEeB9c9eJ7jAzqaxxH3vpump": 1798715198,
+  "GYDZrHLa4zTqNAjKJtUKXYW78yL27dphHGJfbLWqpump": 1798716091
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 711,
-  "slow": 262,
+  "events": 717,
+  "slow": 265,
   "hits": 1,
   "hits_list": [
    {
@@ -812,7 +839,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1295,
+  "recon": 1317,
   "shadow": 2
  },
  "track": {
@@ -822,8 +849,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 313,
-   "last_ms": 1798714320000
+   "bars": 315,
+   "last_ms": 1798716000000
   }
  }
 }
