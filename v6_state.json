@@ -24,16 +24,6 @@
    "added": 1798696894,
    "retry": 1,
    "next": 1798697821
-  },
-  "HiS4SqUoNAgXntYybmVqnfwYgpeaiyQ4SDUHXfgBTRgo": {
-   "mint": "HiS4SqUoNAgXntYybmVqnfwYgpeaiyQ4SDUHXfgBTRgo",
-   "created": 1798696691,
-   "ts": 1798697002,
-   "grad": 311,
-   "same_second": false,
-   "symbol": "HACKTRON",
-   "name": "Hacktron",
-   "added": 1798697221
   }
  },
  "seen": {
@@ -581,7 +571,8 @@
   "14JL8j9Dee6JDptydAdCcNRangeNNpvbj4T2cYxxhKnJ": 1798695707,
   "Ed7MRurceBZxgvgiuZADTbFEkT3XZTRJ2uuLSoU2Z89K": 1798696001,
   "BBgAtHmS6xjnUMdRTnNSnF3qwePLrQMVvEsEizUrpump": 1798696618,
-  "6M88dZGF3aKeLAoW4THsSB8aSQkq2kT121bA6dnSpump": 1798697221
+  "6M88dZGF3aKeLAoW4THsSB8aSQkq2kT121bA6dnSpump": 1798697221,
+  "HiS4SqUoNAgXntYybmVqnfwYgpeaiyQ4SDUHXfgBTRgo": 1798697513
  },
  "stat": {
   "day": "2026-12-31",
@@ -596,7 +587,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 155
+  "recon": 181
  },
  "track": {
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
@@ -605,8 +596,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 244,
-   "last_ms": 1798697160000
+   "bars": 245,
+   "last_ms": 1798697280000
   }
  }
 }
