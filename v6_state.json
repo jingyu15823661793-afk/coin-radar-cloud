@@ -1,5 +1,5 @@
 {
- "cursor": 1798680061,
+ "cursor": 1798680324,
  "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
@@ -492,7 +492,7 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 439,
+  "events": 443,
   "slow": 154,
   "hits": 1,
   "hits_list": [
@@ -511,8 +511,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 516,
-   "last_ms": 1798679580000
+   "bars": 517,
+   "last_ms": 1798680300000
   },
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
    "sym": "CRYPTOK",
@@ -520,8 +520,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 122,
-   "last_ms": 1798680060000
+   "bars": 127,
+   "last_ms": 1798680360000
   }
  }
 }
