@@ -1,17 +1,6 @@
 {
- "cursor": 1798682534,
+ "cursor": 1798682745,
  "pending": {
-  "FpQTNyknSUmUYeCWxJHqNAWYqbMeojGS6NCpErfTpump": {
-   "mint": "FpQTNyknSUmUYeCWxJHqNAWYqbMeojGS6NCpErfTpump",
-   "created": 1798668330,
-   "ts": 1798681823,
-   "grad": 13493,
-   "same_second": false,
-   "symbol": "BRUH",
-   "name": "brah",
-   "added": 1798681933,
-   "retry": 2
-  },
   "3gU1cYiqQkLcAYPNqYKf4Hrg321KhiPaAfNj18vipump": {
    "mint": "3gU1cYiqQkLcAYPNqYKf4Hrg321KhiPaAfNj18vipump",
    "created": 1798681007,
@@ -21,7 +10,7 @@
    "symbol": "GOJO",
    "name": "Gojo",
    "added": 1798682226,
-   "retry": 1
+   "retry": 2
   },
   "EoWGqAMuabpQEVACSrPdafAXx5c5ME9kEdg5cN4bpump": {
    "mint": "EoWGqAMuabpQEVACSrPdafAXx5c5ME9kEdg5cN4bpump",
@@ -32,7 +21,7 @@
    "symbol": "SAVPIR",
    "name": "Savage Piranha",
    "added": 1798682226,
-   "retry": 1
+   "retry": 2
   },
   "JkyhvQU4sq5vEGVc4v4ffEyQqHxBy8NNPFuN5K4pump": {
    "mint": "JkyhvQU4sq5vEGVc4v4ffEyQqHxBy8NNPFuN5K4pump",
@@ -42,7 +31,18 @@
    "same_second": false,
    "symbol": "$FIX",
    "name": "ICanFixIt",
-   "added": 1798682543
+   "added": 1798682543,
+   "retry": 1
+  },
+  "DozsicyZfQvS1VJf3PVunTWyDQVoaoBxtgwsCdt8pump": {
+   "mint": "DozsicyZfQvS1VJf3PVunTWyDQVoaoBxtgwsCdt8pump",
+   "created": 1798682116,
+   "ts": 1798682745,
+   "grad": 629,
+   "same_second": false,
+   "symbol": "BGZ",
+   "name": "Bailey Girls",
+   "added": 1798682825
   }
  },
  "seen": {
@@ -538,12 +538,13 @@
   "Gk1JHkunguKPVYCQ5nij2vs3p7QVU2ZWHgyuNrtppump": 1798681933,
   "9ZiYr8WAYi8aKioGi3GrJB4mz91644e3MaPqLWKGpump": 1798681933,
   "fvfBHRjkoxF9EAEbyzGA3qhHv8XRV9s8ZbSUmcNpump": 1798682543,
-  "DN5Fianwws8vNvLNJRA6tm5p5ccR8aocbFjXt4Mppump": 1798682543
+  "DN5Fianwws8vNvLNJRA6tm5p5ccR8aocbFjXt4Mppump": 1798682543,
+  "FpQTNyknSUmUYeCWxJHqNAWYqbMeojGS6NCpErfTpump": 1798682825
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 469,
-  "slow": 164,
+  "events": 472,
+  "slow": 165,
   "hits": 1,
   "hits_list": [
    {
@@ -561,8 +562,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 151,
-   "last_ms": 1798682520000
+   "bars": 155,
+   "last_ms": 1798682820000
   }
  }
 }
