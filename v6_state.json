@@ -1,6 +1,37 @@
 {
- "cursor": 1798688561,
- "pending": {},
+ "cursor": 1798688855,
+ "pending": {
+  "Gyve4B62sC2dKvpscEN2uRiAcSkuTrSzeAZdxf2Ppump": {
+   "mint": "Gyve4B62sC2dKvpscEN2uRiAcSkuTrSzeAZdxf2Ppump",
+   "created": 1798681173,
+   "ts": 1798688667,
+   "grad": 7494,
+   "same_second": false,
+   "symbol": "FCR",
+   "name": "Federal Crypto Reserve 🔥🔥",
+   "added": 1798688880
+  },
+  "2bziTHwb7NA9Pg8TgF24WaXBtQ66vaG1uK9UzjHSpump": {
+   "mint": "2bziTHwb7NA9Pg8TgF24WaXBtQ66vaG1uK9UzjHSpump",
+   "created": 1798617584,
+   "ts": 1798688849,
+   "grad": 71265,
+   "same_second": false,
+   "symbol": "FCR",
+   "name": "Federal Crypto Reserve 🔥🔥",
+   "added": 1798688880
+  },
+  "FEuQjW1HYZ3Bb5Ud1Ha5q5yhLbfY86frtQzJQ8zcn8i5": {
+   "mint": "FEuQjW1HYZ3Bb5Ud1Ha5q5yhLbfY86frtQzJQ8zcn8i5",
+   "created": 1798688480,
+   "ts": 1798688855,
+   "grad": 375,
+   "same_second": false,
+   "symbol": "マイロ",
+   "name": "Milo",
+   "added": 1798688880
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -519,8 +550,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 514,
-  "slow": 181,
+  "events": 520,
+  "slow": 184,
   "hits": 1,
   "hits_list": [
    {
@@ -538,8 +569,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 199,
-   "last_ms": 1798688520000
+   "bars": 200,
+   "last_ms": 1798688580000
   }
  }
 }
