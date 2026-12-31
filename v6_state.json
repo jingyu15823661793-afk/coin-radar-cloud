@@ -189,19 +189,6 @@
    "added": 1798710410,
    "retry": 2,
    "next": 1798713403
-  },
-  "BKirAEGwnrH6w2n5xbZZN7H6MFQrp3x2JnpTDAYBtrnh": {
-   "mint": "BKirAEGwnrH6w2n5xbZZN7H6MFQrp3x2JnpTDAYBtrnh",
-   "created": 1798711331,
-   "ts": 1798711928,
-   "grad": 597,
-   "same_second": false,
-   "symbol": "TRENCHIES",
-   "name": "Trenchies",
-   "bundle": null,
-   "buyers10s": null,
-   "top": null,
-   "added": 1798712238
   }
  },
  "seen": {
@@ -776,12 +763,14 @@
   "9Hdoy4PCdnSi2rHhdqxh9df49Zr3qu6acWZQKoPxLgaq": 1798710113,
   "6zot1r6GyUjkWrNBrZMtonCjuLBqp3krPEDKcXv9MBX": 1798710715,
   "Bfs3SF5ECNo9pydUKXFer2DxDzi95ehrYBbSDLPhpump": 1798711904,
-  "J33b5uCL98eKCkyQnXkbEtkDfViPsE1e5UHcRdtGtN9Y": 1798712238
+  "J33b5uCL98eKCkyQnXkbEtkDfViPsE1e5UHcRdtGtN9Y": 1798712238,
+  "BKirAEGwnrH6w2n5xbZZN7H6MFQrp3x2JnpTDAYBtrnh": 1798712504,
+  "GQLcWxGwk6nUf7kvsSDVZLoieiK3gwBvg5U8hzj8pump": 1798712504
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 683,
-  "slow": 255,
+  "events": 685,
+  "slow": 256,
   "hits": 1,
   "hits_list": [
    {
@@ -791,7 +780,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1076,
+  "recon": 1098,
   "shadow": 0
  },
  "track": {
