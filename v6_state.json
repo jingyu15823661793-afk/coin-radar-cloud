@@ -1,17 +1,6 @@
 {
  "cursor": 1798690218,
- "pending": {
-  "4N9WJt1dAme6rCo98CT2z1eM2rLtpkTtynHhhQYipump": {
-   "mint": "4N9WJt1dAme6rCo98CT2z1eM2rLtpkTtynHhhQYipump",
-   "created": 1798689749,
-   "ts": 1798690105,
-   "grad": 356,
-   "same_second": false,
-   "symbol": "DAIZU",
-   "name": "Daizucoin",
-   "added": 1798690330
-  }
- },
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -534,11 +523,12 @@
   "2bziTHwb7NA9Pg8TgF24WaXBtQ66vaG1uK9UzjHSpump": 1798689771,
   "DUU1LvhnNN6DXdT5WwU8Twk9RV7xmVD2n96rH2qtpump": 1798690028,
   "BJgsbHx6ZZAnfpq1FUC1ohyeuNdRgsqFe4BhCHcTpump": 1798690028,
-  "HhvUio4ogDrfGZWfokBQXCLTzgTPrStwMaGvfFDzpump": 1798690330
+  "HhvUio4ogDrfGZWfokBQXCLTzgTPrStwMaGvfFDzpump": 1798690330,
+  "4N9WJt1dAme6rCo98CT2z1eM2rLtpkTtynHhhQYipump": 1798690629
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 536,
+  "events": 537,
   "slow": 190,
   "hits": 1,
   "hits_list": [
@@ -557,8 +547,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 206,
-   "last_ms": 1798690260000
+   "bars": 208,
+   "last_ms": 1798690380000
   }
  }
 }
