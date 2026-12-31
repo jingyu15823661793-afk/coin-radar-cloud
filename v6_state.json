@@ -1,28 +1,6 @@
 {
- "cursor": 1798682745,
+ "cursor": 1798683040,
  "pending": {
-  "3gU1cYiqQkLcAYPNqYKf4Hrg321KhiPaAfNj18vipump": {
-   "mint": "3gU1cYiqQkLcAYPNqYKf4Hrg321KhiPaAfNj18vipump",
-   "created": 1798681007,
-   "ts": 1798682001,
-   "grad": 994,
-   "same_second": false,
-   "symbol": "GOJO",
-   "name": "Gojo",
-   "added": 1798682226,
-   "retry": 2
-  },
-  "EoWGqAMuabpQEVACSrPdafAXx5c5ME9kEdg5cN4bpump": {
-   "mint": "EoWGqAMuabpQEVACSrPdafAXx5c5ME9kEdg5cN4bpump",
-   "created": 1798680672,
-   "ts": 1798682008,
-   "grad": 1336,
-   "same_second": false,
-   "symbol": "SAVPIR",
-   "name": "Savage Piranha",
-   "added": 1798682226,
-   "retry": 2
-  },
   "JkyhvQU4sq5vEGVc4v4ffEyQqHxBy8NNPFuN5K4pump": {
    "mint": "JkyhvQU4sq5vEGVc4v4ffEyQqHxBy8NNPFuN5K4pump",
    "created": 1798676962,
@@ -32,7 +10,7 @@
    "symbol": "$FIX",
    "name": "ICanFixIt",
    "added": 1798682543,
-   "retry": 1
+   "retry": 2
   },
   "DozsicyZfQvS1VJf3PVunTWyDQVoaoBxtgwsCdt8pump": {
    "mint": "DozsicyZfQvS1VJf3PVunTWyDQVoaoBxtgwsCdt8pump",
@@ -42,7 +20,18 @@
    "same_second": false,
    "symbol": "BGZ",
    "name": "Bailey Girls",
-   "added": 1798682825
+   "added": 1798682825,
+   "retry": 1
+  },
+  "Ht6YUSsVQdd3vfMXBPXETAPJB57JhhgYStXhg4YTpump": {
+   "mint": "Ht6YUSsVQdd3vfMXBPXETAPJB57JhhgYStXhg4YTpump",
+   "created": 1798669660,
+   "ts": 1798683006,
+   "grad": 13346,
+   "same_second": false,
+   "symbol": "POOTIN",
+   "name": "Vludimir Pootin",
+   "added": 1798683143
   }
  },
  "seen": {
@@ -539,12 +528,14 @@
   "9ZiYr8WAYi8aKioGi3GrJB4mz91644e3MaPqLWKGpump": 1798681933,
   "fvfBHRjkoxF9EAEbyzGA3qhHv8XRV9s8ZbSUmcNpump": 1798682543,
   "DN5Fianwws8vNvLNJRA6tm5p5ccR8aocbFjXt4Mppump": 1798682543,
-  "FpQTNyknSUmUYeCWxJHqNAWYqbMeojGS6NCpErfTpump": 1798682825
+  "FpQTNyknSUmUYeCWxJHqNAWYqbMeojGS6NCpErfTpump": 1798682825,
+  "3gU1cYiqQkLcAYPNqYKf4Hrg321KhiPaAfNj18vipump": 1798683143,
+  "EoWGqAMuabpQEVACSrPdafAXx5c5ME9kEdg5cN4bpump": 1798683143
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 472,
-  "slow": 165,
+  "events": 474,
+  "slow": 166,
   "hits": 1,
   "hits_list": [
    {
@@ -562,8 +553,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 155,
-   "last_ms": 1798682820000
+   "bars": 159,
+   "last_ms": 1798683120000
   }
  }
 }
