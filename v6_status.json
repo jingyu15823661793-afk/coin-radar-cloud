@@ -1,11 +1,11 @@
 {
- "checked_at": 1798713714,
- "checked_cn": "12-31 18:41",
+ "checked_at": 1798714006,
+ "checked_cn": "12-31 18:46",
  "mode": "live",
  "cursor": 1798713507,
- "pending": 17,
+ "pending": 15,
  "waiting": 15,
- "recon_today": 1180,
+ "recon_today": 1200,
  "tracking": 1,
  "today_events": 694,
  "today_slow": 259,
@@ -18,7 +18,7 @@
    "ts": 1798672955
   }
  ],
- "shadow_today": 1,
+ "shadow_today": 2,
  "shadow_hits_today": 0,
  "shadow_pass_list": [],
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",

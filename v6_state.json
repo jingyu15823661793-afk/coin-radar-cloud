@@ -189,32 +189,6 @@
    "added": 1798710410,
    "retry": 3,
    "next": 1798720620
-  },
-  "7BcZn29T2e9YeosytSzbWmxKnQv6hC2h4DrFNvohpump": {
-   "mint": "7BcZn29T2e9YeosytSzbWmxKnQv6hC2h4DrFNvohpump",
-   "created": 1798580354,
-   "ts": 1798713422,
-   "grad": 133068,
-   "same_second": false,
-   "symbol": "WIF2",
-   "name": "dogwifhat2",
-   "bundle": null,
-   "buyers10s": null,
-   "top": null,
-   "added": 1798713714
-  },
-  "5YsFn3NgHDDmCPsxRaQUEzDMe5aRPyXbjQk1atjDQZdh": {
-   "mint": "5YsFn3NgHDDmCPsxRaQUEzDMe5aRPyXbjQk1atjDQZdh",
-   "created": 1798709512,
-   "ts": 1798713507,
-   "grad": 3995,
-   "same_second": false,
-   "symbol": "TENEO",
-   "name": "Teneo Protocol",
-   "bundle": null,
-   "buyers10s": null,
-   "top": null,
-   "added": 1798713714
   }
  },
  "seen": {
@@ -792,7 +766,9 @@
   "J33b5uCL98eKCkyQnXkbEtkDfViPsE1e5UHcRdtGtN9Y": 1798712238,
   "BKirAEGwnrH6w2n5xbZZN7H6MFQrp3x2JnpTDAYBtrnh": 1798712504,
   "GQLcWxGwk6nUf7kvsSDVZLoieiK3gwBvg5U8hzj8pump": 1798712504,
-  "5SjmsjbzWzeEESVP3UCmjxZBm4mvdeyUXvB7PGcTpump": 1798713167
+  "5SjmsjbzWzeEESVP3UCmjxZBm4mvdeyUXvB7PGcTpump": 1798713167,
+  "7BcZn29T2e9YeosytSzbWmxKnQv6hC2h4DrFNvohpump": 1798714006,
+  "5YsFn3NgHDDmCPsxRaQUEzDMe5aRPyXbjQk1atjDQZdh": 1798714006
  },
  "stat": {
   "day": "2026-12-31",
@@ -807,8 +783,8 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1180,
-  "shadow": 1
+  "recon": 1200,
+  "shadow": 2
  },
  "track": {
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
@@ -817,8 +793,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 308,
-   "last_ms": 1798713660000
+   "bars": 310,
+   "last_ms": 1798713780000
   }
  }
 }
