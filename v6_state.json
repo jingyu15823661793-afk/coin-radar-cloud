@@ -1,5 +1,5 @@
 {
- "cursor": 1798716684,
+ "cursor": 1798717199,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -130,8 +130,8 @@
    "symbol": "PEE27",
    "name": "PEE 2027",
    "added": 1798702648,
-   "retry": 3,
-   "next": 1798717090
+   "retry": 4,
+   "next": 1798738948
   },
   "HCcMAHD3jnW8zDjChC2S8FqxMr6DMznuoKhAKPJYpump": {
    "mint": "HCcMAHD3jnW8zDjChC2S8FqxMr6DMznuoKhAKPJYpump",
@@ -142,8 +142,8 @@
    "symbol": "AZZ",
    "name": "AzztroCoin",
    "added": 1798703483,
-   "retry": 3,
-   "next": 1798717090
+   "retry": 4,
+   "next": 1798738948
   },
   "F1hdJRGcficWSTNM2iihNsqq6hQYpadD9VBxAEn4pump": {
    "mint": "F1hdJRGcficWSTNM2iihNsqq6hQYpadD9VBxAEn4pump",
@@ -217,8 +217,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798716091,
-   "retry": 1,
-   "next": 1798717019
+   "retry": 2,
+   "next": 1798719148
   },
   "D2vZrEP9kTND8d9rodML8tfgQoKoRv6ekjLud6QBpump": {
    "mint": "D2vZrEP9kTND8d9rodML8tfgQoKoRv6ekjLud6QBpump",
@@ -232,8 +232,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798716419,
-   "retry": 1,
-   "next": 1798717311
+   "retry": 2,
+   "next": 1798719148
   }
  },
  "seen": {
@@ -821,7 +821,7 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 724,
+  "events": 726,
   "slow": 266,
   "hits": 1,
   "hits_list": [
@@ -832,8 +832,20 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1380,
-  "shadow": 2
+  "recon": 1400,
+  "shadow": 2,
+  "shadow_hits": 1,
+  "shadow_list": [
+   {
+    "mint": "5YsFn3NgHDDmCPsxRaQUEzDMe5aRPyXbjQk1atjDQZdh",
+    "symbol": "TENEO",
+    "mcap_g5": 3240.29,
+    "bundle": 0.387841,
+    "buyers10s": 19,
+    "ts": 1798717348,
+    "fix": true
+   }
+  ]
  },
  "track": {
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
@@ -842,8 +854,19 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 319,
-   "last_ms": 1798716840000
+   "bars": 320,
+   "last_ms": 1798717260000
+  },
+  "5YsFn3NgHDDmCPsxRaQUEzDMe5aRPyXbjQk1atjDQZdh": {
+   "sym": "TENEO",
+   "rule": "B",
+   "entry_ts": 1798713807,
+   "mcap_g5": 3240.29,
+   "until": 1798800207,
+   "added": 1798717348,
+   "bars": 2,
+   "last_ms": 1798713840000
   }
- }
+ },
+ "shadow_fix": {}
 }
