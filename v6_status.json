@@ -1,14 +1,14 @@
 {
- "checked_at": 1798724491,
- "checked_cn": "12-31 21:41",
+ "checked_at": 1798724817,
+ "checked_cn": "12-31 21:46",
  "mode": "live",
- "cursor": 1798724294,
+ "cursor": 1798724769,
  "pending": 28,
  "waiting": 27,
- "recon_today": 1859,
+ "recon_today": 1883,
  "tracking": 2,
- "today_events": 789,
- "today_slow": 294,
+ "today_events": 800,
+ "today_slow": 295,
  "today_hits": 1,
  "today_hits_list": [
   {
@@ -33,9 +33,9 @@
  ],
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
- "near_waiting": 142,
- "near_today": 196,
- "near_done_today": 54,
+ "near_waiting": 141,
+ "near_today": 197,
+ "near_done_today": 56,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
  "rule": "same_second=false & graduated_after_s>=300 & mcap@grad+300s>=100000"
 }
