@@ -1,5 +1,5 @@
 {
- "cursor": 1798716080,
+ "cursor": 1798716395,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -205,19 +205,6 @@
    "retry": 2,
    "next": 1798717891
   },
-  "MAKE1NxJWFJSPubvTfiyQyWyoSP8SbtWWAhdDCN184N": {
-   "mint": "MAKE1NxJWFJSPubvTfiyQyWyoSP8SbtWWAhdDCN184N",
-   "created": 1798715223,
-   "ts": 1798715932,
-   "grad": 709,
-   "same_second": false,
-   "symbol": "MAKER",
-   "name": "Maker",
-   "bundle": null,
-   "buyers10s": null,
-   "top": null,
-   "added": 1798716091
-  },
   "2CexLCPpVPXfcgn58wXQCkfHDT48qGmqDAUvnDN2pump": {
    "mint": "2CexLCPpVPXfcgn58wXQCkfHDT48qGmqDAUvnDN2pump",
    "created": 1798714305,
@@ -229,20 +216,22 @@
    "bundle": null,
    "buyers10s": null,
    "top": null,
-   "added": 1798716091
+   "added": 1798716091,
+   "retry": 1,
+   "next": 1798717019
   },
-  "DfFx4HqBvchDGmGgtJHn6yzM2HFaPtgoADdNARCyD3BA": {
-   "mint": "DfFx4HqBvchDGmGgtJHn6yzM2HFaPtgoADdNARCyD3BA",
-   "created": 1798693672,
-   "ts": 1798716080,
-   "grad": 22408,
+  "D2vZrEP9kTND8d9rodML8tfgQoKoRv6ekjLud6QBpump": {
+   "mint": "D2vZrEP9kTND8d9rodML8tfgQoKoRv6ekjLud6QBpump",
+   "created": 1798715886,
+   "ts": 1798716190,
+   "grad": 304,
    "same_second": false,
-   "symbol": "Anthropic",
-   "name": "Anthropic | Official Team",
+   "symbol": "DICE",
+   "name": "DICE",
    "bundle": null,
    "buyers10s": null,
    "top": null,
-   "added": 1798716091
+   "added": 1798716419
   }
  },
  "seen": {
@@ -824,12 +813,14 @@
   "7BcZn29T2e9YeosytSzbWmxKnQv6hC2h4DrFNvohpump": 1798714006,
   "5YsFn3NgHDDmCPsxRaQUEzDMe5aRPyXbjQk1atjDQZdh": 1798714006,
   "FeBG3gDpRWijuDKPpnDQAEeB9c9eJ7jAzqaxxH3vpump": 1798715198,
-  "GYDZrHLa4zTqNAjKJtUKXYW78yL27dphHGJfbLWqpump": 1798716091
+  "GYDZrHLa4zTqNAjKJtUKXYW78yL27dphHGJfbLWqpump": 1798716091,
+  "MAKE1NxJWFJSPubvTfiyQyWyoSP8SbtWWAhdDCN184N": 1798716419,
+  "DfFx4HqBvchDGmGgtJHn6yzM2HFaPtgoADdNARCyD3BA": 1798716419
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 717,
-  "slow": 265,
+  "events": 720,
+  "slow": 266,
   "hits": 1,
   "hits_list": [
    {
@@ -839,7 +830,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1317,
+  "recon": 1338,
   "shadow": 2
  },
  "track": {
@@ -849,8 +840,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 315,
-   "last_ms": 1798716000000
+   "bars": 317,
+   "last_ms": 1798716360000
   }
  }
 }
