@@ -1,5 +1,5 @@
 {
- "cursor": 1798717855,
+ "cursor": 1798717892,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -235,19 +235,6 @@
    "retry": 2,
    "next": 1798719148
   },
-  "4uRqhraxcZyKHM31Gge3un5QHTXztWzfLDVcANKupump": {
-   "mint": "4uRqhraxcZyKHM31Gge3un5QHTXztWzfLDVcANKupump",
-   "created": 1798716238,
-   "ts": 1798717717,
-   "grad": 1479,
-   "same_second": false,
-   "symbol": "liquititty",
-   "name": "liquititty",
-   "bundle": null,
-   "buyers10s": null,
-   "top": null,
-   "added": 1798717893
-  },
   "EYUCQbq3LTRXqXcvxLBWVSM1crLAq1Bz45H83MyjmdHo": {
    "mint": "EYUCQbq3LTRXqXcvxLBWVSM1crLAq1Bz45H83MyjmdHo",
    "created": 1798717506,
@@ -259,7 +246,22 @@
    "bundle": null,
    "buyers10s": null,
    "top": null,
-   "added": 1798717893
+   "added": 1798717893,
+   "retry": 1,
+   "next": 1798718805
+  },
+  "5T4yNP1nBsRjFMZBZMUjkzFHk7JkgBN7iiv7RXgt1XrX": {
+   "mint": "5T4yNP1nBsRjFMZBZMUjkzFHk7JkgBN7iiv7RXgt1XrX",
+   "created": 1798679018,
+   "ts": 1798717892,
+   "grad": 38874,
+   "same_second": false,
+   "symbol": "PHOTON29",
+   "name": "PHOTON FALLING",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798718205
   }
  },
  "seen": {
@@ -843,12 +845,13 @@
   "FeBG3gDpRWijuDKPpnDQAEeB9c9eJ7jAzqaxxH3vpump": 1798715198,
   "GYDZrHLa4zTqNAjKJtUKXYW78yL27dphHGJfbLWqpump": 1798716091,
   "MAKE1NxJWFJSPubvTfiyQyWyoSP8SbtWWAhdDCN184N": 1798716419,
-  "DfFx4HqBvchDGmGgtJHn6yzM2HFaPtgoADdNARCyD3BA": 1798716419
+  "DfFx4HqBvchDGmGgtJHn6yzM2HFaPtgoADdNARCyD3BA": 1798716419,
+  "4uRqhraxcZyKHM31Gge3un5QHTXztWzfLDVcANKupump": 1798718205
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 733,
-  "slow": 268,
+  "events": 734,
+  "slow": 269,
   "hits": 1,
   "hits_list": [
    {
@@ -858,7 +861,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1440,
+  "recon": 1457,
   "shadow": 2,
   "shadow_hits": 1,
   "shadow_list": [
@@ -880,8 +883,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 322,
-   "last_ms": 1798717800000
+   "bars": 325,
+   "last_ms": 1798717980000
   },
   "5YsFn3NgHDDmCPsxRaQUEzDMe5aRPyXbjQk1atjDQZdh": {
    "sym": "TENEO",
