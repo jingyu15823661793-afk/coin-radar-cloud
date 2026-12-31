@@ -1,16 +1,15 @@
 {
- "cursor": 1798690010,
+ "cursor": 1798690218,
  "pending": {
-  "HhvUio4ogDrfGZWfokBQXCLTzgTPrStwMaGvfFDzpump": {
-   "mint": "HhvUio4ogDrfGZWfokBQXCLTzgTPrStwMaGvfFDzpump",
-   "created": 1798684313,
-   "ts": 1798689243,
-   "grad": 4930,
+  "4N9WJt1dAme6rCo98CT2z1eM2rLtpkTtynHhhQYipump": {
+   "mint": "4N9WJt1dAme6rCo98CT2z1eM2rLtpkTtynHhhQYipump",
+   "created": 1798689749,
+   "ts": 1798690105,
+   "grad": 356,
    "same_second": false,
-   "symbol": "DOTY",
-   "name": "DuoOfTheYear",
-   "added": 1798689471,
-   "retry": 2
+   "symbol": "DAIZU",
+   "name": "Daizucoin",
+   "added": 1798690330
   }
  },
  "seen": {
@@ -534,12 +533,13 @@
   "Gyve4B62sC2dKvpscEN2uRiAcSkuTrSzeAZdxf2Ppump": 1798689771,
   "2bziTHwb7NA9Pg8TgF24WaXBtQ66vaG1uK9UzjHSpump": 1798689771,
   "DUU1LvhnNN6DXdT5WwU8Twk9RV7xmVD2n96rH2qtpump": 1798690028,
-  "BJgsbHx6ZZAnfpq1FUC1ohyeuNdRgsqFe4BhCHcTpump": 1798690028
+  "BJgsbHx6ZZAnfpq1FUC1ohyeuNdRgsqFe4BhCHcTpump": 1798690028,
+  "HhvUio4ogDrfGZWfokBQXCLTzgTPrStwMaGvfFDzpump": 1798690330
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 533,
-  "slow": 189,
+  "events": 536,
+  "slow": 190,
   "hits": 1,
   "hits_list": [
    {
@@ -557,8 +557,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 202,
-   "last_ms": 1798689840000
+   "bars": 206,
+   "last_ms": 1798690260000
   }
  }
 }
