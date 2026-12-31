@@ -1,5 +1,5 @@
 {
- "cursor": 1798720812,
+ "cursor": 1798721057,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -247,8 +247,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798717893,
-   "retry": 2,
-   "next": 1798720901
+   "retry": 3,
+   "next": 1798728419
   },
   "5T4yNP1nBsRjFMZBZMUjkzFHk7JkgBN7iiv7RXgt1XrX": {
    "mint": "5T4yNP1nBsRjFMZBZMUjkzFHk7JkgBN7iiv7RXgt1XrX",
@@ -262,8 +262,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798718205,
-   "retry": 2,
-   "next": 1798721200
+   "retry": 3,
+   "next": 1798728419
   },
   "9kotSH7PqAj5vFHCupuF7hC4x5WCCAxB2GqUG7tPpump": {
    "mint": "9kotSH7PqAj5vFHCupuF7hC4x5WCCAxB2GqUG7tPpump",
@@ -291,7 +291,22 @@
    "bundle": null,
    "buyers10s": null,
    "top": null,
-   "added": 1798720884
+   "added": 1798720884,
+   "retry": 1,
+   "next": 1798721819
+  },
+  "5BiNZFKEQQUepYmoo5usenkLMNnXMcrxtmajM9V8pump": {
+   "mint": "5BiNZFKEQQUepYmoo5usenkLMNnXMcrxtmajM9V8pump",
+   "created": 1798719988,
+   "ts": 1798721057,
+   "grad": 1069,
+   "same_second": false,
+   "symbol": "Signal",
+   "name": "Signal",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798721219
   }
  },
  "seen": {
@@ -885,8 +900,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 755,
-  "slow": 276,
+  "events": 757,
+  "slow": 277,
   "hits": 1,
   "hits_list": [
    {
@@ -896,7 +911,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1619,
+  "recon": 1636,
   "shadow": 2,
   "shadow_hits": 1,
   "shadow_list": [
