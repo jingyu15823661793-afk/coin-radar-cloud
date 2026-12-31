@@ -1,5 +1,5 @@
 {
- "cursor": 1798699183,
+ "cursor": 1798699569,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -93,7 +93,29 @@
    "same_second": false,
    "symbol": "mmrich",
    "name": "makemerich",
-   "added": 1798699308
+   "added": 1798699308,
+   "retry": 1,
+   "next": 1798700202
+  },
+  "8dxUfx6qXQLh2peZkiug17YU4sFjRpWxTNmJPLPxpump": {
+   "mint": "8dxUfx6qXQLh2peZkiug17YU4sFjRpWxTNmJPLPxpump",
+   "created": 1798680780,
+   "ts": 1798699409,
+   "grad": 18629,
+   "same_second": false,
+   "symbol": "ALMA",
+   "name": "アルマ・コイン",
+   "added": 1798699602
+  },
+  "7WjFoKAGY4HXMqwEsqkC6tSjhbVzGAnEMvKYHNYuRBkk": {
+   "mint": "7WjFoKAGY4HXMqwEsqkC6tSjhbVzGAnEMvKYHNYuRBkk",
+   "created": 1798698462,
+   "ts": 1798699546,
+   "grad": 1084,
+   "same_second": false,
+   "symbol": "Terminus",
+   "name": "Terminus",
+   "added": 1798699602
   }
  },
  "seen": {
@@ -649,8 +671,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 604,
-  "slow": 224,
+  "events": 608,
+  "slow": 226,
   "hits": 1,
   "hits_list": [
    {
@@ -660,7 +682,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 396
+  "recon": 432
  },
  "track": {
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
@@ -669,8 +691,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 252,
-   "last_ms": 1798699020000
+   "bars": 253,
+   "last_ms": 1798699440000
   }
  }
 }
