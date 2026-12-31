@@ -1,6 +1,6 @@
 {
- "checked_at": 1798729927,
- "checked_cn": "2026-12-31 23:12:07",
+ "checked_at": 1798730232,
+ "checked_cn": "2026-12-31 23:17:12",
  "version": "v5.2-20261229",
  "day": "2026-12-31",
  "mode": "shadow",
@@ -13,7 +13,7 @@
   "why": ""
  },
  "tables_as_of": "2026-12-30T08:29:35Z",
- "lag_min": 1843,
+ "lag_min": 1848,
  "price_source": "self_mcap5",
  "grad_source": "v5_observe",
  "self_mcap5_count": 33252,
@@ -32,27 +32,27 @@
   "exit_deadline_s": 1800
  },
  "this_run": {
-  "new_watch": 268,
-  "slot_tasks": 532,
+  "new_watch": 252,
+  "slot_tasks": 528,
   "fetch_err": 0,
-  "judged": 289,
-  "pre_passed": 5,
-  "conf_judged": 4,
-  "conf_passed": 0,
-  "passed": 0,
+  "judged": 246,
+  "pre_passed": 3,
+  "conf_judged": 5,
+  "conf_passed": 1,
+  "passed": 1,
   "pushed": 0,
   "follow_due": 1,
   "follow_done": 1,
   "exit_n": 0
  },
  "today": {
-  "judged": 69144,
-  "conf_passed": 46,
-  "passed": 46,
+  "judged": 69390,
+  "conf_passed": 47,
+  "passed": 47,
   "pushed": 0,
-  "shadow_pass": 46
+  "shadow_pass": 47
  },
- "watch_size": 1489,
- "follow_size": 59,
- "elapsed_s": 28.5
+ "watch_size": 1473,
+ "follow_size": 60,
+ "elapsed_s": 23.0
 }
