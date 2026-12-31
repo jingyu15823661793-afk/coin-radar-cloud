@@ -261,7 +261,7 @@ jobs:
 
       - name: 毕业雷达 v6（严格规则：慢毕业≥5分钟 + 毕业后第5分钟市值≥$10万 · 已开真推）
         continue-on-error: true
-        timeout-minutes: 4
+        timeout-minutes: 6
         env:
           SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
