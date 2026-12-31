@@ -1,5 +1,5 @@
 {
- "cursor": 1798703077,
+ "cursor": 1798703452,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -132,6 +132,36 @@
    "added": 1798702648,
    "retry": 1,
    "next": 1798703505
+  },
+  "HCcMAHD3jnW8zDjChC2S8FqxMr6DMznuoKhAKPJYpump": {
+   "mint": "HCcMAHD3jnW8zDjChC2S8FqxMr6DMznuoKhAKPJYpump",
+   "created": 1798702346,
+   "ts": 1798703287,
+   "grad": 941,
+   "same_second": false,
+   "symbol": "AZZ",
+   "name": "AzztroCoin",
+   "added": 1798703483
+  },
+  "Epj9btVP61yvKF3EmabVhTzUh95ag7cPMbEMoAfaXpvo": {
+   "mint": "Epj9btVP61yvKF3EmabVhTzUh95ag7cPMbEMoAfaXpvo",
+   "created": 1798697873,
+   "ts": 1798703395,
+   "grad": 5522,
+   "same_second": false,
+   "symbol": "fomo",
+   "name": "Fomofamily | Official Team",
+   "added": 1798703483
+  },
+  "28f3hcfHngoJN1KCKkYrpnKn3fyZ6q1vuMQXcyC2pump": {
+   "mint": "28f3hcfHngoJN1KCKkYrpnKn3fyZ6q1vuMQXcyC2pump",
+   "created": 1798701791,
+   "ts": 1798703452,
+   "grad": 1661,
+   "same_second": false,
+   "symbol": "Bosz",
+   "name": "The Hiring Agent",
+   "added": 1798703483
   }
  },
  "seen": {
@@ -693,8 +723,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 632,
-  "slow": 233,
+  "events": 636,
+  "slow": 236,
   "hits": 1,
   "hits_list": [
    {
@@ -704,7 +734,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 814
+  "recon": 841
  },
  "track": {
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
@@ -713,8 +743,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 269,
-   "last_ms": 1798703040000
+   "bars": 270,
+   "last_ms": 1798703340000
   }
  }
 }
