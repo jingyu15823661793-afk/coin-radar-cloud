@@ -1,5 +1,5 @@
 {
- "cursor": 1798699569,
+ "cursor": 1798699793,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -97,25 +97,15 @@
    "retry": 1,
    "next": 1798700202
   },
-  "8dxUfx6qXQLh2peZkiug17YU4sFjRpWxTNmJPLPxpump": {
-   "mint": "8dxUfx6qXQLh2peZkiug17YU4sFjRpWxTNmJPLPxpump",
-   "created": 1798680780,
-   "ts": 1798699409,
-   "grad": 18629,
+  "HG83Trh1CCffZXmchHrzP6XrUFB9LQMWMprjxamw2emn": {
+   "mint": "HG83Trh1CCffZXmchHrzP6XrUFB9LQMWMprjxamw2emn",
+   "created": 1798699243,
+   "ts": 1798699793,
+   "grad": 550,
    "same_second": false,
-   "symbol": "ALMA",
-   "name": "アルマ・コイン",
-   "added": 1798699602
-  },
-  "7WjFoKAGY4HXMqwEsqkC6tSjhbVzGAnEMvKYHNYuRBkk": {
-   "mint": "7WjFoKAGY4HXMqwEsqkC6tSjhbVzGAnEMvKYHNYuRBkk",
-   "created": 1798698462,
-   "ts": 1798699546,
-   "grad": 1084,
-   "same_second": false,
-   "symbol": "Terminus",
-   "name": "Terminus",
-   "added": 1798699602
+   "symbol": "CL",
+   "name": "Claude Land",
+   "added": 1798699902
   }
  },
  "seen": {
@@ -667,12 +657,14 @@
   "HiS4SqUoNAgXntYybmVqnfwYgpeaiyQ4SDUHXfgBTRgo": 1798697513,
   "6Hk8DBCo4XBVBVQSCcLEDZfTqU6bRdP6GxL5pVtVpump": 1798698390,
   "Bca2EjsApZC2i2aNcGEfHNsLCNcUF7LyhyhMrUCnpump": 1798699035,
-  "CGp3sqq6GK1xDCv2Pu3WYueyFfuCYC7fpsfqGvWRnNDc": 1798699308
+  "CGp3sqq6GK1xDCv2Pu3WYueyFfuCYC7fpsfqGvWRnNDc": 1798699308,
+  "8dxUfx6qXQLh2peZkiug17YU4sFjRpWxTNmJPLPxpump": 1798699902,
+  "7WjFoKAGY4HXMqwEsqkC6tSjhbVzGAnEMvKYHNYuRBkk": 1798699902
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 608,
-  "slow": 226,
+  "events": 611,
+  "slow": 227,
   "hits": 1,
   "hits_list": [
    {
@@ -682,7 +674,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 432
+  "recon": 464
  },
  "track": {
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
