@@ -1,5 +1,5 @@
 {
- "cursor": 1798719872,
+ "cursor": 1798720300,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -277,8 +277,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798719400,
-   "retry": 1,
-   "next": 1798720326
+   "retry": 2,
+   "next": 1798722126
   }
  },
  "seen": {
@@ -872,7 +872,7 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 749,
+  "events": 751,
   "slow": 275,
   "hits": 1,
   "hits_list": [
@@ -883,7 +883,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1560,
+  "recon": 1581,
   "shadow": 2,
   "shadow_hits": 1,
   "shadow_list": [
@@ -905,8 +905,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 331,
-   "last_ms": 1798720020000
+   "bars": 333,
+   "last_ms": 1798720260000
   },
   "5YsFn3NgHDDmCPsxRaQUEzDMe5aRPyXbjQk1atjDQZdh": {
    "sym": "TENEO",
