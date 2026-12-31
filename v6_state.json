@@ -1,5 +1,5 @@
 {
- "cursor": 1798688855,
+ "cursor": 1798689141,
  "pending": {
   "Gyve4B62sC2dKvpscEN2uRiAcSkuTrSzeAZdxf2Ppump": {
    "mint": "Gyve4B62sC2dKvpscEN2uRiAcSkuTrSzeAZdxf2Ppump",
@@ -9,7 +9,8 @@
    "same_second": false,
    "symbol": "FCR",
    "name": "Federal Crypto Reserve 🔥🔥",
-   "added": 1798688880
+   "added": 1798688880,
+   "retry": 1
   },
   "2bziTHwb7NA9Pg8TgF24WaXBtQ66vaG1uK9UzjHSpump": {
    "mint": "2bziTHwb7NA9Pg8TgF24WaXBtQ66vaG1uK9UzjHSpump",
@@ -19,7 +20,8 @@
    "same_second": false,
    "symbol": "FCR",
    "name": "Federal Crypto Reserve 🔥🔥",
-   "added": 1798688880
+   "added": 1798688880,
+   "retry": 1
   },
   "FEuQjW1HYZ3Bb5Ud1Ha5q5yhLbfY86frtQzJQ8zcn8i5": {
    "mint": "FEuQjW1HYZ3Bb5Ud1Ha5q5yhLbfY86frtQzJQ8zcn8i5",
@@ -30,6 +32,36 @@
    "symbol": "マイロ",
    "name": "Milo",
    "added": 1798688880
+  },
+  "4QLp1i6xyEZAC5Qsqm2mH6vqZDQZrs7ZPcJxSKvSpump": {
+   "mint": "4QLp1i6xyEZAC5Qsqm2mH6vqZDQZrs7ZPcJxSKvSpump",
+   "created": 1798685608,
+   "ts": 1798688913,
+   "grad": 3305,
+   "same_second": false,
+   "symbol": "BAGMAX",
+   "name": "Bagmax",
+   "added": 1798689172
+  },
+  "DUU1LvhnNN6DXdT5WwU8Twk9RV7xmVD2n96rH2qtpump": {
+   "mint": "DUU1LvhnNN6DXdT5WwU8Twk9RV7xmVD2n96rH2qtpump",
+   "created": 1798688478,
+   "ts": 1798688961,
+   "grad": 483,
+   "same_second": false,
+   "symbol": "meeh",
+   "name": "holy cow ",
+   "added": 1798689172
+  },
+  "23XgGKqjxoz67LdvFTLv8KR7wuESsssE67gZpBpZpump": {
+   "mint": "23XgGKqjxoz67LdvFTLv8KR7wuESsssE67gZpBpZpump",
+   "created": 1798688812,
+   "ts": 1798689141,
+   "grad": 329,
+   "same_second": false,
+   "symbol": "MILO",
+   "name": "Milocoin",
+   "added": 1798689172
   }
  },
  "seen": {
@@ -550,8 +582,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 520,
-  "slow": 184,
+  "events": 524,
+  "slow": 187,
   "hits": 1,
   "hits_list": [
    {
