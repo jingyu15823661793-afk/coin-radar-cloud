@@ -1,5 +1,5 @@
 {
- "cursor": 1798714392,
+ "cursor": 1798714752,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -189,6 +189,32 @@
    "added": 1798710410,
    "retry": 3,
    "next": 1798720620
+  },
+  "FeBG3gDpRWijuDKPpnDQAEeB9c9eJ7jAzqaxxH3vpump": {
+   "mint": "FeBG3gDpRWijuDKPpnDQAEeB9c9eJ7jAzqaxxH3vpump",
+   "created": 1798691593,
+   "ts": 1798714599,
+   "grad": 23006,
+   "same_second": false,
+   "symbol": "GOAT",
+   "name": "Greatest Of All Tech",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798714898
+  },
+  "9sFAFgkWq3KUL6GY5J5PtrAeY32qEiT2PxiYGEqnL3LA": {
+   "mint": "9sFAFgkWq3KUL6GY5J5PtrAeY32qEiT2PxiYGEqnL3LA",
+   "created": 1798712373,
+   "ts": 1798714671,
+   "grad": 2298,
+   "same_second": false,
+   "symbol": "ZERVI",
+   "name": "Zervi Mouse",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798714898
   }
  },
  "seen": {
@@ -772,8 +798,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 697,
-  "slow": 259,
+  "events": 703,
+  "slow": 261,
   "hits": 1,
   "hits_list": [
    {
@@ -783,7 +809,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1234,
+  "recon": 1250,
   "shadow": 2
  },
  "track": {
