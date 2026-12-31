@@ -1,6 +1,17 @@
 {
- "cursor": 1798680324,
- "pending": {},
+ "cursor": 1798680539,
+ "pending": {
+  "7foePXjsyhza3BQZSA1mKaxTdB9ZWQXJcHTRtHt5pump": {
+   "mint": "7foePXjsyhza3BQZSA1mKaxTdB9ZWQXJcHTRtHt5pump",
+   "created": 1798679766,
+   "ts": 1798680515,
+   "grad": 749,
+   "same_second": false,
+   "symbol": "ROOM",
+   "name": "retire off one memecoin",
+   "added": 1798680742
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -492,8 +503,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 443,
-  "slow": 154,
+  "events": 447,
+  "slow": 155,
   "hits": 1,
   "hits_list": [
    {
@@ -520,8 +531,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 127,
-   "last_ms": 1798680360000
+   "bars": 131,
+   "last_ms": 1798680660000
   }
  }
 }
