@@ -1,15 +1,15 @@
 {
- "cursor": 1798687797,
+ "cursor": 1798688221,
  "pending": {
-  "4yv9iMed1ezoXkfVpvmpocZjHkz4HTEVFT8yg8bbJdHt": {
-   "mint": "4yv9iMed1ezoXkfVpvmpocZjHkz4HTEVFT8yg8bbJdHt",
-   "created": 1798664732,
-   "ts": 1798687677,
-   "grad": 22945,
+  "82vDw51LJra5AdPA4LZcLJT9gwrLWrokW715n83GPkSW": {
+   "mint": "82vDw51LJra5AdPA4LZcLJT9gwrLWrokW715n83GPkSW",
+   "created": 1798685806,
+   "ts": 1798688221,
+   "grad": 2415,
    "same_second": false,
-   "symbol": "fomo",
-   "name": "Fomofamily | Official Team",
-   "added": 1798687921
+   "symbol": "durag",
+   "name": "frog wif durag",
+   "added": 1798688275
   }
  },
  "seen": {
@@ -524,12 +524,13 @@
   "DhdiKyvVrFE49ZaYLUntXa8zGFTs6HjfJUZHNLCzpump": 1798686103,
   "Acz33FxfQW3FVQepu2S9rtVQP8i7XDLU8VYUqDRzmHB6": 1798686406,
   "HSVdrcf4nsUuGKgP1Bds7dwtqQSU2UBwru3yi674pump": 1798687014,
-  "Go3mUzAgxkEdg3nBaxn44HPzKScXL59oP6YrcNBMpump": 1798687921
+  "Go3mUzAgxkEdg3nBaxn44HPzKScXL59oP6YrcNBMpump": 1798687921,
+  "4yv9iMed1ezoXkfVpvmpocZjHkz4HTEVFT8yg8bbJdHt": 1798688275
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 511,
-  "slow": 180,
+  "events": 513,
+  "slow": 181,
   "hits": 1,
   "hits_list": [
    {
@@ -547,8 +548,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 196,
-   "last_ms": 1798687800000
+   "bars": 198,
+   "last_ms": 1798688160000
   }
  }
 }
