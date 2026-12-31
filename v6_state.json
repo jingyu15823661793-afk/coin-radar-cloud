@@ -1,5 +1,5 @@
 {
- "cursor": 1798685196,
+ "cursor": 1798685229,
  "pending": {
   "J3aMpRmt7Q1jkSoHEPrhgmwv4gY39qkznNd9A83vHfU3": {
    "mint": "J3aMpRmt7Q1jkSoHEPrhgmwv4gY39qkznNd9A83vHfU3",
@@ -10,7 +10,7 @@
    "symbol": "NOVALUE",
    "name": "Routing helper, do not buy",
    "added": 1798684922,
-   "retry": 1
+   "retry": 2
   },
   "59rhEiJ8sxHApa7ckcivaXsbrReueFgePHtvTfyPpump": {
    "mint": "59rhEiJ8sxHApa7ckcivaXsbrReueFgePHtvTfyPpump",
@@ -20,7 +20,8 @@
    "same_second": false,
    "symbol": "INUX",
    "name": "Alien Shiba Inux",
-   "added": 1798685210
+   "added": 1798685210,
+   "retry": 1
   }
  },
  "seen": {
@@ -533,7 +534,7 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 495,
+  "events": 496,
   "slow": 175,
   "hits": 1,
   "hits_list": [
@@ -552,8 +553,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 176,
-   "last_ms": 1798685160000
+   "bars": 179,
+   "last_ms": 1798685460000
   }
  }
 }
