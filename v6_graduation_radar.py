@@ -682,6 +682,68 @@ def update_near(st, now, dry):
     return len(near), out
 
 
+def backfill_near(st, now):
+    """把最近 36 小时 v6_log.jsonl 里"已测完、没到 10 万门槛、但落在近线档 1万~10万"的币补进
+    state["near"] 队列（本规则上线前已评测过的币不用等下一天；已记过的跳过，幂等）。
+    返回补进的 near 记录列表（由调用方写入 v6_near.jsonl）。"""
+    near = st.get("near") or {}
+    done = set(near.keys())
+    try:
+        with open(NEAR_LOG, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    done.add(json.loads(line).get("mint"))
+                except Exception:
+                    pass
+    except Exception:
+        pass
+    out = []
+    try:
+        rows = []
+        with open(LOG, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line:
+                    rows.append(json.loads(line))
+    except Exception:
+        rows = []
+    for r in rows[-4000:]:
+        mint = r.get("mint")
+        if not mint or mint in done or r.get("hit"):
+            continue
+        if int(r.get("ts") or 0) < now - 36 * 3600:
+            continue
+        try:
+            mcap = float(r.get("mcap_g5") or 0)
+        except Exception:
+            continue
+        if not (NEAR_MCAP_MIN <= mcap < NEAR_MCAP_MAX):
+            continue
+        grad_ts = int(r.get("graduated_at") or 0)
+        entry_ts = grad_ts + GRAD_PLUS_S
+        rec = {
+            "type": "near", "ts": now, "iso": bj(now), "mint": mint,
+            "symbol": r.get("symbol") or "", "name": r.get("name") or "",
+            "created": r.get("created"), "graduated_at": r.get("graduated_at"),
+            "grad_after_s": r.get("grad_after_s"), "mcap_g5": round(mcap, 2),
+            "bundle": None, "buyers10s": None, "top": None, "backfill": True,
+        }
+        near[mint] = {
+            "mint": mint, "sym": r.get("symbol") or "", "entry_ts": entry_ts,
+            "mcap_g5": round(mcap, 2), "graduated_at": r.get("graduated_at"),
+            "grad_after_s": r.get("grad_after_s"),
+            "due": entry_ts + NEAR_HORIZON, "added": now, "tries": 0,
+            "bundle": None, "buyers10s": None, "top": None,
+        }
+        out.append(rec)
+        done.add(mint)
+    st["near"] = near
+    return out
+
+
 # ---------------------------------------------------------------- 3) 推送
 def build_push(p, mcap):
     sym = p.get("symbol") or (p.get("mint") or "?")[:6]
@@ -767,6 +829,10 @@ def main():
     hits = []
     shadow_recs = []
     near_new = []
+    near_bf = backfill_near(st, now)
+    if near_bf:
+        near_new.extend(near_bf)
+        print("[v6][near] 回填近 36h 已评的近线档 %d 个" % len(near_bf), flush=True)
     for mint, p in list(st["pending"].items()):
         target = int(p["ts"]) + GRAD_PLUS_S
         if now < target + 20 or now < int(p.get("next") or 0):
