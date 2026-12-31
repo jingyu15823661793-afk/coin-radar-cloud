@@ -1,5 +1,5 @@
 {
- "cursor": 1798692018,
+ "cursor": 1798692345,
  "pending": {
   "Fem73SKZVUEdvzo711VjoK4T8MMRqyQkiiM1ecWEUVYs": {
    "mint": "Fem73SKZVUEdvzo711VjoK4T8MMRqyQkiiM1ecWEUVYs",
@@ -10,7 +10,7 @@
    "symbol": "NOVALUE",
    "name": "Routing helper, do not buy",
    "added": 1798691800,
-   "retry": 1
+   "retry": 2
   },
   "JVHAFR8dd6tJfkF5pP1pMo7WgFxCJevHWV1thZGnCSD": {
    "mint": "JVHAFR8dd6tJfkF5pP1pMo7WgFxCJevHWV1thZGnCSD",
@@ -21,7 +21,7 @@
    "symbol": "NOVALUE",
    "name": "Routing helper, do not buy",
    "added": 1798691800,
-   "retry": 1
+   "retry": 2
   },
   "Bctd6BfjpGrpdgd9PmVBDp8sSq2c3ePGdx9NE4yHvyRU": {
    "mint": "Bctd6BfjpGrpdgd9PmVBDp8sSq2c3ePGdx9NE4yHvyRU",
@@ -32,7 +32,37 @@
    "symbol": "wbQH",
    "name": "wbQHr3q7",
    "added": 1798691800,
-   "retry": 1
+   "retry": 2
+  },
+  "6jdFGPxiq5pB9v8D7Kc3nJqjcwbyiLZosuf1iBwtjYDp": {
+   "mint": "6jdFGPxiq5pB9v8D7Kc3nJqjcwbyiLZosuf1iBwtjYDp",
+   "created": 1798691661,
+   "ts": 1798692287,
+   "grad": 626,
+   "same_second": false,
+   "symbol": "MRVY",
+   "name": "MORIVY",
+   "added": 1798692387
+  },
+  "C22DqQEqV7ZMQdRVHZiYZS1WCioK2p3QzaBPt1y2YkpL": {
+   "mint": "C22DqQEqV7ZMQdRVHZiYZS1WCioK2p3QzaBPt1y2YkpL",
+   "created": 1798610897,
+   "ts": 1798692299,
+   "grad": 81402,
+   "same_second": false,
+   "symbol": "NOVALUE",
+   "name": "Routing helper, do not buy",
+   "added": 1798692387
+  },
+  "Gghp6pjHK2ndivrsS7kJJb1BfUPFSHaSAx8aogbipump": {
+   "mint": "Gghp6pjHK2ndivrsS7kJJb1BfUPFSHaSAx8aogbipump",
+   "created": 1798691807,
+   "ts": 1798692345,
+   "grad": 538,
+   "same_second": false,
+   "symbol": "Chud",
+   "name": "The Coin Experiment",
+   "added": 1798692387
   }
  },
  "seen": {
@@ -564,8 +594,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 547,
-  "slow": 195,
+  "events": 554,
+  "slow": 198,
   "hits": 1,
   "hits_list": [
    {
@@ -583,8 +613,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 218,
-   "last_ms": 1798691940000
+   "bars": 220,
+   "last_ms": 1798692300000
   }
  }
 }
