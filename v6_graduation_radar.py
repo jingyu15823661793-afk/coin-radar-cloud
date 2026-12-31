@@ -31,6 +31,10 @@
   命中只写 v6_shadow.jsonl（pass=true/false 都记，含未过原因）+ 进 24h 路径跟踪，
   绝不推送微信、不进 v6_push_log。只有 v6 主规则没命中时才评规则B。
   字段来源：since 流不带 bundle/buyers，按毕业生日从 /graduations/{UTC日}.json 补齐。
+  字段延迟修复（2026-12-31）：日名单的 bundle/买家数约比毕业晚 25 分钟才收录，毕业后 5 分钟
+  评估时查不到 → 当轮记 bundle_na/buyers_na 并入 state["shadow_fix"]，之后每轮重查日名单，
+  齐了追加一条 fix=true 的重判记录到 v6_shadow.jsonl（真通过则补进 24h 跟踪）；每轮还会
+  从 v6_shadow.jsonl 自愈找回 6h 内未补过的 NA 记录（state 丢了也能补）。
 
 用法：
   python v6_graduation_radar.py --shadow   # 影子：只记账不推送（默认，workflow 现在跑这个）
@@ -73,6 +77,7 @@ B_GRAD_MIN, B_GRAD_MAX = 3600, 86400      # 慢毕业 1~24 小时
 B_MCAP_MIN, B_MCAP_MAX = 3000.0, 8000.0   # 毕业后第 5 分钟市值 $3,000~8,000
 B_BUNDLE_MIN, B_BUNDLE_MAX = 0.2, 0.4     # bundle 0.2~0.4
 B_BUYERS_MIN, B_BUYERS_MAX = 5, 20        # 前 10 秒买家数 5~20（5 <= n < 20）
+SHADOW_FIX_TTL = 6 * 3600                 # 影子待补字段最长等 6 小时（日名单约 25 分钟齐）
 
 TZ = datetime.timezone(datetime.timedelta(hours=8))
 
@@ -274,6 +279,135 @@ def lookup_early(mint, grad_ts):
     return None
 
 
+def _judge_b(bundle, buyers):
+    """规则B两个软条件判定：返回 (bundle值, 买家数, 没过原因列表)。"""
+    try:
+        b = float(bundle) if bundle is not None else None
+    except Exception:
+        b = None
+    try:
+        y = int(buyers) if buyers is not None else None
+    except Exception:
+        y = None
+    fails = []
+    if b is None:
+        fails.append("bundle_na")
+    elif not (B_BUNDLE_MIN <= b < B_BUNDLE_MAX):
+        fails.append("bundle_out")
+    if y is None:
+        fails.append("buyers_na")
+    elif not (B_BUYERS_MIN <= y < B_BUYERS_MAX):
+        fails.append("buyers_out")
+    return b, y, fails
+
+
+def load_shadow_unfixed(now):
+    """自愈：扫 v6_shadow.jsonl，找 6h 内记成 bundle_na/buyers_na 且还没补过(fix)的候选。"""
+    try:
+        if not os.path.exists(SHADOW_LOG):
+            return []
+        rows = []
+        done = set()
+        with open(SHADOW_LOG, "r", encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    r = json.loads(line)
+                except Exception:
+                    continue
+                if r.get("fix"):
+                    done.add((r.get("mint"), r.get("ts")))
+                else:
+                    rows.append(r)
+        out = []
+        for r in rows:
+            if r.get("pass"):
+                continue
+            fails = r.get("fail") or []
+            if "bundle_na" not in fails and "buyers_na" not in fails:
+                continue
+            if (r.get("mint"), r.get("ts")) in done:
+                continue
+            if now - int(r.get("ts") or 0) > SHADOW_FIX_TTL:
+                continue
+            out.append(r)
+        return out
+    except Exception:
+        return []
+
+
+def heal_shadow_fix(st, now):
+    """把 v6_shadow.jsonl 里 6h 内未补的 NA 记录重新放回待补队列（state 丢了也能补）。"""
+    n = 0
+    for r in load_shadow_unfixed(now):
+        m = r.get("mint")
+        if not m or m in st["shadow_fix"]:
+            continue
+        st["shadow_fix"][m] = {
+            "mint": m, "symbol": r.get("symbol") or "",
+            "created": r.get("created"), "graduated_at": r.get("graduated_at"),
+            "grad_after_s": r.get("grad_after_s"), "mcap_g5": r.get("mcap_g5"),
+            "rec_ts": r.get("ts"), "rec_iso": r.get("iso"),
+            "bundle": r.get("bundle"), "buyers10s": r.get("buyers10s"), "top": r.get("top"),
+            "added": now, "tries": 0,
+        }
+        n += 1
+    return n
+
+
+def apply_shadow_fix(st, now):
+    """对 st["shadow_fix"] 里的候选补查日名单字段并重判；返回 fix 记录列表（调用方负责落盘/统计）。
+    字段齐了（bundle 与 buyers10s 都非 None）→ 重判、出 fix 记录、从队列移除；pass 则补进 24h 跟踪。
+    还没齐 → tries+1 留队；超过 SHADOW_FIX_TTL 仍不齐 → 放弃（原 NA 记录保留）。"""
+    out = []
+    sfix = st.get("shadow_fix") or {}
+    for mint in list(sfix.keys()):
+        f = sfix[mint]
+        if now - int(f.get("added") or 0) > SHADOW_FIX_TTL:
+            sfix.pop(mint, None)
+            print("[v6][shadowB] %s %s 待补字段超 %dh 仍未齐 → 放弃" % (
+                mint[:8], f.get("symbol") or "?", SHADOW_FIX_TTL // 3600), flush=True)
+            continue
+        lu = lookup_early(mint, int(f.get("graduated_at") or 0)) or {}
+        b_raw = f.get("bundle") if f.get("bundle") is not None else lu.get("bundle")
+        y_raw = f.get("buyers10s") if f.get("buyers10s") is not None else lu.get("buyers10s")
+        t_raw = f.get("top") if f.get("top") is not None else lu.get("top")
+        if b_raw is None or y_raw is None:
+            f["tries"] = int(f.get("tries") or 0) + 1
+            continue
+        bval, yval, fails = _judge_b(b_raw, y_raw)
+        rec_ts = int(f.get("rec_ts") or now)
+        rec2 = {
+            "ts": rec_ts, "iso": f.get("rec_iso") or bj(rec_ts),
+            "rule": "B", "mode": "shadow", "fix": True,
+            "fixed_at": now, "fixed_iso": bj(now),
+            "pass": not fails, "fail": fails, "mint": mint, "symbol": f.get("symbol") or "",
+            "created": f.get("created"), "graduated_at": f.get("graduated_at"),
+            "grad_after_s": f.get("grad_after_s"), "mcap_g5": f.get("mcap_g5"),
+            "bundle": bval, "buyers10s": yval, "top": t_raw,
+        }
+        out.append(rec2)
+        sfix.pop(mint, None)
+        print("[v6][shadowB] 补字段 %s %s bundle=%s buyers=%s -> %s %s" % (
+            mint[:8], f.get("symbol") or "?", bval, yval,
+            "PASS" if rec2["pass"] else "-", ",".join(fails)), flush=True)
+        if rec2["pass"]:
+            entry_ts = int(f.get("graduated_at") or 0) + GRAD_PLUS_S
+            st["track"].setdefault(mint, {
+                "sym": rec2["symbol"],
+                "rule": "B",
+                "entry_ts": entry_ts,
+                "mcap_g5": f.get("mcap_g5"),
+                "until": entry_ts + TRACK_S,
+                "added": now,
+                "bars": 0,
+            })
+    st["shadow_fix"] = sfix
+    return out
+
+
 def eval_shadow_b(p, mcap, now):
     """规则B影子判定（只记账不推送，不进 v6_push_log）：
     慢毕业 1~24h + 毕业第5分钟市值 $3,000~8,000 的候选逐条记下 bundle/买家数；
@@ -295,23 +429,7 @@ def eval_shadow_b(p, mcap, now):
                 buyers = lu.get("buyers10s")
             if top is None:
                 top = lu.get("top")
-    try:
-        b = float(bundle) if bundle is not None else None
-    except Exception:
-        b = None
-    try:
-        y = int(buyers) if buyers is not None else None
-    except Exception:
-        y = None
-    fails = []
-    if b is None:
-        fails.append("bundle_na")
-    elif not (B_BUNDLE_MIN <= b < B_BUNDLE_MAX):
-        fails.append("bundle_out")
-    if y is None:
-        fails.append("buyers_na")
-    elif not (B_BUYERS_MIN <= y < B_BUYERS_MAX):
-        fails.append("buyers_out")
+    b, y, fails = _judge_b(bundle, buyers)
     return {
         "ts": now,
         "iso": bj(now),
@@ -471,10 +589,16 @@ def main():
     st.setdefault("seen", {})
     st.setdefault("stat", {})
     st.setdefault("track", {})
+    st.setdefault("shadow_fix", {})
 
     # 日常滚动
     st["seen"] = {m: t for m, t in st["seen"].items() if now - int(t) < SEEN_TTL}
     st["pending"] = {m: p for m, p in st["pending"].items() if now - int(p.get("ts", 0)) < PENDING_TTL}
+
+    # 0) 影子待补字段自愈：v6_shadow.jsonl 里 6h 内记成字段缺失、还没补过的候选重新入队
+    n_heal = heal_shadow_fix(st, now)
+    if n_heal:
+        print("[v6] 影子待补字段自愈找回 %d 个" % n_heal, flush=True)
 
     # 1) 拉新毕业事件
     events, new_cursor, ok = collect_events(int(st["cursor"]), now)
@@ -567,6 +691,15 @@ def main():
             srec = eval_shadow_b(p, mcap, now)
             if srec is not None:
                 shadow_recs.append(srec)
+                if any(x in srec["fail"] for x in ("bundle_na", "buyers_na")):
+                    st["shadow_fix"].setdefault(mint, {
+                        "mint": mint, "symbol": rec["symbol"] or "",
+                        "created": rec.get("created"), "graduated_at": rec.get("graduated_at"),
+                        "grad_after_s": rec.get("grad_after_s"), "mcap_g5": rec.get("mcap_g5"),
+                        "rec_ts": srec["ts"], "rec_iso": srec["iso"],
+                        "bundle": srec["bundle"], "buyers10s": srec["buyers10s"], "top": srec["top"],
+                        "added": now, "tries": 0,
+                    })
                 if srec["pass"]:
                     entry_ts = int(p.get("ts") or 0) + GRAD_PLUS_S
                     st["track"].setdefault(mint, {
@@ -586,8 +719,11 @@ def main():
             with open(LOG, "a", encoding="utf-8") as f:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
+    # 2c) 影子待补字段：日名单的 bundle/买家数晚约 25 分钟才齐，上一轮记成 NA 的这里补查、重判
+    shadow_fix_recs = apply_shadow_fix(st, now)
+
     # 2b) 规则B影子记录落盘（只记不推；攒 2~3 周用 24h 路径对账后再决定要不要真推）
-    for srec in shadow_recs:
+    for srec in shadow_recs + shadow_fix_recs:
         if not dry:
             with open(SHADOW_LOG, "a", encoding="utf-8") as f:
                 f.write(json.dumps(srec, ensure_ascii=False) + "\n")
@@ -630,6 +766,12 @@ def main():
             stat["shadow_list"] = (stat.get("shadow_list") or [])[-20:] + [{
                 "mint": srec["mint"], "symbol": srec["symbol"], "mcap_g5": srec["mcap_g5"],
                 "bundle": srec["bundle"], "buyers10s": srec["buyers10s"], "ts": now}]
+    for srec in shadow_fix_recs:
+        if srec["pass"]:
+            stat["shadow_hits"] = int(stat.get("shadow_hits", 0)) + 1
+            stat["shadow_list"] = (stat.get("shadow_list") or [])[-20:] + [{
+                "mint": srec["mint"], "symbol": srec["symbol"], "mcap_g5": srec["mcap_g5"],
+                "bundle": srec["bundle"], "buyers10s": srec["buyers10s"], "ts": now, "fix": True}]
     st["stat"] = stat
     if not dry:
         save_json(STATE, st)
@@ -649,11 +791,13 @@ def main():
             "shadow_today": stat.get("shadow", 0),
             "shadow_hits_today": stat.get("shadow_hits", 0),
             "shadow_pass_list": stat.get("shadow_list") or [],
+            "shadow_fix_waiting": len(st.get("shadow_fix") or {}),
             "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
             "rule": "same_second=false & graduated_after_s>=300 & mcap@grad+300s>=100000",
         })
-    print("[v6] 事件 %d（慢毕业 %d，日名单回扫 +%d） 待评测 %d 命中 %d 今日命中 %d" %
-          (n_new, n_slow, n_recon, len(st["pending"]), len(hits), stat.get("hits", 0)), flush=True)
+    print("[v6] 事件 %d（慢毕业 %d，日名单回扫 +%d） 待评测 %d 命中 %d 今日命中 %d 影子补字段 %d（待补 %d）" %
+          (n_new, n_slow, n_recon, len(st["pending"]), len(hits), stat.get("hits", 0),
+           len(shadow_fix_recs), len(st.get("shadow_fix") or {})), flush=True)
 
 
 if __name__ == "__main__":
