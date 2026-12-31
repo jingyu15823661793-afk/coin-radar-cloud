@@ -1,5 +1,5 @@
 {
- "cursor": 1798725588,
+ "cursor": 1798725812,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -397,8 +397,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798725078,
-   "retry": 1,
-   "next": 1798725991
+   "retry": 2,
+   "next": 1798727802
   },
   "DV287FcLCe9uwNquuWYHiAbQ9UdbjRWEGpuhGFzLpump": {
    "mint": "DV287FcLCe9uwNquuWYHiAbQ9UdbjRWEGpuhGFzLpump",
@@ -412,21 +412,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798725078,
-   "retry": 1,
-   "next": 1798725991
-  },
-  "B4KRVyNGnQbnLqphChwqh9KUhuVEGz71VHWRGwWHpump": {
-   "mint": "B4KRVyNGnQbnLqphChwqh9KUhuVEGz71VHWRGwWHpump",
-   "created": 1798724693,
-   "ts": 1798725465,
-   "grad": 772,
-   "same_second": false,
-   "symbol": "AIRTIME",
-   "name": "Airtime",
-   "bundle": null,
-   "buyers10s": null,
-   "top": null,
-   "added": 1798725695
+   "retry": 2,
+   "next": 1798727802
   },
   "H6YSxUKFxeTaNMeM1od6D8uure2sCzJD5gMDoAxeN7XW": {
    "mint": "H6YSxUKFxeTaNMeM1od6D8uure2sCzJD5gMDoAxeN7XW",
@@ -439,7 +426,9 @@
    "bundle": null,
    "buyers10s": null,
    "top": null,
-   "added": 1798725695
+   "added": 1798725695,
+   "retry": 1,
+   "next": 1798726602
   }
  },
  "seen": {
@@ -1042,11 +1031,12 @@
   "3hJH8gEaRnJ8upMUW9x9BdCbDp7FYYoDAMEhdmsopump": 1798723035,
   "DwEhVyFHd5kDgsbxixHArpbf4mqjXEWeADSUSZMrtP6G": 1798723298,
   "2R5L7byVhqH5sUGCwqpFrbSG4vSGRRnhRAW5Fg76pump": 1798723888,
-  "54fi1369ADjygAFZ8isizfSqYGNQxts4mEh6Tm3wpump": 1798724817
+  "54fi1369ADjygAFZ8isizfSqYGNQxts4mEh6Tm3wpump": 1798724817,
+  "B4KRVyNGnQbnLqphChwqh9KUhuVEGz71VHWRGwWHpump": 1798726002
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 813,
+  "events": 815,
   "slow": 299,
   "hits": 1,
   "hits_list": [
@@ -1057,7 +1047,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1953,
+  "recon": 1975,
   "shadow": 2,
   "shadow_hits": 1,
   "shadow_list": [
@@ -1072,7 +1062,8 @@
    }
   ],
   "near": 197,
-  "near_done": 56
+  "near_done": 56,
+  "near_pushed": 0
  },
  "track": {
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
@@ -1081,8 +1072,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 345,
-   "last_ms": 1798725060000
+   "bars": 346,
+   "last_ms": 1798725720000
   },
   "5YsFn3NgHDDmCPsxRaQUEzDMe5aRPyXbjQk1atjDQZdh": {
    "sym": "TENEO",
@@ -3072,5 +3063,6 @@
    "buyers10s": null,
    "top": null
   }
- }
+ },
+ "near_watch": {}
 }
