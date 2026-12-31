@@ -1,5 +1,5 @@
 {
- "cursor": 1798696191,
+ "cursor": 1798696775,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -12,6 +12,26 @@
    "added": 1798694797,
    "retry": 2,
    "next": 1798697194
+  },
+  "DgaHQjqvJctomQzNZbJXJhVUqsMn3LE5tgneytkCpump": {
+   "mint": "DgaHQjqvJctomQzNZbJXJhVUqsMn3LE5tgneytkCpump",
+   "created": 1798670170,
+   "ts": 1798696701,
+   "grad": 26531,
+   "same_second": false,
+   "symbol": "EVIL",
+   "name": "EVILcoin",
+   "added": 1798696894
+  },
+  "6M88dZGF3aKeLAoW4THsSB8aSQkq2kT121bA6dnSpump": {
+   "mint": "6M88dZGF3aKeLAoW4THsSB8aSQkq2kT121bA6dnSpump",
+   "created": 1798694943,
+   "ts": 1798696775,
+   "grad": 1832,
+   "same_second": false,
+   "symbol": "CLAUDE",
+   "name": "claude-market-maker",
+   "added": 1798696894
   }
  },
  "seen": {
@@ -562,8 +582,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 587,
-  "slow": 212,
+  "events": 589,
+  "slow": 214,
   "hits": 1,
   "hits_list": [
    {
@@ -573,7 +593,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 101
+  "recon": 128
  },
  "track": {
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
@@ -582,8 +602,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 241,
-   "last_ms": 1798696500000
+   "bars": 242,
+   "last_ms": 1798696860000
   }
  }
 }
