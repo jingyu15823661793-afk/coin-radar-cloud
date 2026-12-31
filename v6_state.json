@@ -1,5 +1,5 @@
 {
- "cursor": 1798719373,
+ "cursor": 1798719673,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -265,19 +265,6 @@
    "retry": 2,
    "next": 1798721200
   },
-  "5EhtvHrCDcnvKDQNAjuLpR7vETabATV3F5a4kUqWpump": {
-   "mint": "5EhtvHrCDcnvKDQNAjuLpR7vETabATV3F5a4kUqWpump",
-   "created": 1798718674,
-   "ts": 1798719302,
-   "grad": 628,
-   "same_second": false,
-   "symbol": "HODL",
-   "name": "Hold On for Dear Life",
-   "bundle": null,
-   "buyers10s": null,
-   "top": null,
-   "added": 1798719400
-  },
   "9kotSH7PqAj5vFHCupuF7hC4x5WCCAxB2GqUG7tPpump": {
    "mint": "9kotSH7PqAj5vFHCupuF7hC4x5WCCAxB2GqUG7tPpump",
    "created": 1798699176,
@@ -289,7 +276,48 @@
    "bundle": null,
    "buyers10s": null,
    "top": null,
-   "added": 1798719400
+   "added": 1798719400,
+   "retry": 1,
+   "next": 1798720326
+  },
+  "EndBs2Z3LSwUNjitUTmWsG7GXZHpBBngYoJrvbpTpump": {
+   "mint": "EndBs2Z3LSwUNjitUTmWsG7GXZHpBBngYoJrvbpTpump",
+   "created": 1798718286,
+   "ts": 1798719434,
+   "grad": 1148,
+   "same_second": false,
+   "symbol": "snowball",
+   "name": "snowball",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798719726
+  },
+  "HE1eE6AGYC4f7wrRUSdzSqGK9x1AsnCPA85jjP9Fpump": {
+   "mint": "HE1eE6AGYC4f7wrRUSdzSqGK9x1AsnCPA85jjP9Fpump",
+   "created": 1798718719,
+   "ts": 1798719502,
+   "grad": 783,
+   "same_second": false,
+   "symbol": "GABL",
+   "name": "Gabl TV",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798719726
+  },
+  "GHqNQf6A3fucJKexoGEajW9eyxH5GEALJXAYV25adqHC": {
+   "mint": "GHqNQf6A3fucJKexoGEajW9eyxH5GEALJXAYV25adqHC",
+   "created": 1798713069,
+   "ts": 1798719673,
+   "grad": 6604,
+   "same_second": false,
+   "symbol": "Terminus",
+   "name": "Terminus",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798719726
   }
  },
  "seen": {
@@ -875,12 +903,13 @@
   "MAKE1NxJWFJSPubvTfiyQyWyoSP8SbtWWAhdDCN184N": 1798716419,
   "DfFx4HqBvchDGmGgtJHn6yzM2HFaPtgoADdNARCyD3BA": 1798716419,
   "4uRqhraxcZyKHM31Gge3un5QHTXztWzfLDVcANKupump": 1798718205,
-  "6m6aN5YFrRK3H8q8RiB7pNM6kHJse14s7Cqmcf5Epump": 1798718793
+  "6m6aN5YFrRK3H8q8RiB7pNM6kHJse14s7Cqmcf5Epump": 1798718793,
+  "5EhtvHrCDcnvKDQNAjuLpR7vETabATV3F5a4kUqWpump": 1798719726
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 743,
-  "slow": 272,
+  "events": 747,
+  "slow": 275,
   "hits": 1,
   "hits_list": [
    {
@@ -890,7 +919,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1517,
+  "recon": 1539,
   "shadow": 2,
   "shadow_hits": 1,
   "shadow_list": [
