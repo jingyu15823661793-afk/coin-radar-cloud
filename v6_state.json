@@ -1,6 +1,17 @@
 {
- "cursor": 1798678890,
- "pending": {},
+ "cursor": 1798679087,
+ "pending": {
+  "GzXReQbtjW7bVpEND2dwNj8T4bZYfYUs3Hz7Lemspump": {
+   "mint": "GzXReQbtjW7bVpEND2dwNj8T4bZYfYUs3Hz7Lemspump",
+   "created": 1798678060,
+   "ts": 1798679087,
+   "grad": 1027,
+   "same_second": false,
+   "symbol": "Anon",
+   "name": "Anon",
+   "added": 1798679256
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -489,8 +500,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 423,
-  "slow": 151,
+  "events": 425,
+  "slow": 152,
   "hits": 1,
   "hits_list": [
    {
@@ -517,8 +528,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 105,
-   "last_ms": 1798678920000
+   "bars": 109,
+   "last_ms": 1798679220000
   }
  }
 }
