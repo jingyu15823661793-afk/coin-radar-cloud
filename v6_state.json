@@ -10,8 +10,8 @@
    "symbol": "PingFu",
    "name": "PANDA FORTUNE",
    "added": 1798694797,
-   "retry": 4,
-   "next": 1798726312
+   "retry": 5,
+   "next": 1798769514
   },
   "DgaHQjqvJctomQzNZbJXJhVUqsMn3LE5tgneytkCpump": {
    "mint": "DgaHQjqvJctomQzNZbJXJhVUqsMn3LE5tgneytkCpump",
@@ -367,8 +367,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798723298,
-   "retry": 2,
-   "next": 1798726005
+   "retry": 3,
+   "next": 1798733514
   },
   "tzQVLpP2BkQcEiCkvCeQB7JVSwEixeRVirZFUqUN8eV": {
    "mint": "tzQVLpP2BkQcEiCkvCeQB7JVSwEixeRVirZFUqUN8eV",
@@ -1036,7 +1036,7 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 815,
+  "events": 816,
   "slow": 299,
   "hits": 1,
   "hits_list": [
@@ -1047,7 +1047,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1975,
+  "recon": 1997,
   "shadow": 2,
   "shadow_hits": 1,
   "shadow_list": [
