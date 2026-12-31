@@ -1,36 +1,15 @@
 {
- "cursor": 1798693860,
+ "cursor": 1798694129,
  "pending": {
-  "7GyF74chM5ziBaXoExDVe8ZpSkBVKprFs8RHrERppump": {
-   "mint": "7GyF74chM5ziBaXoExDVe8ZpSkBVKprFs8RHrERppump",
-   "created": 1798692361,
-   "ts": 1798693243,
-   "grad": 882,
+  "4Spw9vY3LaQ9BDdamaKVp9dys9x3t79SPWTqLK5apump": {
+   "mint": "4Spw9vY3LaQ9BDdamaKVp9dys9x3t79SPWTqLK5apump",
+   "created": 1798693787,
+   "ts": 1798694129,
+   "grad": 342,
    "same_second": false,
-   "symbol": "$GOAT",
-   "name": "goat coin",
-   "added": 1798693296,
-   "retry": 2
-  },
-  "A95Zsd6QtuEjHMbX1RzAAcYsyt4uUhCnbLkp5xWjpump": {
-   "mint": "A95Zsd6QtuEjHMbX1RzAAcYsyt4uUhCnbLkp5xWjpump",
-   "created": 1798687858,
-   "ts": 1798693596,
-   "grad": 5738,
-   "same_second": false,
-   "symbol": "MEOW",
-   "name": "Book of Meow",
-   "added": 1798693601
-  },
-  "LXtqfXi2JntmCa5cxhF9TDJGxFtD5F7n9MK5jvepump": {
-   "mint": "LXtqfXi2JntmCa5cxhF9TDJGxFtD5F7n9MK5jvepump",
-   "created": 1798693336,
-   "ts": 1798693860,
-   "grad": 524,
-   "same_second": false,
-   "symbol": "TWO SHARES",
-   "name": "Elon's Next Gift",
-   "added": 1798693905
+   "symbol": "GOAT",
+   "name": "Year of the GOAT",
+   "added": 1798694219
   }
  },
  "seen": {
@@ -569,12 +548,15 @@
   "6jdFGPxiq5pB9v8D7Kc3nJqjcwbyiLZosuf1iBwtjYDp": 1798693296,
   "EZdJAzM38v7YaeJZCPpkVojpiSorJ28kuh77AEieoLRL": 1798693296,
   "CwLqCB62BDu51gRzQdRPycshTmocvREUKoPvrmApump": 1798693601,
-  "Bb4YKuBCHPhZU6uoqUCd9MxGe71BhVgZCJwKEDKppump": 1798693905
+  "Bb4YKuBCHPhZU6uoqUCd9MxGe71BhVgZCJwKEDKppump": 1798693905,
+  "7GyF74chM5ziBaXoExDVe8ZpSkBVKprFs8RHrERppump": 1798694219,
+  "A95Zsd6QtuEjHMbX1RzAAcYsyt4uUhCnbLkp5xWjpump": 1798694219,
+  "LXtqfXi2JntmCa5cxhF9TDJGxFtD5F7n9MK5jvepump": 1798694219
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 567,
-  "slow": 206,
+  "events": 569,
+  "slow": 207,
   "hits": 1,
   "hits_list": [
    {
@@ -592,8 +574,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 231,
-   "last_ms": 1798693860000
+   "bars": 232,
+   "last_ms": 1798694040000
   }
  }
 }
