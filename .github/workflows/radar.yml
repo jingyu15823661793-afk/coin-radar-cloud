@@ -32,7 +32,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - name: 拉取仓库代码
         uses: actions/checkout@v4
@@ -430,6 +430,8 @@ jobs:
         timeout-minutes: 6
         env:
           GH_TOKEN: ${{ secrets.SELF_TRIGGER_TOKEN }}
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
         run: |
           echo "=== 自驱循环检查 ==="
           if [ ! -f loop_control.json ]; then
@@ -448,9 +450,31 @@ jobs:
           echo "等待 ${SLEEP}s 到下一个 5 分钟边界后自触发"
           sleep "$SLEEP"
           REPO="${{ github.repository }}"
-          CODE=$(curl -s --max-time 20 -o /dev/null -w "%{http_code}" -X POST \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/$REPO/actions/workflows/radar.yml/dispatches" \
-            -d '{"ref":"main","inputs":{"mode":"normal"}}')
-          echo "自触发下一次扫描: HTTP $CODE"
+          # 2026-12-31 用户拍板：GitHub dispatch 偶发 500 会把自驱循环掐断（当天停了1.5小时），
+          # 这里失败自动重试（最多4次，间隔8秒）；4次都不成功就发一条微信提醒，然后 exit 1 让本次运行标红。
+          CODE=000
+          for i in 1 2 3 4; do
+            CODE=$(curl -s --max-time 20 -o /dev/null -w "%{http_code}" -X POST \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$REPO/actions/workflows/radar.yml/dispatches" \
+              -d '{"ref":"main","inputs":{"mode":"normal"}}')
+            echo "自触发下一次扫描 第${i}/4次: HTTP $CODE"
+            if [ "$CODE" = "204" ]; then break; fi
+            if [ "$i" -lt 4 ]; then sleep 8; fi
+          done
+          if [ "$CODE" != "204" ]; then
+            echo "自触发失败（已重试4次）: HTTP $CODE → 发微信提醒"
+            CODE="$CODE" WHEN="$(date -u +%Y-%m-%dT%H:%M:%SZ)" REPO="$REPO" RUN_ID="${{ github.run_id }}" python - <<'PY' || true
+          import os
+          from radar import push_notify
+          code = os.environ.get("CODE", "?")
+          title = "雷达自触发失败：连续4次没排上下一轮"
+          desp = ("自动排下一次扫描重试4次都没成功（最后 HTTP %s），雷达可能停摆，请尽快看 GitHub Actions。\n"
+                  "时间(UTC): %s\n本轮记录: https://github.com/%s/actions/runs/%s") % (
+              code, os.environ.get("WHEN", ""), os.environ.get("REPO", ""), os.environ.get("RUN_ID", ""))
+          ok, ch, why = push_notify(title, desp, print, lane="ops", dry=False)
+          print("alert:", ok, ch, why)
+          PY
+            exit 1
+          fi
