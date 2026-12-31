@@ -1,6 +1,17 @@
 {
- "cursor": 1798675904,
- "pending": {},
+ "cursor": 1798676193,
+ "pending": {
+  "HSDJ3yESeEL8nbbe6ZQhpcXYViLGTmbv46KgKS1Apump": {
+   "mint": "HSDJ3yESeEL8nbbe6ZQhpcXYViLGTmbv46KgKS1Apump",
+   "created": 1798675543,
+   "ts": 1798676111,
+   "grad": 568,
+   "same_second": false,
+   "symbol": "UPCAT",
+   "name": "UPCAT",
+   "added": 1798676262
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -480,8 +491,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 390,
-  "slow": 142,
+  "events": 395,
+  "slow": 143,
   "hits": 1,
   "hits_list": [
    {
@@ -508,8 +519,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 55,
-   "last_ms": 1798675920000
+   "bars": 60,
+   "last_ms": 1798676220000
   }
  }
 }
