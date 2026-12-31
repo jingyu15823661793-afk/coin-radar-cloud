@@ -1,5 +1,5 @@
 {
- "cursor": 1798701149,
+ "cursor": 1798701635,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -96,6 +96,28 @@
    "added": 1798699308,
    "retry": 2,
    "next": 1798702011
+  },
+  "8NEUzfdrjviLVKwdaZkWkKEuqxxhLDc5Ks6R1BRxyy2Z": {
+   "mint": "8NEUzfdrjviLVKwdaZkWkKEuqxxhLDc5Ks6R1BRxyy2Z",
+   "created": 1798701270,
+   "ts": 1798701635,
+   "grad": 365,
+   "same_second": false,
+   "symbol": "RUNKU",
+   "name": "Runku Frog",
+   "added": 1798701712
+  },
+  "D7wUbkc7nxf59erapkFwEHavBqW8YZw5Pu9AnuXpump": {
+   "mint": "D7wUbkc7nxf59erapkFwEHavBqW8YZw5Pu9AnuXpump",
+   "created": 1790602779,
+   "ts": 1798698606,
+   "grad": 8095827,
+   "same_second": false,
+   "symbol": "",
+   "name": "",
+   "added": 1798701712,
+   "retry": 1,
+   "next": 1798702312
   }
  },
  "seen": {
@@ -656,8 +678,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 618,
-  "slow": 229,
+  "events": 622,
+  "slow": 231,
   "hits": 1,
   "hits_list": [
    {
@@ -667,7 +689,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 608
+  "recon": 646
  },
  "track": {
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
@@ -676,8 +698,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 261,
-   "last_ms": 1798701300000
+   "bars": 264,
+   "last_ms": 1798701660000
   }
  }
 }
