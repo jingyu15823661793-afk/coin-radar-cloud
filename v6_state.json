@@ -1,5 +1,5 @@
 {
- "cursor": 1798739380,
+ "cursor": 1798739803,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -742,8 +742,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798729928,
-   "retry": 3,
-   "next": 1798739867
+   "retry": 4,
+   "next": 1798761488
   },
   "EvW2BZZ4CHjkwBigYuqx6gWxvKQiVY2poWXdkyhNPzXv": {
    "mint": "EvW2BZZ4CHjkwBigYuqx6gWxvKQiVY2poWXdkyhNPzXv",
@@ -1027,8 +1027,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798737161,
-   "retry": 2,
-   "next": 1798739854
+   "retry": 3,
+   "next": 1798747088
   },
   "pp5z7E7wMdRT7yquPNByNgJvXohDJmC9odaurKkpump": {
    "mint": "pp5z7E7wMdRT7yquPNByNgJvXohDJmC9odaurKkpump",
@@ -1057,8 +1057,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798738654,
-   "retry": 1,
-   "next": 1798739543
+   "retry": 2,
+   "next": 1798741688
   },
   "FA2d2S8Jjp9ht9a1mkdrgfuzpyFr2iUATfokYrNXpump": {
    "mint": "FA2d2S8Jjp9ht9a1mkdrgfuzpyFr2iUATfokYrNXpump",
@@ -1075,18 +1075,18 @@
    "retry": 1,
    "next": 1798740142
   },
-  "4K9K8r2hhkrnUw2RWa3EV9DptRY4PMLXzWFdGyqEpump": {
-   "mint": "4K9K8r2hhkrnUw2RWa3EV9DptRY4PMLXzWFdGyqEpump",
-   "created": 1798738404,
-   "ts": 1798739380,
-   "grad": 976,
+  "BFiofCVtWgRq1PGbVGtRd7JUa7AC9FstxDLEVtMopump": {
+   "mint": "BFiofCVtWgRq1PGbVGtRd7JUa7AC9FstxDLEVtMopump",
+   "created": 1798736831,
+   "ts": 1798739803,
+   "grad": 2972,
    "same_second": false,
-   "symbol": "Malware",
-   "name": "Malware Virus",
+   "symbol": "STRONG",
+   "name": "Strong Hands",
    "bundle": null,
    "buyers10s": null,
    "top": null,
-   "added": 1798739542
+   "added": 1798739888
   }
  },
  "seen": {
@@ -1719,20 +1719,21 @@
   "DJuEQZHdLVUtTsiSwv6EtxJCcP6fPutiiPd4xjippump": 1798736273,
   "3EqQ5ih823KEGagaFtArWKedbc9AKWMrYJYLQvNtpump": 1798738054,
   "GynZrSNM5ATRCKoSnMEd2CwKZbBFJGRgEp9xiAXVpump": 1798738654,
-  "3nZNTM55g1pj6pvqQz4BNkdkuwMybuK9CZti5cdMpump": 1798738943
+  "3nZNTM55g1pj6pvqQz4BNkdkuwMybuK9CZti5cdMpump": 1798738943,
+  "4K9K8r2hhkrnUw2RWa3EV9DptRY4PMLXzWFdGyqEpump": 1798739888
  },
  "stat": {
   "day": "2027-01-01",
-  "events": 72,
-  "slow": 30,
+  "events": 74,
+  "slow": 31,
   "hits": 0,
   "hits_list": [],
-  "recon": 977,
+  "recon": 1012,
   "shadow": 1,
   "shadow_hits": 0,
   "shadow_list": [],
-  "near": 11,
-  "near_done": 15,
+  "near": 12,
+  "near_done": 16,
   "near_pushed": 0
  },
  "track": {
@@ -1742,8 +1743,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 383,
-   "last_ms": 1798739160000
+   "bars": 385,
+   "last_ms": 1798739580000
   },
   "5YsFn3NgHDDmCPsxRaQUEzDMe5aRPyXbjQk1atjDQZdh": {
    "sym": "TENEO",
@@ -1802,20 +1803,6 @@
    "buyers10s": null,
    "top": null,
    "next": 1798744376
-  },
-  "2UXA6ieZwUYdU5yRp9v9avC3aBV1jdAaVczEy4Z8pump": {
-   "mint": "2UXA6ieZwUYdU5yRp9v9avC3aBV1jdAaVczEy4Z8pump",
-   "sym": "NEWYEAR",
-   "entry_ts": 1798652661,
-   "mcap_g5": 25679.74,
-   "graduated_at": 1798652361,
-   "grad_after_s": 1269,
-   "due": 1798739061,
-   "added": 1798722404,
-   "tries": 0,
-   "bundle": null,
-   "buyers10s": null,
-   "top": null
   },
   "FEC8zVtkKwEfkxEARGnQ41i1i8oQWdH4ishwBfnBpump": {
    "mint": "FEC8zVtkKwEfkxEARGnQ41i1i8oQWdH4ishwBfnBpump",
@@ -3808,6 +3795,20 @@
    "bundle": null,
    "buyers10s": null,
    "top": null
+  },
+  "4K9K8r2hhkrnUw2RWa3EV9DptRY4PMLXzWFdGyqEpump": {
+   "mint": "4K9K8r2hhkrnUw2RWa3EV9DptRY4PMLXzWFdGyqEpump",
+   "sym": "Malware",
+   "entry_ts": 1798739680,
+   "mcap_g5": 26306.12,
+   "graduated_at": 1798739380,
+   "grad_after_s": 976,
+   "due": 1798826080,
+   "added": 1798739888,
+   "tries": 0,
+   "bundle": null,
+   "buyers10s": null,
+   "top": null
   }
  },
  "near_watch": {
@@ -3891,10 +3892,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798729037,
-   "last_mcap": 7077.0,
+   "last_mcap": 6722.0,
    "peak_mcap": 15080.0,
-   "polls": 36,
-   "last_poll": 1798739542
+   "polls": 37,
+   "last_poll": 1798739888
   },
   "sumsxd65ExxJQLGoha2QrmPqEh4nhr8hg3SuDpPpump": {
    "mint": "sumsxd65ExxJQLGoha2QrmPqEh4nhr8hg3SuDpPpump",
@@ -3908,10 +3909,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798729037,
-   "last_mcap": 4859.0,
+   "last_mcap": 6015.0,
    "peak_mcap": 83444.0,
-   "polls": 36,
-   "last_poll": 1798739542
+   "polls": 37,
+   "last_poll": 1798739888
   },
   "A3bBArxFACGPPrwg7oh4REBbJjMZtw97CYEXfpfsAXRH": {
    "mint": "A3bBArxFACGPPrwg7oh4REBbJjMZtw97CYEXfpfsAXRH",
@@ -3927,8 +3928,8 @@
    "added": 1798729928,
    "last_mcap": 12038.0,
    "peak_mcap": 12730.0,
-   "polls": 33,
-   "last_poll": 1798739542
+   "polls": 34,
+   "last_poll": 1798739888
   },
   "GsvfsAUbSFekHGMBKTJAPUwQBRnj7nZzjijDzoxKpump": {
    "mint": "GsvfsAUbSFekHGMBKTJAPUwQBRnj7nZzjijDzoxKpump",
@@ -3976,10 +3977,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798732973,
-   "last_mcap": 20227.0,
+   "last_mcap": 20759.0,
    "peak_mcap": 34468.0,
-   "polls": 23,
-   "last_poll": 1798739542
+   "polls": 24,
+   "last_poll": 1798739888
   },
   "57mbshqT7outUuY3AesoMXEGAzzKhJEr9bYQsJ5upump": {
    "mint": "57mbshqT7outUuY3AesoMXEGAzzKhJEr9bYQsJ5upump",
@@ -4012,8 +4013,8 @@
    "added": 1798733576,
    "last_mcap": 22264.0,
    "peak_mcap": 24320.0,
-   "polls": 21,
-   "last_poll": 1798739542
+   "polls": 22,
+   "last_poll": 1798739888
   },
   "2JoDV5dfDCzUkweESMfA1WYfKbSWgAjJ78BdK5x2pump": {
    "mint": "2JoDV5dfDCzUkweESMfA1WYfKbSWgAjJ78BdK5x2pump",
@@ -4027,10 +4028,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798733862,
-   "last_mcap": 910.0,
+   "last_mcap": 1000.0,
    "peak_mcap": 47278.61,
-   "polls": 20,
-   "last_poll": 1798739542
+   "polls": 21,
+   "last_poll": 1798739888
   },
   "EWsU1D2S1Z5Uba2UBY5ADS9NTmRtrAqenp15JJQZpump": {
    "mint": "EWsU1D2S1Z5Uba2UBY5ADS9NTmRtrAqenp15JJQZpump",
@@ -4044,10 +4045,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798734757,
-   "last_mcap": 5634.0,
+   "last_mcap": 5814.0,
    "peak_mcap": 45139.0,
-   "polls": 17,
-   "last_poll": 1798739542
+   "polls": 18,
+   "last_poll": 1798739888
   },
   "6f4DRWAmvhYvqiy53uNBQr329kzhapncM2QhPjFDpump": {
    "mint": "6f4DRWAmvhYvqiy53uNBQr329kzhapncM2QhPjFDpump",
@@ -4061,10 +4062,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798735375,
-   "last_mcap": 2606.0,
+   "last_mcap": 2597.0,
    "peak_mcap": 13046.66,
-   "polls": 15,
-   "last_poll": 1798739542
+   "polls": 16,
+   "last_poll": 1798739888
   },
   "6jae5WdscxqvdVePh1UxxiJ5hFXqTtSDq7pw5Mnbpump": {
    "mint": "6jae5WdscxqvdVePh1UxxiJ5hFXqTtSDq7pw5Mnbpump",
@@ -4095,10 +4096,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798735971,
-   "last_mcap": 6931.0,
+   "last_mcap": 8309.0,
    "peak_mcap": 45398.0,
-   "polls": 13,
-   "last_poll": 1798739542
+   "polls": 14,
+   "last_poll": 1798739888
   },
   "DJuEQZHdLVUtTsiSwv6EtxJCcP6fPutiiPd4xjippump": {
    "mint": "DJuEQZHdLVUtTsiSwv6EtxJCcP6fPutiiPd4xjippump",
@@ -4112,10 +4113,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798736273,
-   "last_mcap": 6602.0,
+   "last_mcap": 3527.0,
    "peak_mcap": 25211.35,
-   "polls": 12,
-   "last_poll": 1798739542
+   "polls": 13,
+   "last_poll": 1798739888
   },
   "3EqQ5ih823KEGagaFtArWKedbc9AKWMrYJYLQvNtpump": {
    "mint": "3EqQ5ih823KEGagaFtArWKedbc9AKWMrYJYLQvNtpump",
@@ -4129,10 +4130,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798738054,
-   "last_mcap": 16835.0,
-   "peak_mcap": 16947.0,
-   "polls": 6,
-   "last_poll": 1798739542
+   "last_mcap": 18598.0,
+   "peak_mcap": 18598.0,
+   "polls": 7,
+   "last_poll": 1798739888
   },
   "GynZrSNM5ATRCKoSnMEd2CwKZbBFJGRgEp9xiAXVpump": {
    "mint": "GynZrSNM5ATRCKoSnMEd2CwKZbBFJGRgEp9xiAXVpump",
@@ -4146,10 +4147,27 @@
    "buyers10s": null,
    "top": null,
    "added": 1798738654,
-   "last_mcap": 2555.0,
+   "last_mcap": 1612.0,
    "peak_mcap": 12275.98,
-   "polls": 4,
-   "last_poll": 1798739542
+   "polls": 5,
+   "last_poll": 1798739888
+  },
+  "4K9K8r2hhkrnUw2RWa3EV9DptRY4PMLXzWFdGyqEpump": {
+   "mint": "4K9K8r2hhkrnUw2RWa3EV9DptRY4PMLXzWFdGyqEpump",
+   "sym": "Malware",
+   "name": "Malware Virus",
+   "entry_ts": 1798739680,
+   "mcap_g5": 26306.12,
+   "created": 1798738404,
+   "grad_after_s": 976,
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798739888,
+   "last_mcap": 13541.0,
+   "peak_mcap": 26306.12,
+   "polls": 1,
+   "last_poll": 1798739888
   }
  }
 }
