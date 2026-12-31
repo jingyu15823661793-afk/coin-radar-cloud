@@ -1,17 +1,6 @@
 {
- "cursor": 1798694129,
- "pending": {
-  "4Spw9vY3LaQ9BDdamaKVp9dys9x3t79SPWTqLK5apump": {
-   "mint": "4Spw9vY3LaQ9BDdamaKVp9dys9x3t79SPWTqLK5apump",
-   "created": 1798693787,
-   "ts": 1798694129,
-   "grad": 342,
-   "same_second": false,
-   "symbol": "GOAT",
-   "name": "Year of the GOAT",
-   "added": 1798694219
-  }
- },
+ "cursor": 1798694432,
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -551,11 +540,12 @@
   "Bb4YKuBCHPhZU6uoqUCd9MxGe71BhVgZCJwKEDKppump": 1798693905,
   "7GyF74chM5ziBaXoExDVe8ZpSkBVKprFs8RHrERppump": 1798694219,
   "A95Zsd6QtuEjHMbX1RzAAcYsyt4uUhCnbLkp5xWjpump": 1798694219,
-  "LXtqfXi2JntmCa5cxhF9TDJGxFtD5F7n9MK5jvepump": 1798694219
+  "LXtqfXi2JntmCa5cxhF9TDJGxFtD5F7n9MK5jvepump": 1798694219,
+  "4Spw9vY3LaQ9BDdamaKVp9dys9x3t79SPWTqLK5apump": 1798694514
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 569,
+  "events": 571,
   "slow": 207,
   "hits": 1,
   "hits_list": [
@@ -574,8 +564,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 232,
-   "last_ms": 1798694040000
+   "bars": 234,
+   "last_ms": 1798694400000
   }
  }
 }
