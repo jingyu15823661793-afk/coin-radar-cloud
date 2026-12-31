@@ -1,0 +1,57 @@
+name: 规则N 近线档 K 线回补（回测用）
+
+# 给 v6_near.jsonl 里全部 near 币抓入场起 24h 的 5 分钟 K 线，存 data_warehouse/near_paths_5m_s*.jsonl。
+# 只读数据、不改线上雷达逻辑。触发：改 near_paths_trigger.json（push）或 Actions 页手动 Run workflow。
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - near_paths_trigger.json
+
+permissions:
+  contents: write
+
+concurrency:
+  group: near-paths-bt
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        slice: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: fetch slice ${{ matrix.slice }}
+        env:
+          PTKEY: ${{ secrets.PTKEY }}
+          PTKEY_POOL: ${{ secrets.PTKEY_POOL }}
+          PDK: ${{ secrets.PUMPDATA_KEY }}
+        run: |
+          python near_paths_fetch.py --slice ${{ matrix.slice }} --nslices 4 --out out/near_paths_s${{ matrix.slice }}.jsonl
+          wc -l out/near_paths_s${{ matrix.slice }}.jsonl
+      - name: commit slice ${{ matrix.slice }}
+        run: |
+          git config user.name "coin-radar-bot"
+          git config user.email "coin-radar-bot@users.noreply.github.com"
+          cp out/near_paths_s${{ matrix.slice }}.jsonl data_warehouse/near_paths_5m_s${{ matrix.slice }}.jsonl
+          git add data_warehouse/near_paths_5m_s${{ matrix.slice }}.jsonl
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "chore: 规则N近线档5mK线回补 slice ${{ matrix.slice }} [skip ci]"
+          PUSHED=0
+          for i in 1 2 3 4 5 6; do
+            git fetch origin main -q || true
+            git rebase origin/main -q || { git rebase --abort >/dev/null 2>&1 || true; sleep 3; continue; }
+            if git push origin HEAD:main; then PUSHED=1; break; fi
+            sleep 4
+          done
+          [ "$PUSHED" = "1" ] || { echo "push failed"; exit 1; }
