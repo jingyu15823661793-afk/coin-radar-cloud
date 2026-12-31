@@ -22,8 +22,8 @@
    "symbol": "EVIL",
    "name": "EVILcoin",
    "added": 1798696894,
-   "retry": 2,
-   "next": 1798699904
+   "retry": 3,
+   "next": 1798707411
   },
   "AeDA5LF8n2pw6gVzjN89xwS25ZeaqbcfH7LxatyWpump": {
    "mint": "AeDA5LF8n2pw6gVzjN89xwS25ZeaqbcfH7LxatyWpump",
@@ -82,8 +82,8 @@
    "symbol": "CAPINU",
    "name": "Capricorn Inu",
    "added": 1798699035,
-   "retry": 1,
-   "next": 1798699908
+   "retry": 2,
+   "next": 1798702011
   },
   "3yRNXm5LHHAvcBrBSxG3h525EWBudUHBTcrAcMmvpump": {
    "mint": "3yRNXm5LHHAvcBrBSxG3h525EWBudUHBTcrAcMmvpump",
@@ -94,18 +94,8 @@
    "symbol": "mmrich",
    "name": "makemerich",
    "added": 1798699308,
-   "retry": 1,
-   "next": 1798700202
-  },
-  "HG83Trh1CCffZXmchHrzP6XrUFB9LQMWMprjxamw2emn": {
-   "mint": "HG83Trh1CCffZXmchHrzP6XrUFB9LQMWMprjxamw2emn",
-   "created": 1798699243,
-   "ts": 1798699793,
-   "grad": 550,
-   "same_second": false,
-   "symbol": "CL",
-   "name": "Claude Land",
-   "added": 1798699902
+   "retry": 2,
+   "next": 1798702011
   }
  },
  "seen": {
@@ -659,7 +649,8 @@
   "Bca2EjsApZC2i2aNcGEfHNsLCNcUF7LyhyhMrUCnpump": 1798699035,
   "CGp3sqq6GK1xDCv2Pu3WYueyFfuCYC7fpsfqGvWRnNDc": 1798699308,
   "8dxUfx6qXQLh2peZkiug17YU4sFjRpWxTNmJPLPxpump": 1798699902,
-  "7WjFoKAGY4HXMqwEsqkC6tSjhbVzGAnEMvKYHNYuRBkk": 1798699902
+  "7WjFoKAGY4HXMqwEsqkC6tSjhbVzGAnEMvKYHNYuRBkk": 1798699902,
+  "HG83Trh1CCffZXmchHrzP6XrUFB9LQMWMprjxamw2emn": 1798700211
  },
  "stat": {
   "day": "2026-12-31",
@@ -674,7 +665,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 464
+  "recon": 494
  },
  "track": {
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
@@ -683,8 +674,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 253,
-   "last_ms": 1798699440000
+   "bars": 254,
+   "last_ms": 1798700160000
   }
  }
 }
