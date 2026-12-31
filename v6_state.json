@@ -1,17 +1,6 @@
 {
- "cursor": 1798685229,
+ "cursor": 1798685805,
  "pending": {
-  "J3aMpRmt7Q1jkSoHEPrhgmwv4gY39qkznNd9A83vHfU3": {
-   "mint": "J3aMpRmt7Q1jkSoHEPrhgmwv4gY39qkznNd9A83vHfU3",
-   "created": 1798679463,
-   "ts": 1798684732,
-   "grad": 5269,
-   "same_second": false,
-   "symbol": "NOVALUE",
-   "name": "Routing helper, do not buy",
-   "added": 1798684922,
-   "retry": 2
-  },
   "59rhEiJ8sxHApa7ckcivaXsbrReueFgePHtvTfyPpump": {
    "mint": "59rhEiJ8sxHApa7ckcivaXsbrReueFgePHtvTfyPpump",
    "created": 1798684494,
@@ -21,7 +10,27 @@
    "symbol": "INUX",
    "name": "Alien Shiba Inux",
    "added": 1798685210,
-   "retry": 1
+   "retry": 2
+  },
+  "DhdiKyvVrFE49ZaYLUntXa8zGFTs6HjfJUZHNLCzpump": {
+   "mint": "DhdiKyvVrFE49ZaYLUntXa8zGFTs6HjfJUZHNLCzpump",
+   "created": 1798683445,
+   "ts": 1798685672,
+   "grad": 2227,
+   "same_second": false,
+   "symbol": "BULL",
+   "name": "Classic Bull",
+   "added": 1798685815
+  },
+  "Acz33FxfQW3FVQepu2S9rtVQP8i7XDLU8VYUqDRzmHB6": {
+   "mint": "Acz33FxfQW3FVQepu2S9rtVQP8i7XDLU8VYUqDRzmHB6",
+   "created": 1798685007,
+   "ts": 1798685805,
+   "grad": 798,
+   "same_second": false,
+   "symbol": "YUTO",
+   "name": "YUTOCOIN",
+   "added": 1798685815
   }
  },
  "seen": {
@@ -530,12 +539,13 @@
   "G1fGEQaqu6PeonauCqCJEvKSrwJUtmdngzL9Uxpmpump": 1798684618,
   "2YQqGbehWG1nHcTvNZQnBUAT5MWhcjjhB6LfdRvTpump": 1798684922,
   "35huCBZGjNFEGzcKAAA5KFLtLFeGj8H3151wBW8RQuTv": 1798685210,
-  "DctE8FDkSJRUAGzjcsKcL9hK42H2FRKmBsKTiXB41m1d": 1798685210
+  "DctE8FDkSJRUAGzjcsKcL9hK42H2FRKmBsKTiXB41m1d": 1798685210,
+  "J3aMpRmt7Q1jkSoHEPrhgmwv4gY39qkznNd9A83vHfU3": 1798685815
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 496,
-  "slow": 175,
+  "events": 500,
+  "slow": 177,
   "hits": 1,
   "hits_list": [
    {
@@ -553,8 +563,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 179,
-   "last_ms": 1798685460000
+   "bars": 181,
+   "last_ms": 1798685580000
   }
  }
 }
