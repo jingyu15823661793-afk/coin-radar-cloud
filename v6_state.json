@@ -1,5 +1,5 @@
 {
- "cursor": 1798723579,
+ "cursor": 1798723586,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -322,8 +322,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798723035,
-   "retry": 1,
-   "next": 1798723635
+   "retry": 2,
+   "next": 1798725688
   },
   "AxQ2Yk7HiHeZvsN8LfE5VdEA6nTobcGKVqPsV1Twpump": {
    "mint": "AxQ2Yk7HiHeZvsN8LfE5VdEA6nTobcGKVqPsV1Twpump",
@@ -337,8 +337,8 @@
    "buyers10s": 3,
    "top": 0.00955,
    "added": 1798723035,
-   "retry": 1,
-   "next": 1798723635
+   "retry": 2,
+   "next": 1798725688
   },
   "34iWZ7AzyjVbUm84rn1h5ZKWDwC17UqamVo4RMUnDtUp": {
    "mint": "34iWZ7AzyjVbUm84rn1h5ZKWDwC17UqamVo4RMUnDtUp",
@@ -352,8 +352,8 @@
    "buyers10s": 0,
    "top": null,
    "added": 1798723035,
-   "retry": 1,
-   "next": 1798723635
+   "retry": 2,
+   "next": 1798725688
   },
   "AVSQruQzj8rnvHrSo4yPyMyThcLuHkKeoXCHys3xpump": {
    "mint": "AVSQruQzj8rnvHrSo4yPyMyThcLuHkKeoXCHys3xpump",
@@ -369,19 +369,6 @@
    "added": 1798723298,
    "retry": 1,
    "next": 1798724191
-  },
-  "2R5L7byVhqH5sUGCwqpFrbSG4vSGRRnhRAW5Fg76pump": {
-   "mint": "2R5L7byVhqH5sUGCwqpFrbSG4vSGRRnhRAW5Fg76pump",
-   "created": 1798653900,
-   "ts": 1798723352,
-   "grad": 69452,
-   "same_second": false,
-   "symbol": "COUNCIL",
-   "name": "The Council",
-   "bundle": null,
-   "buyers10s": null,
-   "top": null,
-   "added": 1798723591
   }
  },
  "seen": {
@@ -982,11 +969,12 @@
   "8edjQtriEL8fTMEzd8277na9ALVR9WQW6in3F2JynAf2": 1798723035,
   "9NrMdM3QYk4BG2fzXGQF5DdLBwUUXFPCifaCNAtrkACZ": 1798723035,
   "3hJH8gEaRnJ8upMUW9x9BdCbDp7FYYoDAMEhdmsopump": 1798723035,
-  "DwEhVyFHd5kDgsbxixHArpbf4mqjXEWeADSUSZMrtP6G": 1798723298
+  "DwEhVyFHd5kDgsbxixHArpbf4mqjXEWeADSUSZMrtP6G": 1798723298,
+  "2R5L7byVhqH5sUGCwqpFrbSG4vSGRRnhRAW5Fg76pump": 1798723888
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 784,
+  "events": 786,
   "slow": 293,
   "hits": 1,
   "hits_list": [
@@ -997,7 +985,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1783,
+  "recon": 1809,
   "shadow": 2,
   "shadow_hits": 1,
   "shadow_list": [
@@ -1011,7 +999,7 @@
     "fix": true
    }
   ],
-  "near": 195,
+  "near": 196,
   "near_done": 53
  },
  "track": {
@@ -1021,8 +1009,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 340,
-   "last_ms": 1798722420000
+   "bars": 342,
+   "last_ms": 1798723800000
   },
   "5YsFn3NgHDDmCPsxRaQUEzDMe5aRPyXbjQk1atjDQZdh": {
    "sym": "TENEO",
@@ -3021,6 +3009,20 @@
    "grad_after_s": 651,
    "due": 1798809456,
    "added": 1798723298,
+   "tries": 0,
+   "bundle": null,
+   "buyers10s": null,
+   "top": null
+  },
+  "2R5L7byVhqH5sUGCwqpFrbSG4vSGRRnhRAW5Fg76pump": {
+   "mint": "2R5L7byVhqH5sUGCwqpFrbSG4vSGRRnhRAW5Fg76pump",
+   "sym": "COUNCIL",
+   "entry_ts": 1798723652,
+   "mcap_g5": 11196.71,
+   "graduated_at": 1798723352,
+   "grad_after_s": 69452,
+   "due": 1798810052,
+   "added": 1798723888,
    "tries": 0,
    "bundle": null,
    "buyers10s": null,
