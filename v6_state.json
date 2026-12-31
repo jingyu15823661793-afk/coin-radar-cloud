@@ -1,17 +1,6 @@
 {
- "cursor": 1798689552,
+ "cursor": 1798690010,
  "pending": {
-  "DUU1LvhnNN6DXdT5WwU8Twk9RV7xmVD2n96rH2qtpump": {
-   "mint": "DUU1LvhnNN6DXdT5WwU8Twk9RV7xmVD2n96rH2qtpump",
-   "created": 1798688478,
-   "ts": 1798688961,
-   "grad": 483,
-   "same_second": false,
-   "symbol": "meeh",
-   "name": "holy cow ",
-   "added": 1798689172,
-   "retry": 2
-  },
   "HhvUio4ogDrfGZWfokBQXCLTzgTPrStwMaGvfFDzpump": {
    "mint": "HhvUio4ogDrfGZWfokBQXCLTzgTPrStwMaGvfFDzpump",
    "created": 1798684313,
@@ -21,17 +10,7 @@
    "symbol": "DOTY",
    "name": "DuoOfTheYear",
    "added": 1798689471,
-   "retry": 1
-  },
-  "BJgsbHx6ZZAnfpq1FUC1ohyeuNdRgsqFe4BhCHcTpump": {
-   "mint": "BJgsbHx6ZZAnfpq1FUC1ohyeuNdRgsqFe4BhCHcTpump",
-   "created": 1798688560,
-   "ts": 1798689458,
-   "grad": 898,
-   "same_second": false,
-   "symbol": "Al",
-   "name": "Call Me Al",
-   "added": 1798689471
+   "retry": 2
   }
  },
  "seen": {
@@ -553,11 +532,13 @@
   "4QLp1i6xyEZAC5Qsqm2mH6vqZDQZrs7ZPcJxSKvSpump": 1798689471,
   "23XgGKqjxoz67LdvFTLv8KR7wuESsssE67gZpBpZpump": 1798689471,
   "Gyve4B62sC2dKvpscEN2uRiAcSkuTrSzeAZdxf2Ppump": 1798689771,
-  "2bziTHwb7NA9Pg8TgF24WaXBtQ66vaG1uK9UzjHSpump": 1798689771
+  "2bziTHwb7NA9Pg8TgF24WaXBtQ66vaG1uK9UzjHSpump": 1798689771,
+  "DUU1LvhnNN6DXdT5WwU8Twk9RV7xmVD2n96rH2qtpump": 1798690028,
+  "BJgsbHx6ZZAnfpq1FUC1ohyeuNdRgsqFe4BhCHcTpump": 1798690028
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 530,
+  "events": 533,
   "slow": 189,
   "hits": 1,
   "hits_list": [
@@ -576,8 +557,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 201,
-   "last_ms": 1798689300000
+   "bars": 202,
+   "last_ms": 1798689840000
   }
  }
 }
