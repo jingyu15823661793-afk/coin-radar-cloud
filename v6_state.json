@@ -1,5 +1,5 @@
 {
- "cursor": 1798715416,
+ "cursor": 1798715618,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -204,6 +204,19 @@
    "added": 1798714898,
    "retry": 1,
    "next": 1798715798
+  },
+  "GYDZrHLa4zTqNAjKJtUKXYW78yL27dphHGJfbLWqpump": {
+   "mint": "GYDZrHLa4zTqNAjKJtUKXYW78yL27dphHGJfbLWqpump",
+   "created": 1798715004,
+   "ts": 1798715618,
+   "grad": 614,
+   "same_second": false,
+   "symbol": "SAM",
+   "name": "Self Aware Meme",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798715796
   }
  },
  "seen": {
@@ -788,8 +801,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 709,
-  "slow": 261,
+  "events": 711,
+  "slow": 262,
   "hits": 1,
   "hits_list": [
    {
@@ -799,7 +812,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1281,
+  "recon": 1295,
   "shadow": 2
  },
  "track": {
