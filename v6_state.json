@@ -1,5 +1,5 @@
 {
- "cursor": 1798687063,
+ "cursor": 1798687450,
  "pending": {
   "Go3mUzAgxkEdg3nBaxn44HPzKScXL59oP6YrcNBMpump": {
    "mint": "Go3mUzAgxkEdg3nBaxn44HPzKScXL59oP6YrcNBMpump",
@@ -10,7 +10,7 @@
    "symbol": "cat$",
    "name": "cat money",
    "added": 1798687014,
-   "retry": 1
+   "retry": 2
   }
  },
  "seen": {
@@ -528,7 +528,7 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 505,
+  "events": 507,
   "slow": 179,
   "hits": 1,
   "hits_list": [
@@ -547,8 +547,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 193,
-   "last_ms": 1798687260000
+   "bars": 194,
+   "last_ms": 1798687440000
   }
  }
 }
