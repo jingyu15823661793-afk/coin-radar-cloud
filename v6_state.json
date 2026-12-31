@@ -1,28 +1,6 @@
 {
- "cursor": 1798689458,
+ "cursor": 1798689552,
  "pending": {
-  "Gyve4B62sC2dKvpscEN2uRiAcSkuTrSzeAZdxf2Ppump": {
-   "mint": "Gyve4B62sC2dKvpscEN2uRiAcSkuTrSzeAZdxf2Ppump",
-   "created": 1798681173,
-   "ts": 1798688667,
-   "grad": 7494,
-   "same_second": false,
-   "symbol": "FCR",
-   "name": "Federal Crypto Reserve 🔥🔥",
-   "added": 1798688880,
-   "retry": 2
-  },
-  "2bziTHwb7NA9Pg8TgF24WaXBtQ66vaG1uK9UzjHSpump": {
-   "mint": "2bziTHwb7NA9Pg8TgF24WaXBtQ66vaG1uK9UzjHSpump",
-   "created": 1798617584,
-   "ts": 1798688849,
-   "grad": 71265,
-   "same_second": false,
-   "symbol": "FCR",
-   "name": "Federal Crypto Reserve 🔥🔥",
-   "added": 1798688880,
-   "retry": 2
-  },
   "DUU1LvhnNN6DXdT5WwU8Twk9RV7xmVD2n96rH2qtpump": {
    "mint": "DUU1LvhnNN6DXdT5WwU8Twk9RV7xmVD2n96rH2qtpump",
    "created": 1798688478,
@@ -32,7 +10,7 @@
    "symbol": "meeh",
    "name": "holy cow ",
    "added": 1798689172,
-   "retry": 1
+   "retry": 2
   },
   "HhvUio4ogDrfGZWfokBQXCLTzgTPrStwMaGvfFDzpump": {
    "mint": "HhvUio4ogDrfGZWfokBQXCLTzgTPrStwMaGvfFDzpump",
@@ -42,7 +20,8 @@
    "same_second": false,
    "symbol": "DOTY",
    "name": "DuoOfTheYear",
-   "added": 1798689471
+   "added": 1798689471,
+   "retry": 1
   },
   "BJgsbHx6ZZAnfpq1FUC1ohyeuNdRgsqFe4BhCHcTpump": {
    "mint": "BJgsbHx6ZZAnfpq1FUC1ohyeuNdRgsqFe4BhCHcTpump",
@@ -572,11 +551,13 @@
   "82vDw51LJra5AdPA4LZcLJT9gwrLWrokW715n83GPkSW": 1798688572,
   "FEuQjW1HYZ3Bb5Ud1Ha5q5yhLbfY86frtQzJQ8zcn8i5": 1798689471,
   "4QLp1i6xyEZAC5Qsqm2mH6vqZDQZrs7ZPcJxSKvSpump": 1798689471,
-  "23XgGKqjxoz67LdvFTLv8KR7wuESsssE67gZpBpZpump": 1798689471
+  "23XgGKqjxoz67LdvFTLv8KR7wuESsssE67gZpBpZpump": 1798689471,
+  "Gyve4B62sC2dKvpscEN2uRiAcSkuTrSzeAZdxf2Ppump": 1798689771,
+  "2bziTHwb7NA9Pg8TgF24WaXBtQ66vaG1uK9UzjHSpump": 1798689771
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 529,
+  "events": 530,
   "slow": 189,
   "hits": 1,
   "hits_list": [
