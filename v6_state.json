@@ -1,5 +1,5 @@
 {
- "cursor": 1798726893,
+ "cursor": 1798726996,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -444,19 +444,6 @@
    "added": 1798726610,
    "retry": 1,
    "next": 1798727509
-  },
-  "4e3YNCosf8VaqBcJ2u2RXEXbqtU2jBYqGLXAd4VfxbAK": {
-   "mint": "4e3YNCosf8VaqBcJ2u2RXEXbqtU2jBYqGLXAd4VfxbAK",
-   "created": 1798726299,
-   "ts": 1798726710,
-   "grad": 411,
-   "same_second": false,
-   "symbol": "Anthropic",
-   "name": "Anthropic | Official Team",
-   "bundle": null,
-   "buyers10s": null,
-   "top": null,
-   "added": 1798726909
   },
   "6YcKP3NMjUpGKZRDhCsf78YYYiMqM9qjXrcwrcQcSBQj": {
    "mint": "6YcKP3NMjUpGKZRDhCsf78YYYiMqM9qjXrcwrcQcSBQj",
@@ -1329,11 +1316,12 @@
   "2R5L7byVhqH5sUGCwqpFrbSG4vSGRRnhRAW5Fg76pump": 1798723888,
   "54fi1369ADjygAFZ8isizfSqYGNQxts4mEh6Tm3wpump": 1798724817,
   "B4KRVyNGnQbnLqphChwqh9KUhuVEGz71VHWRGwWHpump": 1798726002,
-  "9v3mpiuAcq3wo8xHb2bZCoZ2EM2szpH7ZcQLuKa8Y5KD": 1798726909
+  "9v3mpiuAcq3wo8xHb2bZCoZ2EM2szpH7ZcQLuKa8Y5KD": 1798726909,
+  "4e3YNCosf8VaqBcJ2u2RXEXbqtU2jBYqGLXAd4VfxbAK": 1798727208
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 839,
+  "events": 840,
   "slow": 320,
   "hits": 1,
   "hits_list": [
@@ -1344,7 +1332,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 2068,
+  "recon": 2117,
   "shadow": 2,
   "shadow_hits": 1,
   "shadow_list": [
@@ -1358,7 +1346,7 @@
     "fix": true
    }
   ],
-  "near": 198,
+  "near": 199,
   "near_done": 56,
   "near_pushed": 0
  },
@@ -1369,8 +1357,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 348,
-   "last_ms": 1798726620000
+   "bars": 351,
+   "last_ms": 1798727160000
   },
   "5YsFn3NgHDDmCPsxRaQUEzDMe5aRPyXbjQk1atjDQZdh": {
    "sym": "TENEO",
@@ -1394,11 +1382,11 @@
    "grad_after_s": 1477,
    "due": 1798706571,
    "added": 1798722404,
-   "tries": 2,
+   "tries": 3,
    "bundle": null,
    "buyers10s": null,
    "top": null,
-   "next": 1798727191
+   "next": 1798738008
   },
   "H3pJ2eBxhgoKUEauHWv8rXHVMUKMcMpNHjy3pGShpump": {
    "mint": "H3pJ2eBxhgoKUEauHWv8rXHVMUKMcMpNHjy3pGShpump",
@@ -3373,6 +3361,20 @@
    "bundle": null,
    "buyers10s": null,
    "top": null
+  },
+  "4e3YNCosf8VaqBcJ2u2RXEXbqtU2jBYqGLXAd4VfxbAK": {
+   "mint": "4e3YNCosf8VaqBcJ2u2RXEXbqtU2jBYqGLXAd4VfxbAK",
+   "sym": "Anthropic",
+   "entry_ts": 1798727010,
+   "mcap_g5": 33479.25,
+   "graduated_at": 1798726710,
+   "grad_after_s": 411,
+   "due": 1798813410,
+   "added": 1798727208,
+   "tries": 0,
+   "bundle": null,
+   "buyers10s": null,
+   "top": null
   }
  },
  "near_watch": {
@@ -3392,6 +3394,23 @@
    "peak_mcap": 31881.33,
    "polls": 0,
    "last_poll": 0
+  },
+  "4e3YNCosf8VaqBcJ2u2RXEXbqtU2jBYqGLXAd4VfxbAK": {
+   "mint": "4e3YNCosf8VaqBcJ2u2RXEXbqtU2jBYqGLXAd4VfxbAK",
+   "sym": "Anthropic",
+   "name": "Anthropic | Official Team",
+   "entry_ts": 1798727010,
+   "mcap_g5": 33479.25,
+   "created": 1798726299,
+   "grad_after_s": 411,
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798727208,
+   "last_mcap": 34837.0,
+   "peak_mcap": 34837.0,
+   "polls": 1,
+   "last_poll": 1798727208
   }
  }
 }
