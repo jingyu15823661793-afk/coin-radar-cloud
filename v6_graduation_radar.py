@@ -44,6 +44,16 @@
   追加一条 near_done 记录后出队。抓不到 K 线就退避重试（15分/1h/3h/6h），用尽记 near_nodata。
   目的：攒 2~3 周真实数据，再决定"被挡的好币"值不值得另外开规则拉进来。
 
+规则P（实时盯盘·能推再推；2026-12-31 用户拍板"实时观察，能推了再推，就像刚才那两个大牛币一样"）：
+  近线档（第5分钟市值 $10,000~$100,000、当时被 10 万门槛挡住）的币，入场（毕业+5分钟）后
+  6 小时内每轮（约5分钟）用 /now 查一次实时市值，第一次同时满足「实时市值 ≥ $100,000」
+  且「≥ 入场市值的 2 倍」→ 立刻补推微信（同一币只推一次；每日最多补推 3 条，保护微信 5 条免费额度）。
+  触发时点写 v6_near.jsonl（type=near_push / near_trig），补推记录写 v6_push_log.jsonl（rule=N-live）；
+  触发信息存进 state["near"]，24h 回算时一并给出触发后还涨了几倍（peak_after_trig 等）。
+  回测口径（197 个近线档、5分钟K线）：触发后 30 分钟中位 0.69 倍、7/17 还能再翻倍，
+  faucet(+9分触发、之后还有8.4倍)、MM(+63分、5.7倍)、YUTO、Dittmann(3.6倍) 等能被抓到；
+  是晚补推，必须快进快出，已写入推送文案。只盯上线之后新进近线档的币，不追已经涨完的存量。
+
 用法：
   python v6_graduation_radar.py --shadow   # 影子：只记账不推送（默认，workflow 现在跑这个）
   python v6_graduation_radar.py --live     # 真推（还需环境变量 V6_PUSH_ENABLED=1）
@@ -93,6 +103,12 @@ NEAR_MCAP_MIN, NEAR_MCAP_MAX = 10000.0, 100000.0     # 第5分钟市值 $10,000~
 NEAR_HORIZON = 24 * 3600                  # 入场后观察 24 小时
 NEAR_GRACE = 600                          # 满 24h 后再等 10 分钟让 K 线落稳
 NEAR_RETRY = [900, 3600, 10800, 21600]    # 抓不到 K 线时的重试间隔：15分/1小时/3小时/6小时
+
+# 规则P（实时盯盘·能推再推；2026-12-31 用户拍板）
+WATCH_H = 6 * 3600            # 入场后实时盯 6 小时（回测里 faucet +9分、MM +63分、VIRUS +223分触发，6h 盖住）
+WATCH_TRIG_MCAP = 100000.0    # 触发条件1：实时市值 ≥ $10 万（重新站上主门槛）
+WATCH_TRIG_MULT = 2.0         # 触发条件2：实时市值 ≥ 入场（第5分钟）市值的 2 倍
+NEAR_PUSH_DAILY_CAP = 3       # 每日补推上限（微信免费 5 条/天，主规则约 1 条，留余量）
 
 TZ = datetime.timezone(datetime.timedelta(hours=8))
 
@@ -673,6 +689,34 @@ def update_near(st, now, dry):
             "last_ts": int(bars[-1][0]) // 1000, "last_mult": mul(at(bars[-1][0] // 1000)),
             "bars": len(bars),
         }
+        # 若曾被规则P补推（有触发记录）：另外给「相对触发时市值」的成绩
+        if n.get("trig_ts"):
+            t0 = int(n["trig_ts"])
+            tp = float(n.get("trig_mcap") or 0)
+            thi = tlo = None
+            for c in bars:
+                ts = int(c[0]) // 1000
+                if ts < t0:
+                    continue
+                try:
+                    hh = float(c[2]) * k
+                    ll = float(c[3]) * k
+                except Exception:
+                    continue
+                if thi is None or hh > thi:
+                    thi = hh
+                if tlo is None or ll < tlo:
+                    tlo = ll
+
+            def tmul(v):
+                return round(v / tp, 3) if v and tp else None
+
+            rec.update({
+                "trig_ts": t0, "trig_iso": bj(t0), "trig_mcap": round(tp, 2),
+                "trig_mins": int((t0 - entry) // 60),
+                "peak_after_trig": tmul(thi), "low_after_trig": tmul(tlo),
+                "t30": tmul(at(t0 + 1800)), "t1h": tmul(at(t0 + 3600)), "t2h": tmul(at(t0 + 7200)),
+            })
         near.pop(mint, None)
         out.append(rec)
         print("[v6][near] %s %s mcap5=%s 峰值 %sx（%s） 30m %s 2h %s 6h %s 24h %s" % (
@@ -744,6 +788,134 @@ def backfill_near(st, now):
     return out
 
 
+# ---------------------------------------------------------------- 2e) 规则P：实时盯盘·能推再推
+def now_mcap(mint):
+    """实时市值（/now 接口，免 key 也能用）。返回 (市值, 最近成交时间) 或 (None, None)。"""
+    d = hget_retry("%s/now/%s.json" % (URL, mint))
+    if not d:
+        return None, None
+    try:
+        v = d.get("market_cap_usd")
+        return (float(v) if v is not None else None), d.get("last_trade")
+    except Exception:
+        return None, None
+
+
+def watch_cond(mcap, mcap_g5):
+    """规则P 触发条件：实时市值 ≥ $10 万 且 ≥ 入场市值 2 倍。"""
+    return mcap >= WATCH_TRIG_MCAP and mcap >= mcap_g5 * WATCH_TRIG_MULT
+
+
+def build_near_push(w, mcap, now):
+    sym = w.get("sym") or (w.get("mint") or "?")[:6]
+    m0 = float(w.get("mcap_g5") or 0)
+    mult = (mcap / m0) if m0 else 0.0
+    mins = int((now - int(w.get("entry_ts") or now)) // 60)
+    title = "毕业雷达v6·补推 %s 实时%s（入场%.1f倍）" % (sym, money(mcap), mult)
+    rows = []
+    rows.append("**%s**（实时盯盘补推）" % sym)
+    rows.append("`%s`" % w["mint"])
+    rows.append("")
+    rows.append("出生 %s（北京） · 毕业耗时 %d 秒（%.1f 分钟，慢毕业）" % (
+        bj(w.get("created") or 0), int(w.get("grad_after_s") or 0), float(w.get("grad_after_s") or 0) / 60.0))
+    rows.append("入场（毕业后第 5 分钟）市值：%s（当时不到 $10 万门槛、被挡在门外）" % money(m0))
+    rows.append("现在（入场后 %d 分钟）市值：%s，是入场的 %.2f 倍" % (mins, money(mcap), mult))
+    rows.append("触发：入场后每轮盯一次实时市值，第一次同时满足「市值 ≥ $10 万」+「≥ 入场 2 倍」")
+    extra = []
+    if w.get("bundle") is not None:
+        extra.append("捆绑盘占比 %.2f" % float(w["bundle"]))
+    if w.get("buyers10s") is not None:
+        extra.append("前 10 秒买家 %s" % w["buyers10s"])
+    if w.get("top") is not None:
+        extra.append("最大买家 %.2f" % float(w["top"]))
+    if extra:
+        rows.append("当时特征：" + " · ".join(extra))
+    rows.append("")
+    rows.append("提醒：这是「先被挡、后来走强」的晚补推。197 个近线档回测：触发后 30 分钟中位 0.69 倍、只有 7/17 还能再翻倍——多半冲高回落，宜快进快出、别恋战。")
+    rows.append("不是买入信号，自己判断、自己止损。")
+    return title, "\n".join(rows)
+
+
+def update_watch(st, now, dry, live):
+    """规则P：近线档入场后实时盯盘。每轮（约5分钟）查一次 /now 市值，第一次满足触发条件就补推微信。
+    返回 (本轮日志记录列表, 本次成功补推条数)。"""
+    watch = st.get("near_watch") or {}
+    out = []
+    pushed_n = 0
+    if not watch:
+        return out, 0
+    stat = st.get("stat") or {}
+    today = datetime.datetime.fromtimestamp(now, TZ).strftime("%Y-%m-%d")
+    pushed_today = int(stat.get("near_pushed") or 0) if stat.get("day") == today else 0
+    mints = list(watch.keys())
+    quotes = {}
+    try:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            for m, q in zip(mints, ex.map(lambda x: now_mcap(x), mints)):
+                quotes[m] = q
+    except Exception:
+        for m in mints:
+            quotes[m] = now_mcap(m)
+    for mint in list(watch.keys()):
+        w = watch[mint]
+        entry = int(w.get("entry_ts") or 0)
+        if now > entry + WATCH_H:
+            # 盯满 6 小时都没触发 → 退出盯盘（near 队列里的记录还在，24h 后照常回算）
+            watch.pop(mint, None)
+            continue
+        if now < entry:
+            continue
+        mcap, _lt = quotes.get(mint) or (None, None)
+        if mcap is None:
+            continue
+        m0 = float(w.get("mcap_g5") or 0)
+        w["polls"] = int(w.get("polls") or 0) + 1
+        w["last_poll"] = now
+        w["last_mcap"] = round(mcap, 2)
+        w["peak_mcap"] = max(float(w.get("peak_mcap") or 0), round(mcap, 2))
+        if m0 <= 0 or not watch_cond(mcap, m0):
+            continue
+        mult = mcap / m0
+        mins = int((now - entry) // 60)
+        n = (st.get("near") or {}).get(mint)
+        if n is not None:
+            n["trig_ts"] = now
+            n["trig_mcap"] = round(mcap, 2)
+        title, desp = build_near_push(w, mcap, now)
+        capped = pushed_today >= NEAR_PUSH_DAILY_CAP
+        ok, channel, why = False, "shadow", "shadow"
+        if capped:
+            channel, why = "cap", "daily_cap"
+        elif live:
+            ok, channel, why = push(title, desp, False)
+        if not dry and live and not capped:
+            with open(PUSH_LOG, "a", encoding="utf-8") as f:
+                f.write(json.dumps({"ts": now, "iso": bj(now), "mint": mint, "symbol": w.get("sym") or "",
+                                    "rule": "N-live", "mcap_entry": round(m0, 2), "mcap_now": round(mcap, 2),
+                                    "mult": round(mult, 3), "mins_after_entry": mins,
+                                    "live": True, "ok": bool(ok), "channel": channel,
+                                    "why": str(why)[:120]}, ensure_ascii=False) + "\n")
+        pushed = bool(live and not capped and ok)
+        out.append({"type": "near_push" if pushed else "near_trig", "ts": now, "iso": bj(now),
+                    "mint": mint, "symbol": w.get("sym") or "", "name": w.get("name") or "",
+                    "grad_after_s": w.get("grad_after_s"), "mcap_g5": round(m0, 2),
+                    "mcap_now": round(mcap, 2), "mult": round(mult, 3), "mins_after_entry": mins,
+                    "pushed": pushed, "capped": capped, "channel": channel})
+        if capped:
+            print("[v6][watch] %s %s 触发（%s %.1f倍）但今日补推已满 %d 条 → 不推" % (
+                mint[:8], w.get("sym") or "?", money(mcap), mult, NEAR_PUSH_DAILY_CAP), flush=True)
+        else:
+            print("[v6][watch] %s %s 触发补推！入场 %s → 现在 %s（%.2f 倍，入场后 %d 分钟）推送 ok=%s %s" % (
+                mint[:8], w.get("sym") or "?", money(m0), money(mcap), mult, mins, ok, channel), flush=True)
+            if pushed:
+                pushed_today += 1
+                pushed_n += 1
+        watch.pop(mint, None)
+    st["near_watch"] = watch
+    return out, pushed_n
+
+
 # ---------------------------------------------------------------- 3) 推送
 def build_push(p, mcap):
     sym = p.get("symbol") or (p.get("mint") or "?")[:6]
@@ -786,6 +958,7 @@ def main():
     st.setdefault("track", {})
     st.setdefault("shadow_fix", {})
     st.setdefault("near", {})
+    st.setdefault("near_watch", {})
 
     # 日常滚动
     st["seen"] = {m: t for m, t in st["seen"].items() if now - int(t) < SEEN_TTL}
@@ -933,6 +1106,15 @@ def main():
                 "due": entry_ts + NEAR_HORIZON, "added": now, "tries": 0,
                 "bundle": p.get("bundle"), "buyers10s": p.get("buyers10s"), "top": p.get("top"),
             }
+            # 规则P：从入场起实时盯盘（只对新进近线档的币开盯，不追已涨完的存量）
+            st.setdefault("near_watch", {})[mint] = {
+                "mint": mint, "sym": rec["symbol"] or "", "name": rec["name"] or "",
+                "entry_ts": entry_ts, "mcap_g5": round(mcap, 2),
+                "created": p.get("created"), "grad_after_s": rec.get("grad_after_s"),
+                "bundle": p.get("bundle"), "buyers10s": p.get("buyers10s"), "top": p.get("top"),
+                "added": now, "last_mcap": round(mcap, 2), "peak_mcap": round(mcap, 2),
+                "polls": 0, "last_poll": 0,
+            }
         if not dry:
             with open(LOG, "a", encoding="utf-8") as f:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -964,10 +1146,13 @@ def main():
     if n_track:
         print("[v6] 跟踪中 %d 个命中币的 24h 路径" % n_track, flush=True)
 
+    # 3d) 规则P：近线档实时盯盘 → 达标补推（写 v6_push_log.jsonl + v6_near.jsonl）
+    watch_recs, watch_pushed = update_watch(st, now, dry, live)
+
     # 3c) 规则N：被挡近线档到期回算（24h 5分钟K线）
     n_near_wait, near_done_recs = update_near(st, now, dry)
     if not dry:
-        for nrec in near_new + near_done_recs:
+        for nrec in near_new + near_done_recs + watch_recs:
             with open(NEAR_LOG, "a", encoding="utf-8") as f:
                 f.write(json.dumps(nrec, ensure_ascii=False) + "\n")
 
@@ -976,7 +1161,8 @@ def main():
     stat = st.get("stat") or {}
     if stat.get("day") != day:
         stat = {"day": day, "events": 0, "slow": 0, "hits": 0, "hits_list": [], "recon": 0,
-                "shadow": 0, "shadow_hits": 0, "shadow_list": [], "near": 0, "near_done": 0}
+                "shadow": 0, "shadow_hits": 0, "shadow_list": [], "near": 0, "near_done": 0,
+                "near_pushed": 0}
     stat["events"] = int(stat.get("events", 0)) + n_new
     stat["slow"] = int(stat.get("slow", 0)) + n_slow
     stat["recon"] = int(stat.get("recon", 0)) + n_recon
@@ -1000,6 +1186,7 @@ def main():
     stat["near"] = int(stat.get("near", 0)) + len(near_new)
     stat["near_done"] = int(stat.get("near_done", 0)) + sum(
         1 for r in near_done_recs if r.get("type") == "near_done")
+    stat["near_pushed"] = int(stat.get("near_pushed") or 0) + watch_pushed
     st["stat"] = stat
     if not dry:
         save_json(STATE, st)
@@ -1025,12 +1212,18 @@ def main():
             "near_today": stat.get("near", 0),
             "near_done_today": stat.get("near_done", 0),
             "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
+            "near_watch_waiting": len(st.get("near_watch") or {}),
+            "near_pushed_today": stat.get("near_pushed") or 0,
+            "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信，每日上限3条",
             "rule": "same_second=false & graduated_after_s>=300 & mcap@grad+300s>=100000",
         })
     print("[v6] 事件 %d（慢毕业 %d，日名单回扫 +%d） 待评测 %d 命中 %d 今日命中 %d 影子补字段 %d（待补 %d） 近线观察 %d（今日+%d 回算%d）" %
           (n_new, n_slow, n_recon, len(st["pending"]), len(hits), stat.get("hits", 0),
            len(shadow_fix_recs), len(st.get("shadow_fix") or {}), n_near_wait,
            len(near_new), sum(1 for r in near_done_recs if r.get("type") == "near_done")), flush=True)
+    if watch_recs:
+        print("[v6][watch] 本轮触发/补推 %d 条（成功补推 %d）；盯盘中 %d" % (
+            len(watch_recs), watch_pushed, len(st.get("near_watch") or {})), flush=True)
 
 
 if __name__ == "__main__":
