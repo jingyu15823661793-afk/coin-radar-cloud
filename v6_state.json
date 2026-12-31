@@ -1,5 +1,5 @@
 {
- "cursor": 1798723221,
+ "cursor": 1798723579,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -366,7 +366,22 @@
    "bundle": null,
    "buyers10s": null,
    "top": null,
-   "added": 1798723298
+   "added": 1798723298,
+   "retry": 1,
+   "next": 1798724191
+  },
+  "2R5L7byVhqH5sUGCwqpFrbSG4vSGRRnhRAW5Fg76pump": {
+   "mint": "2R5L7byVhqH5sUGCwqpFrbSG4vSGRRnhRAW5Fg76pump",
+   "created": 1798653900,
+   "ts": 1798723352,
+   "grad": 69452,
+   "same_second": false,
+   "symbol": "COUNCIL",
+   "name": "The Council",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798723591
   }
  },
  "seen": {
@@ -971,8 +986,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 782,
-  "slow": 292,
+  "events": 784,
+  "slow": 293,
   "hits": 1,
   "hits_list": [
    {
@@ -982,7 +997,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1757,
+  "recon": 1783,
   "shadow": 2,
   "shadow_hits": 1,
   "shadow_list": [
@@ -997,7 +1012,7 @@
    }
   ],
   "near": 195,
-  "near_done": 51
+  "near_done": 53
  },
  "track": {
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
@@ -1022,21 +1037,6 @@
  },
  "shadow_fix": {},
  "near": {
-  "NjNVvnsVm9g16Ut1jtWEgA8Sn5cAb1pLzLdvWXHhYrG": {
-   "mint": "NjNVvnsVm9g16Ut1jtWEgA8Sn5cAb1pLzLdvWXHhYrG",
-   "sym": "COLONY",
-   "entry_ts": 1798617329,
-   "mcap_g5": 35079.74,
-   "graduated_at": 1798617029,
-   "grad_after_s": 4514,
-   "due": 1798703729,
-   "added": 1798722404,
-   "tries": 1,
-   "bundle": null,
-   "buyers10s": null,
-   "top": null,
-   "next": 1798723304
-  },
   "DYY7mCTUSH7SoX7hLnUQUMQswB7xeJSGhU33SKzt9hSh": {
    "mint": "DYY7mCTUSH7SoX7hLnUQUMQswB7xeJSGhU33SKzt9hSh",
    "sym": "Riftbreaker",
@@ -1046,25 +1046,11 @@
    "grad_after_s": 1477,
    "due": 1798706571,
    "added": 1798722404,
-   "tries": 1,
+   "tries": 2,
    "bundle": null,
    "buyers10s": null,
    "top": null,
-   "next": 1798723304
-  },
-  "8n4N46Ru4mfiUY24x4p3SeZ6kGsHzFvCqGEhZF2Apump": {
-   "mint": "8n4N46Ru4mfiUY24x4p3SeZ6kGsHzFvCqGEhZF2Apump",
-   "sym": "48",
-   "entry_ts": 1798636401,
-   "mcap_g5": 40180.71,
-   "graduated_at": 1798636101,
-   "grad_after_s": 808,
-   "due": 1798722801,
-   "added": 1798722404,
-   "tries": 0,
-   "bundle": null,
-   "buyers10s": null,
-   "top": null
+   "next": 1798727191
   },
   "8WRFFkQmMEV3Zr8g4RFeP5XQ4WvmhYn4HQcYfZfthTrZ": {
    "mint": "8WRFFkQmMEV3Zr8g4RFeP5XQ4WvmhYn4HQcYfZfthTrZ",
