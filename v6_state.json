@@ -1,17 +1,6 @@
 {
- "cursor": 1798692970,
+ "cursor": 1798693243,
  "pending": {
-  "6jdFGPxiq5pB9v8D7Kc3nJqjcwbyiLZosuf1iBwtjYDp": {
-   "mint": "6jdFGPxiq5pB9v8D7Kc3nJqjcwbyiLZosuf1iBwtjYDp",
-   "created": 1798691661,
-   "ts": 1798692287,
-   "grad": 626,
-   "same_second": false,
-   "symbol": "MRVY",
-   "name": "MORIVY",
-   "added": 1798692387,
-   "retry": 2
-  },
   "CwLqCB62BDu51gRzQdRPycshTmocvREUKoPvrmApump": {
    "mint": "CwLqCB62BDu51gRzQdRPycshTmocvREUKoPvrmApump",
    "created": 1798691560,
@@ -21,7 +10,7 @@
    "symbol": "ALONEEZER",
    "name": "Ebaneezer ALON",
    "added": 1798692698,
-   "retry": 1
+   "retry": 2
   },
   "Bb4YKuBCHPhZU6uoqUCd9MxGe71BhVgZCJwKEDKppump": {
    "mint": "Bb4YKuBCHPhZU6uoqUCd9MxGe71BhVgZCJwKEDKppump",
@@ -31,17 +20,18 @@
    "same_second": false,
    "symbol": "sol",
    "name": "goku coin",
-   "added": 1798693028
+   "added": 1798693028,
+   "retry": 1
   },
-  "EZdJAzM38v7YaeJZCPpkVojpiSorJ28kuh77AEieoLRL": {
-   "mint": "EZdJAzM38v7YaeJZCPpkVojpiSorJ28kuh77AEieoLRL",
-   "created": 1798664727,
-   "ts": 1798692970,
-   "grad": 28243,
+  "7GyF74chM5ziBaXoExDVe8ZpSkBVKprFs8RHrERppump": {
+   "mint": "7GyF74chM5ziBaXoExDVe8ZpSkBVKprFs8RHrERppump",
+   "created": 1798692361,
+   "ts": 1798693243,
+   "grad": 882,
    "same_second": false,
-   "symbol": "fomo",
-   "name": "Fomofamily | Official Team",
-   "added": 1798693028
+   "symbol": "$GOAT",
+   "name": "goat coin",
+   "added": 1798693296
   }
  },
  "seen": {
@@ -576,12 +566,14 @@
   "C22DqQEqV7ZMQdRVHZiYZS1WCioK2p3QzaBPt1y2YkpL": 1798692698,
   "Gghp6pjHK2ndivrsS7kJJb1BfUPFSHaSAx8aogbipump": 1798692698,
   "5SBq81zZ8tuqUuPvDVCqv13dwdJ3QM23pbPFobiBpump": 1798693028,
-  "3eshZPBKD8RKK3pxX33L9LM6zTnLZWxBcRhEDkMZpump": 1798693028
+  "3eshZPBKD8RKK3pxX33L9LM6zTnLZWxBcRhEDkMZpump": 1798693028,
+  "6jdFGPxiq5pB9v8D7Kc3nJqjcwbyiLZosuf1iBwtjYDp": 1798693296,
+  "EZdJAzM38v7YaeJZCPpkVojpiSorJ28kuh77AEieoLRL": 1798693296
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 563,
-  "slow": 203,
+  "events": 565,
+  "slow": 204,
   "hits": 1,
   "hits_list": [
    {
@@ -599,8 +591,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 224,
-   "last_ms": 1798692900000
+   "bars": 226,
+   "last_ms": 1798693260000
   }
  }
 }
