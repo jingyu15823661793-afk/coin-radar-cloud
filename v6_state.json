@@ -292,8 +292,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798720884,
-   "retry": 2,
-   "next": 1798723926
+   "retry": 3,
+   "next": 1798731405
   },
   "Du4X6qtYc7UwvoTfberEo1NTDf4rcb3o9Q6tBZBwpump": {
    "mint": "Du4X6qtYc7UwvoTfberEo1NTDf4rcb3o9Q6tBZBwpump",
@@ -367,8 +367,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798723298,
-   "retry": 1,
-   "next": 1798724191
+   "retry": 2,
+   "next": 1798726005
   }
  },
  "seen": {
@@ -974,7 +974,7 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 786,
+  "events": 787,
   "slow": 293,
   "hits": 1,
   "hits_list": [
@@ -985,7 +985,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1809,
+  "recon": 1835,
   "shadow": 2,
   "shadow_hits": 1,
   "shadow_list": [
@@ -1000,7 +1000,7 @@
    }
   ],
   "near": 196,
-  "near_done": 53
+  "near_done": 54
  },
  "track": {
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
@@ -1039,20 +1039,6 @@
    "buyers10s": null,
    "top": null,
    "next": 1798727191
-  },
-  "8WRFFkQmMEV3Zr8g4RFeP5XQ4WvmhYn4HQcYfZfthTrZ": {
-   "mint": "8WRFFkQmMEV3Zr8g4RFeP5XQ4WvmhYn4HQcYfZfthTrZ",
-   "sym": "fomo",
-   "entry_ts": 1798637187,
-   "mcap_g5": 20686.11,
-   "graduated_at": 1798636887,
-   "grad_after_s": 663,
-   "due": 1798723587,
-   "added": 1798722404,
-   "tries": 0,
-   "bundle": null,
-   "buyers10s": null,
-   "top": null
   },
   "Hs2UqbwU8JH2dhrbsBX51m8jTT5xJLtGKN2HdZXGpxpo": {
    "mint": "Hs2UqbwU8JH2dhrbsBX51m8jTT5xJLtGKN2HdZXGpxpo",
