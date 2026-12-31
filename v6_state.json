@@ -1,5 +1,5 @@
 {
- "cursor": 1798724769,
+ "cursor": 1798724922,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -307,8 +307,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798722126,
-   "retry": 2,
-   "next": 1798724835
+   "retry": 3,
+   "next": 1798732278
   },
   "A7UNa86e8Zbocbz7FYbqFNiC36hvPNvm72oaeUjHpump": {
    "mint": "A7UNa86e8Zbocbz7FYbqFNiC36hvPNvm72oaeUjHpump",
@@ -381,7 +381,35 @@
    "bundle": null,
    "buyers10s": null,
    "top": null,
-   "added": 1798724817
+   "added": 1798724817,
+   "retry": 1,
+   "next": 1798725678
+  },
+  "B58PtGyeVJdrjb1mRQHBz87pn7afrzS1TFdXcBW58szt": {
+   "mint": "B58PtGyeVJdrjb1mRQHBz87pn7afrzS1TFdXcBW58szt",
+   "created": 1798700069,
+   "ts": 1798724823,
+   "grad": 24754,
+   "same_second": false,
+   "symbol": "YKGR",
+   "name": "Yakogra",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798725078
+  },
+  "DV287FcLCe9uwNquuWYHiAbQ9UdbjRWEGpuhGFzLpump": {
+   "mint": "DV287FcLCe9uwNquuWYHiAbQ9UdbjRWEGpuhGFzLpump",
+   "created": 1798723663,
+   "ts": 1798724922,
+   "grad": 1259,
+   "same_second": false,
+   "symbol": "MOON",
+   "name": "ULTRAMOON",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798725078
   }
  },
  "seen": {
@@ -988,8 +1016,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 800,
-  "slow": 295,
+  "events": 803,
+  "slow": 297,
   "hits": 1,
   "hits_list": [
    {
@@ -999,7 +1027,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1883,
+  "recon": 1907,
   "shadow": 2,
   "shadow_hits": 1,
   "shadow_list": [
@@ -1023,8 +1051,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 343,
-   "last_ms": 1798724760000
+   "bars": 344,
+   "last_ms": 1798724880000
   },
   "5YsFn3NgHDDmCPsxRaQUEzDMe5aRPyXbjQk1atjDQZdh": {
    "sym": "TENEO",
