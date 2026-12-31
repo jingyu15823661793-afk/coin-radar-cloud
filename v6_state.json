@@ -1,27 +1,6 @@
 {
  "cursor": 1798691104,
- "pending": {
-  "GfgQ9NwA5jmWbgjWu8r7VUdZhRKSXvRt5mzUtrH7pump": {
-   "mint": "GfgQ9NwA5jmWbgjWu8r7VUdZhRKSXvRt5mzUtrH7pump",
-   "created": 1798689566,
-   "ts": 1798690934,
-   "grad": 1368,
-   "same_second": false,
-   "symbol": "LUCKY",
-   "name": "Lucky Coin",
-   "added": 1798691214
-  },
-  "8cZUWpnkDWg1ejqfNu9ynbD5YzT4T3vGdrh7KhTppump": {
-   "mint": "8cZUWpnkDWg1ejqfNu9ynbD5YzT4T3vGdrh7KhTppump",
-   "created": 1798690627,
-   "ts": 1798691104,
-   "grad": 477,
-   "same_second": false,
-   "symbol": "COIN",
-   "name": "The Final Coin",
-   "added": 1798691214
-  }
- },
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -545,7 +524,9 @@
   "DUU1LvhnNN6DXdT5WwU8Twk9RV7xmVD2n96rH2qtpump": 1798690028,
   "BJgsbHx6ZZAnfpq1FUC1ohyeuNdRgsqFe4BhCHcTpump": 1798690028,
   "HhvUio4ogDrfGZWfokBQXCLTzgTPrStwMaGvfFDzpump": 1798690330,
-  "4N9WJt1dAme6rCo98CT2z1eM2rLtpkTtynHhhQYipump": 1798690629
+  "4N9WJt1dAme6rCo98CT2z1eM2rLtpkTtynHhhQYipump": 1798690629,
+  "GfgQ9NwA5jmWbgjWu8r7VUdZhRKSXvRt5mzUtrH7pump": 1798691511,
+  "8cZUWpnkDWg1ejqfNu9ynbD5YzT4T3vGdrh7KhTppump": 1798691511
  },
  "stat": {
   "day": "2026-12-31",
@@ -568,8 +549,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 213,
-   "last_ms": 1798691100000
+   "bars": 214,
+   "last_ms": 1798691220000
   }
  }
 }
