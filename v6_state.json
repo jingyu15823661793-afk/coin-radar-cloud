@@ -1,5 +1,5 @@
 {
- "cursor": 1798701635,
+ "cursor": 1798702198,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -82,8 +82,8 @@
    "symbol": "CAPINU",
    "name": "Capricorn Inu",
    "added": 1798699035,
-   "retry": 2,
-   "next": 1798702011
+   "retry": 3,
+   "next": 1798709490
   },
   "3yRNXm5LHHAvcBrBSxG3h525EWBudUHBTcrAcMmvpump": {
    "mint": "3yRNXm5LHHAvcBrBSxG3h525EWBudUHBTcrAcMmvpump",
@@ -94,8 +94,8 @@
    "symbol": "mmrich",
    "name": "makemerich",
    "added": 1798699308,
-   "retry": 2,
-   "next": 1798702011
+   "retry": 3,
+   "next": 1798709490
   },
   "8NEUzfdrjviLVKwdaZkWkKEuqxxhLDc5Ks6R1BRxyy2Z": {
    "mint": "8NEUzfdrjviLVKwdaZkWkKEuqxxhLDc5Ks6R1BRxyy2Z",
@@ -120,6 +120,16 @@
    "added": 1798701712,
    "retry": 1,
    "next": 1798702312
+  },
+  "4uV6MUjrjH6uJkM1kHEWDr5B3d8gfDR9dFtxaK3nEyMQ": {
+   "mint": "4uV6MUjrjH6uJkM1kHEWDr5B3d8gfDR9dFtxaK3nEyMQ",
+   "created": 1798701432,
+   "ts": 1798702017,
+   "grad": 585,
+   "same_second": false,
+   "symbol": "VIRUS",
+   "name": "VIRUS",
+   "added": 1798702290
   }
  },
  "seen": {
@@ -680,8 +690,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 622,
-  "slow": 231,
+  "events": 624,
+  "slow": 232,
   "hits": 1,
   "hits_list": [
    {
@@ -691,7 +701,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 682
+  "recon": 718
  },
  "track": {
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
