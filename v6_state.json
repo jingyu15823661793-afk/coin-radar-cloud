@@ -1,5 +1,5 @@
 {
- "cursor": 1798676534,
+ "cursor": 1798676652,
  "pending": {
   "8PRjr3JR17AHhfJcpSDwBmTqN6xr6AEqN8pqRJXSpump": {
    "mint": "8PRjr3JR17AHhfJcpSDwBmTqN6xr6AEqN8pqRJXSpump",
@@ -9,17 +9,28 @@
    "same_second": false,
    "symbol": "FRONTBUTT",
    "name": "Front Butt Wet",
-   "added": 1798676550
+   "added": 1798676550,
+   "retry": 1
   },
-  "vE6joLEedq58feSREL45u7goFtMVpiymjdHZ23ypump": {
-   "mint": "vE6joLEedq58feSREL45u7goFtMVpiymjdHZ23ypump",
-   "created": 1798672675,
-   "ts": 1798676320,
-   "grad": 3645,
+  "DNL51fDgvsX2ftqcik5ZrWXBWRfnpYiH298JgiQeeVr6": {
+   "mint": "DNL51fDgvsX2ftqcik5ZrWXBWRfnpYiH298JgiQeeVr6",
+   "created": 1798676256,
+   "ts": 1798676633,
+   "grad": 377,
    "same_second": false,
-   "symbol": "Game",
-   "name": "GamePad",
-   "added": 1798676550
+   "symbol": "fomo",
+   "name": "Fomofamily | Official Team",
+   "added": 1798676848
+  },
+  "C13bR7wuCWrKUzh66ndqCNg98ums2pmMZf3bAQ9kpump": {
+   "mint": "C13bR7wuCWrKUzh66ndqCNg98ums2pmMZf3bAQ9kpump",
+   "created": 1798676352,
+   "ts": 1798676652,
+   "grad": 300,
+   "same_second": false,
+   "symbol": "YOTSUBA",
+   "name": "よつば",
+   "added": 1798676848
   }
  },
  "seen": {
@@ -498,12 +509,13 @@
   "6ubomHirT9YJD4TDhFpkmByn1E4NfBtZsV98XADbpump": 1798675344,
   "DQpwL8wSFpkWwrwFhyty1oSUk3yLDHSanzJScXUGpump": 1798675632,
   "678kQDx9TThjnEkgPWJvfDVZLAumzTvKHYJghadQpump": 1798675973,
-  "HSDJ3yESeEL8nbbe6ZQhpcXYViLGTmbv46KgKS1Apump": 1798676550
+  "HSDJ3yESeEL8nbbe6ZQhpcXYViLGTmbv46KgKS1Apump": 1798676550,
+  "vE6joLEedq58feSREL45u7goFtMVpiymjdHZ23ypump": 1798676848
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 403,
-  "slow": 145,
+  "events": 406,
+  "slow": 147,
   "hits": 1,
   "hits_list": [
    {
@@ -521,8 +533,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 510,
-   "last_ms": 1798672380000
+   "bars": 511,
+   "last_ms": 1798676520000
   },
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
    "sym": "CRYPTOK",
@@ -530,8 +542,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 65,
-   "last_ms": 1798676520000
+   "bars": 70,
+   "last_ms": 1798676820000
   }
  }
 }
