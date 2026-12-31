@@ -1,15 +1,25 @@
 {
- "cursor": 1798676193,
+ "cursor": 1798676534,
  "pending": {
-  "HSDJ3yESeEL8nbbe6ZQhpcXYViLGTmbv46KgKS1Apump": {
-   "mint": "HSDJ3yESeEL8nbbe6ZQhpcXYViLGTmbv46KgKS1Apump",
-   "created": 1798675543,
-   "ts": 1798676111,
-   "grad": 568,
+  "8PRjr3JR17AHhfJcpSDwBmTqN6xr6AEqN8pqRJXSpump": {
+   "mint": "8PRjr3JR17AHhfJcpSDwBmTqN6xr6AEqN8pqRJXSpump",
+   "created": 1798669787,
+   "ts": 1798676309,
+   "grad": 6522,
    "same_second": false,
-   "symbol": "UPCAT",
-   "name": "UPCAT",
-   "added": 1798676262
+   "symbol": "FRONTBUTT",
+   "name": "Front Butt Wet",
+   "added": 1798676550
+  },
+  "vE6joLEedq58feSREL45u7goFtMVpiymjdHZ23ypump": {
+   "mint": "vE6joLEedq58feSREL45u7goFtMVpiymjdHZ23ypump",
+   "created": 1798672675,
+   "ts": 1798676320,
+   "grad": 3645,
+   "same_second": false,
+   "symbol": "Game",
+   "name": "GamePad",
+   "added": 1798676550
   }
  },
  "seen": {
@@ -487,12 +497,13 @@
   "3ncovMmTbzbHv2P9HYYuFpGHxyAG7My4b9cvSfDWSBjA": 1798675022,
   "6ubomHirT9YJD4TDhFpkmByn1E4NfBtZsV98XADbpump": 1798675344,
   "DQpwL8wSFpkWwrwFhyty1oSUk3yLDHSanzJScXUGpump": 1798675632,
-  "678kQDx9TThjnEkgPWJvfDVZLAumzTvKHYJghadQpump": 1798675973
+  "678kQDx9TThjnEkgPWJvfDVZLAumzTvKHYJghadQpump": 1798675973,
+  "HSDJ3yESeEL8nbbe6ZQhpcXYViLGTmbv46KgKS1Apump": 1798676550
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 395,
-  "slow": 143,
+  "events": 403,
+  "slow": 145,
   "hits": 1,
   "hits_list": [
    {
@@ -519,8 +530,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 60,
-   "last_ms": 1798676220000
+   "bars": 65,
+   "last_ms": 1798676520000
   }
  }
 }
