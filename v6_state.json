@@ -1,17 +1,6 @@
 {
  "cursor": 1798685805,
- "pending": {
-  "Acz33FxfQW3FVQepu2S9rtVQP8i7XDLU8VYUqDRzmHB6": {
-   "mint": "Acz33FxfQW3FVQepu2S9rtVQP8i7XDLU8VYUqDRzmHB6",
-   "created": 1798685007,
-   "ts": 1798685805,
-   "grad": 798,
-   "same_second": false,
-   "symbol": "YUTO",
-   "name": "YUTOCOIN",
-   "added": 1798685815
-  }
- },
+ "pending": {},
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -521,7 +510,8 @@
   "DctE8FDkSJRUAGzjcsKcL9hK42H2FRKmBsKTiXB41m1d": 1798685210,
   "J3aMpRmt7Q1jkSoHEPrhgmwv4gY39qkznNd9A83vHfU3": 1798685815,
   "59rhEiJ8sxHApa7ckcivaXsbrReueFgePHtvTfyPpump": 1798686103,
-  "DhdiKyvVrFE49ZaYLUntXa8zGFTs6HjfJUZHNLCzpump": 1798686103
+  "DhdiKyvVrFE49ZaYLUntXa8zGFTs6HjfJUZHNLCzpump": 1798686103,
+  "Acz33FxfQW3FVQepu2S9rtVQP8i7XDLU8VYUqDRzmHB6": 1798686406
  },
  "stat": {
   "day": "2026-12-31",
@@ -544,8 +534,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 183,
-   "last_ms": 1798686060000
+   "bars": 186,
+   "last_ms": 1798686360000
   }
  }
 }
