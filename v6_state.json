@@ -1,6 +1,27 @@
 {
- "cursor": 1798677311,
- "pending": {},
+ "cursor": 1798677730,
+ "pending": {
+  "Dn1rZ15qQ9bM2e212MZBVFe6bXptZDThozVetkAE4E5b": {
+   "mint": "Dn1rZ15qQ9bM2e212MZBVFe6bXptZDThozVetkAE4E5b",
+   "created": 1798674254,
+   "ts": 1798677459,
+   "grad": 3205,
+   "same_second": false,
+   "symbol": "CURIE",
+   "name": "CURIE",
+   "added": 1798677771
+  },
+  "AfhFnTKYVNkBSzk1MHpGgDbXLTuGBYy2zEHo18ndpump": {
+   "mint": "AfhFnTKYVNkBSzk1MHpGgDbXLTuGBYy2zEHo18ndpump",
+   "created": 1798676098,
+   "ts": 1798677500,
+   "grad": 1402,
+   "same_second": false,
+   "symbol": "PEACE27",
+   "name": "STOP WAR 2027",
+   "added": 1798677771
+  }
+ },
  "seen": {
   "EJ5vQemFoSWAhSDLM3xMTcKwJWPuB4YyoFQJgWjcUHdK": 1798558674,
   "EFvu9aM2tVSq8EttGabWawrgJueCrxSHLPvHGdDopump": 1798558674,
@@ -485,8 +506,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 409,
-  "slow": 147,
+  "events": 414,
+  "slow": 149,
   "hits": 1,
   "hits_list": [
    {
@@ -513,8 +534,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 79,
-   "last_ms": 1798677360000
+   "bars": 85,
+   "last_ms": 1798677720000
   }
  }
 }
