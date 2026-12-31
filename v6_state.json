@@ -1,5 +1,5 @@
 {
- "cursor": 1798720300,
+ "cursor": 1798720812,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -187,8 +187,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798710410,
-   "retry": 3,
-   "next": 1798720620
+   "retry": 4,
+   "next": 1798742484
   },
   "9sFAFgkWq3KUL6GY5J5PtrAeY32qEiT2PxiYGEqnL3LA": {
    "mint": "9sFAFgkWq3KUL6GY5J5PtrAeY32qEiT2PxiYGEqnL3LA",
@@ -279,6 +279,19 @@
    "added": 1798719400,
    "retry": 2,
    "next": 1798722126
+  },
+  "FrxjkRyheJkJwFPR81hf9KtQqEaan62s3QjMDVoneczN": {
+   "mint": "FrxjkRyheJkJwFPR81hf9KtQqEaan62s3QjMDVoneczN",
+   "created": 1798693798,
+   "ts": 1798720812,
+   "grad": 27014,
+   "same_second": false,
+   "symbol": "VOOPPO",
+   "name": "Vooppo Koala",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798720884
   }
  },
  "seen": {
@@ -872,8 +885,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 752,
-  "slow": 275,
+  "events": 755,
+  "slow": 276,
   "hits": 1,
   "hits_list": [
    {
@@ -883,7 +896,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1600,
+  "recon": 1619,
   "shadow": 2,
   "shadow_hits": 1,
   "shadow_list": [
@@ -905,8 +918,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 334,
-   "last_ms": 1798720440000
+   "bars": 335,
+   "last_ms": 1798720560000
   },
   "5YsFn3NgHDDmCPsxRaQUEzDMe5aRPyXbjQk1atjDQZdh": {
    "sym": "TENEO",
