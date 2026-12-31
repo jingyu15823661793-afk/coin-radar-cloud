@@ -1,17 +1,6 @@
 {
- "cursor": 1798693243,
+ "cursor": 1798693596,
  "pending": {
-  "CwLqCB62BDu51gRzQdRPycshTmocvREUKoPvrmApump": {
-   "mint": "CwLqCB62BDu51gRzQdRPycshTmocvREUKoPvrmApump",
-   "created": 1798691560,
-   "ts": 1798692471,
-   "grad": 911,
-   "same_second": false,
-   "symbol": "ALONEEZER",
-   "name": "Ebaneezer ALON",
-   "added": 1798692698,
-   "retry": 2
-  },
   "Bb4YKuBCHPhZU6uoqUCd9MxGe71BhVgZCJwKEDKppump": {
    "mint": "Bb4YKuBCHPhZU6uoqUCd9MxGe71BhVgZCJwKEDKppump",
    "created": 1798692220,
@@ -21,7 +10,7 @@
    "symbol": "sol",
    "name": "goku coin",
    "added": 1798693028,
-   "retry": 1
+   "retry": 2
   },
   "7GyF74chM5ziBaXoExDVe8ZpSkBVKprFs8RHrERppump": {
    "mint": "7GyF74chM5ziBaXoExDVe8ZpSkBVKprFs8RHrERppump",
@@ -31,7 +20,18 @@
    "same_second": false,
    "symbol": "$GOAT",
    "name": "goat coin",
-   "added": 1798693296
+   "added": 1798693296,
+   "retry": 1
+  },
+  "A95Zsd6QtuEjHMbX1RzAAcYsyt4uUhCnbLkp5xWjpump": {
+   "mint": "A95Zsd6QtuEjHMbX1RzAAcYsyt4uUhCnbLkp5xWjpump",
+   "created": 1798687858,
+   "ts": 1798693596,
+   "grad": 5738,
+   "same_second": false,
+   "symbol": "MEOW",
+   "name": "Book of Meow",
+   "added": 1798693601
   }
  },
  "seen": {
@@ -568,12 +568,13 @@
   "5SBq81zZ8tuqUuPvDVCqv13dwdJ3QM23pbPFobiBpump": 1798693028,
   "3eshZPBKD8RKK3pxX33L9LM6zTnLZWxBcRhEDkMZpump": 1798693028,
   "6jdFGPxiq5pB9v8D7Kc3nJqjcwbyiLZosuf1iBwtjYDp": 1798693296,
-  "EZdJAzM38v7YaeJZCPpkVojpiSorJ28kuh77AEieoLRL": 1798693296
+  "EZdJAzM38v7YaeJZCPpkVojpiSorJ28kuh77AEieoLRL": 1798693296,
+  "CwLqCB62BDu51gRzQdRPycshTmocvREUKoPvrmApump": 1798693601
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 565,
-  "slow": 204,
+  "events": 566,
+  "slow": 205,
   "hits": 1,
   "hits_list": [
    {
@@ -591,8 +592,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 226,
-   "last_ms": 1798693260000
+   "bars": 229,
+   "last_ms": 1798693500000
   }
  }
 }
