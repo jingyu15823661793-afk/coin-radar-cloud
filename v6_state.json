@@ -1,17 +1,6 @@
 {
- "cursor": 1798693596,
+ "cursor": 1798693860,
  "pending": {
-  "Bb4YKuBCHPhZU6uoqUCd9MxGe71BhVgZCJwKEDKppump": {
-   "mint": "Bb4YKuBCHPhZU6uoqUCd9MxGe71BhVgZCJwKEDKppump",
-   "created": 1798692220,
-   "ts": 1798692742,
-   "grad": 522,
-   "same_second": false,
-   "symbol": "sol",
-   "name": "goku coin",
-   "added": 1798693028,
-   "retry": 2
-  },
   "7GyF74chM5ziBaXoExDVe8ZpSkBVKprFs8RHrERppump": {
    "mint": "7GyF74chM5ziBaXoExDVe8ZpSkBVKprFs8RHrERppump",
    "created": 1798692361,
@@ -21,7 +10,7 @@
    "symbol": "$GOAT",
    "name": "goat coin",
    "added": 1798693296,
-   "retry": 1
+   "retry": 2
   },
   "A95Zsd6QtuEjHMbX1RzAAcYsyt4uUhCnbLkp5xWjpump": {
    "mint": "A95Zsd6QtuEjHMbX1RzAAcYsyt4uUhCnbLkp5xWjpump",
@@ -32,6 +21,16 @@
    "symbol": "MEOW",
    "name": "Book of Meow",
    "added": 1798693601
+  },
+  "LXtqfXi2JntmCa5cxhF9TDJGxFtD5F7n9MK5jvepump": {
+   "mint": "LXtqfXi2JntmCa5cxhF9TDJGxFtD5F7n9MK5jvepump",
+   "created": 1798693336,
+   "ts": 1798693860,
+   "grad": 524,
+   "same_second": false,
+   "symbol": "TWO SHARES",
+   "name": "Elon's Next Gift",
+   "added": 1798693905
   }
  },
  "seen": {
@@ -569,12 +568,13 @@
   "3eshZPBKD8RKK3pxX33L9LM6zTnLZWxBcRhEDkMZpump": 1798693028,
   "6jdFGPxiq5pB9v8D7Kc3nJqjcwbyiLZosuf1iBwtjYDp": 1798693296,
   "EZdJAzM38v7YaeJZCPpkVojpiSorJ28kuh77AEieoLRL": 1798693296,
-  "CwLqCB62BDu51gRzQdRPycshTmocvREUKoPvrmApump": 1798693601
+  "CwLqCB62BDu51gRzQdRPycshTmocvREUKoPvrmApump": 1798693601,
+  "Bb4YKuBCHPhZU6uoqUCd9MxGe71BhVgZCJwKEDKppump": 1798693905
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 566,
-  "slow": 205,
+  "events": 567,
+  "slow": 206,
   "hits": 1,
   "hits_list": [
    {
@@ -592,8 +592,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 229,
-   "last_ms": 1798693500000
+   "bars": 231,
+   "last_ms": 1798693860000
   }
  }
 }
