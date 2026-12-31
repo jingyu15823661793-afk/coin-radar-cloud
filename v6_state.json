@@ -1,26 +1,15 @@
 {
- "cursor": 1798683270,
+ "cursor": 1798683706,
  "pending": {
-  "DozsicyZfQvS1VJf3PVunTWyDQVoaoBxtgwsCdt8pump": {
-   "mint": "DozsicyZfQvS1VJf3PVunTWyDQVoaoBxtgwsCdt8pump",
-   "created": 1798682116,
-   "ts": 1798682745,
-   "grad": 629,
+  "5kHvtJxFEwsCTvNPTDAy7Gpa4vrcHY8prjQSwCNvpump": {
+   "mint": "5kHvtJxFEwsCTvNPTDAy7Gpa4vrcHY8prjQSwCNvpump",
+   "created": 1798683312,
+   "ts": 1798683706,
+   "grad": 394,
    "same_second": false,
-   "symbol": "BGZ",
-   "name": "Bailey Girls",
-   "added": 1798682825,
-   "retry": 2
-  },
-  "4D9aFteDxe7p146RfzX5JyybudKN2kDHz9ZojAKSpump": {
-   "mint": "4D9aFteDxe7p146RfzX5JyybudKN2kDHz9ZojAKSpump",
-   "created": 1798681815,
-   "ts": 1798683270,
-   "grad": 1455,
-   "same_second": false,
-   "symbol": "Priv/Acc",
-   "name": "Priv/Acc",
-   "added": 1798683428
+   "symbol": "MINE",
+   "name": "Mememines",
+   "added": 1798683724
   }
  },
  "seen": {
@@ -521,12 +510,14 @@
   "3gU1cYiqQkLcAYPNqYKf4Hrg321KhiPaAfNj18vipump": 1798683143,
   "EoWGqAMuabpQEVACSrPdafAXx5c5ME9kEdg5cN4bpump": 1798683143,
   "JkyhvQU4sq5vEGVc4v4ffEyQqHxBy8NNPFuN5K4pump": 1798683428,
-  "Ht6YUSsVQdd3vfMXBPXETAPJB57JhhgYStXhg4YTpump": 1798683428
+  "Ht6YUSsVQdd3vfMXBPXETAPJB57JhhgYStXhg4YTpump": 1798683428,
+  "DozsicyZfQvS1VJf3PVunTWyDQVoaoBxtgwsCdt8pump": 1798683724,
+  "4D9aFteDxe7p146RfzX5JyybudKN2kDHz9ZojAKSpump": 1798683724
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 478,
-  "slow": 167,
+  "events": 482,
+  "slow": 168,
   "hits": 1,
   "hits_list": [
    {
@@ -544,8 +535,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 161,
-   "last_ms": 1798683360000
+   "bars": 164,
+   "last_ms": 1798683600000
   }
  }
 }
