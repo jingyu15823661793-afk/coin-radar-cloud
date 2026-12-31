@@ -1,44 +1,27 @@
 {
- "checked_at": 1798732667,
- "checked_cn": "12-31 23:57",
+ "checked_at": 1798732973,
+ "checked_cn": "01-01 00:02",
  "mode": "live",
- "cursor": 1798732648,
+ "cursor": 1798732702,
  "pending": 60,
  "waiting": 59,
- "recon_today": 3004,
+ "recon_today": 45,
  "tracking": 2,
- "today_events": 902,
- "today_slow": 342,
- "today_hits": 1,
- "today_hits_list": [
-  {
-   "mint": "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump",
-   "symbol": "CRYPTOK",
-   "mcap_g5": 116464.51,
-   "ts": 1798672955
-  }
- ],
- "shadow_today": 2,
- "shadow_hits_today": 1,
- "shadow_pass_list": [
-  {
-   "mint": "5YsFn3NgHDDmCPsxRaQUEzDMe5aRPyXbjQk1atjDQZdh",
-   "symbol": "TENEO",
-   "mcap_g5": 3240.29,
-   "bundle": 0.387841,
-   "buyers10s": 19,
-   "ts": 1798717348,
-   "fix": true
-  }
- ],
+ "today_events": 1,
+ "today_slow": 1,
+ "today_hits": 0,
+ "today_hits_list": [],
+ "shadow_today": 0,
+ "shadow_hits_today": 0,
+ "shadow_pass_list": [],
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
  "near_waiting": 150,
- "near_today": 208,
- "near_done_today": 58,
+ "near_today": 1,
+ "near_done_today": 1,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
- "near_watch_waiting": 9,
- "near_pushed_today": 2,
+ "near_watch_waiting": 10,
+ "near_pushed_today": 0,
  "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信，每日上限3条",
  "rule": "same_second=false & graduated_after_s>=300 & mcap@grad+300s>=100000"
 }
