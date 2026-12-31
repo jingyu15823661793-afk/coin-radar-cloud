@@ -1,5 +1,5 @@
 {
- "cursor": 1798697002,
+ "cursor": 1798698030,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -22,8 +22,66 @@
    "symbol": "EVIL",
    "name": "EVILcoin",
    "added": 1798696894,
+   "retry": 2,
+   "next": 1798699904
+  },
+  "6Hk8DBCo4XBVBVQSCcLEDZfTqU6bRdP6GxL5pVtVpump": {
+   "mint": "6Hk8DBCo4XBVBVQSCcLEDZfTqU6bRdP6GxL5pVtVpump",
+   "created": 1798696984,
+   "ts": 1798698030,
+   "grad": 1046,
+   "same_second": false,
+   "symbol": "faucet",
+   "name": "self-replicating faucet",
+   "added": 1798698104
+  },
+  "AeDA5LF8n2pw6gVzjN89xwS25ZeaqbcfH7LxatyWpump": {
+   "mint": "AeDA5LF8n2pw6gVzjN89xwS25ZeaqbcfH7LxatyWpump",
+   "created": 1797806610,
+   "ts": 1798695032,
+   "grad": 888422,
+   "same_second": false,
+   "symbol": "",
+   "name": "",
+   "added": 1798698104,
    "retry": 1,
-   "next": 1798697821
+   "next": 1798698704
+  },
+  "DkJsaEfuZbZtsfR8LqkN9ShJsisikiMUtJhjPLZypump": {
+   "mint": "DkJsaEfuZbZtsfR8LqkN9ShJsisikiMUtJhjPLZypump",
+   "created": 1795923215,
+   "ts": 1798695090,
+   "grad": 2771875,
+   "same_second": false,
+   "symbol": "",
+   "name": "",
+   "added": 1798698104,
+   "retry": 1,
+   "next": 1798698704
+  },
+  "9GCdik3vooAvmCzmxN67FQojxo1eUDKjSScgyNnWpump": {
+   "mint": "9GCdik3vooAvmCzmxN67FQojxo1eUDKjSScgyNnWpump",
+   "created": 1797832991,
+   "ts": 1798695138,
+   "grad": 862147,
+   "same_second": false,
+   "symbol": "",
+   "name": "",
+   "added": 1798698104,
+   "retry": 1,
+   "next": 1798698704
+  },
+  "HeopnBMzG1T6WWDrTQu1P4jP2645TeNCCadb7npmpump": {
+   "mint": "HeopnBMzG1T6WWDrTQu1P4jP2645TeNCCadb7npmpump",
+   "created": 1795582888,
+   "ts": 1798695694,
+   "grad": 3112806,
+   "same_second": false,
+   "symbol": "",
+   "name": "",
+   "added": 1798698104,
+   "retry": 1,
+   "next": 1798698704
   }
  },
  "seen": {
@@ -576,8 +634,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 590,
-  "slow": 215,
+  "events": 596,
+  "slow": 220,
   "hits": 1,
   "hits_list": [
    {
@@ -587,7 +645,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 206
+  "recon": 245
  },
  "track": {
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
@@ -596,8 +654,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 245,
-   "last_ms": 1798697280000
+   "bars": 246,
+   "last_ms": 1798698000000
   }
  }
 }
