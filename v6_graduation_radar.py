@@ -36,6 +36,14 @@
   齐了追加一条 fix=true 的重判记录到 v6_shadow.jsonl（真通过则补进 24h 跟踪）；每轮还会
   从 v6_shadow.jsonl 自愈找回 6h 内未补过的 NA 记录（state 丢了也能补）。
 
+规则N（被挡近线档观察，2026-12-31 用户要"持续观察"）：只记不推、不占微信额度。
+  任何慢毕业币测完第 5 分钟市值后，若没到 10 万门槛但落在 $10,000~$100,000（近线档），
+  立刻往 v6_near.jsonl 记一条 near（含 bundle/买家数等特征，缺的到结题时再查日名单补上），
+  并进 state["near"] 队列；等它入场满 24 小时（+10 分钟缓冲）后抓 24 小时 5 分钟 K 线，
+  算出这一档的真实成绩（峰值几倍、30分/2h/6h/24h 各跌到几倍、最低几倍、最后几倍），
+  追加一条 near_done 记录后出队。抓不到 K 线就退避重试（15分/1h/3h/6h），用尽记 near_nodata。
+  目的：攒 2~3 周真实数据，再决定"被挡的好币"值不值得另外开规则拉进来。
+
 用法：
   python v6_graduation_radar.py --shadow   # 影子：只记账不推送（默认，workflow 现在跑这个）
   python v6_graduation_radar.py --live     # 真推（还需环境变量 V6_PUSH_ENABLED=1）
@@ -78,6 +86,13 @@ B_MCAP_MIN, B_MCAP_MAX = 3000.0, 8000.0   # 毕业后第 5 分钟市值 $3,000~8
 B_BUNDLE_MIN, B_BUNDLE_MAX = 0.2, 0.4     # bundle 0.2~0.4
 B_BUYERS_MIN, B_BUYERS_MAX = 5, 20        # 前 10 秒买家数 5~20（5 <= n < 20）
 SHADOW_FIX_TTL = 6 * 3600                 # 影子待补字段最长等 6 小时（日名单约 25 分钟齐）
+
+# 规则N（被挡近线档观察，只记不推；2026-12-31 用户要"持续观察"）
+NEAR_LOG = os.path.join(BASE_DIR, "v6_near.jsonl")   # 规则N记录：near=进档留档，near_done=24h后回算，near_nodata=抓不到K线
+NEAR_MCAP_MIN, NEAR_MCAP_MAX = 10000.0, 100000.0     # 第5分钟市值 $10,000~$100,000（不够10万门槛但接近）
+NEAR_HORIZON = 24 * 3600                  # 入场后观察 24 小时
+NEAR_GRACE = 600                          # 满 24h 后再等 10 分钟让 K 线落稳
+NEAR_RETRY = [900, 3600, 10800, 21600]    # 抓不到 K 线时的重试间隔：15分/1小时/3小时/6小时
 
 TZ = datetime.timezone(datetime.timedelta(hours=8))
 
@@ -549,6 +564,124 @@ def update_tracks(st, now, dry):
     return len(track)
 
 
+# ---------------------------------------------------------------- 2d) 规则N：被挡近线档 24h 回算
+def fetch_bars5(mint, frm, to):
+    """取 [frm, to] 的 5 分钟 K（升序）与 sol_usd。单窗最多 480 分钟，24h 约 3 次请求。"""
+    out = {}
+    sol = None
+    cur = int(frm)
+    to = int(to)
+    while cur < to:
+        end = min(cur + 480 * 60, to)
+        d = hget_retry("%s/candles/%s.json?res=5m&from=%d&to=%d" % (URL, mint, cur, end))
+        if d and d.get("sol_usd"):
+            try:
+                sol = float(d["sol_usd"])
+            except Exception:
+                pass
+        cs = (d or {}).get("candles") or []
+        for c in cs:
+            if c and len(c) >= 5 and c[4] is not None:
+                out[int(c[0]) // 1000] = c
+        if cs:
+            nxt = int(cs[-1][0]) // 1000 + 300
+            cur = max(nxt, cur + 300)
+        else:
+            cur = end
+    return [out[k] for k in sorted(out)], sol
+
+
+def update_near(st, now, dry):
+    """规则N：对 state["near"] 里到期的币抓 24h 5分钟K线，算真实成绩后出队。
+    返回 (还在观察的数量, 本轮新产生的记录列表)。记录：near_done / near_nodata。"""
+    near = st.get("near") or {}
+    out = []
+    if not near:
+        return 0, out
+    for mint, n in list(near.items()):
+        due = int(n.get("due") or 0) + NEAR_GRACE
+        if now < due or now < int(n.get("next") or 0):
+            continue
+        entry = int(n.get("entry_ts") or 0)
+        sentry = float(n.get("mcap_g5") or 0)
+        bars, sol = fetch_bars5(mint, entry, entry + NEAR_HORIZON)
+        hi = hi_ts = lo = None
+        k = float(sol) * 1e9 if sol else 0.0
+        if bars and k > 0:
+            for c in bars:
+                ts = int(c[0]) // 1000
+                if ts < entry - 300 or ts > entry + NEAR_HORIZON:
+                    continue
+                try:
+                    h = float(c[2]) * k
+                    l = float(c[3]) * k
+                except Exception:
+                    continue
+                if h > 0 and (hi is None or h > hi):
+                    hi, hi_ts = h, ts
+                if l > 0 and (lo is None or l < lo):
+                    lo = l
+        if hi is None or sentry <= 0:
+            n["tries"] = int(n.get("tries") or 0) + 1
+            if n["tries"] > len(NEAR_RETRY):
+                near.pop(mint, None)
+                out.append({"type": "near_nodata", "ts": now, "iso": bj(now), "mint": mint,
+                            "symbol": n.get("sym") or "", "mcap_g5": n.get("mcap_g5"),
+                            "tries": n["tries"], "reason": "no_candle"})
+                print("[v6][near] %s %s 24h后仍抓不到K线 → 记无数据" % (mint[:8], n.get("sym") or "?"), flush=True)
+            else:
+                dly = NEAR_RETRY[n["tries"] - 1]
+                n["next"] = now + dly
+                print("[v6][near] %s %s 到期但抓不到K线，第 %d 次重试排到 %ds 后" % (
+                    mint[:8], n.get("sym") or "?", n["tries"], dly), flush=True)
+            continue
+
+        def at(t):
+            pick = None
+            for c in bars:
+                if int(c[0]) // 1000 <= t:
+                    pick = c
+            if pick is None:
+                return None
+            try:
+                return float(pick[4]) * k
+            except Exception:
+                return None
+
+        def mul(v):
+            return round(v / sentry, 3) if v and sentry else None
+
+        lu = None
+        try:
+            lu = lookup_early(mint, int(n.get("graduated_at") or 0))
+        except Exception:
+            lu = None
+        lu = lu or {}
+        bundle = n.get("bundle") if n.get("bundle") is not None else lu.get("bundle")
+        buyers = n.get("buyers10s") if n.get("buyers10s") is not None else lu.get("buyers10s")
+        top = n.get("top") if n.get("top") is not None else lu.get("top")
+        rec = {
+            "type": "near_done", "ts": now, "iso": bj(now), "mint": mint,
+            "symbol": n.get("sym") or "", "entry_ts": entry, "entry_iso": bj(entry),
+            "graduated_at": n.get("graduated_at"), "grad_after_s": n.get("grad_after_s"),
+            "mcap_g5": round(sentry, 2),
+            "bundle": bundle, "buyers10s": buyers, "top": top,
+            "peak_mcap": round(hi, 2), "peak_ts": hi_ts, "peak_iso": bj(hi_ts), "peak_mult": mul(hi),
+            "low_mult": mul(lo),
+            "m30": mul(at(entry + 1800)), "h2": mul(at(entry + 7200)),
+            "h6": mul(at(entry + 21600)), "h24": mul(at(entry + 86400)),
+            "last_ts": int(bars[-1][0]) // 1000, "last_mult": mul(at(bars[-1][0] // 1000)),
+            "bars": len(bars),
+        }
+        near.pop(mint, None)
+        out.append(rec)
+        print("[v6][near] %s %s mcap5=%s 峰值 %sx（%s） 30m %s 2h %s 6h %s 24h %s" % (
+            mint[:8], rec["symbol"] or "?", money(sentry), rec["peak_mult"], rec["peak_iso"],
+            rec["m30"], rec["h2"], rec["h6"], rec["h24"]), flush=True)
+    st["near"] = near
+    return len(near), out
+
+
 # ---------------------------------------------------------------- 3) 推送
 def build_push(p, mcap):
     sym = p.get("symbol") or (p.get("mint") or "?")[:6]
@@ -590,6 +723,7 @@ def main():
     st.setdefault("stat", {})
     st.setdefault("track", {})
     st.setdefault("shadow_fix", {})
+    st.setdefault("near", {})
 
     # 日常滚动
     st["seen"] = {m: t for m, t in st["seen"].items() if now - int(t) < SEEN_TTL}
@@ -632,6 +766,7 @@ def main():
     # 2) 到期（毕业后 5 分钟）的币逐个测市值
     hits = []
     shadow_recs = []
+    near_new = []
     for mint, p in list(st["pending"].items()):
         target = int(p["ts"]) + GRAD_PLUS_S
         if now < target + 20 or now < int(p.get("next") or 0):
@@ -715,6 +850,23 @@ def main():
                     mint[:8], rec["symbol"] or "?", p.get("grad"), money(mcap),
                     srec["bundle"], srec["buyers10s"], "PASS" if srec["pass"] else "-",
                     ",".join(srec["fail"])), flush=True)
+        # 规则N（被挡近线档观察，只记不推）：10k<=mcap5<100k 留档，24h 后回算真实峰值
+        if (not hit) and (NEAR_MCAP_MIN <= mcap < NEAR_MCAP_MAX) and (mint not in st["near"]):
+            near_new.append({
+                "type": "near", "ts": now, "iso": bj(now), "mint": mint,
+                "symbol": rec["symbol"], "name": rec["name"],
+                "created": rec["created"], "graduated_at": rec["graduated_at"],
+                "grad_after_s": rec["grad_after_s"], "mcap_g5": rec["mcap_g5"],
+                "bundle": p.get("bundle"), "buyers10s": p.get("buyers10s"), "top": p.get("top"),
+            })
+            entry_ts = int(p.get("ts") or 0) + GRAD_PLUS_S
+            st["near"][mint] = {
+                "mint": mint, "sym": rec["symbol"] or "", "entry_ts": entry_ts,
+                "mcap_g5": rec["mcap_g5"], "graduated_at": p.get("ts"),
+                "grad_after_s": rec.get("grad_after_s"),
+                "due": entry_ts + NEAR_HORIZON, "added": now, "tries": 0,
+                "bundle": p.get("bundle"), "buyers10s": p.get("buyers10s"), "top": p.get("top"),
+            }
         if not dry:
             with open(LOG, "a", encoding="utf-8") as f:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -746,12 +898,19 @@ def main():
     if n_track:
         print("[v6] 跟踪中 %d 个命中币的 24h 路径" % n_track, flush=True)
 
+    # 3c) 规则N：被挡近线档到期回算（24h 5分钟K线）
+    n_near_wait, near_done_recs = update_near(st, now, dry)
+    if not dry:
+        for nrec in near_new + near_done_recs:
+            with open(NEAR_LOG, "a", encoding="utf-8") as f:
+                f.write(json.dumps(nrec, ensure_ascii=False) + "\n")
+
     # 4) 状态落盘
     day = datetime.datetime.fromtimestamp(now, TZ).strftime("%Y-%m-%d")
     stat = st.get("stat") or {}
     if stat.get("day") != day:
         stat = {"day": day, "events": 0, "slow": 0, "hits": 0, "hits_list": [], "recon": 0,
-                "shadow": 0, "shadow_hits": 0, "shadow_list": []}
+                "shadow": 0, "shadow_hits": 0, "shadow_list": [], "near": 0, "near_done": 0}
     stat["events"] = int(stat.get("events", 0)) + n_new
     stat["slow"] = int(stat.get("slow", 0)) + n_slow
     stat["recon"] = int(stat.get("recon", 0)) + n_recon
@@ -772,6 +931,9 @@ def main():
             stat["shadow_list"] = (stat.get("shadow_list") or [])[-20:] + [{
                 "mint": srec["mint"], "symbol": srec["symbol"], "mcap_g5": srec["mcap_g5"],
                 "bundle": srec["bundle"], "buyers10s": srec["buyers10s"], "ts": now, "fix": True}]
+    stat["near"] = int(stat.get("near", 0)) + len(near_new)
+    stat["near_done"] = int(stat.get("near_done", 0)) + sum(
+        1 for r in near_done_recs if r.get("type") == "near_done")
     st["stat"] = stat
     if not dry:
         save_json(STATE, st)
@@ -793,11 +955,16 @@ def main():
             "shadow_pass_list": stat.get("shadow_list") or [],
             "shadow_fix_waiting": len(st.get("shadow_fix") or {}),
             "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
+            "near_waiting": len(st.get("near") or {}),
+            "near_today": stat.get("near", 0),
+            "near_done_today": stat.get("near_done", 0),
+            "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
             "rule": "same_second=false & graduated_after_s>=300 & mcap@grad+300s>=100000",
         })
-    print("[v6] 事件 %d（慢毕业 %d，日名单回扫 +%d） 待评测 %d 命中 %d 今日命中 %d 影子补字段 %d（待补 %d）" %
+    print("[v6] 事件 %d（慢毕业 %d，日名单回扫 +%d） 待评测 %d 命中 %d 今日命中 %d 影子补字段 %d（待补 %d） 近线观察 %d（今日+%d 回算%d）" %
           (n_new, n_slow, n_recon, len(st["pending"]), len(hits), stat.get("hits", 0),
-           len(shadow_fix_recs), len(st.get("shadow_fix") or {})), flush=True)
+           len(shadow_fix_recs), len(st.get("shadow_fix") or {}), n_near_wait,
+           len(near_new), sum(1 for r in near_done_recs if r.get("type") == "near_done")), flush=True)
 
 
 if __name__ == "__main__":
