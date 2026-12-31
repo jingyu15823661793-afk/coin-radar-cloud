@@ -1,5 +1,5 @@
 {
- "cursor": 1798718938,
+ "cursor": 1798719373,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -217,8 +217,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798716091,
-   "retry": 2,
-   "next": 1798719148
+   "retry": 3,
+   "next": 1798726600
   },
   "D2vZrEP9kTND8d9rodML8tfgQoKoRv6ekjLud6QBpump": {
    "mint": "D2vZrEP9kTND8d9rodML8tfgQoKoRv6ekjLud6QBpump",
@@ -232,8 +232,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798716419,
-   "retry": 2,
-   "next": 1798719148
+   "retry": 3,
+   "next": 1798726600
   },
   "EYUCQbq3LTRXqXcvxLBWVSM1crLAq1Bz45H83MyjmdHo": {
    "mint": "EYUCQbq3LTRXqXcvxLBWVSM1crLAq1Bz45H83MyjmdHo",
@@ -262,8 +262,34 @@
    "buyers10s": null,
    "top": null,
    "added": 1798718205,
-   "retry": 1,
-   "next": 1798719116
+   "retry": 2,
+   "next": 1798721200
+  },
+  "5EhtvHrCDcnvKDQNAjuLpR7vETabATV3F5a4kUqWpump": {
+   "mint": "5EhtvHrCDcnvKDQNAjuLpR7vETabATV3F5a4kUqWpump",
+   "created": 1798718674,
+   "ts": 1798719302,
+   "grad": 628,
+   "same_second": false,
+   "symbol": "HODL",
+   "name": "Hold On for Dear Life",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798719400
+  },
+  "9kotSH7PqAj5vFHCupuF7hC4x5WCCAxB2GqUG7tPpump": {
+   "mint": "9kotSH7PqAj5vFHCupuF7hC4x5WCCAxB2GqUG7tPpump",
+   "created": 1798699176,
+   "ts": 1798719302,
+   "grad": 20126,
+   "same_second": false,
+   "symbol": "solana",
+   "name": "KEVIN",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798719400
   }
  },
  "seen": {
@@ -853,8 +879,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 739,
-  "slow": 270,
+  "events": 743,
+  "slow": 272,
   "hits": 1,
   "hits_list": [
    {
@@ -864,7 +890,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1503,
+  "recon": 1517,
   "shadow": 2,
   "shadow_hits": 1,
   "shadow_list": [
@@ -886,8 +912,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 326,
-   "last_ms": 1798718220000
+   "bars": 328,
+   "last_ms": 1798719300000
   },
   "5YsFn3NgHDDmCPsxRaQUEzDMe5aRPyXbjQk1atjDQZdh": {
    "sym": "TENEO",
