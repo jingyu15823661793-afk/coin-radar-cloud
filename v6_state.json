@@ -1,5 +1,5 @@
 {
- "cursor": 1798722756,
+ "cursor": 1798723221,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -325,19 +325,6 @@
    "retry": 1,
    "next": 1798723635
   },
-  "DwEhVyFHd5kDgsbxixHArpbf4mqjXEWeADSUSZMrtP6G": {
-   "mint": "DwEhVyFHd5kDgsbxixHArpbf4mqjXEWeADSUSZMrtP6G",
-   "created": 1798722105,
-   "ts": 1798722756,
-   "grad": 651,
-   "same_second": false,
-   "symbol": "fomo",
-   "name": "Fomofamily | Official Team",
-   "bundle": null,
-   "buyers10s": null,
-   "top": null,
-   "added": 1798723035
-  },
   "AxQ2Yk7HiHeZvsN8LfE5VdEA6nTobcGKVqPsV1Twpump": {
    "mint": "AxQ2Yk7HiHeZvsN8LfE5VdEA6nTobcGKVqPsV1Twpump",
    "created": 1798083446,
@@ -367,6 +354,19 @@
    "added": 1798723035,
    "retry": 1,
    "next": 1798723635
+  },
+  "AVSQruQzj8rnvHrSo4yPyMyThcLuHkKeoXCHys3xpump": {
+   "mint": "AVSQruQzj8rnvHrSo4yPyMyThcLuHkKeoXCHys3xpump",
+   "created": 1798722707,
+   "ts": 1798723221,
+   "grad": 514,
+   "same_second": false,
+   "symbol": "sol",
+   "name": "superape",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798723298
   }
  },
  "seen": {
@@ -966,12 +966,13 @@
   "Db3pBw3NMjVfFp6AvohyUsdj9RHv1vqy5BAVTARbpump": 1798723035,
   "8edjQtriEL8fTMEzd8277na9ALVR9WQW6in3F2JynAf2": 1798723035,
   "9NrMdM3QYk4BG2fzXGQF5DdLBwUUXFPCifaCNAtrkACZ": 1798723035,
-  "3hJH8gEaRnJ8upMUW9x9BdCbDp7FYYoDAMEhdmsopump": 1798723035
+  "3hJH8gEaRnJ8upMUW9x9BdCbDp7FYYoDAMEhdmsopump": 1798723035,
+  "DwEhVyFHd5kDgsbxixHArpbf4mqjXEWeADSUSZMrtP6G": 1798723298
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 780,
-  "slow": 291,
+  "events": 782,
+  "slow": 292,
   "hits": 1,
   "hits_list": [
    {
@@ -981,7 +982,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1730,
+  "recon": 1757,
   "shadow": 2,
   "shadow_hits": 1,
   "shadow_list": [
@@ -995,7 +996,7 @@
     "fix": true
    }
   ],
-  "near": 194,
+  "near": 195,
   "near_done": 51
  },
  "track": {
@@ -3020,6 +3021,20 @@
    "grad_after_s": 1111,
    "due": 1798809051,
    "added": 1798723035,
+   "tries": 0,
+   "bundle": null,
+   "buyers10s": null,
+   "top": null
+  },
+  "DwEhVyFHd5kDgsbxixHArpbf4mqjXEWeADSUSZMrtP6G": {
+   "mint": "DwEhVyFHd5kDgsbxixHArpbf4mqjXEWeADSUSZMrtP6G",
+   "sym": "fomo",
+   "entry_ts": 1798723056,
+   "mcap_g5": 21990.29,
+   "graduated_at": 1798722756,
+   "grad_after_s": 651,
+   "due": 1798809456,
+   "added": 1798723298,
    "tries": 0,
    "bundle": null,
    "buyers10s": null,
