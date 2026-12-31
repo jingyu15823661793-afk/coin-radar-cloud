@@ -1,5 +1,5 @@
 {
- "cursor": 1798689141,
+ "cursor": 1798689458,
  "pending": {
   "Gyve4B62sC2dKvpscEN2uRiAcSkuTrSzeAZdxf2Ppump": {
    "mint": "Gyve4B62sC2dKvpscEN2uRiAcSkuTrSzeAZdxf2Ppump",
@@ -10,7 +10,7 @@
    "symbol": "FCR",
    "name": "Federal Crypto Reserve 🔥🔥",
    "added": 1798688880,
-   "retry": 1
+   "retry": 2
   },
   "2bziTHwb7NA9Pg8TgF24WaXBtQ66vaG1uK9UzjHSpump": {
    "mint": "2bziTHwb7NA9Pg8TgF24WaXBtQ66vaG1uK9UzjHSpump",
@@ -21,27 +21,7 @@
    "symbol": "FCR",
    "name": "Federal Crypto Reserve 🔥🔥",
    "added": 1798688880,
-   "retry": 1
-  },
-  "FEuQjW1HYZ3Bb5Ud1Ha5q5yhLbfY86frtQzJQ8zcn8i5": {
-   "mint": "FEuQjW1HYZ3Bb5Ud1Ha5q5yhLbfY86frtQzJQ8zcn8i5",
-   "created": 1798688480,
-   "ts": 1798688855,
-   "grad": 375,
-   "same_second": false,
-   "symbol": "マイロ",
-   "name": "Milo",
-   "added": 1798688880
-  },
-  "4QLp1i6xyEZAC5Qsqm2mH6vqZDQZrs7ZPcJxSKvSpump": {
-   "mint": "4QLp1i6xyEZAC5Qsqm2mH6vqZDQZrs7ZPcJxSKvSpump",
-   "created": 1798685608,
-   "ts": 1798688913,
-   "grad": 3305,
-   "same_second": false,
-   "symbol": "BAGMAX",
-   "name": "Bagmax",
-   "added": 1798689172
+   "retry": 2
   },
   "DUU1LvhnNN6DXdT5WwU8Twk9RV7xmVD2n96rH2qtpump": {
    "mint": "DUU1LvhnNN6DXdT5WwU8Twk9RV7xmVD2n96rH2qtpump",
@@ -51,17 +31,28 @@
    "same_second": false,
    "symbol": "meeh",
    "name": "holy cow ",
-   "added": 1798689172
+   "added": 1798689172,
+   "retry": 1
   },
-  "23XgGKqjxoz67LdvFTLv8KR7wuESsssE67gZpBpZpump": {
-   "mint": "23XgGKqjxoz67LdvFTLv8KR7wuESsssE67gZpBpZpump",
-   "created": 1798688812,
-   "ts": 1798689141,
-   "grad": 329,
+  "HhvUio4ogDrfGZWfokBQXCLTzgTPrStwMaGvfFDzpump": {
+   "mint": "HhvUio4ogDrfGZWfokBQXCLTzgTPrStwMaGvfFDzpump",
+   "created": 1798684313,
+   "ts": 1798689243,
+   "grad": 4930,
    "same_second": false,
-   "symbol": "MILO",
-   "name": "Milocoin",
-   "added": 1798689172
+   "symbol": "DOTY",
+   "name": "DuoOfTheYear",
+   "added": 1798689471
+  },
+  "BJgsbHx6ZZAnfpq1FUC1ohyeuNdRgsqFe4BhCHcTpump": {
+   "mint": "BJgsbHx6ZZAnfpq1FUC1ohyeuNdRgsqFe4BhCHcTpump",
+   "created": 1798688560,
+   "ts": 1798689458,
+   "grad": 898,
+   "same_second": false,
+   "symbol": "Al",
+   "name": "Call Me Al",
+   "added": 1798689471
   }
  },
  "seen": {
@@ -578,12 +569,15 @@
   "HSVdrcf4nsUuGKgP1Bds7dwtqQSU2UBwru3yi674pump": 1798687014,
   "Go3mUzAgxkEdg3nBaxn44HPzKScXL59oP6YrcNBMpump": 1798687921,
   "4yv9iMed1ezoXkfVpvmpocZjHkz4HTEVFT8yg8bbJdHt": 1798688275,
-  "82vDw51LJra5AdPA4LZcLJT9gwrLWrokW715n83GPkSW": 1798688572
+  "82vDw51LJra5AdPA4LZcLJT9gwrLWrokW715n83GPkSW": 1798688572,
+  "FEuQjW1HYZ3Bb5Ud1Ha5q5yhLbfY86frtQzJQ8zcn8i5": 1798689471,
+  "4QLp1i6xyEZAC5Qsqm2mH6vqZDQZrs7ZPcJxSKvSpump": 1798689471,
+  "23XgGKqjxoz67LdvFTLv8KR7wuESsssE67gZpBpZpump": 1798689471
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 524,
-  "slow": 187,
+  "events": 529,
+  "slow": 189,
   "hits": 1,
   "hits_list": [
    {
@@ -601,8 +595,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 200,
-   "last_ms": 1798688580000
+   "bars": 201,
+   "last_ms": 1798689300000
   }
  }
 }
