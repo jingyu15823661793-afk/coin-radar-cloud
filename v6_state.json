@@ -1,15 +1,15 @@
 {
- "cursor": 1798680539,
+ "cursor": 1798680912,
  "pending": {
-  "7foePXjsyhza3BQZSA1mKaxTdB9ZWQXJcHTRtHt5pump": {
-   "mint": "7foePXjsyhza3BQZSA1mKaxTdB9ZWQXJcHTRtHt5pump",
-   "created": 1798679766,
-   "ts": 1798680515,
-   "grad": 749,
+  "6sEZY5wxHqs6qE4TygpvVUD6eMs7wNdH73PovzfNxtnZ": {
+   "mint": "6sEZY5wxHqs6qE4TygpvVUD6eMs7wNdH73PovzfNxtnZ",
+   "created": 1798680313,
+   "ts": 1798680912,
+   "grad": 599,
    "same_second": false,
-   "symbol": "ROOM",
-   "name": "retire off one memecoin",
-   "added": 1798680742
+   "symbol": "Anthropig",
+   "name": "Anthropig",
+   "added": 1798681042
   }
  },
  "seen": {
@@ -499,12 +499,13 @@
   "WkoPpJWMB8V4TwTqg2G3g71VdanaqgGKnRgZRzrRXNN": 1798678954,
   "GzXReQbtjW7bVpEND2dwNj8T4bZYfYUs3Hz7Lemspump": 1798679533,
   "nrfVTkgJy96HSDqSLk1Sv6AB5fMURDYVUW3W3h5pump": 1798679847,
-  "2DQEKuW4UqKpZmyCWUaYX6HUt8A4UrmGMSiW8NcEpump": 1798680134
+  "2DQEKuW4UqKpZmyCWUaYX6HUt8A4UrmGMSiW8NcEpump": 1798680134,
+  "7foePXjsyhza3BQZSA1mKaxTdB9ZWQXJcHTRtHt5pump": 1798681042
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 447,
-  "slow": 155,
+  "events": 449,
+  "slow": 156,
   "hits": 1,
   "hits_list": [
    {
@@ -522,8 +523,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 517,
-   "last_ms": 1798680300000
+   "bars": 518,
+   "last_ms": 1798680840000
   },
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
    "sym": "CRYPTOK",
@@ -531,8 +532,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 131,
-   "last_ms": 1798680660000
+   "bars": 136,
+   "last_ms": 1798680960000
   }
  }
 }
