@@ -1,5 +1,5 @@
 {
- "cursor": 1798692664,
+ "cursor": 1798692970,
  "pending": {
   "6jdFGPxiq5pB9v8D7Kc3nJqjcwbyiLZosuf1iBwtjYDp": {
    "mint": "6jdFGPxiq5pB9v8D7Kc3nJqjcwbyiLZosuf1iBwtjYDp",
@@ -10,7 +10,7 @@
    "symbol": "MRVY",
    "name": "MORIVY",
    "added": 1798692387,
-   "retry": 1
+   "retry": 2
   },
   "CwLqCB62BDu51gRzQdRPycshTmocvREUKoPvrmApump": {
    "mint": "CwLqCB62BDu51gRzQdRPycshTmocvREUKoPvrmApump",
@@ -20,27 +20,28 @@
    "same_second": false,
    "symbol": "ALONEEZER",
    "name": "Ebaneezer ALON",
-   "added": 1798692698
+   "added": 1798692698,
+   "retry": 1
   },
-  "5SBq81zZ8tuqUuPvDVCqv13dwdJ3QM23pbPFobiBpump": {
-   "mint": "5SBq81zZ8tuqUuPvDVCqv13dwdJ3QM23pbPFobiBpump",
-   "created": 1798688223,
-   "ts": 1798692474,
-   "grad": 4251,
+  "Bb4YKuBCHPhZU6uoqUCd9MxGe71BhVgZCJwKEDKppump": {
+   "mint": "Bb4YKuBCHPhZU6uoqUCd9MxGe71BhVgZCJwKEDKppump",
+   "created": 1798692220,
+   "ts": 1798692742,
+   "grad": 522,
    "same_second": false,
-   "symbol": "Stilt",
-   "name": "Stilt",
-   "added": 1798692698
+   "symbol": "sol",
+   "name": "goku coin",
+   "added": 1798693028
   },
-  "3eshZPBKD8RKK3pxX33L9LM6zTnLZWxBcRhEDkMZpump": {
-   "mint": "3eshZPBKD8RKK3pxX33L9LM6zTnLZWxBcRhEDkMZpump",
-   "created": 1798676640,
-   "ts": 1798692664,
-   "grad": 16024,
+  "EZdJAzM38v7YaeJZCPpkVojpiSorJ28kuh77AEieoLRL": {
+   "mint": "EZdJAzM38v7YaeJZCPpkVojpiSorJ28kuh77AEieoLRL",
+   "created": 1798664727,
+   "ts": 1798692970,
+   "grad": 28243,
    "same_second": false,
-   "symbol": "LACK",
-   "name": "Lacking",
-   "added": 1798692698
+   "symbol": "fomo",
+   "name": "Fomofamily | Official Team",
+   "added": 1798693028
   }
  },
  "seen": {
@@ -573,12 +574,14 @@
   "JVHAFR8dd6tJfkF5pP1pMo7WgFxCJevHWV1thZGnCSD": 1798692698,
   "Bctd6BfjpGrpdgd9PmVBDp8sSq2c3ePGdx9NE4yHvyRU": 1798692698,
   "C22DqQEqV7ZMQdRVHZiYZS1WCioK2p3QzaBPt1y2YkpL": 1798692698,
-  "Gghp6pjHK2ndivrsS7kJJb1BfUPFSHaSAx8aogbipump": 1798692698
+  "Gghp6pjHK2ndivrsS7kJJb1BfUPFSHaSAx8aogbipump": 1798692698,
+  "5SBq81zZ8tuqUuPvDVCqv13dwdJ3QM23pbPFobiBpump": 1798693028,
+  "3eshZPBKD8RKK3pxX33L9LM6zTnLZWxBcRhEDkMZpump": 1798693028
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 559,
-  "slow": 201,
+  "events": 563,
+  "slow": 203,
   "hits": 1,
   "hits_list": [
    {
@@ -596,8 +599,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 222,
-   "last_ms": 1798692540000
+   "bars": 224,
+   "last_ms": 1798692900000
   }
  }
 }
