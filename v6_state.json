@@ -1,16 +1,6 @@
 {
- "cursor": 1798677730,
+ "cursor": 1798677914,
  "pending": {
-  "Dn1rZ15qQ9bM2e212MZBVFe6bXptZDThozVetkAE4E5b": {
-   "mint": "Dn1rZ15qQ9bM2e212MZBVFe6bXptZDThozVetkAE4E5b",
-   "created": 1798674254,
-   "ts": 1798677459,
-   "grad": 3205,
-   "same_second": false,
-   "symbol": "CURIE",
-   "name": "CURIE",
-   "added": 1798677771
-  },
   "AfhFnTKYVNkBSzk1MHpGgDbXLTuGBYy2zEHo18ndpump": {
    "mint": "AfhFnTKYVNkBSzk1MHpGgDbXLTuGBYy2zEHo18ndpump",
    "created": 1798676098,
@@ -19,7 +9,18 @@
    "same_second": false,
    "symbol": "PEACE27",
    "name": "STOP WAR 2027",
-   "added": 1798677771
+   "added": 1798677771,
+   "retry": 1
+  },
+  "Fe1ZLparhc7GZ3bdiALCJuLQncDGpZUxHrVKUxvfpump": {
+   "mint": "Fe1ZLparhc7GZ3bdiALCJuLQncDGpZUxHrVKUxvfpump",
+   "created": 1798677362,
+   "ts": 1798677914,
+   "grad": 552,
+   "same_second": false,
+   "symbol": "3words",
+   "name": "3 words",
+   "added": 1798678029
   }
  },
  "seen": {
@@ -502,12 +503,13 @@
   "vE6joLEedq58feSREL45u7goFtMVpiymjdHZ23ypump": 1798676848,
   "DNL51fDgvsX2ftqcik5ZrWXBWRfnpYiH298JgiQeeVr6": 1798677136,
   "C13bR7wuCWrKUzh66ndqCNg98ums2pmMZf3bAQ9kpump": 1798677136,
-  "8PRjr3JR17AHhfJcpSDwBmTqN6xr6AEqN8pqRJXSpump": 1798677411
+  "8PRjr3JR17AHhfJcpSDwBmTqN6xr6AEqN8pqRJXSpump": 1798677411,
+  "Dn1rZ15qQ9bM2e212MZBVFe6bXptZDThozVetkAE4E5b": 1798678029
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 414,
-  "slow": 149,
+  "events": 416,
+  "slow": 150,
   "hits": 1,
   "hits_list": [
    {
@@ -525,8 +527,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 512,
-   "last_ms": 1798676880000
+   "bars": 513,
+   "last_ms": 1798677840000
   },
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
    "sym": "CRYPTOK",
@@ -534,8 +536,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 85,
-   "last_ms": 1798677720000
+   "bars": 90,
+   "last_ms": 1798678020000
   }
  }
 }
