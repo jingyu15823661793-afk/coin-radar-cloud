@@ -1,5 +1,5 @@
 {
- "cursor": 1798717505,
+ "cursor": 1798717855,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -202,8 +202,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798714898,
-   "retry": 2,
-   "next": 1798717891
+   "retry": 3,
+   "next": 1798725093
   },
   "2CexLCPpVPXfcgn58wXQCkfHDT48qGmqDAUvnDN2pump": {
    "mint": "2CexLCPpVPXfcgn58wXQCkfHDT48qGmqDAUvnDN2pump",
@@ -234,6 +234,32 @@
    "added": 1798716419,
    "retry": 2,
    "next": 1798719148
+  },
+  "4uRqhraxcZyKHM31Gge3un5QHTXztWzfLDVcANKupump": {
+   "mint": "4uRqhraxcZyKHM31Gge3un5QHTXztWzfLDVcANKupump",
+   "created": 1798716238,
+   "ts": 1798717717,
+   "grad": 1479,
+   "same_second": false,
+   "symbol": "liquititty",
+   "name": "liquititty",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798717893
+  },
+  "EYUCQbq3LTRXqXcvxLBWVSM1crLAq1Bz45H83MyjmdHo": {
+   "mint": "EYUCQbq3LTRXqXcvxLBWVSM1crLAq1Bz45H83MyjmdHo",
+   "created": 1798717506,
+   "ts": 1798717855,
+   "grad": 349,
+   "same_second": false,
+   "symbol": "HAT",
+   "name": "Elon's Hat",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798717893
   }
  },
  "seen": {
@@ -821,8 +847,8 @@
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 728,
-  "slow": 266,
+  "events": 733,
+  "slow": 268,
   "hits": 1,
   "hits_list": [
    {
@@ -832,7 +858,7 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1420,
+  "recon": 1440,
   "shadow": 2,
   "shadow_hits": 1,
   "shadow_list": [
@@ -854,8 +880,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 320,
-   "last_ms": 1798717260000
+   "bars": 322,
+   "last_ms": 1798717800000
   },
   "5YsFn3NgHDDmCPsxRaQUEzDMe5aRPyXbjQk1atjDQZdh": {
    "sym": "TENEO",
