@@ -1,5 +1,5 @@
 {
- "cursor": 1798732702,
+ "cursor": 1798733152,
  "pending": {
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": {
    "mint": "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump",
@@ -832,8 +832,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798732366,
-   "retry": 1,
-   "next": 1798733267
+   "retry": 2,
+   "next": 1798735069
   },
   "UATVATUwVMvQCYQSKEn284sMXbyurnN6suL8KMRAwzY": {
    "mint": "UATVATUwVMvQCYQSKEn284sMXbyurnN6suL8KMRAwzY",
@@ -847,21 +847,21 @@
    "buyers10s": null,
    "top": null,
    "added": 1798732366,
-   "retry": 1,
-   "next": 1798733267
+   "retry": 2,
+   "next": 1798735069
   },
-  "57mbshqT7outUuY3AesoMXEGAzzKhJEr9bYQsJ5upump": {
-   "mint": "57mbshqT7outUuY3AesoMXEGAzzKhJEr9bYQsJ5upump",
-   "created": 1798732395,
-   "ts": 1798732702,
-   "grad": 307,
+  "6EXswafTjeCoJ89Fcuu7Zhkq4NFuixWq2rmQibphpump": {
+   "mint": "6EXswafTjeCoJ89Fcuu7Zhkq4NFuixWq2rmQibphpump",
+   "created": 1798732318,
+   "ts": 1798733042,
+   "grad": 724,
    "same_second": false,
-   "symbol": "Moondoge",
-   "name": "Moondoge",
+   "symbol": "2027",
+   "name": "Year of the Goat",
    "bundle": null,
    "buyers10s": null,
    "top": null,
-   "added": 1798732973
+   "added": 1798733269
   }
  },
  "seen": {
@@ -1480,19 +1480,20 @@
   "GsvfsAUbSFekHGMBKTJAPUwQBRnj7nZzjijDzoxKpump": 1798730860,
   "Dpod6oAUdL2XtuPyiCBJbPf23mMZAekFvPriPKfspump": 1798732051,
   "BP7TtvhQKctUp1GTpX6vFCjJRAdBEW9pdH7tRQZepump": 1798732667,
-  "4Y86oodM3ef3fL4mrwWVxkgtdzSQS6K2sbD7Dde8pump": 1798732973
+  "4Y86oodM3ef3fL4mrwWVxkgtdzSQS6K2sbD7Dde8pump": 1798732973,
+  "57mbshqT7outUuY3AesoMXEGAzzKhJEr9bYQsJ5upump": 1798733269
  },
  "stat": {
   "day": "2027-01-01",
-  "events": 1,
-  "slow": 1,
+  "events": 5,
+  "slow": 2,
   "hits": 0,
   "hits_list": [],
-  "recon": 45,
+  "recon": 84,
   "shadow": 0,
   "shadow_hits": 0,
   "shadow_list": [],
-  "near": 1,
+  "near": 2,
   "near_done": 1,
   "near_pushed": 0
  },
@@ -3625,6 +3626,20 @@
    "bundle": null,
    "buyers10s": null,
    "top": null
+  },
+  "57mbshqT7outUuY3AesoMXEGAzzKhJEr9bYQsJ5upump": {
+   "mint": "57mbshqT7outUuY3AesoMXEGAzzKhJEr9bYQsJ5upump",
+   "sym": "Moondoge",
+   "entry_ts": 1798733002,
+   "mcap_g5": 39753.02,
+   "graduated_at": 1798732702,
+   "grad_after_s": 307,
+   "due": 1798819402,
+   "added": 1798733269,
+   "tries": 0,
+   "bundle": null,
+   "buyers10s": null,
+   "top": null
   }
  },
  "near_watch": {
@@ -3708,10 +3723,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798729037,
-   "last_mcap": 9893.0,
+   "last_mcap": 11969.0,
    "peak_mcap": 14940.78,
-   "polls": 14,
-   "last_poll": 1798732973
+   "polls": 15,
+   "last_poll": 1798733269
   },
   "sumsxd65ExxJQLGoha2QrmPqEh4nhr8hg3SuDpPpump": {
    "mint": "sumsxd65ExxJQLGoha2QrmPqEh4nhr8hg3SuDpPpump",
@@ -3725,10 +3740,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798729037,
-   "last_mcap": 12620.0,
+   "last_mcap": 11578.0,
    "peak_mcap": 83444.0,
-   "polls": 14,
-   "last_poll": 1798732973
+   "polls": 15,
+   "last_poll": 1798733269
   },
   "A3bBArxFACGPPrwg7oh4REBbJjMZtw97CYEXfpfsAXRH": {
    "mint": "A3bBArxFACGPPrwg7oh4REBbJjMZtw97CYEXfpfsAXRH",
@@ -3744,8 +3759,8 @@
    "added": 1798729928,
    "last_mcap": 12477.0,
    "peak_mcap": 12730.0,
-   "polls": 11,
-   "last_poll": 1798732973
+   "polls": 12,
+   "last_poll": 1798733269
   },
   "GsvfsAUbSFekHGMBKTJAPUwQBRnj7nZzjijDzoxKpump": {
    "mint": "GsvfsAUbSFekHGMBKTJAPUwQBRnj7nZzjijDzoxKpump",
@@ -3776,10 +3791,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798732051,
-   "last_mcap": 2380.0,
+   "last_mcap": 3173.0,
    "peak_mcap": 66170.61,
-   "polls": 4,
-   "last_poll": 1798732973
+   "polls": 5,
+   "last_poll": 1798733269
   },
   "4Y86oodM3ef3fL4mrwWVxkgtdzSQS6K2sbD7Dde8pump": {
    "mint": "4Y86oodM3ef3fL4mrwWVxkgtdzSQS6K2sbD7Dde8pump",
@@ -3793,10 +3808,27 @@
    "buyers10s": null,
    "top": null,
    "added": 1798732973,
-   "last_mcap": 29085.0,
-   "peak_mcap": 30136.9,
-   "polls": 1,
-   "last_poll": 1798732973
+   "last_mcap": 34468.0,
+   "peak_mcap": 34468.0,
+   "polls": 2,
+   "last_poll": 1798733269
+  },
+  "57mbshqT7outUuY3AesoMXEGAzzKhJEr9bYQsJ5upump": {
+   "mint": "57mbshqT7outUuY3AesoMXEGAzzKhJEr9bYQsJ5upump",
+   "sym": "Moondoge",
+   "name": "Moondoge",
+   "entry_ts": 1798733002,
+   "mcap_g5": 39753.02,
+   "created": 1798732395,
+   "grad_after_s": 307,
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798733269,
+   "last_mcap": 39753.02,
+   "peak_mcap": 39753.02,
+   "polls": 0,
+   "last_poll": 0
   }
  }
 }
