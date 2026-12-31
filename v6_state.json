@@ -189,19 +189,6 @@
    "added": 1798710410,
    "retry": 2,
    "next": 1798713403
-  },
-  "5SjmsjbzWzeEESVP3UCmjxZBm4mvdeyUXvB7PGcTpump": {
-   "mint": "5SjmsjbzWzeEESVP3UCmjxZBm4mvdeyUXvB7PGcTpump",
-   "created": 1798707961,
-   "ts": 1798712645,
-   "grad": 4684,
-   "same_second": false,
-   "symbol": "ORBIT",
-   "name": "SatsOrbit",
-   "bundle": null,
-   "buyers10s": null,
-   "top": null,
-   "added": 1798712837
   }
  },
  "seen": {
@@ -778,11 +765,12 @@
   "Bfs3SF5ECNo9pydUKXFer2DxDzi95ehrYBbSDLPhpump": 1798711904,
   "J33b5uCL98eKCkyQnXkbEtkDfViPsE1e5UHcRdtGtN9Y": 1798712238,
   "BKirAEGwnrH6w2n5xbZZN7H6MFQrp3x2JnpTDAYBtrnh": 1798712504,
-  "GQLcWxGwk6nUf7kvsSDVZLoieiK3gwBvg5U8hzj8pump": 1798712504
+  "GQLcWxGwk6nUf7kvsSDVZLoieiK3gwBvg5U8hzj8pump": 1798712504,
+  "5SjmsjbzWzeEESVP3UCmjxZBm4mvdeyUXvB7PGcTpump": 1798713167
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 688,
+  "events": 689,
   "slow": 257,
   "hits": 1,
   "hits_list": [
@@ -793,8 +781,8 @@
     "ts": 1798672955
    }
   ],
-  "recon": 1119,
-  "shadow": 0
+  "recon": 1140,
+  "shadow": 1
  },
  "track": {
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
@@ -803,8 +791,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 303,
-   "last_ms": 1798711980000
+   "bars": 304,
+   "last_ms": 1798713120000
   }
  }
 }
