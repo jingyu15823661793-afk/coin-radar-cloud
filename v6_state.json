@@ -1,15 +1,15 @@
 {
- "cursor": 1798679087,
+ "cursor": 1798679480,
  "pending": {
-  "GzXReQbtjW7bVpEND2dwNj8T4bZYfYUs3Hz7Lemspump": {
-   "mint": "GzXReQbtjW7bVpEND2dwNj8T4bZYfYUs3Hz7Lemspump",
-   "created": 1798678060,
-   "ts": 1798679087,
-   "grad": 1027,
+  "nrfVTkgJy96HSDqSLk1Sv6AB5fMURDYVUW3W3h5pump": {
+   "mint": "nrfVTkgJy96HSDqSLk1Sv6AB5fMURDYVUW3W3h5pump",
+   "created": 1798678905,
+   "ts": 1798679268,
+   "grad": 363,
    "same_second": false,
-   "symbol": "Anon",
-   "name": "Anon",
-   "added": 1798679256
+   "symbol": "BYE2026",
+   "name": "Goodbye 2026",
+   "added": 1798679533
   }
  },
  "seen": {
@@ -496,12 +496,13 @@
   "Dn1rZ15qQ9bM2e212MZBVFe6bXptZDThozVetkAE4E5b": 1798678029,
   "Fe1ZLparhc7GZ3bdiALCJuLQncDGpZUxHrVKUxvfpump": 1798678338,
   "AfhFnTKYVNkBSzk1MHpGgDbXLTuGBYy2zEHo18ndpump": 1798678639,
-  "WkoPpJWMB8V4TwTqg2G3g71VdanaqgGKnRgZRzrRXNN": 1798678954
+  "WkoPpJWMB8V4TwTqg2G3g71VdanaqgGKnRgZRzrRXNN": 1798678954,
+  "GzXReQbtjW7bVpEND2dwNj8T4bZYfYUs3Hz7Lemspump": 1798679533
  },
  "stat": {
   "day": "2026-12-31",
-  "events": 425,
-  "slow": 152,
+  "events": 431,
+  "slow": 153,
   "hits": 1,
   "hits_list": [
    {
@@ -519,8 +520,8 @@
    "mcap_g5": 293419.02,
    "until": 1798680242,
    "added": 1798594091,
-   "bars": 514,
-   "last_ms": 1798678380000
+   "bars": 515,
+   "last_ms": 1798679400000
   },
   "EKPUmiyGSqPAJHq3C84b6jP3WAKW9nrJARr9nXETpump": {
    "sym": "CRYPTOK",
@@ -528,8 +529,8 @@
    "mcap_g5": 116464.51,
    "until": 1798759096,
    "added": 1798672955,
-   "bars": 109,
-   "last_ms": 1798679220000
+   "bars": 113,
+   "last_ms": 1798679460000
   }
  }
 }
