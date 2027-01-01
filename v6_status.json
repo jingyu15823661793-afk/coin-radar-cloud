@@ -1,15 +1,15 @@
 {
- "checked_at": 1798815728,
- "checked_cn": "01-01 23:02",
+ "checked_at": 1798816023,
+ "checked_cn": "01-01 23:07",
  "mode": "live",
- "cursor": 1798815615,
+ "cursor": 1798815989,
  "pending": 142,
  "waiting": 141,
- "recon_today": 9270,
- "tracking": 11,
- "today_events": 821,
- "today_slow": 340,
- "today_hits": 11,
+ "recon_today": 9301,
+ "tracking": 12,
+ "today_events": 825,
+ "today_slow": 341,
+ "today_hits": 12,
  "today_hits_list": [
   {
    "mint": "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump",
@@ -76,6 +76,12 @@
    "symbol": "SRP",
    "mcap_g5": 21772.45,
    "ts": 1798815407
+  },
+  {
+   "mint": "9hua9i4X5k4p9E8M5sc4aCQXvNW3dU8Six4HxNvXdLCs",
+   "symbol": "AINN",
+   "mcap_g5": 29658.31,
+   "ts": 1798816023
   }
  ],
  "shadow_today": 2,
@@ -83,9 +89,9 @@
  "shadow_pass_list": [],
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
- "near_waiting": 116,
+ "near_waiting": 114,
  "near_today": 110,
- "near_done_today": 134,
+ "near_done_today": 136,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
  "near_watch_waiting": 18,
  "near_pushed_today": 4,
