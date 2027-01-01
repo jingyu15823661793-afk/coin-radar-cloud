@@ -1,15 +1,15 @@
 {
- "checked_at": 1798823270,
- "checked_cn": "01-02 01:07",
+ "checked_at": 1798823567,
+ "checked_cn": "01-02 01:12",
  "mode": "live",
  "cursor": 1798823115,
- "pending": 143,
- "waiting": 141,
- "recon_today": 408,
- "tracking": 24,
+ "pending": 131,
+ "waiting": 131,
+ "recon_today": 435,
+ "tracking": 26,
  "today_events": 47,
  "today_slow": 15,
- "today_hits": 8,
+ "today_hits": 10,
  "today_hits_list": [
   {
    "mint": "FrmeFUwcCsPm685e3q3hahk97MdyBBw8ffy3PTqX2nFZ",
@@ -58,6 +58,18 @@
    "symbol": "PADBOY",
    "mcap_g5": 23451.0,
    "ts": 1798822987
+  },
+  {
+   "mint": "GVJaaUt3arbBNsAioFm9Y528hqnxwTvR7gGvSADGpump",
+   "symbol": "NewYear",
+   "mcap_g5": 27470.03,
+   "ts": 1798823567
+  },
+  {
+   "mint": "5gmBXkgq5drxbd5uHvZtHMKvkWRfmthUz1RvaKwBpump",
+   "symbol": "SLX",
+   "mcap_g5": 23105.99,
+   "ts": 1798823567
   }
  ],
  "shadow_today": 0,
@@ -69,7 +81,7 @@
  "near_today": 1,
  "near_done_today": 8,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
- "near_watch_waiting": 14,
+ "near_watch_waiting": 13,
  "near_pushed_today": 0,
  "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(0条)",
  "a_push_enabled": true,
