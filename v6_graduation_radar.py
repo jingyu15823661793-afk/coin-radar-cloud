@@ -15,6 +15,12 @@
   · 全部 176 个：入场后 30 分钟收盘中位只剩 0.25x → 峰值不是落袋收益，必须按卖出纪律快进快出
   · 样本只有 8 天、4~6万档只有 18 个，属于“小样本先按这个跑、每天继续用真实回算复核”
 
+停推只记（2027-01-01 晚，用户拍板）：上述依据是“最高摸到几倍”的纸面峰值，抓不到。
+   用云端真实 5 分钟 K 线（12-30/12-31 共 197 币）按可执行的挂单/回落顺序逐笔回测，
+   4~6 万档 24 笔全买 120U 收回 104.6U、净亏 15.40U，28 组止盈/回落组合全负，
+   且 4~6 万是各市值档里唯一亏的一档 → 规则A 与规则P 一并停推、只记录不推送微信，
+   雷达照常评测/记账/回算，继续攒真实数据；找到按真实买卖路径为正的条件再恢复推送。
+
 数据源（都免费，带 key 不限次）：
   1) GET /graduations/since.json?since=   实时毕业事件（graduated_after_s / same_second / symbol）
   2) GET /candles/{mint}.json?res=1m      毕业后第 5 分钟那一根 1 分钟 K 的收盘价（SOL）
@@ -115,6 +121,7 @@ WATCH_TRIG_MCAP = 100000.0    # 触发条件1：实时市值 ≥ $10 万（重�
 WATCH_TRIG_MULT = 2.0         # 触发条件2：实时市值 ≥ 入场（第5分钟）市值的 2 倍
 TOTAL_PUSH_DAILY_CAP = 5      # 微信免费额度 5 条/天：主规则A + 规则P 合计
 NEAR_PUSH_ENABLED = False     # 2027-01-01：规则P 停推、只记（5 笔推送全在顶部；有肉的是主规则A）
+A_PUSH_ENABLED = False        # 2027-01-01 晚：规则A 停推、只记（真实5mK线全买回测 4~6万档净亏 15.40U）
                               # 规则P 每日上限 = TOTAL_PUSH_DAILY_CAP - 主规则A当日已推条数（2027-01-01 优化）
 
 TZ = datetime.timezone(datetime.timedelta(hours=8))
@@ -1162,9 +1169,11 @@ def main():
     for rec, p, mcap in hits:
         title, desp = build_push(p, mcap)
         ok, channel, why = (False, "shadow", "shadow")
-        print("[v6] HIT %s | %s" % (title, desp.replace("\n", " / ")[:220]), flush=True)
-        if live:
+        print("[v6] HIT%s %s | %s" % ("" if A_PUSH_ENABLED else "(仅记录)", title, desp.replace("\n", " / ")[:220]), flush=True)
+        if live and A_PUSH_ENABLED:
             ok, channel, why = push(title, desp, False)
+        elif live:
+            ok, channel, why = (False, "shadow", "A_paused_record_only")
         if not dry:
             with open(PUSH_LOG, "a", encoding="utf-8") as f:
                 f.write(json.dumps({"ts": now, "iso": bj(now), "mint": rec["mint"], "symbol": rec["symbol"],
@@ -1248,7 +1257,8 @@ def main():
             "near_watch_waiting": len(st.get("near_watch") or {}),
             "near_pushed_today": stat.get("near_pushed") or 0,
             "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(" + str(max(0, TOTAL_PUSH_DAILY_CAP - int(stat.get("hits") or 0))) + "条)",
-            "rule": "same_second=false & graduated_after_s>=300 & 40000<=mcap@grad+300s<60000",
+            "a_push_enabled": A_PUSH_ENABLED,
+            "rule": "A(停推只记: 4~6万真实5mK线全买亏15.40U): same_second=false & graduated_after_s>=300 & 40000<=mcap@grad+300s<60000",
         })
     print("[v6] 事件 %d（慢毕业 %d，日名单回扫 +%d） 待评测 %d 命中 %d 今日命中 %d 影子补字段 %d（待补 %d） 近线观察 %d（今日+%d 回算%d）" %
           (n_new, n_slow, n_recon, len(st["pending"]), len(hits), stat.get("hits", 0),
