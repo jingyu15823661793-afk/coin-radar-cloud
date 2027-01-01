@@ -1,14 +1,14 @@
 {
- "checked_at": 1798807285,
- "checked_cn": "01-01 20:41",
+ "checked_at": 1798807601,
+ "checked_cn": "01-01 20:46",
  "mode": "live",
- "cursor": 1798807269,
+ "cursor": 1798807449,
  "pending": 151,
  "waiting": 149,
- "recon_today": 8152,
+ "recon_today": 8190,
  "tracking": 1,
- "today_events": 745,
- "today_slow": 308,
+ "today_events": 749,
+ "today_slow": 310,
  "today_hits": 1,
  "today_hits_list": [
   {
@@ -27,7 +27,7 @@
  "near_today": 103,
  "near_done_today": 122,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
- "near_watch_waiting": 22,
+ "near_watch_waiting": 21,
  "near_pushed_today": 4,
  "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(4条)",
  "rule": "same_second=false & graduated_after_s>=300 & 40000<=mcap@grad+300s<60000"
