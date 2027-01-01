@@ -111,6 +111,7 @@ WATCH_H = 6 * 3600            # 入场后实时盯 6 小时（回测里 faucet +
 WATCH_TRIG_MCAP = 100000.0    # 触发条件1：实时市值 ≥ $10 万（重新站上主门槛）
 WATCH_TRIG_MULT = 2.0         # 触发条件2：实时市值 ≥ 入场（第5分钟）市值的 2 倍
 TOTAL_PUSH_DAILY_CAP = 5      # 微信免费额度 5 条/天：主规则A + 规则P 合计
+NEAR_PUSH_ENABLED = False     # 2027-01-01：规则P 停推、只记（5 笔推送全在顶部；有肉的是主规则A）
                               # 规则P 每日上限 = TOTAL_PUSH_DAILY_CAP - 主规则A当日已推条数（2027-01-01 优化）
 
 TZ = datetime.timezone(datetime.timedelta(hours=8))
@@ -910,7 +911,7 @@ def update_watch(st, now, dry, live, main_hits_today=None):
         ok, channel, why = False, "shadow", "shadow"
         if capped:
             channel, why = "cap", "daily_cap"
-        elif live:
+        elif live and NEAR_PUSH_ENABLED:
             ok, channel, why = push(title, desp, False)
         if not dry and live and not capped:
             with open(PUSH_LOG, "a", encoding="utf-8") as f:
@@ -929,8 +930,8 @@ def update_watch(st, now, dry, live, main_hits_today=None):
             print("[v6][watch] %s %s 触发（%s %.1f倍）但今日补推已满（上限%d条=微信5条-主规则已推%d条）→ 不推" % (
                 mint[:8], w.get("sym") or "?", money(mcap), mult, cap_today, int(main_hits_today or 0)), flush=True)
         else:
-            print("[v6][watch] %s %s 触发补推！入场 %s → 现在 %s（%.2f 倍，入场后 %d 分钟）推送 ok=%s %s" % (
-                mint[:8], w.get("sym") or "?", money(m0), money(mcap), mult, mins, ok, channel), flush=True)
+            print("[v6][watch] %s %s 触发%s！入场 %s → 现在 %s（%.2f 倍，入场后 %d 分钟）推送 ok=%s %s" % (
+                mint[:8], w.get("sym") or "?", ("补推" if NEAR_PUSH_ENABLED else "仅记录"), money(m0), money(mcap), mult, mins, ok, channel), flush=True)
             if pushed:
                 pushed_today += 1
                 pushed_n += 1
@@ -953,6 +954,8 @@ def build_push(p, mcap):
     rows.append("")
     rows.append("规则：慢毕业（≥5 分钟）+ 毕业后 5 分钟市值 ≥ $10 万。")
     rows.append("27 天回测：≥$20万档 30 个（首日峰值中位 4.60x、≥2x 87%）；$10–20万档 16 个（中位 6.55x、≥2x 91%）；峰值不是落袋收益。")
+    rows.append("")
+    rows.append("卖出纪律（29 天 48 个 A 币峰值分布 + 实盘 2 笔推演）：推价买入，1.5 倍挂单卖一半、2 倍挂单卖另一半；没成交的部分从最高点回落约 20% 立刻卖。")
     rows.append("不是买入信号，自己判断、自己止损。")
     return title, "\n".join(rows)
 
