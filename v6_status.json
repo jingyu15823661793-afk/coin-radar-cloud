@@ -1,15 +1,15 @@
 {
- "checked_at": 1798823567,
- "checked_cn": "01-02 01:12",
+ "checked_at": 1798823868,
+ "checked_cn": "01-02 01:17",
  "mode": "live",
- "cursor": 1798823115,
- "pending": 131,
- "waiting": 131,
- "recon_today": 435,
- "tracking": 26,
- "today_events": 47,
- "today_slow": 15,
- "today_hits": 10,
+ "cursor": 1798823856,
+ "pending": 133,
+ "waiting": 132,
+ "recon_today": 476,
+ "tracking": 28,
+ "today_events": 53,
+ "today_slow": 20,
+ "today_hits": 12,
  "today_hits_list": [
   {
    "mint": "FrmeFUwcCsPm685e3q3hahk97MdyBBw8ffy3PTqX2nFZ",
@@ -70,6 +70,18 @@
    "symbol": "SLX",
    "mcap_g5": 23105.99,
    "ts": 1798823567
+  },
+  {
+   "mint": "EG7yxtayxVs4U93Cg2FNV51b3nUAj11rQz6wGeq8pump",
+   "symbol": "",
+   "mcap_g5": 30917.13,
+   "ts": 1798823868
+  },
+  {
+   "mint": "F7zuCoxhVNgKNfD1FJPmnDSKRXqvnkGFE7r72m7kR9SW",
+   "symbol": "",
+   "mcap_g5": 30487.52,
+   "ts": 1798823868
   }
  ],
  "shadow_today": 0,
