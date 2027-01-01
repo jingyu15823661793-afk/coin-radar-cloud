@@ -1,5 +1,5 @@
 {
- "cursor": 1798771633,
+ "cursor": 1798771774,
  "pending": {
   "DgaHQjqvJctomQzNZbJXJhVUqsMn3LE5tgneytkCpump": {
    "mint": "DgaHQjqvJctomQzNZbJXJhVUqsMn3LE5tgneytkCpump",
@@ -2079,20 +2079,9 @@
    "bundle": null,
    "buyers10s": null,
    "top": null,
-   "added": 1798771641
-  },
-  "HKpSq9E8bJiv6zZ27gSUMjAam9FJiYMRHxDfW33pump": {
-   "mint": "HKpSq9E8bJiv6zZ27gSUMjAam9FJiYMRHxDfW33pump",
-   "created": 1798770572,
-   "ts": 1798771593,
-   "grad": 1021,
-   "same_second": false,
-   "symbol": "Samsung",
-   "name": "Samsung Trench",
-   "bundle": null,
-   "buyers10s": null,
-   "top": null,
-   "added": 1798771641
+   "added": 1798771641,
+   "retry": 1,
+   "next": 1798772536
   },
   "8p8q5U8XoZvGYfWg4Sh26yz1araWMVrw63Trxovopump": {
    "mint": "8p8q5U8XoZvGYfWg4Sh26yz1araWMVrw63Trxovopump",
@@ -2818,20 +2807,21 @@
   "4MmXqgnQ3YTtC7rTf4R5GHHSgQdnS2FM4JccK9h1pump": 1798769545,
   "DrjNergPdELqmrdBt9MzKU97W3uB7LnGZup8NkQyiJLe": 1798769545,
   "5nHAdQz5ffgnJm17ZPieMDR6deNXQZhK2jLkUQ7gmRY8": 1798769831,
-  "no8XwMvnRRmRs9HSDPNPXWvqghp9cn49QpKyLT7pump": 1798770156
+  "no8XwMvnRRmRs9HSDPNPXWvqghp9cn49QpKyLT7pump": 1798770156,
+  "HKpSq9E8bJiv6zZ27gSUMjAam9FJiYMRHxDfW33pump": 1798771936
  },
  "stat": {
   "day": "2027-01-01",
-  "events": 451,
+  "events": 452,
   "slow": 178,
   "hits": 0,
   "hits_list": [],
-  "recon": 4890,
+  "recon": 4922,
   "shadow": 1,
   "shadow_hits": 0,
   "shadow_list": [],
-  "near": 63,
-  "near_done": 81,
+  "near": 64,
+  "near_done": 82,
   "near_pushed": 2
  },
  "track": {
@@ -2922,20 +2912,6 @@
    "buyers10s": null,
    "top": null,
    "next": 1798775241
-  },
-  "2YQqGbehWG1nHcTvNZQnBUAT5MWhcjjhB6LfdRvTpump": {
-   "mint": "2YQqGbehWG1nHcTvNZQnBUAT5MWhcjjhB6LfdRvTpump",
-   "sym": "TILEWIND",
-   "entry_ts": 1798684706,
-   "mcap_g5": 21522.43,
-   "graduated_at": 1798684406,
-   "grad_after_s": 70707,
-   "due": 1798771106,
-   "added": 1798722404,
-   "tries": 0,
-   "bundle": null,
-   "buyers10s": null,
-   "top": null
   },
   "DhdiKyvVrFE49ZaYLUntXa8zGFTs6HjfJUZHNLCzpump": {
    "mint": "DhdiKyvVrFE49ZaYLUntXa8zGFTs6HjfJUZHNLCzpump",
@@ -4666,26 +4642,23 @@
    "top": null,
    "trig_ts": 1798770425,
    "trig_mcap": 123777.0
+  },
+  "HKpSq9E8bJiv6zZ27gSUMjAam9FJiYMRHxDfW33pump": {
+   "mint": "HKpSq9E8bJiv6zZ27gSUMjAam9FJiYMRHxDfW33pump",
+   "sym": "Samsung",
+   "entry_ts": 1798771893,
+   "mcap_g5": 27245.29,
+   "graduated_at": 1798771593,
+   "grad_after_s": 1021,
+   "due": 1798858293,
+   "added": 1798771936,
+   "tries": 0,
+   "bundle": null,
+   "buyers10s": null,
+   "top": null
   }
  },
  "near_watch": {
-  "vRzVYRMWRS6GG1YYbhCd7S295YnDigaFAmG3fL3pump": {
-   "mint": "vRzVYRMWRS6GG1YYbhCd7S295YnDigaFAmG3fL3pump",
-   "sym": "Nubo",
-   "name": "NuboBot",
-   "entry_ts": 1798750065,
-   "mcap_g5": 45063.0,
-   "created": 1798747453,
-   "grad_after_s": 2312,
-   "bundle": null,
-   "buyers10s": null,
-   "top": null,
-   "added": 1798750348,
-   "last_mcap": 45132.0,
-   "peak_mcap": 45473.0,
-   "polls": 72,
-   "last_poll": 1798771641
-  },
   "4PW3daKH5b1jifNsh3FUagEcoifzp9HsAamRxfyfpump": {
    "mint": "4PW3daKH5b1jifNsh3FUagEcoifzp9HsAamRxfyfpump",
    "sym": "FWWC",
@@ -4700,8 +4673,8 @@
    "added": 1798751265,
    "last_mcap": 14260.0,
    "peak_mcap": 20733.45,
-   "polls": 69,
-   "last_poll": 1798771641
+   "polls": 70,
+   "last_poll": 1798771936
   },
   "Ahvdy72JjoKDCXN8mXraLUVbRHoYMcqe3akHPWiEixqE": {
    "mint": "Ahvdy72JjoKDCXN8mXraLUVbRHoYMcqe3akHPWiEixqE",
@@ -4817,10 +4790,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798753042,
-   "last_mcap": 1726.0,
+   "last_mcap": 1448.0,
    "peak_mcap": 26077.0,
-   "polls": 63,
-   "last_poll": 1798771641
+   "polls": 64,
+   "last_poll": 1798771936
   },
   "A63mTpArXJyraj87ZF7nx1GQAjtVtfEuXgrFGLMNpump": {
    "mint": "A63mTpArXJyraj87ZF7nx1GQAjtVtfEuXgrFGLMNpump",
@@ -4834,10 +4807,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798754223,
-   "last_mcap": 13238.0,
+   "last_mcap": 13230.0,
    "peak_mcap": 17522.0,
-   "polls": 59,
-   "last_poll": 1798771641
+   "polls": 60,
+   "last_poll": 1798771936
   },
   "8psaDEc1itLM53QZ2uc2SS2uxY2PDVzfU1xyR6pSpump": {
    "mint": "8psaDEc1itLM53QZ2uc2SS2uxY2PDVzfU1xyR6pSpump",
@@ -4868,10 +4841,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798754223,
-   "last_mcap": 5508.0,
+   "last_mcap": 5400.0,
    "peak_mcap": 24320.05,
-   "polls": 59,
-   "last_poll": 1798771641
+   "polls": 60,
+   "last_poll": 1798771936
   },
   "Y67naaYXakap2grwqth2xEGsuEyckixagB62BXTpump": {
    "mint": "Y67naaYXakap2grwqth2xEGsuEyckixagB62BXTpump",
@@ -4970,10 +4943,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798758126,
-   "last_mcap": 6105.0,
+   "last_mcap": 5988.0,
    "peak_mcap": 42456.47,
-   "polls": 46,
-   "last_poll": 1798771641
+   "polls": 47,
+   "last_poll": 1798771936
   },
   "H6b3qreKs5nfqnZBkVWcgw1EfGFTN7MG4oXYtnVHpump": {
    "mint": "H6b3qreKs5nfqnZBkVWcgw1EfGFTN7MG4oXYtnVHpump",
@@ -5021,10 +4994,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798759605,
-   "last_mcap": 2291.0,
+   "last_mcap": 2131.0,
    "peak_mcap": 20563.0,
-   "polls": 41,
-   "last_poll": 1798771641
+   "polls": 42,
+   "last_poll": 1798771936
   },
   "8Aj7rb1ZeeAwtrXvDdJUPtewb6WM6zgPwMjekttNy2kX": {
    "mint": "8Aj7rb1ZeeAwtrXvDdJUPtewb6WM6zgPwMjekttNy2kX",
@@ -5057,8 +5030,8 @@
    "added": 1798760878,
    "last_mcap": 1131.0,
    "peak_mcap": 22994.0,
-   "polls": 29,
-   "last_poll": 1798771641
+   "polls": 30,
+   "last_poll": 1798771936
   },
   "8Wa5FLfybAhcQjvQkzxKEu9QQ62w2beANtDkR9Mxpump": {
    "mint": "8Wa5FLfybAhcQjvQkzxKEu9QQ62w2beANtDkR9Mxpump",
@@ -5089,10 +5062,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798762354,
-   "last_mcap": 47487.0,
-   "peak_mcap": 47487.0,
-   "polls": 32,
-   "last_poll": 1798771641
+   "last_mcap": 52813.0,
+   "peak_mcap": 52813.0,
+   "polls": 33,
+   "last_poll": 1798771936
   },
   "FCHZW17ckPQUnSirpC6cj4XESgcsoHBhiujWuTZFpump": {
    "mint": "FCHZW17ckPQUnSirpC6cj4XESgcsoHBhiujWuTZFpump",
@@ -5125,8 +5098,8 @@
    "added": 1798763547,
    "last_mcap": 45283.0,
    "peak_mcap": 45549.0,
-   "polls": 28,
-   "last_poll": 1798771641
+   "polls": 29,
+   "last_poll": 1798771936
   },
   "Gowohmcwkj6NxeNvabWfT49eN7iPRtsbz6i8JvNBpump": {
    "mint": "Gowohmcwkj6NxeNvabWfT49eN7iPRtsbz6i8JvNBpump",
@@ -5140,10 +5113,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798765357,
-   "last_mcap": 13371.0,
+   "last_mcap": 13798.0,
    "peak_mcap": 15590.0,
-   "polls": 22,
-   "last_poll": 1798771641
+   "polls": 23,
+   "last_poll": 1798771936
   },
   "JADvpSz2Q8SCtyc4EyHXGbxCtUWzEpGaPVttJHUbpump": {
    "mint": "JADvpSz2Q8SCtyc4EyHXGbxCtUWzEpGaPVttJHUbpump",
@@ -5157,10 +5130,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798766213,
-   "last_mcap": 25033.0,
+   "last_mcap": 21661.0,
    "peak_mcap": 25033.0,
-   "polls": 19,
-   "last_poll": 1798771641
+   "polls": 20,
+   "last_poll": 1798771936
   },
   "AMi58TUixz4bZZd55qVVLBMsqKLAViQePoPi9LyXpump": {
    "mint": "AMi58TUixz4bZZd55qVVLBMsqKLAViQePoPi9LyXpump",
@@ -5176,8 +5149,8 @@
    "added": 1798766849,
    "last_mcap": 44415.0,
    "peak_mcap": 44676.0,
-   "polls": 17,
-   "last_poll": 1798771641
+   "polls": 18,
+   "last_poll": 1798771936
   },
   "BhfphmUtjUTfj2RfsaTrt97AuvH8BkKTfZfMMFWcpump": {
    "mint": "BhfphmUtjUTfj2RfsaTrt97AuvH8BkKTfZfMMFWcpump",
@@ -5191,10 +5164,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798767430,
-   "last_mcap": 12494.0,
+   "last_mcap": 12340.0,
    "peak_mcap": 19875.2,
-   "polls": 15,
-   "last_poll": 1798771641
+   "polls": 16,
+   "last_poll": 1798771936
   },
   "D4ARDhsLtsw7DvjjgbbiP9zvQNaFzNCZ4dRgzG5fpump": {
    "mint": "D4ARDhsLtsw7DvjjgbbiP9zvQNaFzNCZ4dRgzG5fpump",
@@ -5210,8 +5183,8 @@
    "added": 1798768963,
    "last_mcap": 45064.0,
    "peak_mcap": 45329.0,
-   "polls": 10,
-   "last_poll": 1798771641
+   "polls": 11,
+   "last_poll": 1798771936
   },
   "DrjNergPdELqmrdBt9MzKU97W3uB7LnGZup8NkQyiJLe": {
    "mint": "DrjNergPdELqmrdBt9MzKU97W3uB7LnGZup8NkQyiJLe",
@@ -5225,10 +5198,27 @@
    "buyers10s": null,
    "top": null,
    "added": 1798769545,
-   "last_mcap": 47756.0,
-   "peak_mcap": 47756.0,
-   "polls": 8,
-   "last_poll": 1798771641
+   "last_mcap": 49579.0,
+   "peak_mcap": 49579.0,
+   "polls": 9,
+   "last_poll": 1798771936
+  },
+  "HKpSq9E8bJiv6zZ27gSUMjAam9FJiYMRHxDfW33pump": {
+   "mint": "HKpSq9E8bJiv6zZ27gSUMjAam9FJiYMRHxDfW33pump",
+   "sym": "Samsung",
+   "name": "Samsung Trench",
+   "entry_ts": 1798771893,
+   "mcap_g5": 27245.29,
+   "created": 1798770572,
+   "grad_after_s": 1021,
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798771936,
+   "last_mcap": 27363.0,
+   "peak_mcap": 27363.0,
+   "polls": 1,
+   "last_poll": 1798771936
   }
  }
 }
