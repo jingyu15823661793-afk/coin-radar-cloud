@@ -1,8 +1,5 @@
 {
-  "date": "2026-12-24",
-  "api_fail": 432,
-  "snapshot_degraded": 432,
-  "last_heartbeat_date": "2027-01-01",
-  "primary_fail_streak": 0,
-  "push_fail": 9
+  "date": "2027-01-01",
+  "push_fail": 2,
+  "primary_fail_streak": 1
 }
