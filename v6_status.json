@@ -1,14 +1,14 @@
 {
- "checked_at": 1798808502,
- "checked_cn": "01-01 21:01",
+ "checked_at": 1798808801,
+ "checked_cn": "01-01 21:06",
  "mode": "live",
- "cursor": 1798808395,
+ "cursor": 1798808696,
  "pending": 149,
  "waiting": 147,
- "recon_today": 8298,
+ "recon_today": 8333,
  "tracking": 1,
- "today_events": 755,
- "today_slow": 313,
+ "today_events": 758,
+ "today_slow": 315,
  "today_hits": 1,
  "today_hits_list": [
   {
@@ -23,12 +23,13 @@
  "shadow_pass_list": [],
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
- "near_waiting": 125,
- "near_today": 106,
+ "near_waiting": 126,
+ "near_today": 107,
  "near_done_today": 123,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
- "near_watch_waiting": 23,
+ "near_watch_waiting": 24,
  "near_pushed_today": 4,
  "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(4条)",
- "rule": "same_second=false & graduated_after_s>=300 & 40000<=mcap@grad+300s<60000"
+ "a_push_enabled": false,
+ "rule": "A(停推只记: 4~6万真实5mK线全买亏15.40U): same_second=false & graduated_after_s>=300 & 40000<=mcap@grad+300s<60000"
 }
