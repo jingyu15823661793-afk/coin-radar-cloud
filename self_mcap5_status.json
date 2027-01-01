@@ -1,17 +1,17 @@
 {
- "checked_at": 1798779033,
- "checked_cn": "2027-01-01 12:50:33",
+ "checked_at": 1798779320,
+ "checked_cn": "2027-01-01 12:55:20",
  "day": "2027-01-01",
  "mode": "live_self_mcap5",
  "min_valid_mcap5_usd": 1000.0,
  "note": "正式价源：自记出生第5分真价；低于1000刀按薄池不推，规则仍只走 rules_v4.py",
- "new_launches": 208,
- "this_run_ok": 62,
- "this_run_thin": 40,
+ "new_launches": 204,
+ "this_run_ok": 55,
+ "this_run_thin": 43,
  "this_run_err": 0,
- "recorded_today": 13315,
- "thin_today": 13661,
- "pending": 198,
+ "recorded_today": 13370,
+ "thin_today": 13704,
+ "pending": 204,
  "last_mcap5_usd": 1676,
- "elapsed_s": 45.6
+ "elapsed_s": 45.7
 }
