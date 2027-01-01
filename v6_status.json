@@ -1,34 +1,16 @@
 {
- "checked_at": 1798844885,
- "checked_cn": "01-02 07:08",
+ "checked_at": 1798845481,
+ "checked_cn": "01-02 07:18",
  "mode": "live",
- "cursor": 1798844781,
- "pending": 139,
- "waiting": 136,
- "recon_today": 2385,
- "tracking": 69,
- "today_events": 334,
- "today_slow": 134,
- "today_hits": 53,
+ "cursor": 1798845472,
+ "pending": 131,
+ "waiting": 130,
+ "recon_today": 2412,
+ "tracking": 72,
+ "today_events": 338,
+ "today_slow": 135,
+ "today_hits": 56,
  "today_hits_list": [
-  {
-   "mint": "Fr6tZWDh5obLxakyCzrZqtEKX6zAtcgUGhygKsjpump",
-   "symbol": "DUCK",
-   "mcap_g5": 38515.37,
-   "ts": 1798834093
-  },
-  {
-   "mint": "3FKKtAfaMnzbdkXF2JKUzD8tmtwX9UAbMCisb8Hopump",
-   "symbol": "BUTTCOIN",
-   "mcap_g5": 29437.63,
-   "ts": 1798834093
-  },
-  {
-   "mint": "7zPPt27mNu22uEmdETtRZ38jqwZdYVUjKDsMrr4apump",
-   "symbol": "BUTTCOIN",
-   "mcap_g5": 11906.55,
-   "ts": 1798834690
-  },
   {
    "mint": "2Phzcm3WDVkLujAukN7a2RCpgxJqyZa7VHw1EL6FnBFR",
    "symbol": "RSI",
@@ -136,6 +118,24 @@
    "symbol": "",
    "mcap_g5": 22684.28,
    "ts": 1798843082
+  },
+  {
+   "mint": "azHfUFZCbCEog9EaUEwFkwRZfGTH6RFWoqpd1Qhpump",
+   "symbol": "0",
+   "mcap_g5": 15536.46,
+   "ts": 1798845481
+  },
+  {
+   "mint": "AXbtD6ypgeCnN1EjuGHvb4bJck1pRjoEJ7AFn8R3pump",
+   "symbol": "WARFIGHTER",
+   "mcap_g5": 17840.43,
+   "ts": 1798845481
+  },
+  {
+   "mint": "2qkJ3GQKgpY3S4G6FFJEbtBEu5nuHAzbsKfX5sWbpump",
+   "symbol": "OMENFIRE",
+   "mcap_g5": 20087.0,
+   "ts": 1798845481
   }
  ],
  "shadow_today": 0,
@@ -143,9 +143,9 @@
  "shadow_pass_list": [],
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
- "near_waiting": 77,
+ "near_waiting": 75,
  "near_today": 6,
- "near_done_today": 41,
+ "near_done_today": 43,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
  "near_watch_waiting": 4,
  "near_pushed_today": 0,
