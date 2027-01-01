@@ -1,28 +1,16 @@
 {
- "checked_at": 1798841262,
- "checked_cn": "01-02 06:07",
+ "checked_at": 1798841878,
+ "checked_cn": "01-02 06:17",
  "mode": "live",
- "cursor": 1798841242,
- "pending": 140,
- "waiting": 138,
- "recon_today": 2157,
- "tracking": 63,
- "today_events": 291,
- "today_slow": 120,
- "today_hits": 47,
+ "cursor": 1798841872,
+ "pending": 137,
+ "waiting": 136,
+ "recon_today": 2202,
+ "tracking": 65,
+ "today_events": 298,
+ "today_slow": 122,
+ "today_hits": 49,
  "today_hits_list": [
-  {
-   "mint": "4yMeyarBkne8wN3CNbb4GWGXQx1gk3yGKNDb5D3pump",
-   "symbol": "yang",
-   "mcap_g5": 17392.01,
-   "ts": 1798831696
-  },
-  {
-   "mint": "EENs3s4sVz57TNrJeh24K1zTknLLqEkx1c2ozeFnpump",
-   "symbol": "FOUNTAIN",
-   "mcap_g5": 11502.73,
-   "ts": 1798831696
-  },
   {
    "mint": "Af2LTQN3R9w439LcakdNJ6Ksx7YuzphgqWtoTpcgpump",
    "symbol": "SOMM",
@@ -136,6 +124,18 @@
    "symbol": "AINN",
    "mcap_g5": 28156.65,
    "ts": 1798841262
+  },
+  {
+   "mint": "86W7KXoUNhnwDi9S2u3AKbF6cS57Eh9Z8UdCEQ5fpump",
+   "symbol": "FROQ",
+   "mcap_g5": 22409.22,
+   "ts": 1798841878
+  },
+  {
+   "mint": "7d9m7BchY8JE2QxgbE7JRtizwy3YPnNvE5fHuapMpump",
+   "symbol": "SMOKEFREE",
+   "mcap_g5": 30194.98,
+   "ts": 1798841878
   }
  ],
  "shadow_today": 0,
@@ -144,8 +144,8 @@
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
  "near_waiting": 79,
- "near_today": 4,
- "near_done_today": 37,
+ "near_today": 5,
+ "near_done_today": 38,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
  "near_watch_waiting": 4,
  "near_pushed_today": 0,
