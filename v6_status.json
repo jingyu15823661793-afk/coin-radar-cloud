@@ -1,21 +1,33 @@
 {
- "checked_at": 1798819937,
- "checked_cn": "01-02 00:12",
+ "checked_at": 1798820240,
+ "checked_cn": "01-02 00:17",
  "mode": "live",
- "cursor": 1798819918,
- "pending": 148,
- "waiting": 145,
- "recon_today": 68,
- "tracking": 17,
- "today_events": 14,
- "today_slow": 4,
- "today_hits": 1,
+ "cursor": 1798820181,
+ "pending": 146,
+ "waiting": 144,
+ "recon_today": 104,
+ "tracking": 19,
+ "today_events": 18,
+ "today_slow": 7,
+ "today_hits": 3,
  "today_hits_list": [
   {
    "mint": "FrmeFUwcCsPm685e3q3hahk97MdyBBw8ffy3PTqX2nFZ",
    "symbol": "$LEANBOY",
    "mcap_g5": 29395.3,
    "ts": 1798819359
+  },
+  {
+   "mint": "CNq2Cnd6TrsNUn35zHwHHENuT8PnHiUmTBTEetBPpump",
+   "symbol": "POKEMON",
+   "mcap_g5": 17360.59,
+   "ts": 1798820240
+  },
+  {
+   "mint": "4YhwdNxJtrs8JvpyE7bUR8rv9koBJ7xPM3h7Esod2FkY",
+   "symbol": "Mr Beast",
+   "mcap_g5": 20130.95,
+   "ts": 1798820240
   }
  ],
  "shadow_today": 0,
@@ -23,13 +35,13 @@
  "shadow_pass_list": [],
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
- "near_waiting": 114,
+ "near_waiting": 112,
  "near_today": 1,
- "near_done_today": 0,
+ "near_done_today": 2,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
- "near_watch_waiting": 17,
+ "near_watch_waiting": 16,
  "near_pushed_today": 0,
- "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(4条)",
+ "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(2条)",
  "a_push_enabled": true,
  "rule": "A(真推: 1~4万 + 从最高点回落15%全卖): same_second=false & graduated_after_s>=300 & 10000<=mcap@grad+300s<40000"
 }
