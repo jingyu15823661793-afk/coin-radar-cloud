@@ -1,15 +1,15 @@
 {
- "checked_at": 1798814231,
- "checked_cn": "01-01 22:37",
+ "checked_at": 1798814507,
+ "checked_cn": "01-01 22:41",
  "mode": "live",
- "cursor": 1798814134,
- "pending": 143,
+ "cursor": 1798814424,
+ "pending": 142,
  "waiting": 142,
- "recon_today": 9103,
- "tracking": 9,
- "today_events": 806,
+ "recon_today": 9142,
+ "tracking": 10,
+ "today_events": 809,
  "today_slow": 337,
- "today_hits": 9,
+ "today_hits": 10,
  "today_hits_list": [
   {
    "mint": "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump",
@@ -64,6 +64,12 @@
    "symbol": "TATER",
    "mcap_g5": 14494.46,
    "ts": 1798814231
+  },
+  {
+   "mint": "9X9pqJjgF12bo2fuforuWz7Cqi1QdXMZ5tX3SpDnpump",
+   "symbol": "RONALDO",
+   "mcap_g5": 23539.97,
+   "ts": 1798814507
   }
  ],
  "shadow_today": 2,
@@ -75,7 +81,7 @@
  "near_today": 110,
  "near_done_today": 131,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
- "near_watch_waiting": 20,
+ "near_watch_waiting": 19,
  "near_pushed_today": 4,
  "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(0条)",
  "a_push_enabled": true,
