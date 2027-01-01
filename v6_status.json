@@ -1,125 +1,35 @@
 {
- "checked_at": 1798819075,
- "checked_cn": "01-01 23:57",
+ "checked_at": 1798819359,
+ "checked_cn": "01-02 00:02",
  "mode": "live",
- "cursor": 1798819028,
- "pending": 147,
+ "cursor": 1798819315,
+ "pending": 145,
  "waiting": 145,
- "recon_today": 9612,
- "tracking": 16,
- "today_events": 872,
- "today_slow": 356,
- "today_hits": 16,
+ "recon_today": 24,
+ "tracking": 17,
+ "today_events": 5,
+ "today_slow": 0,
+ "today_hits": 1,
  "today_hits_list": [
   {
-   "mint": "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump",
-   "symbol": "DIABLO",
-   "mcap_g5": 45615.0,
-   "ts": 1798807285
-  },
-  {
-   "mint": "EXA7w6WrNXXmWKy7k1MSSL1GvhkMyDUfue6P2zKhpump",
-   "symbol": "EWE",
-   "mcap_g5": 16017.18,
-   "ts": 1798809706
-  },
-  {
-   "mint": "9PxHHNVWsk3L6KWF6jV58trHrQ9GSvQk2vk6e5M8mv2F",
-   "symbol": "",
-   "mcap_g5": 20246.55,
-   "ts": 1798809706
-  },
-  {
-   "mint": "CvtYdhk24Wt33Mq6AB2ZiwP3GFvE388o9nv8ETFWxdz2",
-   "symbol": "SRF",
-   "mcap_g5": 25991.52,
-   "ts": 1798810299
-  },
-  {
-   "mint": "AfQT8bvcJbJa1m4U8V7k8Qtrak2SnhZxNNqmraC6RPdQ",
-   "symbol": "COMPUTER",
-   "mcap_g5": 11173.39,
-   "ts": 1798810585
-  },
-  {
-   "mint": "Hd8tEA6exR8qDbVqvKWELvNTr15pUMVBpXQHoe3ypump",
-   "symbol": "CHARMER",
-   "mcap_g5": 14716.57,
-   "ts": 1798813313
-  },
-  {
-   "mint": "4Jc1xgdKeYvyQ5a5i2TPithgRi3vQYG18ipJZq1Epump",
-   "symbol": "",
-   "mcap_g5": 20189.73,
-   "ts": 1798813313
-  },
-  {
-   "mint": "6UJ1LNPveCJiw3jHrhs4327LT7BFjxGuDUCKSDKEpump",
-   "symbol": "SF",
-   "mcap_g5": 21776.65,
-   "ts": 1798814231
-  },
-  {
-   "mint": "8vTwtkcvWpZn4sp9575Bj7SJVaV7WApEHip3EGcopump",
-   "symbol": "TATER",
-   "mcap_g5": 14494.46,
-   "ts": 1798814231
-  },
-  {
-   "mint": "9X9pqJjgF12bo2fuforuWz7Cqi1QdXMZ5tX3SpDnpump",
-   "symbol": "RONALDO",
-   "mcap_g5": 23539.97,
-   "ts": 1798814507
-  },
-  {
-   "mint": "AecaPAmB9r6hRaLV44sVCjLo5vdzpXC5vuJXs2Fhpump",
-   "symbol": "SRP",
-   "mcap_g5": 21772.45,
-   "ts": 1798815407
-  },
-  {
-   "mint": "9hua9i4X5k4p9E8M5sc4aCQXvNW3dU8Six4HxNvXdLCs",
-   "symbol": "AINN",
-   "mcap_g5": 29658.31,
-   "ts": 1798816023
-  },
-  {
-   "mint": "7DDECbHmN3qeQaZymgzNXXtDjqRqLmANZPhkkUo5pump",
-   "symbol": "CASINO",
-   "mcap_g5": 27454.18,
-   "ts": 1798816322
-  },
-  {
-   "mint": "5HX7D7aJUBEzRRHpQh5KY5auvzsJaWE4P7tDMnwspump",
-   "symbol": "DEX",
-   "mcap_g5": 33954.66,
-   "ts": 1798818731
-  },
-  {
-   "mint": "2uyK6T2cRi8SMTkYXVuM5d4TLDztBMTnA34b6vvfmGct",
-   "symbol": "GG",
-   "mcap_g5": 28113.49,
-   "ts": 1798818731
-  },
-  {
-   "mint": "FZE3KBbVbpFUUEm3XcXfi57hfaHgVHaZwHgrv2iopump",
-   "symbol": "goatbrain",
-   "mcap_g5": 15128.97,
-   "ts": 1798819075
+   "mint": "FrmeFUwcCsPm685e3q3hahk97MdyBBw8ffy3PTqX2nFZ",
+   "symbol": "$LEANBOY",
+   "mcap_g5": 29395.3,
+   "ts": 1798819359
   }
  ],
- "shadow_today": 2,
+ "shadow_today": 0,
  "shadow_hits_today": 0,
  "shadow_pass_list": [],
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
  "near_waiting": 113,
- "near_today": 111,
- "near_done_today": 138,
+ "near_today": 0,
+ "near_done_today": 0,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
- "near_watch_waiting": 17,
- "near_pushed_today": 4,
- "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(0条)",
+ "near_watch_waiting": 16,
+ "near_pushed_today": 0,
+ "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(4条)",
  "a_push_enabled": true,
  "rule": "A(真推: 1~4万 + 从最高点回落15%全卖): same_second=false & graduated_after_s>=300 & 10000<=mcap@grad+300s<40000"
 }
