@@ -1,15 +1,15 @@
 {
- "checked_at": 1798818463,
- "checked_cn": "01-01 23:47",
+ "checked_at": 1798818731,
+ "checked_cn": "01-01 23:52",
  "mode": "live",
- "cursor": 1798818374,
- "pending": 148,
- "waiting": 145,
- "recon_today": 9557,
- "tracking": 13,
- "today_events": 865,
- "today_slow": 353,
- "today_hits": 13,
+ "cursor": 1798818618,
+ "pending": 147,
+ "waiting": 146,
+ "recon_today": 9585,
+ "tracking": 15,
+ "today_events": 868,
+ "today_slow": 354,
+ "today_hits": 15,
  "today_hits_list": [
   {
    "mint": "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump",
@@ -88,6 +88,18 @@
    "symbol": "CASINO",
    "mcap_g5": 27454.18,
    "ts": 1798816322
+  },
+  {
+   "mint": "5HX7D7aJUBEzRRHpQh5KY5auvzsJaWE4P7tDMnwspump",
+   "symbol": "DEX",
+   "mcap_g5": 33954.66,
+   "ts": 1798818731
+  },
+  {
+   "mint": "2uyK6T2cRi8SMTkYXVuM5d4TLDztBMTnA34b6vvfmGct",
+   "symbol": "GG",
+   "mcap_g5": 28113.49,
+   "ts": 1798818731
   }
  ],
  "shadow_today": 2,
