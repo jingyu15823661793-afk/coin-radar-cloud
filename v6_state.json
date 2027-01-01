@@ -1,21 +1,6 @@
 {
- "cursor": 1798793867,
+ "cursor": 1798794509,
  "pending": {
-  "9kotSH7PqAj5vFHCupuF7hC4x5WCCAxB2GqUG7tPpump": {
-   "mint": "9kotSH7PqAj5vFHCupuF7hC4x5WCCAxB2GqUG7tPpump",
-   "created": 1798699176,
-   "ts": 1798719302,
-   "grad": 20126,
-   "same_second": false,
-   "symbol": "solana",
-   "name": "KEVIN",
-   "bundle": null,
-   "buyers10s": null,
-   "top": null,
-   "added": 1798719400,
-   "retry": 5,
-   "next": 1798794465
-  },
   "FrxjkRyheJkJwFPR81hf9KtQqEaan62s3QjMDVoneczN": {
    "mint": "FrxjkRyheJkJwFPR81hf9KtQqEaan62s3QjMDVoneczN",
    "created": 1798693798,
@@ -1483,8 +1468,8 @@
    "buyers10s": 9,
    "top": 0.040488,
    "added": 1798762939,
-   "retry": 4,
-   "next": 1798794392
+   "retry": 5,
+   "next": 1798837893
   },
   "2gPjPemuw4xmvRZt2WP9ofAkLoQHQjzKMHQYrYPXpump": {
    "mint": "2gPjPemuw4xmvRZt2WP9ofAkLoQHQjzKMHQYrYPXpump",
@@ -1498,8 +1483,8 @@
    "buyers10s": 2,
    "top": 0.002121,
    "added": 1798762939,
-   "retry": 4,
-   "next": 1798794392
+   "retry": 5,
+   "next": 1798837893
   },
   "2U99jsKstoCF2A2FySYaciAMQKjLCAt87tY8X5GKpump": {
    "mint": "2U99jsKstoCF2A2FySYaciAMQKjLCAt87tY8X5GKpump",
@@ -2173,8 +2158,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798791719,
-   "retry": 2,
-   "next": 1798794467
+   "retry": 3,
+   "next": 1798801893
   },
   "3Lo7tNgSFxZEcSm2q21AQZW6TW8S6xqXJzs69DHquXxr": {
    "mint": "3Lo7tNgSFxZEcSm2q21AQZW6TW8S6xqXJzs69DHquXxr",
@@ -2188,8 +2173,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798791719,
-   "retry": 2,
-   "next": 1798794467
+   "retry": 3,
+   "next": 1798801893
   },
   "3fQwnQcPt4FdGusXioKeXdxtmXHUAHDg1VWFcioepump": {
    "mint": "3fQwnQcPt4FdGusXioKeXdxtmXHUAHDg1VWFcioepump",
@@ -3057,20 +3042,21 @@
   "5T4yNP1nBsRjFMZBZMUjkzFHk7JkgBN7iiv7RXgt1XrX": 1798793543,
   "2WJu9wNDLZauxT7cwQS9GeewB5narPvXPUhHEsn71VRW": 1798794110,
   "7Zq4bCHC14ViPEPGtdLoWDv4C6SgsBpiEJnMjeZTqLzN": 1798794110,
-  "5guZggqHSGkWt9hFfDHhTvmvbsdp3urjBGH8MMtUe4Qx": 1798794383
+  "5guZggqHSGkWt9hFfDHhTvmvbsdp3urjBGH8MMtUe4Qx": 1798794383,
+  "9kotSH7PqAj5vFHCupuF7hC4x5WCCAxB2GqUG7tPpump": 1798794693
  },
  "stat": {
   "day": "2027-01-01",
-  "events": 626,
+  "events": 627,
   "slow": 252,
   "hits": 0,
   "hits_list": [],
-  "recon": 6697,
+  "recon": 6717,
   "shadow": 1,
   "shadow_hits": 0,
   "shadow_list": [],
   "near": 90,
-  "near_done": 108,
+  "near_done": 110,
   "near_pushed": 3
  },
  "track": {
@@ -3161,34 +3147,6 @@
    "buyers10s": null,
    "top": null,
    "next": 1798799204
-  },
-  "GR2C2K1q8yzDZ6PpPpsm223Z976EHomLDJGRHM4jpump": {
-   "mint": "GR2C2K1q8yzDZ6PpPpsm223Z976EHomLDJGRHM4jpump",
-   "sym": "Deer",
-   "entry_ts": 1798707419,
-   "mcap_g5": 17088.71,
-   "graduated_at": 1798707119,
-   "grad_after_s": 41694,
-   "due": 1798793819,
-   "added": 1798722404,
-   "tries": 0,
-   "bundle": null,
-   "buyers10s": null,
-   "top": null
-  },
-  "FkfyC9AuNVXxVyvQ2tsmMAZvn2RFG9KfPWKGg52AQeVM": {
-   "mint": "FkfyC9AuNVXxVyvQ2tsmMAZvn2RFG9KfPWKGg52AQeVM",
-   "sym": "HACKTRON",
-   "entry_ts": 1798707665,
-   "mcap_g5": 31514.87,
-   "graduated_at": 1798707365,
-   "grad_after_s": 60760,
-   "due": 1798794065,
-   "added": 1798722404,
-   "tries": 0,
-   "bundle": null,
-   "buyers10s": null,
-   "top": null
   },
   "53TqyBEUFYQ1f7uH4tbE8WoxwdZ2L1CNdLBQLcDGUMyv": {
    "mint": "53TqyBEUFYQ1f7uH4tbE8WoxwdZ2L1CNdLBQLcDGUMyv",
@@ -4884,10 +4842,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798774004,
-   "last_mcap": 6801.0,
+   "last_mcap": 6891.0,
    "peak_mcap": 34229.89,
-   "polls": 63,
-   "last_poll": 1798794383
+   "polls": 64,
+   "last_poll": 1798794693
   },
   "29NdgFqy96VKBuVb73RMB6t5NmQ5ZioqTcCYQrK9pump": {
    "mint": "29NdgFqy96VKBuVb73RMB6t5NmQ5ZioqTcCYQrK9pump",
@@ -4903,8 +4861,8 @@
    "added": 1798775197,
    "last_mcap": 18694.0,
    "peak_mcap": 31655.0,
-   "polls": 65,
-   "last_poll": 1798794383
+   "polls": 66,
+   "last_poll": 1798794693
   },
   "41Q2t1W8HVzxN6SDic6iYA5xFWQMQEhAsM9o4FQtpump": {
    "mint": "41Q2t1W8HVzxN6SDic6iYA5xFWQMQEhAsM9o4FQtpump",
@@ -4918,10 +4876,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798775518,
-   "last_mcap": 15562.0,
+   "last_mcap": 15301.0,
    "peak_mcap": 32232.0,
-   "polls": 64,
-   "last_poll": 1798794383
+   "polls": 65,
+   "last_poll": 1798794693
   },
   "32Az2frrgWcpQRT9rUdpag2NUk4ufZTcSqgGk93gwtW1": {
    "mint": "32Az2frrgWcpQRT9rUdpag2NUk4ufZTcSqgGk93gwtW1",
@@ -4988,8 +4946,8 @@
    "added": 1798779389,
    "last_mcap": 45233.0,
    "peak_mcap": 45233.0,
-   "polls": 51,
-   "last_poll": 1798794383
+   "polls": 52,
+   "last_poll": 1798794693
   },
   "Boa9fe2bPr3SohRPtrWmZKtBBPbya8UAsdTe8jBhpump": {
    "mint": "Boa9fe2bPr3SohRPtrWmZKtBBPbya8UAsdTe8jBhpump",
@@ -5003,10 +4961,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798780942,
-   "last_mcap": 7718.0,
+   "last_mcap": 8162.0,
    "peak_mcap": 19777.99,
-   "polls": 46,
-   "last_poll": 1798794383
+   "polls": 47,
+   "last_poll": 1798794693
   },
   "25m2xVUtaSWE7ACNrgKSRigkL61mbXwCFn7M5o3qpump": {
    "mint": "25m2xVUtaSWE7ACNrgKSRigkL61mbXwCFn7M5o3qpump",
@@ -5020,10 +4978,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798782723,
-   "last_mcap": 6341.0,
+   "last_mcap": 6239.0,
    "peak_mcap": 59920.0,
-   "polls": 40,
-   "last_poll": 1798794383
+   "polls": 41,
+   "last_poll": 1798794693
   },
   "CzSwvBJSu3CPZj76rBXgx7eUwcFu4BUe2eADuZhpump": {
    "mint": "CzSwvBJSu3CPZj76rBXgx7eUwcFu4BUe2eADuZhpump",
@@ -5054,10 +5012,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798783929,
-   "last_mcap": 5733.0,
+   "last_mcap": 5238.0,
    "peak_mcap": 13198.0,
-   "polls": 36,
-   "last_poll": 1798794383
+   "polls": 37,
+   "last_poll": 1798794693
   },
   "HVpADas4YcsZ4YhSQTsK9ZiTYSzCxYPp8J1uftJspump": {
    "mint": "HVpADas4YcsZ4YhSQTsK9ZiTYSzCxYPp8J1uftJspump",
@@ -5088,10 +5046,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798786624,
-   "last_mcap": 2181.0,
+   "last_mcap": 2211.0,
    "peak_mcap": 99734.0,
-   "polls": 27,
-   "last_poll": 1798794383
+   "polls": 28,
+   "last_poll": 1798794693
   },
   "2pSytQbuUfrsfYMYrEUsw7snFiVVjydMkB6VnBxEpump": {
    "mint": "2pSytQbuUfrsfYMYrEUsw7snFiVVjydMkB6VnBxEpump",
@@ -5105,10 +5063,10 @@
    "buyers10s": 4,
    "top": 0.017419,
    "added": 1798788106,
-   "last_mcap": 72941.0,
-   "peak_mcap": 85178.0,
-   "polls": 22,
-   "last_poll": 1798794383
+   "last_mcap": 90219.0,
+   "peak_mcap": 90219.0,
+   "polls": 23,
+   "last_poll": 1798794693
   },
   "CnJ2gtw4v4hPFXN82oTKFGpXtazJUF8cakY2TrGqpump": {
    "mint": "CnJ2gtw4v4hPFXN82oTKFGpXtazJUF8cakY2TrGqpump",
@@ -5173,10 +5131,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798789007,
-   "last_mcap": 5484.0,
+   "last_mcap": 7657.0,
    "peak_mcap": 29665.0,
-   "polls": 19,
-   "last_poll": 1798794383
+   "polls": 20,
+   "last_poll": 1798794693
   },
   "2JABX3mHJEhEQGnNcR8peWMBZfnKhETY2desWZvWpump": {
    "mint": "2JABX3mHJEhEQGnNcR8peWMBZfnKhETY2desWZvWpump",
@@ -5190,10 +5148,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798790208,
-   "last_mcap": 5721.0,
+   "last_mcap": 5652.0,
    "peak_mcap": 62256.0,
-   "polls": 15,
-   "last_poll": 1798794383
+   "polls": 16,
+   "last_poll": 1798794693
   },
   "7qN4CXDnJFWvyo92YjDdMcBBwdbSRn77P4ThrZ4ypump": {
    "mint": "7qN4CXDnJFWvyo92YjDdMcBBwdbSRn77P4ThrZ4ypump",
@@ -5207,10 +5165,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798791719,
-   "last_mcap": 7774.0,
+   "last_mcap": 5202.0,
    "peak_mcap": 23285.0,
-   "polls": 10,
-   "last_poll": 1798794383
+   "polls": 11,
+   "last_poll": 1798794693
   },
   "BDNTHystfZsb28irpUcwmyumcqgmsaLZYYUWFBZhpump": {
    "mint": "BDNTHystfZsb28irpUcwmyumcqgmsaLZYYUWFBZhpump",
@@ -5224,10 +5182,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798792058,
-   "last_mcap": 85996.0,
-   "peak_mcap": 85996.0,
-   "polls": 9,
-   "last_poll": 1798794383
+   "last_mcap": 86959.0,
+   "peak_mcap": 86959.0,
+   "polls": 10,
+   "last_poll": 1798794693
   },
   "7YNrGrJoxngCoztXMQMSbQ8AzwTbRgxBxuZ1tJPApump": {
    "mint": "7YNrGrJoxngCoztXMQMSbQ8AzwTbRgxBxuZ1tJPApump",
@@ -5241,10 +5199,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798792928,
-   "last_mcap": 9100.0,
+   "last_mcap": 4369.0,
    "peak_mcap": 13123.0,
-   "polls": 6,
-   "last_poll": 1798794383
+   "polls": 7,
+   "last_poll": 1798794693
   },
   "8Jjes3R54vGJhBQZyttkuBNBF2v9Lwg7YV9bnkYy5gvp": {
    "mint": "8Jjes3R54vGJhBQZyttkuBNBF2v9Lwg7YV9bnkYy5gvp",
@@ -5258,10 +5216,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798793241,
-   "last_mcap": 40112.0,
-   "peak_mcap": 40112.0,
-   "polls": 5,
-   "last_poll": 1798794383
+   "last_mcap": 42327.0,
+   "peak_mcap": 42327.0,
+   "polls": 6,
+   "last_poll": 1798794693
   }
  }
 }
