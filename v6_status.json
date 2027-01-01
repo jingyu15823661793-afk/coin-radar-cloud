@@ -1,22 +1,16 @@
 {
- "checked_at": 1798836508,
- "checked_cn": "01-02 04:48",
+ "checked_at": 1798837089,
+ "checked_cn": "01-02 04:58",
  "mode": "live",
- "cursor": 1798836463,
- "pending": 146,
- "waiting": 144,
- "recon_today": 1728,
- "tracking": 56,
- "today_events": 227,
+ "cursor": 1798837062,
+ "pending": 145,
+ "waiting": 145,
+ "recon_today": 1784,
+ "tracking": 57,
+ "today_events": 234,
  "today_slow": 102,
- "today_hits": 40,
+ "today_hits": 41,
  "today_hits_list": [
-  {
-   "mint": "8bJephN9u9mx3S1VRZrDQLxvKhWijAWzQxZYHNurpump",
-   "symbol": "GROK5",
-   "mcap_g5": 25818.59,
-   "ts": 1798828375
-  },
   {
    "mint": "CNyJwBwUkPjnRyDctJpuMMJTtkXpAktvkWvhgwjPXxuG",
    "symbol": "Claude AI",
@@ -136,6 +130,12 @@
    "symbol": "HER",
    "mcap_g5": 34861.08,
    "ts": 1798836508
+  },
+  {
+   "mint": "H2Q4i4ZBpV5DCrxPGfefWGkbvWj5om7bSLzYVxDLpump",
+   "symbol": "CLOAK",
+   "mcap_g5": 27042.68,
+   "ts": 1798837089
   }
  ],
  "shadow_today": 0,
