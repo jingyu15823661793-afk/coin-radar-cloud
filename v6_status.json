@@ -1,28 +1,16 @@
 {
- "checked_at": 1798835289,
- "checked_cn": "01-02 04:28",
+ "checked_at": 1798835897,
+ "checked_cn": "01-02 04:38",
  "mode": "live",
- "cursor": 1798835224,
+ "cursor": 1798835807,
  "pending": 146,
  "waiting": 144,
- "recon_today": 1605,
- "tracking": 53,
- "today_events": 208,
- "today_slow": 96,
- "today_hits": 37,
+ "recon_today": 1668,
+ "tracking": 55,
+ "today_events": 220,
+ "today_slow": 100,
+ "today_hits": 39,
  "today_hits_list": [
-  {
-   "mint": "GhvSB23cr5CdQ8uqrSDjL98RB6wsACxyyTZUPCm7pump",
-   "symbol": "TEDDY",
-   "mcap_g5": 11940.64,
-   "ts": 1798826284
-  },
-  {
-   "mint": "JZ2Rwm2Zr1xoqkayCdrUUTab7v6tiFbMoZRFzzppump",
-   "symbol": "2027NYC",
-   "mcap_g5": 31224.3,
-   "ts": 1798826599
-  },
   {
    "mint": "FKQE9sCnRXPDoZVrwWkK9ZTWJSJCVjjebGt4xgvqpump",
    "symbol": "HNY2027",
@@ -136,6 +124,18 @@
    "symbol": "PUMP",
    "mcap_g5": 19908.69,
    "ts": 1798835289
+  },
+  {
+   "mint": "FeJtHYvTndCMUgNwECHHL7LjPZR3Zc81vT6iUxNupump",
+   "symbol": "SKULLINU",
+   "mcap_g5": 39974.96,
+   "ts": 1798835897
+  },
+  {
+   "mint": "59J589fFuVXWobgfSSdBYEYVpKqrsmGL6VaG41Yfpump",
+   "symbol": "POOP",
+   "mcap_g5": 17135.02,
+   "ts": 1798835897
   }
  ],
  "shadow_today": 0,
