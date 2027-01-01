@@ -1,28 +1,16 @@
 {
- "checked_at": 1798833499,
- "checked_cn": "01-02 03:58",
+ "checked_at": 1798834093,
+ "checked_cn": "01-02 04:08",
  "mode": "live",
- "cursor": 1798833334,
- "pending": 147,
- "waiting": 144,
- "recon_today": 1475,
- "tracking": 48,
- "today_events": 188,
- "today_slow": 85,
- "today_hits": 32,
+ "cursor": 1798834080,
+ "pending": 144,
+ "waiting": 142,
+ "recon_today": 1508,
+ "tracking": 50,
+ "today_events": 193,
+ "today_slow": 87,
+ "today_hits": 34,
  "today_hits_list": [
-  {
-   "mint": "F7zuCoxhVNgKNfD1FJPmnDSKRXqvnkGFE7r72m7kR9SW",
-   "symbol": "",
-   "mcap_g5": 30487.52,
-   "ts": 1798823868
-  },
-  {
-   "mint": "3VL7MAfxcCcJTd3Rpb8t89jKA3WXzgmVDi94MCY2pump",
-   "symbol": "Lingo",
-   "mcap_g5": 19643.31,
-   "ts": 1798824190
-  },
   {
    "mint": "9V6nigPtxLvMZRkJ5KEopHqBVhNvcBdNsbHpSmxQbgx6",
    "symbol": "fomo",
@@ -136,6 +124,18 @@
    "symbol": "XPAY",
    "mcap_g5": 26890.96,
    "ts": 1798833499
+  },
+  {
+   "mint": "Fr6tZWDh5obLxakyCzrZqtEKX6zAtcgUGhygKsjpump",
+   "symbol": "DUCK",
+   "mcap_g5": 38515.37,
+   "ts": 1798834093
+  },
+  {
+   "mint": "3FKKtAfaMnzbdkXF2JKUzD8tmtwX9UAbMCisb8Hopump",
+   "symbol": "BUTTCOIN",
+   "mcap_g5": 29437.63,
+   "ts": 1798834093
   }
  ],
  "shadow_today": 0,
@@ -143,9 +143,9 @@
  "shadow_pass_list": [],
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
- "near_waiting": 96,
+ "near_waiting": 95,
  "near_today": 4,
- "near_done_today": 20,
+ "near_done_today": 21,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
  "near_watch_waiting": 5,
  "near_pushed_today": 0,
