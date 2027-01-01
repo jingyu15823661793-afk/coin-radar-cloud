@@ -1,15 +1,15 @@
 {
- "checked_at": 1798828106,
- "checked_cn": "01-02 02:28",
+ "checked_at": 1798828375,
+ "checked_cn": "01-02 02:32",
  "mode": "live",
- "cursor": 1798828092,
- "pending": 137,
- "waiting": 134,
- "recon_today": 990,
- "tracking": 35,
- "today_events": 111,
- "today_slow": 44,
- "today_hits": 19,
+ "cursor": 1798828363,
+ "pending": 136,
+ "waiting": 135,
+ "recon_today": 1031,
+ "tracking": 37,
+ "today_events": 115,
+ "today_slow": 45,
+ "today_hits": 21,
  "today_hits_list": [
   {
    "mint": "FrmeFUwcCsPm685e3q3hahk97MdyBBw8ffy3PTqX2nFZ",
@@ -124,6 +124,18 @@
    "symbol": "HNY2027",
    "mcap_g5": 27530.71,
    "ts": 1798827174
+  },
+  {
+   "mint": "8bJephN9u9mx3S1VRZrDQLxvKhWijAWzQxZYHNurpump",
+   "symbol": "GROK5",
+   "mcap_g5": 25818.59,
+   "ts": 1798828375
+  },
+  {
+   "mint": "CNyJwBwUkPjnRyDctJpuMMJTtkXpAktvkWvhgwjPXxuG",
+   "symbol": "Claude AI",
+   "mcap_g5": 23734.91,
+   "ts": 1798828375
   }
  ],
  "shadow_today": 0,
@@ -131,11 +143,11 @@
  "shadow_pass_list": [],
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
- "near_waiting": 102,
+ "near_waiting": 100,
  "near_today": 3,
- "near_done_today": 13,
+ "near_done_today": 15,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
- "near_watch_waiting": 12,
+ "near_watch_waiting": 11,
  "near_pushed_today": 0,
  "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(0条)",
  "a_push_enabled": true,
