@@ -1,5 +1,5 @@
 {
- "cursor": 1798796951,
+ "cursor": 1798797313,
  "pending": {
   "Du4X6qtYc7UwvoTfberEo1NTDf4rcb3o9Q6tBZBwpump": {
    "mint": "Du4X6qtYc7UwvoTfberEo1NTDf4rcb3o9Q6tBZBwpump",
@@ -2311,18 +2311,18 @@
    "retry": 1,
    "next": 1798797680
   },
-  "EHUK2zbKeDSX3L5nJdHrRUx6Lm6Ruf2kH2mmd1azCMQe": {
-   "mint": "EHUK2zbKeDSX3L5nJdHrRUx6Lm6Ruf2kH2mmd1azCMQe",
-   "created": 1798792679,
-   "ts": 1798796951,
-   "grad": 4272,
+  "6fBvtr4oYmKfgRQM5hNPDVEsnkjvUdUUm5isSUfWpump": {
+   "mint": "6fBvtr4oYmKfgRQM5hNPDVEsnkjvUdUUm5isSUfWpump",
+   "created": 1798751124,
+   "ts": 1798797313,
+   "grad": 46189,
    "same_second": false,
-   "symbol": "FART",
-   "name": "self-replicating Fart",
+   "symbol": "MP",
+   "name": "MAX PAIN",
    "bundle": null,
    "buyers10s": null,
    "top": null,
-   "added": 1798797080
+   "added": 1798797397
   }
  },
  "seen": {
@@ -3105,19 +3105,20 @@
   "CEEwNMyvsG4hkLQV6JTrfnPCfftK2BJKDeK7mT5CTNFT": 1798795310,
   "9doLvcTPK9wrEi8sSwXgG72ftMs6U8R9YTrgpSStqrEe": 1798795310,
   "FrxjkRyheJkJwFPR81hf9KtQqEaan62s3QjMDVoneczN": 1798796500,
-  "5hseq8MtEvPdHqZTR2h4Srkv6b6QpP7EA3SYctq1pump": 1798796500
+  "5hseq8MtEvPdHqZTR2h4Srkv6b6QpP7EA3SYctq1pump": 1798796500,
+  "EHUK2zbKeDSX3L5nJdHrRUx6Lm6Ruf2kH2mmd1azCMQe": 1798797397
  },
  "stat": {
   "day": "2027-01-01",
-  "events": 645,
-  "slow": 260,
+  "events": 646,
+  "slow": 261,
   "hits": 0,
   "hits_list": [],
-  "recon": 7040,
+  "recon": 7079,
   "shadow": 1,
   "shadow_hits": 0,
   "shadow_list": [],
-  "near": 92,
+  "near": 93,
   "near_done": 113,
   "near_pushed": 4
  },
@@ -4877,6 +4878,20 @@
    "bundle": 0.033758,
    "buyers10s": 3,
    "top": 0.033758
+  },
+  "EHUK2zbKeDSX3L5nJdHrRUx6Lm6Ruf2kH2mmd1azCMQe": {
+   "mint": "EHUK2zbKeDSX3L5nJdHrRUx6Lm6Ruf2kH2mmd1azCMQe",
+   "sym": "FART",
+   "entry_ts": 1798797251,
+   "mcap_g5": 29820.19,
+   "graduated_at": 1798796951,
+   "grad_after_s": 4272,
+   "due": 1798883651,
+   "added": 1798797397,
+   "tries": 0,
+   "bundle": null,
+   "buyers10s": null,
+   "top": null
   }
  },
  "near_watch": {
@@ -4945,8 +4960,8 @@
    "added": 1798779389,
    "last_mcap": 45278.0,
    "peak_mcap": 45278.0,
-   "polls": 60,
-   "last_poll": 1798797080
+   "polls": 61,
+   "last_poll": 1798797397
   },
   "Boa9fe2bPr3SohRPtrWmZKtBBPbya8UAsdTe8jBhpump": {
    "mint": "Boa9fe2bPr3SohRPtrWmZKtBBPbya8UAsdTe8jBhpump",
@@ -4960,10 +4975,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798780942,
-   "last_mcap": 8327.0,
+   "last_mcap": 8085.0,
    "peak_mcap": 19777.99,
-   "polls": 55,
-   "last_poll": 1798797080
+   "polls": 56,
+   "last_poll": 1798797397
   },
   "25m2xVUtaSWE7ACNrgKSRigkL61mbXwCFn7M5o3qpump": {
    "mint": "25m2xVUtaSWE7ACNrgKSRigkL61mbXwCFn7M5o3qpump",
@@ -4977,10 +4992,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798782723,
-   "last_mcap": 3927.0,
+   "last_mcap": 4165.0,
    "peak_mcap": 59920.0,
-   "polls": 49,
-   "last_poll": 1798797080
+   "polls": 50,
+   "last_poll": 1798797397
   },
   "CzSwvBJSu3CPZj76rBXgx7eUwcFu4BUe2eADuZhpump": {
    "mint": "CzSwvBJSu3CPZj76rBXgx7eUwcFu4BUe2eADuZhpump",
@@ -5011,10 +5026,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798783929,
-   "last_mcap": 3421.0,
+   "last_mcap": 3473.0,
    "peak_mcap": 13198.0,
-   "polls": 45,
-   "last_poll": 1798797080
+   "polls": 46,
+   "last_poll": 1798797397
   },
   "HVpADas4YcsZ4YhSQTsK9ZiTYSzCxYPp8J1uftJspump": {
    "mint": "HVpADas4YcsZ4YhSQTsK9ZiTYSzCxYPp8J1uftJspump",
@@ -5028,10 +5043,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798785993,
-   "last_mcap": 970.0,
+   "last_mcap": 946.0,
    "peak_mcap": 15256.19,
-   "polls": 13,
-   "last_poll": 1798793543
+   "polls": 14,
+   "last_poll": 1798797397
   },
   "7vot5ePUwwmYK3oQme84nmAPB1S7ggcMkbC2gF2fpump": {
    "mint": "7vot5ePUwwmYK3oQme84nmAPB1S7ggcMkbC2gF2fpump",
@@ -5045,10 +5060,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798786624,
-   "last_mcap": 2557.0,
+   "last_mcap": 2532.0,
    "peak_mcap": 99734.0,
-   "polls": 36,
-   "last_poll": 1798797080
+   "polls": 37,
+   "last_poll": 1798797397
   },
   "CnJ2gtw4v4hPFXN82oTKFGpXtazJUF8cakY2TrGqpump": {
    "mint": "CnJ2gtw4v4hPFXN82oTKFGpXtazJUF8cakY2TrGqpump",
@@ -5113,10 +5128,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798789007,
-   "last_mcap": 5850.0,
+   "last_mcap": 6298.0,
    "peak_mcap": 29665.0,
-   "polls": 28,
-   "last_poll": 1798797080
+   "polls": 29,
+   "last_poll": 1798797397
   },
   "2JABX3mHJEhEQGnNcR8peWMBZfnKhETY2desWZvWpump": {
    "mint": "2JABX3mHJEhEQGnNcR8peWMBZfnKhETY2desWZvWpump",
@@ -5130,10 +5145,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798790208,
-   "last_mcap": 2915.0,
+   "last_mcap": 3346.0,
    "peak_mcap": 62256.0,
-   "polls": 24,
-   "last_poll": 1798797080
+   "polls": 25,
+   "last_poll": 1798797397
   },
   "7qN4CXDnJFWvyo92YjDdMcBBwdbSRn77P4ThrZ4ypump": {
    "mint": "7qN4CXDnJFWvyo92YjDdMcBBwdbSRn77P4ThrZ4ypump",
@@ -5147,10 +5162,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798791719,
-   "last_mcap": 3598.0,
+   "last_mcap": 5052.0,
    "peak_mcap": 23285.0,
-   "polls": 19,
-   "last_poll": 1798797080
+   "polls": 20,
+   "last_poll": 1798797397
   },
   "BDNTHystfZsb28irpUcwmyumcqgmsaLZYYUWFBZhpump": {
    "mint": "BDNTHystfZsb28irpUcwmyumcqgmsaLZYYUWFBZhpump",
@@ -5164,10 +5179,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798792058,
-   "last_mcap": 36990.0,
+   "last_mcap": 32290.0,
    "peak_mcap": 86959.0,
-   "polls": 18,
-   "last_poll": 1798797080
+   "polls": 19,
+   "last_poll": 1798797397
   },
   "7YNrGrJoxngCoztXMQMSbQ8AzwTbRgxBxuZ1tJPApump": {
    "mint": "7YNrGrJoxngCoztXMQMSbQ8AzwTbRgxBxuZ1tJPApump",
@@ -5181,10 +5196,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798792928,
-   "last_mcap": 2049.0,
+   "last_mcap": 1815.0,
    "peak_mcap": 13123.0,
-   "polls": 15,
-   "last_poll": 1798797080
+   "polls": 16,
+   "last_poll": 1798797397
   },
   "8Jjes3R54vGJhBQZyttkuBNBF2v9Lwg7YV9bnkYy5gvp": {
    "mint": "8Jjes3R54vGJhBQZyttkuBNBF2v9Lwg7YV9bnkYy5gvp",
@@ -5198,10 +5213,10 @@
    "buyers10s": null,
    "top": null,
    "added": 1798793241,
-   "last_mcap": 64417.0,
+   "last_mcap": 58180.0,
    "peak_mcap": 64417.0,
-   "polls": 14,
-   "last_poll": 1798797080
+   "polls": 15,
+   "last_poll": 1798797397
   },
   "CEEwNMyvsG4hkLQV6JTrfnPCfftK2BJKDeK7mT5CTNFT": {
    "mint": "CEEwNMyvsG4hkLQV6JTrfnPCfftK2BJKDeK7mT5CTNFT",
@@ -5234,8 +5249,25 @@
    "added": 1798795310,
    "last_mcap": 17139.0,
    "peak_mcap": 21451.01,
-   "polls": 7,
-   "last_poll": 1798797080
+   "polls": 8,
+   "last_poll": 1798797397
+  },
+  "EHUK2zbKeDSX3L5nJdHrRUx6Lm6Ruf2kH2mmd1azCMQe": {
+   "mint": "EHUK2zbKeDSX3L5nJdHrRUx6Lm6Ruf2kH2mmd1azCMQe",
+   "sym": "FART",
+   "name": "self-replicating Fart",
+   "entry_ts": 1798797251,
+   "mcap_g5": 29820.19,
+   "created": 1798792679,
+   "grad_after_s": 4272,
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798797397,
+   "last_mcap": 22612.0,
+   "peak_mcap": 29820.19,
+   "polls": 1,
+   "last_poll": 1798797397
   }
  }
 }
