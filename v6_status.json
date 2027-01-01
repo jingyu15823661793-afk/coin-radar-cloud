@@ -1,34 +1,16 @@
 {
- "checked_at": 1798840096,
- "checked_cn": "01-02 05:48",
+ "checked_at": 1798840685,
+ "checked_cn": "01-02 05:58",
  "mode": "live",
- "cursor": 1798840042,
- "pending": 140,
- "waiting": 138,
- "recon_today": 2056,
- "tracking": 59,
- "today_events": 277,
- "today_slow": 115,
- "today_hits": 43,
+ "cursor": 1798840351,
+ "pending": 139,
+ "waiting": 139,
+ "recon_today": 2108,
+ "tracking": 62,
+ "today_events": 282,
+ "today_slow": 117,
+ "today_hits": 46,
  "today_hits_list": [
-  {
-   "mint": "4BsMbFy6d3R3oSDht5QvdLhtSmq43QdRd1MLVsWzpump",
-   "symbol": "cryptokoin",
-   "mcap_g5": 17676.44,
-   "ts": 1798829894
-  },
-  {
-   "mint": "DyPfFRtSqEVpw3DNzbRtWLxHNw8842bu4BHbfGBApump",
-   "symbol": "GEEKED",
-   "mcap_g5": 25176.93,
-   "ts": 1798830185
-  },
-  {
-   "mint": "9wJShPDB98zouHH1w4XbHTaeoXUupQeBrqD4ELKspump",
-   "symbol": "Tekius",
-   "mcap_g5": 14880.14,
-   "ts": 1798830793
-  },
   {
    "mint": "8sK57UpDRa7Yh6oVHWqc7HajpZJmEEEiPbNpYFuvpump",
    "symbol": "Cosmo",
@@ -136,6 +118,24 @@
    "symbol": "Starknet",
    "mcap_g5": 11976.64,
    "ts": 1798840096
+  },
+  {
+   "mint": "DUoKuiZqiEksn5yFnmEUxwThEeeznJdB24XSDikQK5Y4",
+   "symbol": "fomo",
+   "mcap_g5": 22389.25,
+   "ts": 1798840685
+  },
+  {
+   "mint": "2qjki9hTxXosynpcK1PFqWuvThx2Jvtww7pcd5khpump",
+   "symbol": "MAAM",
+   "mcap_g5": 25583.27,
+   "ts": 1798840685
+  },
+  {
+   "mint": "HEaeLSEGLkshoN3C3GXnNNndt4jz7p1rSZFo6EtUpump",
+   "symbol": "72",
+   "mcap_g5": 18770.24,
+   "ts": 1798840685
   }
  ],
  "shadow_today": 0,
