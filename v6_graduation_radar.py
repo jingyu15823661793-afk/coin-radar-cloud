@@ -47,12 +47,14 @@
 规则P（实时盯盘·能推再推；2026-12-31 用户拍板"实时观察，能推了再推，就像刚才那两个大牛币一样"）：
   近线档（第5分钟市值 $10,000~$100,000、当时被 10 万门槛挡住）的币，入场（毕业+5分钟）后
   6 小时内每轮（约5分钟）用 /now 查一次实时市值，第一次同时满足「实时市值 ≥ $100,000」
-  且「≥ 入场市值的 2 倍」→ 立刻补推微信（同一币只推一次；每日最多补推 3 条，保护微信 5 条免费额度）。
+  且「≥ 入场市值的 2 倍」→ 立刻补推微信（同一币只推一次；每日上限 = 微信 5 条免费额度 - 主规则 A 当日已推条数，2027-01-01 由固定 3 条改为动态分配）。
   触发时点写 v6_near.jsonl（type=near_push / near_trig），补推记录写 v6_push_log.jsonl（rule=N-live）；
   触发信息存进 state["near"]，24h 回算时一并给出触发后还涨了几倍（peak_after_trig 等）。
   回测口径（197 个近线档、5分钟K线）：触发后 30 分钟中位 0.69 倍、7/17 还能再翻倍，
   faucet(+9分触发、之后还有8.4倍)、MM(+63分、5.7倍)、YUTO、Dittmann(3.6倍) 等能被抓到；
-  是晚补推，必须快进快出，已写入推送文案。只盯上线之后新进近线档的币，不追已经涨完的存量。
+  是晚补推，必须快进快出；卖出纪律（2027-01-01 回测 24 个触发样本：死拿 6h 均值 0.56x，
+  「从最高点回落 20% 就卖」均值 1.00x）已写入推送文案，near_done 加 trail20_exit 持续验证。
+  只盯上线之后新进近线档的币，不追已经涨完的存量。
 
 用法：
   python v6_graduation_radar.py --shadow   # 影子：只记账不推送（默认，workflow 现在跑这个）
@@ -108,7 +110,8 @@ NEAR_RETRY = [900, 3600, 10800, 21600]    # 抓不到 K 线时的重试间隔：
 WATCH_H = 6 * 3600            # 入场后实时盯 6 小时（回测里 faucet +9分、MM +63分、VIRUS +223分触发，6h 盖住）
 WATCH_TRIG_MCAP = 100000.0    # 触发条件1：实时市值 ≥ $10 万（重新站上主门槛）
 WATCH_TRIG_MULT = 2.0         # 触发条件2：实时市值 ≥ 入场（第5分钟）市值的 2 倍
-NEAR_PUSH_DAILY_CAP = 3       # 每日补推上限（微信免费 5 条/天，主规则约 1 条，留余量）
+TOTAL_PUSH_DAILY_CAP = 5      # 微信免费额度 5 条/天：主规则A + 规则P 合计
+                              # 规则P 每日上限 = TOTAL_PUSH_DAILY_CAP - 主规则A当日已推条数（2027-01-01 优化）
 
 TZ = datetime.timezone(datetime.timedelta(hours=8))
 
@@ -717,6 +720,23 @@ def update_near(st, now, dry):
                 "peak_after_trig": tmul(thi), "low_after_trig": tmul(tlo),
                 "t30": tmul(at(t0 + 1800)), "t1h": tmul(at(t0 + 3600)), "t2h": tmul(at(t0 + 7200)),
             })
+            # 卖出纪律回测：触发后「从最高点回落 20% 就走」（5 分钟 K 线，不含触发当根）
+            _tr_peak, _trail = tp, None
+            for c in bars:
+                _ts = int(c[0]) // 1000
+                if _ts <= t0 or _ts > entry + NEAR_HORIZON:
+                    continue
+                try:
+                    _hh = float(c[2]) * k
+                    _ll = float(c[3]) * k
+                except Exception:
+                    continue
+                if _hh > _tr_peak:
+                    _tr_peak = _hh
+                if _ll <= _tr_peak * 0.8:
+                    _trail = _tr_peak * 0.8
+                    break
+            rec["trail20_exit"] = tmul(_trail if _trail is not None else at(int(bars[-1][0]) // 1000))
         near.pop(mint, None)
         out.append(rec)
         print("[v6][near] %s %s mcap5=%s 峰值 %sx（%s） 30m %s 2h %s 6h %s 24h %s" % (
@@ -831,12 +851,12 @@ def build_near_push(w, mcap, now):
     if extra:
         rows.append("当时特征：" + " · ".join(extra))
     rows.append("")
-    rows.append("提醒：这是「先被挡、后来走强」的晚补推。197 个近线档回测：触发后 30 分钟中位 0.69 倍、只有 7/17 还能再翻倍——多半冲高回落，宜快进快出、别恋战。")
+    rows.append("提醒：这是「先被挡、后来走强」的晚补推，冲高回落居多。24 个触发样本回测：死拿 6 小时均值仅 0.56 倍；改成「从最高点回落 20% 就卖」均值回到 1.00 倍。建议：推后不涨反跌就果断走；涨上去一旦从最高点回落约 20% 立刻卖——宜快进快出、别死拿。")
     rows.append("不是买入信号，自己判断、自己止损。")
     return title, "\n".join(rows)
 
 
-def update_watch(st, now, dry, live):
+def update_watch(st, now, dry, live, main_hits_today=None):
     """规则P：近线档入场后实时盯盘。每轮（约5分钟）查一次 /now 市值，第一次满足触发条件就补推微信。
     返回 (本轮日志记录列表, 本次成功补推条数)。"""
     watch = st.get("near_watch") or {}
@@ -847,6 +867,9 @@ def update_watch(st, now, dry, live):
     stat = st.get("stat") or {}
     today = datetime.datetime.fromtimestamp(now, TZ).strftime("%Y-%m-%d")
     pushed_today = int(stat.get("near_pushed") or 0) if stat.get("day") == today else 0
+    if main_hits_today is None:
+        main_hits_today = int(stat.get("hits") or 0) if stat.get("day") == today else 0
+    cap_today = max(0, TOTAL_PUSH_DAILY_CAP - int(main_hits_today or 0))   # 微信免费额度先给主规则
     mints = list(watch.keys())
     quotes = {}
     try:
@@ -883,7 +906,7 @@ def update_watch(st, now, dry, live):
             n["trig_ts"] = now
             n["trig_mcap"] = round(mcap, 2)
         title, desp = build_near_push(w, mcap, now)
-        capped = pushed_today >= NEAR_PUSH_DAILY_CAP
+        capped = pushed_today >= cap_today
         ok, channel, why = False, "shadow", "shadow"
         if capped:
             channel, why = "cap", "daily_cap"
@@ -903,8 +926,8 @@ def update_watch(st, now, dry, live):
                     "mcap_now": round(mcap, 2), "mult": round(mult, 3), "mins_after_entry": mins,
                     "pushed": pushed, "capped": capped, "channel": channel})
         if capped:
-            print("[v6][watch] %s %s 触发（%s %.1f倍）但今日补推已满 %d 条 → 不推" % (
-                mint[:8], w.get("sym") or "?", money(mcap), mult, NEAR_PUSH_DAILY_CAP), flush=True)
+            print("[v6][watch] %s %s 触发（%s %.1f倍）但今日补推已满（上限%d条=微信5条-主规则已推%d条）→ 不推" % (
+                mint[:8], w.get("sym") or "?", money(mcap), mult, cap_today, int(main_hits_today or 0)), flush=True)
         else:
             print("[v6][watch] %s %s 触发补推！入场 %s → 现在 %s（%.2f 倍，入场后 %d 分钟）推送 ok=%s %s" % (
                 mint[:8], w.get("sym") or "?", money(m0), money(mcap), mult, mins, ok, channel), flush=True)
@@ -1147,7 +1170,10 @@ def main():
         print("[v6] 跟踪中 %d 个命中币的 24h 路径" % n_track, flush=True)
 
     # 3d) 规则P：近线档实时盯盘 → 达标补推（写 v6_push_log.jsonl + v6_near.jsonl）
-    watch_recs, watch_pushed = update_watch(st, now, dry, live)
+    _day0 = datetime.datetime.fromtimestamp(now, TZ).strftime("%Y-%m-%d")
+    _stat0 = st.get("stat") or {}
+    _mh = (int(_stat0.get("hits") or 0) if _stat0.get("day") == _day0 else 0) + len(hits)
+    watch_recs, watch_pushed = update_watch(st, now, dry, live, _mh)
 
     # 3c) 规则N：被挡近线档到期回算（24h 5分钟K线）
     n_near_wait, near_done_recs = update_near(st, now, dry)
@@ -1214,7 +1240,7 @@ def main():
             "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
             "near_watch_waiting": len(st.get("near_watch") or {}),
             "near_pushed_today": stat.get("near_pushed") or 0,
-            "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信，每日上限3条",
+            "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(" + str(max(0, TOTAL_PUSH_DAILY_CAP - int(stat.get("hits") or 0))) + "条)",
             "rule": "same_second=false & graduated_after_s>=300 & mcap@grad+300s>=100000",
         })
     print("[v6] 事件 %d（慢毕业 %d，日名单回扫 +%d） 待评测 %d 命中 %d 今日命中 %d 影子补字段 %d（待补 %d） 近线观察 %d（今日+%d 回算%d）" %
