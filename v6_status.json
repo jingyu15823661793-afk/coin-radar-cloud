@@ -1,28 +1,16 @@
 {
- "checked_at": 1798842480,
- "checked_cn": "01-02 06:28",
+ "checked_at": 1798843082,
+ "checked_cn": "01-02 06:38",
  "mode": "live",
- "cursor": 1798842437,
- "pending": 138,
- "waiting": 136,
- "recon_today": 2245,
- "tracking": 67,
- "today_events": 303,
- "today_slow": 125,
- "today_hits": 51,
+ "cursor": 1798842851,
+ "pending": 136,
+ "waiting": 135,
+ "recon_today": 2291,
+ "tracking": 69,
+ "today_events": 309,
+ "today_slow": 128,
+ "today_hits": 53,
  "today_hits_list": [
-  {
-   "mint": "H1DJryjvvJuM91MeQBKiyn4bYVPr1ZWvuZSa9w4dpump",
-   "symbol": "ale",
-   "mcap_g5": 17197.16,
-   "ts": 1798832893
-  },
-  {
-   "mint": "12kKcc8YtX6WPHkuiLsfXxwawhZwGqjL84E5ooQ3pump",
-   "symbol": "XPAY",
-   "mcap_g5": 26890.96,
-   "ts": 1798833499
-  },
   {
    "mint": "Fr6tZWDh5obLxakyCzrZqtEKX6zAtcgUGhygKsjpump",
    "symbol": "DUCK",
@@ -136,6 +124,18 @@
    "symbol": "NI",
    "mcap_g5": 17384.48,
    "ts": 1798842480
+  },
+  {
+   "mint": "5h743fxZqruLtC2BHHDQM25u5tKkhrVsX2kPVwVfpump",
+   "symbol": "MEME",
+   "mcap_g5": 36356.21,
+   "ts": 1798843082
+  },
+  {
+   "mint": "AWJ7H37KQFwjnyPTNLjZDyz9XwT6F2vBMAr7dEvhfiNS",
+   "symbol": "",
+   "mcap_g5": 22684.28,
+   "ts": 1798843082
   }
  ],
  "shadow_today": 0,
@@ -143,11 +143,11 @@
  "shadow_pass_list": [],
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
- "near_waiting": 78,
- "near_today": 5,
+ "near_waiting": 79,
+ "near_today": 6,
  "near_done_today": 39,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
- "near_watch_waiting": 4,
+ "near_watch_waiting": 5,
  "near_pushed_today": 0,
  "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(0条)",
  "a_push_enabled": true,
