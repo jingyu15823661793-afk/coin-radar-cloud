@@ -1,28 +1,16 @@
 {
- "checked_at": 1798841878,
- "checked_cn": "01-02 06:17",
+ "checked_at": 1798842480,
+ "checked_cn": "01-02 06:28",
  "mode": "live",
- "cursor": 1798841872,
- "pending": 137,
+ "cursor": 1798842437,
+ "pending": 138,
  "waiting": 136,
- "recon_today": 2202,
- "tracking": 65,
- "today_events": 298,
- "today_slow": 122,
- "today_hits": 49,
+ "recon_today": 2245,
+ "tracking": 67,
+ "today_events": 303,
+ "today_slow": 125,
+ "today_hits": 51,
  "today_hits_list": [
-  {
-   "mint": "Af2LTQN3R9w439LcakdNJ6Ksx7YuzphgqWtoTpcgpump",
-   "symbol": "SOMM",
-   "mcap_g5": 20169.08,
-   "ts": 1798832893
-  },
-  {
-   "mint": "GxAqc7kZaFueeWjGMWN9kn8GCEQqq2jiaVkxPU4tpump",
-   "symbol": "MM",
-   "mcap_g5": 18087.0,
-   "ts": 1798832893
-  },
   {
    "mint": "H1DJryjvvJuM91MeQBKiyn4bYVPr1ZWvuZSa9w4dpump",
    "symbol": "ale",
@@ -136,6 +124,18 @@
    "symbol": "SMOKEFREE",
    "mcap_g5": 30194.98,
    "ts": 1798841878
+  },
+  {
+   "mint": "5QJseXYqGsUQ15if9LSTsWsgtJKujXUuo16qZmJspump",
+   "symbol": "FABRICE",
+   "mcap_g5": 22749.11,
+   "ts": 1798842480
+  },
+  {
+   "mint": "mdYyBkhhYUdghMYsK5Q2AvqwjLoCFwoCngJDWAppump",
+   "symbol": "NI",
+   "mcap_g5": 17384.48,
+   "ts": 1798842480
   }
  ],
  "shadow_today": 0,
@@ -143,9 +143,9 @@
  "shadow_pass_list": [],
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
- "near_waiting": 79,
+ "near_waiting": 78,
  "near_today": 5,
- "near_done_today": 38,
+ "near_done_today": 39,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
  "near_watch_waiting": 4,
  "near_pushed_today": 0,
