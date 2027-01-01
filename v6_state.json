@@ -1,5 +1,5 @@
 {
- "cursor": 1798829942,
+ "cursor": 1798830477,
  "pending": {
   "BVQFCt5Xc5TqpV2h9eJpFf8tRhBdCHig1tVC9rV3pump": {
    "mint": "BVQFCt5Xc5TqpV2h9eJpFf8tRhBdCHig1tVC9rV3pump",
@@ -1783,8 +1783,8 @@
    "buyers10s": null,
    "top": null,
    "added": 1798819937,
-   "retry": 3,
-   "next": 1798830187
+   "retry": 4,
+   "next": 1798852091
   },
   "2qPQXpbihUe5ncdSRoB5u5FMatbDauX5BfJ7djViEemD": {
    "mint": "2qPQXpbihUe5ncdSRoB5u5FMatbDauX5BfJ7djViEemD",
@@ -2070,6 +2070,45 @@
    "added": 1798828675,
    "retry": 2,
    "next": 1798831408
+  },
+  "4daLGP5KxfFrsBZKjxWFZRRP3nNVpGKEd6mr8RHEpump": {
+   "mint": "4daLGP5KxfFrsBZKjxWFZRRP3nNVpGKEd6mr8RHEpump",
+   "created": 1798829618,
+   "ts": 1798830228,
+   "grad": 610,
+   "same_second": false,
+   "symbol": "POPEDOG",
+   "name": "pope dog",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798830491
+  },
+  "9wJShPDB98zouHH1w4XbHTaeoXUupQeBrqD4ELKspump": {
+   "mint": "9wJShPDB98zouHH1w4XbHTaeoXUupQeBrqD4ELKspump",
+   "created": 1798825732,
+   "ts": 1798830331,
+   "grad": 4599,
+   "same_second": false,
+   "symbol": "Tekius",
+   "name": "Tekius Maximus",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798830491
+  },
+  "8sK57UpDRa7Yh6oVHWqc7HajpZJmEEEiPbNpYFuvpump": {
+   "mint": "8sK57UpDRa7Yh6oVHWqc7HajpZJmEEEiPbNpYFuvpump",
+   "created": 1798817325,
+   "ts": 1798830389,
+   "grad": 13064,
+   "same_second": false,
+   "symbol": "Cosmo",
+   "name": "Cosmo",
+   "bundle": null,
+   "buyers10s": null,
+   "top": null,
+   "added": 1798830491
   }
  },
  "seen": {
@@ -3021,8 +3060,8 @@
  },
  "stat": {
   "day": "2027-01-02",
-  "events": 132,
-  "slow": 52,
+  "events": 139,
+  "slow": 55,
   "hits": 24,
   "hits_list": [
    {
@@ -3152,7 +3191,7 @@
     "ts": 1798830185
    }
   ],
-  "recon": 1245,
+  "recon": 1275,
   "shadow": 0,
   "shadow_hits": 0,
   "shadow_list": [],
@@ -3187,8 +3226,8 @@
    "mcap_g5": 20246.55,
    "until": 1798892897,
    "added": 1798809706,
-   "bars": 314,
-   "last_ms": 1798830120000
+   "bars": 318,
+   "last_ms": 1798830420000
   },
   "CvtYdhk24Wt33Mq6AB2ZiwP3GFvE388o9nv8ETFWxdz2": {
    "sym": "SRF",
@@ -3197,8 +3236,8 @@
    "mcap_g5": 25991.52,
    "until": 1798896437,
    "added": 1798810299,
-   "bars": 335,
-   "last_ms": 1798830120000
+   "bars": 340,
+   "last_ms": 1798830420000
   },
   "AfQT8bvcJbJa1m4U8V7k8Qtrak2SnhZxNNqmraC6RPdQ": {
    "sym": "COMPUTER",
@@ -3207,8 +3246,8 @@
    "mcap_g5": 11173.39,
    "until": 1798896687,
    "added": 1798810585,
-   "bars": 324,
-   "last_ms": 1798830120000
+   "bars": 330,
+   "last_ms": 1798830480000
   },
   "Hd8tEA6exR8qDbVqvKWELvNTr15pUMVBpXQHoe3ypump": {
    "sym": "CHARMER",
@@ -3217,8 +3256,8 @@
    "mcap_g5": 14716.57,
    "until": 1798899550,
    "added": 1798813313,
-   "bars": 283,
-   "last_ms": 1798830120000
+   "bars": 288,
+   "last_ms": 1798830420000
   },
   "4Jc1xgdKeYvyQ5a5i2TPithgRi3vQYG18ipJZq1Epump": {
    "sym": "",
@@ -3227,8 +3266,8 @@
    "mcap_g5": 20189.73,
    "until": 1798895869,
    "added": 1798813313,
-   "bars": 178,
-   "last_ms": 1798830060000
+   "bars": 181,
+   "last_ms": 1798830480000
   },
   "6UJ1LNPveCJiw3jHrhs4327LT7BFjxGuDUCKSDKEpump": {
    "sym": "SF",
@@ -3247,8 +3286,8 @@
    "mcap_g5": 14494.46,
    "until": 1798900497,
    "added": 1798814231,
-   "bars": 103,
-   "last_ms": 1798829820000
+   "bars": 106,
+   "last_ms": 1798830420000
   },
   "9X9pqJjgF12bo2fuforuWz7Cqi1QdXMZ5tX3SpDnpump": {
    "sym": "RONALDO",
@@ -3257,8 +3296,8 @@
    "mcap_g5": 23539.97,
    "until": 1798900834,
    "added": 1798814507,
-   "bars": 253,
-   "last_ms": 1798830120000
+   "bars": 258,
+   "last_ms": 1798830420000
   },
   "AecaPAmB9r6hRaLV44sVCjLo5vdzpXC5vuJXs2Fhpump": {
    "sym": "SRP",
@@ -3317,8 +3356,8 @@
    "mcap_g5": 15128.97,
    "until": 1798905318,
    "added": 1798819075,
-   "bars": 184,
-   "last_ms": 1798830180000
+   "bars": 187,
+   "last_ms": 1798830420000
   },
   "FrmeFUwcCsPm685e3q3hahk97MdyBBw8ffy3PTqX2nFZ": {
    "sym": "$LEANBOY",
@@ -3337,8 +3376,8 @@
    "mcap_g5": 17360.59,
    "until": 1798906477,
    "added": 1798820240,
-   "bars": 153,
-   "last_ms": 1798829880000
+   "bars": 154,
+   "last_ms": 1798830180000
   },
   "4YhwdNxJtrs8JvpyE7bUR8rv9koBJ7xPM3h7Esod2FkY": {
    "sym": "Mr Beast",
@@ -3357,8 +3396,8 @@
    "mcap_g5": 19278.46,
    "until": 1798906681,
    "added": 1798820550,
-   "bars": 39,
-   "last_ms": 1798828860000
+   "bars": 40,
+   "last_ms": 1798830360000
   },
   "GcVnX8fZTeAi5dZDEUMqykmm6wUGiFg8fSdrkL6y4Y95": {
    "sym": "HIVE",
@@ -3367,8 +3406,8 @@
    "mcap_g5": 11578.93,
    "until": 1798906745,
    "added": 1798820550,
-   "bars": 164,
-   "last_ms": 1798830180000
+   "bars": 168,
+   "last_ms": 1798830420000
   },
   "5F1rwaxgg4L8gCsFUdD5AzfS6g1VymHdNKfq1byvpump": {
    "sym": "ElonCoin",
@@ -3387,8 +3426,8 @@
    "mcap_g5": 34903.52,
    "until": 1798908052,
    "added": 1798821783,
-   "bars": 142,
-   "last_ms": 1798830180000
+   "bars": 147,
+   "last_ms": 1798830480000
   },
   "AnHroHPsMvHEKEQBwhS59p28hTyiKTr2F6CuGLfK8Ncw": {
    "sym": "PADBOY",
@@ -3416,8 +3455,8 @@
    "mcap_g5": 23105.99,
    "until": 1798909815,
    "added": 1798823567,
-   "bars": 73,
-   "last_ms": 1798829880000
+   "bars": 75,
+   "last_ms": 1798830420000
   },
   "EG7yxtayxVs4U93Cg2FNV51b3nUAj11rQz6wGeq8pump": {
    "sym": "",
@@ -3426,8 +3465,8 @@
    "mcap_g5": 30917.13,
    "until": 1798906581,
    "added": 1798823868,
-   "bars": 70,
-   "last_ms": 1798829940000
+   "bars": 72,
+   "last_ms": 1798830420000
   },
   "F7zuCoxhVNgKNfD1FJPmnDSKRXqvnkGFE7r72m7kR9SW": {
    "sym": "",
@@ -3436,8 +3475,8 @@
    "mcap_g5": 30487.52,
    "until": 1798906949,
    "added": 1798823868,
-   "bars": 162,
-   "last_ms": 1798830180000
+   "bars": 167,
+   "last_ms": 1798830480000
   },
   "3VL7MAfxcCcJTd3Rpb8t89jKA3WXzgmVDi94MCY2pump": {
    "sym": "Lingo",
@@ -3466,8 +3505,8 @@
    "mcap_g5": 12868.59,
    "until": 1798911144,
    "added": 1798825081,
-   "bars": 86,
-   "last_ms": 1798830120000
+   "bars": 90,
+   "last_ms": 1798830420000
   },
   "Cb2mF664Fqza172i5Sr2kmMeDYKSu2uHNBaG2zZJpump": {
    "sym": "Paradigm",
@@ -3476,8 +3515,8 @@
    "mcap_g5": 13442.59,
    "until": 1798911522,
    "added": 1798825383,
-   "bars": 82,
-   "last_ms": 1798830120000
+   "bars": 87,
+   "last_ms": 1798830420000
   },
   "GhvSB23cr5CdQ8uqrSDjL98RB6wsACxyyTZUPCm7pump": {
    "sym": "TEDDY",
@@ -3486,8 +3525,8 @@
    "mcap_g5": 11940.64,
    "until": 1798912443,
    "added": 1798826284,
-   "bars": 65,
-   "last_ms": 1798830180000
+   "bars": 69,
+   "last_ms": 1798830480000
   },
   "JZ2Rwm2Zr1xoqkayCdrUUTab7v6tiFbMoZRFzzppump": {
    "sym": "2027NYC",
@@ -3496,8 +3535,8 @@
    "mcap_g5": 31224.3,
    "until": 1798912808,
    "added": 1798826599,
-   "bars": 64,
-   "last_ms": 1798830180000
+   "bars": 69,
+   "last_ms": 1798830480000
   },
   "FKQE9sCnRXPDoZVrwWkK9ZTWJSJCVjjebGt4xgvqpump": {
    "sym": "HNY2027",
@@ -3516,8 +3555,8 @@
    "mcap_g5": 25818.59,
    "until": 1798914487,
    "added": 1798828375,
-   "bars": 36,
-   "last_ms": 1798830180000
+   "bars": 41,
+   "last_ms": 1798830480000
   },
   "CNyJwBwUkPjnRyDctJpuMMJTtkXpAktvkWvhgwjPXxuG": {
    "sym": "Claude AI",
@@ -3536,8 +3575,8 @@
    "mcap_g5": 19762.74,
    "until": 1798915419,
    "added": 1798829275,
-   "bars": 21,
-   "last_ms": 1798830180000
+   "bars": 26,
+   "last_ms": 1798830480000
   },
   "4BsMbFy6d3R3oSDht5QvdLhtSmq43QdRd1MLVsWzpump": {
    "sym": "cryptokoin",
@@ -3546,8 +3585,8 @@
    "mcap_g5": 17676.44,
    "until": 1798916230,
    "added": 1798829894,
-   "bars": 7,
-   "last_ms": 1798830180000
+   "bars": 12,
+   "last_ms": 1798830480000
   },
   "DyPfFRtSqEVpw3DNzbRtWLxHNw8842bu4BHbfGBApump": {
    "sym": "GEEKED",
@@ -3556,8 +3595,8 @@
    "mcap_g5": 25176.93,
    "until": 1798916321,
    "added": 1798830185,
-   "bars": 6,
-   "last_ms": 1798830180000
+   "bars": 11,
+   "last_ms": 1798830480000
   }
  },
  "shadow_fix": {},
@@ -4958,23 +4997,6 @@
   }
  },
  "near_watch": {
-  "9TR7Kt1g5tqRE7WzfEXQdGNYWrRtxkaTaLKmCT4Fpump": {
-   "mint": "9TR7Kt1g5tqRE7WzfEXQdGNYWrRtxkaTaLKmCT4Fpump",
-   "sym": "KILL",
-   "name": "Kill The Sky",
-   "entry_ts": 1798808844,
-   "mcap_g5": 31227.0,
-   "created": 1798804320,
-   "grad_after_s": 4224,
-   "bundle": null,
-   "buyers10s": null,
-   "top": null,
-   "added": 1798809103,
-   "last_mcap": 31340.0,
-   "peak_mcap": 31402.0,
-   "polls": 71,
-   "last_poll": 1798830185
-  },
   "4ZzxVoNQDVwLAGBiQ74HDS6bWtJAdfQXwAJ2Lqkrpump": {
    "mint": "4ZzxVoNQDVwLAGBiQ74HDS6bWtJAdfQXwAJ2Lqkrpump",
    "sym": "CINDERWAKE",
@@ -4989,8 +5011,8 @@
    "added": 1798811213,
    "last_mcap": 3101.0,
    "peak_mcap": 57605.13,
-   "polls": 64,
-   "last_poll": 1798830185
+   "polls": 65,
+   "last_poll": 1798830491
   },
   "FYhEZmCWvvap18dhSnSwEKc6C9AYf7wuLWovQ9QGpump": {
    "mint": "FYhEZmCWvvap18dhSnSwEKc6C9AYf7wuLWovQ9QGpump",
@@ -5023,8 +5045,8 @@
    "added": 1798819937,
    "last_mcap": 45670.0,
    "peak_mcap": 45670.0,
-   "polls": 35,
-   "last_poll": 1798830185
+   "polls": 36,
+   "last_poll": 1798830491
   },
   "GqfKcCqbKLZ9mMw5iqLMXT8UkjNQp4oSHixAZv5kpump": {
    "mint": "GqfKcCqbKLZ9mMw5iqLMXT8UkjNQp4oSHixAZv5kpump",
@@ -5040,8 +5062,8 @@
    "added": 1798827456,
    "last_mcap": 45198.0,
    "peak_mcap": 45198.0,
-   "polls": 10,
-   "last_poll": 1798830185
+   "polls": 11,
+   "last_poll": 1798830491
   },
   "CGg4R9pdMkZrvNhPKr1NmAMjS2LjEBpAYfrTPh2vpump": {
    "mint": "CGg4R9pdMkZrvNhPKr1NmAMjS2LjEBpAYfrTPh2vpump",
