@@ -1,15 +1,15 @@
 {
- "checked_at": 1798816023,
- "checked_cn": "01-01 23:07",
+ "checked_at": 1798816322,
+ "checked_cn": "01-01 23:12",
  "mode": "live",
- "cursor": 1798815989,
- "pending": 142,
+ "cursor": 1798816295,
+ "pending": 144,
  "waiting": 141,
- "recon_today": 9301,
- "tracking": 12,
- "today_events": 825,
- "today_slow": 341,
- "today_hits": 12,
+ "recon_today": 9332,
+ "tracking": 13,
+ "today_events": 830,
+ "today_slow": 344,
+ "today_hits": 13,
  "today_hits_list": [
   {
    "mint": "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump",
@@ -82,6 +82,12 @@
    "symbol": "AINN",
    "mcap_g5": 29658.31,
    "ts": 1798816023
+  },
+  {
+   "mint": "7DDECbHmN3qeQaZymgzNXXtDjqRqLmANZPhkkUo5pump",
+   "symbol": "CASINO",
+   "mcap_g5": 27454.18,
+   "ts": 1798816322
   }
  ],
  "shadow_today": 2,
