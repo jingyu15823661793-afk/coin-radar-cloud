@@ -1,15 +1,15 @@
 {
- "checked_at": 1798821166,
- "checked_cn": "01-02 00:32",
+ "checked_at": 1798821474,
+ "checked_cn": "01-02 00:37",
  "mode": "live",
- "cursor": 1798821105,
+ "cursor": 1798821358,
  "pending": 145,
- "waiting": 143,
- "recon_today": 204,
- "tracking": 21,
- "today_events": 29,
- "today_slow": 9,
- "today_hits": 5,
+ "waiting": 144,
+ "recon_today": 235,
+ "tracking": 22,
+ "today_events": 33,
+ "today_slow": 10,
+ "today_hits": 6,
  "today_hits_list": [
   {
    "mint": "FrmeFUwcCsPm685e3q3hahk97MdyBBw8ffy3PTqX2nFZ",
@@ -40,6 +40,12 @@
    "symbol": "HIVE",
    "mcap_g5": 11578.93,
    "ts": 1798820550
+  },
+  {
+   "mint": "5F1rwaxgg4L8gCsFUdD5AzfS6g1VymHdNKfq1byvpump",
+   "symbol": "ElonCoin",
+   "mcap_g5": 39124.61,
+   "ts": 1798821474
   }
  ],
  "shadow_today": 0,
