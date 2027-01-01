@@ -1,15 +1,15 @@
 {
- "checked_at": 1798824190,
- "checked_cn": "01-02 01:23",
+ "checked_at": 1798824476,
+ "checked_cn": "01-02 01:27",
  "mode": "live",
- "cursor": 1798823957,
- "pending": 134,
- "waiting": 133,
- "recon_today": 515,
- "tracking": 29,
- "today_events": 56,
- "today_slow": 22,
- "today_hits": 13,
+ "cursor": 1798824444,
+ "pending": 133,
+ "waiting": 132,
+ "recon_today": 553,
+ "tracking": 30,
+ "today_events": 58,
+ "today_slow": 23,
+ "today_hits": 14,
  "today_hits_list": [
   {
    "mint": "FrmeFUwcCsPm685e3q3hahk97MdyBBw8ffy3PTqX2nFZ",
@@ -88,6 +88,12 @@
    "symbol": "Lingo",
    "mcap_g5": 19643.31,
    "ts": 1798824190
+  },
+  {
+   "mint": "9V6nigPtxLvMZRkJ5KEopHqBVhNvcBdNsbHpSmxQbgx6",
+   "symbol": "fomo",
+   "mcap_g5": 29174.02,
+   "ts": 1798824476
   }
  ],
  "shadow_today": 0,
