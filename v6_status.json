@@ -1,15 +1,15 @@
 {
- "checked_at": 1798825081,
- "checked_cn": "01-02 01:38",
+ "checked_at": 1798825383,
+ "checked_cn": "01-02 01:43",
  "mode": "live",
- "cursor": 1798824923,
+ "cursor": 1798825369,
  "pending": 134,
- "waiting": 133,
- "recon_today": 626,
- "tracking": 31,
- "today_events": 61,
- "today_slow": 25,
- "today_hits": 15,
+ "waiting": 132,
+ "recon_today": 662,
+ "tracking": 32,
+ "today_events": 69,
+ "today_slow": 27,
+ "today_hits": 16,
  "today_hits_list": [
   {
    "mint": "FrmeFUwcCsPm685e3q3hahk97MdyBBw8ffy3PTqX2nFZ",
@@ -100,6 +100,12 @@
    "symbol": "WE",
    "mcap_g5": 12868.59,
    "ts": 1798825081
+  },
+  {
+   "mint": "Cb2mF664Fqza172i5Sr2kmMeDYKSu2uHNBaG2zZJpump",
+   "symbol": "Paradigm",
+   "mcap_g5": 13442.59,
+   "ts": 1798825383
   }
  ],
  "shadow_today": 0,
