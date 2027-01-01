@@ -1,22 +1,16 @@
 {
- "checked_at": 1798838889,
- "checked_cn": "01-02 05:28",
+ "checked_at": 1798839487,
+ "checked_cn": "01-02 05:38",
  "mode": "live",
- "cursor": 1798838849,
- "pending": 149,
- "waiting": 146,
- "recon_today": 1945,
- "tracking": 57,
- "today_events": 259,
- "today_slow": 110,
- "today_hits": 41,
+ "cursor": 1798839310,
+ "pending": 143,
+ "waiting": 143,
+ "recon_today": 2001,
+ "tracking": 58,
+ "today_events": 268,
+ "today_slow": 111,
+ "today_hits": 42,
  "today_hits_list": [
-  {
-   "mint": "CNyJwBwUkPjnRyDctJpuMMJTtkXpAktvkWvhgwjPXxuG",
-   "symbol": "Claude AI",
-   "mcap_g5": 23734.91,
-   "ts": 1798828375
-  },
   {
    "mint": "1NsBzmmomsmufgdmcX79QfvfKP7G5Kg5Z6kDatHpump",
    "symbol": "THROATZILLA",
@@ -136,6 +130,12 @@
    "symbol": "CLOAK",
    "mcap_g5": 27042.68,
    "ts": 1798837089
+  },
+  {
+   "mint": "6PgQTnhQUUfyMC5HKcu7uyobKDKyEZ2mFYJo7R4sQr4c",
+   "symbol": "BABYSIR",
+   "mcap_g5": 27688.4,
+   "ts": 1798839487
   }
  ],
  "shadow_today": 0,
@@ -143,9 +143,9 @@
  "shadow_pass_list": [],
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
- "near_waiting": 86,
+ "near_waiting": 83,
  "near_today": 4,
- "near_done_today": 30,
+ "near_done_today": 33,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
  "near_watch_waiting": 4,
  "near_pushed_today": 0,
