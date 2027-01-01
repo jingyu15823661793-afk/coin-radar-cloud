@@ -1,22 +1,16 @@
 {
- "checked_at": 1798840685,
- "checked_cn": "01-02 05:58",
+ "checked_at": 1798841262,
+ "checked_cn": "01-02 06:07",
  "mode": "live",
- "cursor": 1798840351,
- "pending": 139,
- "waiting": 139,
- "recon_today": 2108,
- "tracking": 62,
- "today_events": 282,
- "today_slow": 117,
- "today_hits": 46,
+ "cursor": 1798841242,
+ "pending": 140,
+ "waiting": 138,
+ "recon_today": 2157,
+ "tracking": 63,
+ "today_events": 291,
+ "today_slow": 120,
+ "today_hits": 47,
  "today_hits_list": [
-  {
-   "mint": "8sK57UpDRa7Yh6oVHWqc7HajpZJmEEEiPbNpYFuvpump",
-   "symbol": "Cosmo",
-   "mcap_g5": 24554.8,
-   "ts": 1798830793
-  },
   {
    "mint": "4yMeyarBkne8wN3CNbb4GWGXQx1gk3yGKNDb5D3pump",
    "symbol": "yang",
@@ -136,6 +130,12 @@
    "symbol": "72",
    "mcap_g5": 18770.24,
    "ts": 1798840685
+  },
+  {
+   "mint": "NrPTvBJ6qbScqVUG65b2NvG68E2KeRgYq2oPwBApump",
+   "symbol": "AINN",
+   "mcap_g5": 28156.65,
+   "ts": 1798841262
   }
  ],
  "shadow_today": 0,
@@ -143,9 +143,9 @@
  "shadow_pass_list": [],
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
- "near_waiting": 82,
+ "near_waiting": 79,
  "near_today": 4,
- "near_done_today": 34,
+ "near_done_today": 37,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
  "near_watch_waiting": 4,
  "near_pushed_today": 0,
