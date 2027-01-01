@@ -1,22 +1,16 @@
 {
- "checked_at": 1798828981,
- "checked_cn": "01-02 02:43",
+ "checked_at": 1798829275,
+ "checked_cn": "01-02 02:47",
  "mode": "live",
- "cursor": 1798828719,
- "pending": 140,
+ "cursor": 1798829109,
+ "pending": 139,
  "waiting": 139,
- "recon_today": 1110,
- "tracking": 37,
- "today_events": 121,
+ "recon_today": 1146,
+ "tracking": 38,
+ "today_events": 122,
  "today_slow": 49,
- "today_hits": 21,
+ "today_hits": 22,
  "today_hits_list": [
-  {
-   "mint": "FrmeFUwcCsPm685e3q3hahk97MdyBBw8ffy3PTqX2nFZ",
-   "symbol": "$LEANBOY",
-   "mcap_g5": 29395.3,
-   "ts": 1798819359
-  },
   {
    "mint": "CNq2Cnd6TrsNUn35zHwHHENuT8PnHiUmTBTEetBPpump",
    "symbol": "POKEMON",
@@ -136,6 +130,12 @@
    "symbol": "Claude AI",
    "mcap_g5": 23734.91,
    "ts": 1798828375
+  },
+  {
+   "mint": "1NsBzmmomsmufgdmcX79QfvfKP7G5Kg5Z6kDatHpump",
+   "symbol": "THROATZILLA",
+   "mcap_g5": 19762.74,
+   "ts": 1798829275
   }
  ],
  "shadow_today": 0,
@@ -143,11 +143,11 @@
  "shadow_pass_list": [],
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
- "near_waiting": 100,
+ "near_waiting": 99,
  "near_today": 3,
- "near_done_today": 15,
+ "near_done_today": 16,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
- "near_watch_waiting": 9,
+ "near_watch_waiting": 8,
  "near_pushed_today": 0,
  "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(0条)",
  "a_push_enabled": true,
