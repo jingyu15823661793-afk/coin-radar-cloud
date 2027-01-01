@@ -1,15 +1,15 @@
 {
- "checked_at": 1798825966,
- "checked_cn": "01-02 01:52",
+ "checked_at": 1798826284,
+ "checked_cn": "01-02 01:58",
  "mode": "live",
- "cursor": 1798825933,
+ "cursor": 1798826252,
  "pending": 134,
  "waiting": 132,
- "recon_today": 732,
- "tracking": 32,
- "today_events": 75,
- "today_slow": 30,
- "today_hits": 16,
+ "recon_today": 766,
+ "tracking": 33,
+ "today_events": 79,
+ "today_slow": 32,
+ "today_hits": 17,
  "today_hits_list": [
   {
    "mint": "FrmeFUwcCsPm685e3q3hahk97MdyBBw8ffy3PTqX2nFZ",
@@ -106,6 +106,12 @@
    "symbol": "Paradigm",
    "mcap_g5": 13442.59,
    "ts": 1798825383
+  },
+  {
+   "mint": "GhvSB23cr5CdQ8uqrSDjL98RB6wsACxyyTZUPCm7pump",
+   "symbol": "TEDDY",
+   "mcap_g5": 11940.64,
+   "ts": 1798826284
   }
  ],
  "shadow_today": 0,
@@ -117,7 +123,7 @@
  "near_today": 1,
  "near_done_today": 10,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
- "near_watch_waiting": 11,
+ "near_watch_waiting": 10,
  "near_pushed_today": 0,
  "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(0条)",
  "a_push_enabled": true,
