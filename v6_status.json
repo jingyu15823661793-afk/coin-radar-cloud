@@ -1,28 +1,16 @@
 {
- "checked_at": 1798831094,
- "checked_cn": "01-02 03:18",
+ "checked_at": 1798831696,
+ "checked_cn": "01-02 03:28",
  "mode": "live",
- "cursor": 1798831069,
- "pending": 137,
- "waiting": 135,
- "recon_today": 1325,
- "tracking": 42,
- "today_events": 149,
- "today_slow": 57,
- "today_hits": 26,
+ "cursor": 1798831504,
+ "pending": 135,
+ "waiting": 134,
+ "recon_today": 1366,
+ "tracking": 44,
+ "today_events": 154,
+ "today_slow": 58,
+ "today_hits": 28,
  "today_hits_list": [
-  {
-   "mint": "5F1rwaxgg4L8gCsFUdD5AzfS6g1VymHdNKfq1byvpump",
-   "symbol": "ElonCoin",
-   "mcap_g5": 39124.61,
-   "ts": 1798821474
-  },
-  {
-   "mint": "B39U6aXmHChxjqdbBg3mDVhioUvNv18z7TcUb46Cpump",
-   "symbol": "LOVEYDOVEY",
-   "mcap_g5": 34903.52,
-   "ts": 1798821783
-  },
   {
    "mint": "AnHroHPsMvHEKEQBwhS59p28hTyiKTr2F6CuGLfK8Ncw",
    "symbol": "PADBOY",
@@ -136,6 +124,18 @@
    "symbol": "Cosmo",
    "mcap_g5": 24554.8,
    "ts": 1798830793
+  },
+  {
+   "mint": "4yMeyarBkne8wN3CNbb4GWGXQx1gk3yGKNDb5D3pump",
+   "symbol": "yang",
+   "mcap_g5": 17392.01,
+   "ts": 1798831696
+  },
+  {
+   "mint": "EENs3s4sVz57TNrJeh24K1zTknLLqEkx1c2ozeFnpump",
+   "symbol": "FOUNTAIN",
+   "mcap_g5": 11502.73,
+   "ts": 1798831696
   }
  ],
  "shadow_today": 0,
