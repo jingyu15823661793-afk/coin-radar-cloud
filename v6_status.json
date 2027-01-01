@@ -1,34 +1,16 @@
 {
- "checked_at": 1798832298,
- "checked_cn": "01-02 03:38",
+ "checked_at": 1798832893,
+ "checked_cn": "01-02 03:48",
  "mode": "live",
- "cursor": 1798832219,
- "pending": 145,
- "waiting": 138,
- "recon_today": 1404,
- "tracking": 44,
- "today_events": 169,
- "today_slow": 70,
- "today_hits": 28,
+ "cursor": 1798832800,
+ "pending": 149,
+ "waiting": 143,
+ "recon_today": 1440,
+ "tracking": 47,
+ "today_events": 182,
+ "today_slow": 80,
+ "today_hits": 31,
  "today_hits_list": [
-  {
-   "mint": "AnHroHPsMvHEKEQBwhS59p28hTyiKTr2F6CuGLfK8Ncw",
-   "symbol": "PADBOY",
-   "mcap_g5": 23451.0,
-   "ts": 1798822987
-  },
-  {
-   "mint": "GVJaaUt3arbBNsAioFm9Y528hqnxwTvR7gGvSADGpump",
-   "symbol": "NewYear",
-   "mcap_g5": 27470.03,
-   "ts": 1798823567
-  },
-  {
-   "mint": "5gmBXkgq5drxbd5uHvZtHMKvkWRfmthUz1RvaKwBpump",
-   "symbol": "SLX",
-   "mcap_g5": 23105.99,
-   "ts": 1798823567
-  },
   {
    "mint": "EG7yxtayxVs4U93Cg2FNV51b3nUAj11rQz6wGeq8pump",
    "symbol": "",
@@ -136,6 +118,24 @@
    "symbol": "FOUNTAIN",
    "mcap_g5": 11502.73,
    "ts": 1798831696
+  },
+  {
+   "mint": "Af2LTQN3R9w439LcakdNJ6Ksx7YuzphgqWtoTpcgpump",
+   "symbol": "SOMM",
+   "mcap_g5": 20169.08,
+   "ts": 1798832893
+  },
+  {
+   "mint": "GxAqc7kZaFueeWjGMWN9kn8GCEQqq2jiaVkxPU4tpump",
+   "symbol": "MM",
+   "mcap_g5": 18087.0,
+   "ts": 1798832893
+  },
+  {
+   "mint": "H1DJryjvvJuM91MeQBKiyn4bYVPr1ZWvuZSa9w4dpump",
+   "symbol": "ale",
+   "mcap_g5": 17197.16,
+   "ts": 1798832893
   }
  ],
  "shadow_today": 0,
@@ -147,7 +147,7 @@
  "near_today": 3,
  "near_done_today": 18,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
- "near_watch_waiting": 5,
+ "near_watch_waiting": 4,
  "near_pushed_today": 0,
  "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(0条)",
  "a_push_enabled": true,
