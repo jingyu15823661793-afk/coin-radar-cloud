@@ -1,28 +1,16 @@
 {
- "checked_at": 1798834093,
- "checked_cn": "01-02 04:08",
+ "checked_at": 1798834690,
+ "checked_cn": "01-02 04:18",
  "mode": "live",
- "cursor": 1798834080,
- "pending": 144,
- "waiting": 142,
- "recon_today": 1508,
- "tracking": 50,
- "today_events": 193,
- "today_slow": 87,
- "today_hits": 34,
+ "cursor": 1798834563,
+ "pending": 143,
+ "waiting": 143,
+ "recon_today": 1539,
+ "tracking": 52,
+ "today_events": 198,
+ "today_slow": 88,
+ "today_hits": 36,
  "today_hits_list": [
-  {
-   "mint": "9V6nigPtxLvMZRkJ5KEopHqBVhNvcBdNsbHpSmxQbgx6",
-   "symbol": "fomo",
-   "mcap_g5": 29174.02,
-   "ts": 1798824476
-  },
-  {
-   "mint": "HK2zCVerpqdraED3nJaNu2MzbdwqggcAcrb57d1Ypump",
-   "symbol": "WE",
-   "mcap_g5": 12868.59,
-   "ts": 1798825081
-  },
   {
    "mint": "Cb2mF664Fqza172i5Sr2kmMeDYKSu2uHNBaG2zZJpump",
    "symbol": "Paradigm",
@@ -136,6 +124,18 @@
    "symbol": "BUTTCOIN",
    "mcap_g5": 29437.63,
    "ts": 1798834093
+  },
+  {
+   "mint": "7zPPt27mNu22uEmdETtRZ38jqwZdYVUjKDsMrr4apump",
+   "symbol": "BUTTCOIN",
+   "mcap_g5": 11906.55,
+   "ts": 1798834690
+  },
+  {
+   "mint": "2Phzcm3WDVkLujAukN7a2RCpgxJqyZa7VHw1EL6FnBFR",
+   "symbol": "RSI",
+   "mcap_g5": 13317.16,
+   "ts": 1798834690
   }
  ],
  "shadow_today": 0,
@@ -143,11 +143,11 @@
  "shadow_pass_list": [],
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
- "near_waiting": 95,
+ "near_waiting": 93,
  "near_today": 4,
- "near_done_today": 21,
+ "near_done_today": 23,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
- "near_watch_waiting": 5,
+ "near_watch_waiting": 4,
  "near_pushed_today": 0,
  "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(0条)",
  "a_push_enabled": true,
