@@ -1,15 +1,15 @@
 {
- "checked_at": 1798813005,
- "checked_cn": "01-01 22:16",
+ "checked_at": 1798813313,
+ "checked_cn": "01-01 22:21",
  "mode": "live",
- "cursor": 1798812850,
- "pending": 143,
- "waiting": 141,
- "recon_today": 8923,
- "tracking": 5,
- "today_events": 797,
- "today_slow": 330,
- "today_hits": 5,
+ "cursor": 1798813257,
+ "pending": 144,
+ "waiting": 142,
+ "recon_today": 8969,
+ "tracking": 7,
+ "today_events": 803,
+ "today_slow": 334,
+ "today_hits": 7,
  "today_hits_list": [
   {
    "mint": "A6oPdSiPfooesLHUaf6q5dc6Zssri7nFoGhNrYL2pump",
@@ -40,6 +40,18 @@
    "symbol": "COMPUTER",
    "mcap_g5": 11173.39,
    "ts": 1798810585
+  },
+  {
+   "mint": "Hd8tEA6exR8qDbVqvKWELvNTr15pUMVBpXQHoe3ypump",
+   "symbol": "CHARMER",
+   "mcap_g5": 14716.57,
+   "ts": 1798813313
+  },
+  {
+   "mint": "4Jc1xgdKeYvyQ5a5i2TPithgRi3vQYG18ipJZq1Epump",
+   "symbol": "",
+   "mcap_g5": 20189.73,
+   "ts": 1798813313
   }
  ],
  "shadow_today": 2,
@@ -51,7 +63,7 @@
  "near_today": 110,
  "near_done_today": 128,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
- "near_watch_waiting": 22,
+ "near_watch_waiting": 21,
  "near_pushed_today": 4,
  "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(0条)",
  "a_push_enabled": true,

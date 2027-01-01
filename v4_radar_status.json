@@ -1,6 +1,6 @@
 {
- "checked_at": 1798813005,
- "checked_cn": "2027-01-01 22:16:45",
+ "checked_at": 1798813312,
+ "checked_cn": "2027-01-01 22:21:52",
  "version": "v5.2-20261229",
  "day": "2027-01-01",
  "mode": "shadow",
@@ -13,10 +13,10 @@
   "why": ""
  },
  "tables_as_of": "2026-12-31T10:26:57Z",
- "lag_min": 1670,
+ "lag_min": 1675,
  "price_source": "self_mcap5",
  "grad_source": "v5_observe",
- "self_mcap5_count": 34957,
+ "self_mcap5_count": 34942,
  "reason": "v5.2 影子模式：10分粗筛(市值≥1000U/持有人≥10/交易人≥10/非对倒/非流水线)→15分确认(持有人≥1.5×10分且不破价)；只记账不推送，等影子期验证",
  "rules": {
   "min_mcap5": 1000.0,
@@ -32,27 +32,27 @@
   "exit_deadline_s": 1800
  },
  "this_run": {
-  "new_watch": 249,
-  "slot_tasks": 445,
+  "new_watch": 252,
+  "slot_tasks": 446,
   "fetch_err": 0,
-  "judged": 228,
-  "pre_passed": 4,
-  "conf_judged": 2,
-  "conf_passed": 1,
-  "passed": 1,
+  "judged": 215,
+  "pre_passed": 3,
+  "conf_judged": 4,
+  "conf_passed": 0,
+  "passed": 0,
   "pushed": 0,
-  "follow_due": 0,
-  "follow_done": 0,
-  "exit_n": 0
+  "follow_due": 2,
+  "follow_done": 2,
+  "exit_n": 1
  },
  "today": {
-  "judged": 70372,
+  "judged": 70587,
   "conf_passed": 36,
   "passed": 36,
   "pushed": 0,
   "shadow_pass": 36
  },
- "watch_size": 1141,
+ "watch_size": 1163,
  "follow_size": 43,
- "elapsed_s": 21.4
+ "elapsed_s": 19.5
 }
