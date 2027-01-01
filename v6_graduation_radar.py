@@ -3,15 +3,17 @@
 =====================================
 唯一入池条件（两条同时满足）：
   1) 非秒毕业，且毕业耗时 graduated_after_s >= 300 秒（慢毕业）
-  2) 毕业（迁移）后第 5 分钟市值 >= $100,000（2026-12-30 用户拍板：门槛由 $20 万降到 $10 万）
+  2) 毕业（迁移）后第 5 分钟市值在 $40,000 ~ $60,000 区间（2027-01-01 晚改：原 >=$10万）
 
-口径来源：pumpdata /coin 的 market_cap_usd_at_5m = 毕业后第 5 分钟市值，
-          peak_day1_usd = 首日峰值。回测窗口 2026-11-23 ~ 12-22（27 天、23,909 个已毕业币）：
-  · 27 天只放出 30 个候选（≈1.1 个/天，有 16 天一个都没有）→ 宁缺勿滥
-  · 30/30 首日峰值高于入场；>=1.5x 28 个、>=3x 23 个、>=5x 15 个、>=10x 8 个
-  · 首日峰值 >= $1M 且 >=3x 的 22 个（73%），>= $10M 的 6 个
-  · 前 17 天命中 71%、后 10 天 75%（采样期内）
-  · 峰值不是可落袋收益：峰值多在数小时后，退出纪律要另定、另回测
+口径修正（2027-01-01 晚查明）：pumpdata /coin 的 market_cap_usd_at_5m 是【出生后第5分钟】的市值，
+          不是【毕业后第5分钟】；旧 27 天回测（27 天 48 个、>=2x 90%）既用错了时点、又只统计了
+          “后来真的毕业了”的币（实盘第5分钟并不知道它未来会毕业），结论作废，不再引用。
+          现在这条规则的依据只有一个：近 8 天雷达自己按【毕业后第5分钟】真实测量的 176 个近线币，
+          用 5 分钟 K 线回算的真实峰值（只算入场后）：
+  · $4~6 万档 18 个：峰值中位 2.38x、>=2x 50%、>=3x 39%、>=5x 28%（全档 35%/17%/7%）
+  · $6~10 万档 5 个：>=2x 20%（差）；$1~4 万档（153 个）：>=2x 约 35%
+  · 全部 176 个：入场后 30 分钟收盘中位只剩 0.25x → 峰值不是落袋收益，必须按卖出纪律快进快出
+  · 样本只有 8 天、4~6万档只有 18 个，属于“小样本先按这个跑、每天继续用真实回算复核”
 
 数据源（都免费，带 key 不限次）：
   1) GET /graduations/since.json?since=   实时毕业事件（graduated_after_s / same_second / symbol）
@@ -83,7 +85,8 @@ KEY = (os.environ.get("PTKEY") or os.environ.get("PDK") or "").strip()
 
 MIN_GRAD_S = 300           # 慢毕业门槛（也是“非秒毕业”的充分条件）
 GRAD_PLUS_S = 300          # 毕业后第 5 分钟
-MCAP_MIN = 100000.0        # 毕业后第 5 分钟市值门槛（2026-12-30 由 200000 降到 100000）
+MCAP_MIN = 40000.0         # 2027-01-01 晚：毕业后第5分钟市值区间下限（原 100000 门槛作废，依据见文件头）
+MCAP_MAX = 60000.0         # 区间上限（不含）：$4~6万档是近8天真实回算里最好的一档
 MAX_PAGES = 12
 PENDING_TTL = 30 * 3600        # 待补测最长保留（2026-12-31 由 6h 放宽到 30h）：测不到价不立刻丢，退避重试
 SEEN_TTL = 30 * 86400
@@ -950,12 +953,12 @@ def build_push(p, mcap):
     rows.append("`%s`" % p["mint"])
     rows.append("")
     rows.append("出生 %s（北京） · 毕业耗时 %d 秒（%.1f 分钟，非秒毕业）" % (bj(p["created"]), p["grad"], p["grad"] / 60.0))
-    rows.append("毕业后第 5 分钟市值：%s（门槛 $10 万）" % money(mcap))
+    rows.append("毕业后第 5 分钟市值：%s（规则区间 $4~6 万）" % money(mcap))
     rows.append("")
-    rows.append("规则：慢毕业（≥5 分钟）+ 毕业后 5 分钟市值 ≥ $10 万。")
-    rows.append("27 天回测：≥$20万档 30 个（首日峰值中位 4.60x、≥2x 87%）；$10–20万档 16 个（中位 6.55x、≥2x 91%）；峰值不是落袋收益。")
+    rows.append("规则：慢毕业（≥5 分钟）+ 毕业后 5 分钟市值 $4 万~$6 万。")
+    rows.append("近 8 天真实回算（176 个近线币，同一时点入场）：$4~6 万档 18 个，峰值中位 2.38x、≥2x 50%、≥3x 39%、≥5x 28%；同批 30 分钟后收盘中位只剩 0.25x——峰值不是落袋收益。")
     rows.append("")
-    rows.append("卖出纪律（29 天 48 个 A 币峰值分布 + 实盘 2 笔推演）：推价买入，1.5 倍挂单卖一半、2 倍挂单卖另一半；没成交的部分从最高点回落约 20% 立刻卖。")
+    rows.append("卖出纪律（近 8 天 176 个真实回算：30 分钟后中位只剩 0.25 倍）：推价买入，1.5 倍挂单卖一半、2 倍挂单卖另一半；没成交的部分从最高点回落约 20% 立刻卖。")
     rows.append("不是买入信号，自己判断、自己止损。")
     return title, "\n".join(rows)
 
@@ -1055,7 +1058,7 @@ def main():
                 p["next"] = now + RETRY_DELAYS[p["retry"] - 1]
                 print("[v6] %s %s 暂时无价，第 %d 次重试排到 %ds 后" % (mint[:8], p.get("symbol") or "?", p["retry"], RETRY_DELAYS[p["retry"] - 1]), flush=True)
             continue
-        hit = mcap >= MCAP_MIN
+        hit = MCAP_MIN <= mcap < MCAP_MAX
         rec = {
             "ts": now,
             "mint": mint,
@@ -1067,6 +1070,7 @@ def main():
             "mcap_g5": round(mcap, 2),
             "src": src,
             "thresh": MCAP_MIN,
+            "thresh_max": MCAP_MAX,
             "hit": bool(hit),
             "mode": "live" if live else "shadow",
         }
@@ -1244,7 +1248,7 @@ def main():
             "near_watch_waiting": len(st.get("near_watch") or {}),
             "near_pushed_today": stat.get("near_pushed") or 0,
             "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(" + str(max(0, TOTAL_PUSH_DAILY_CAP - int(stat.get("hits") or 0))) + "条)",
-            "rule": "same_second=false & graduated_after_s>=300 & mcap@grad+300s>=100000",
+            "rule": "same_second=false & graduated_after_s>=300 & 40000<=mcap@grad+300s<60000",
         })
     print("[v6] 事件 %d（慢毕业 %d，日名单回扫 +%d） 待评测 %d 命中 %d 今日命中 %d 影子补字段 %d（待补 %d） 近线观察 %d（今日+%d 回算%d）" %
           (n_new, n_slow, n_recon, len(st["pending"]), len(hits), stat.get("hits", 0),
