@@ -1,34 +1,16 @@
 {
- "checked_at": 1798855657,
- "checked_cn": "01-02 10:07",
+ "checked_at": 1798856259,
+ "checked_cn": "01-02 10:17",
  "mode": "live",
- "cursor": 1798855626,
- "pending": 132,
- "waiting": 129,
- "recon_today": 2698,
- "tracking": 87,
- "today_events": 461,
- "today_slow": 176,
- "today_hits": 71,
+ "cursor": 1798855969,
+ "pending": 133,
+ "waiting": 132,
+ "recon_today": 2728,
+ "tracking": 90,
+ "today_events": 470,
+ "today_slow": 184,
+ "today_hits": 74,
  "today_hits_list": [
-  {
-   "mint": "mdYyBkhhYUdghMYsK5Q2AvqwjLoCFwoCngJDWAppump",
-   "symbol": "NI",
-   "mcap_g5": 17384.48,
-   "ts": 1798842480
-  },
-  {
-   "mint": "5h743fxZqruLtC2BHHDQM25u5tKkhrVsX2kPVwVfpump",
-   "symbol": "MEME",
-   "mcap_g5": 36356.21,
-   "ts": 1798843082
-  },
-  {
-   "mint": "AWJ7H37KQFwjnyPTNLjZDyz9XwT6F2vBMAr7dEvhfiNS",
-   "symbol": "",
-   "mcap_g5": 22684.28,
-   "ts": 1798843082
-  },
   {
    "mint": "azHfUFZCbCEog9EaUEwFkwRZfGTH6RFWoqpd1Qhpump",
    "symbol": "0",
@@ -136,6 +118,24 @@
    "symbol": "fomo",
    "mcap_g5": 20973.93,
    "ts": 1798855657
+  },
+  {
+   "mint": "98Pk96yBNFKTgkk5BRWocqwagZh5Dt3Unhr9QFGZpump",
+   "symbol": "ICG",
+   "mcap_g5": 12947.92,
+   "ts": 1798856259
+  },
+  {
+   "mint": "BN8XqZTUiJfLWfptX41Pqk38BH99U2JCchooWQjb74ez",
+   "symbol": "SosIran",
+   "mcap_g5": 18760.45,
+   "ts": 1798856259
+  },
+  {
+   "mint": "2Qqh9vSHY3y8SRAhM2p7aDNthk78T4mR26kqfh3Mpump",
+   "symbol": "",
+   "mcap_g5": 31824.65,
+   "ts": 1798856259
   }
  ],
  "shadow_today": 0,
