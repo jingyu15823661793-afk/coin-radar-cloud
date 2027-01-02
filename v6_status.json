@@ -1,22 +1,16 @@
 {
- "checked_at": 1798878722,
- "checked_cn": "01-02 16:32",
+ "checked_at": 1798879316,
+ "checked_cn": "01-02 16:41",
  "mode": "live",
- "cursor": 1798878570,
- "pending": 160,
- "waiting": 159,
- "recon_today": 4193,
- "tracking": 130,
- "today_events": 690,
- "today_slow": 299,
- "today_hits": 114,
+ "cursor": 1798879159,
+ "pending": 157,
+ "waiting": 156,
+ "recon_today": 4216,
+ "tracking": 131,
+ "today_events": 691,
+ "today_slow": 300,
+ "today_hits": 115,
  "today_hits_list": [
-  {
-   "mint": "4fpNiEhezHnEwqWdVGDZncavSuTUM9rhMYsn3FCXpump",
-   "symbol": "WARPAD",
-   "mcap_g5": 17809.89,
-   "ts": 1798866162
-  },
   {
    "mint": "FnKrGhcFXDaPKY1gE4PG49F57x8YYjy4NUX8EdADpump",
    "symbol": "CLANK",
@@ -136,6 +130,12 @@
    "symbol": "",
    "mcap_g5": 25400.29,
    "ts": 1798878151
+  },
+  {
+   "mint": "H6pRfWT57jpkKW8hmbWF4UF95ktYcmhbj11sr8r2pump",
+   "symbol": "Greg",
+   "mcap_g5": 15299.79,
+   "ts": 1798879316
   }
  ],
  "shadow_today": 0,
@@ -143,11 +143,11 @@
  "shadow_pass_list": [],
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
- "near_waiting": 41,
+ "near_waiting": 40,
  "near_today": 13,
- "near_done_today": 78,
+ "near_done_today": 79,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
- "near_watch_waiting": 3,
+ "near_watch_waiting": 2,
  "near_pushed_today": 0,
  "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(0条)",
  "a_push_enabled": true,
