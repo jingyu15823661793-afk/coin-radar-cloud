@@ -1,22 +1,16 @@
 {
- "checked_at": 1798853287,
- "checked_cn": "01-02 09:28",
+ "checked_at": 1798853882,
+ "checked_cn": "01-02 09:38",
  "mode": "live",
- "cursor": 1798852949,
- "pending": 129,
+ "cursor": 1798853863,
+ "pending": 130,
  "waiting": 129,
- "recon_today": 2647,
- "tracking": 83,
- "today_events": 435,
- "today_slow": 166,
- "today_hits": 67,
+ "recon_today": 2664,
+ "tracking": 84,
+ "today_events": 445,
+ "today_slow": 169,
+ "today_hits": 68,
  "today_hits_list": [
-  {
-   "mint": "NrPTvBJ6qbScqVUG65b2NvG68E2KeRgYq2oPwBApump",
-   "symbol": "AINN",
-   "mcap_g5": 28156.65,
-   "ts": 1798841262
-  },
   {
    "mint": "86W7KXoUNhnwDi9S2u3AKbF6cS57Eh9Z8UdCEQ5fpump",
    "symbol": "FROQ",
@@ -136,6 +130,12 @@
    "symbol": "SANTAFRAUD",
    "mcap_g5": 28652.85,
    "ts": 1798853287
+  },
+  {
+   "mint": "7rw7tkGoc6UW9nAeQqZ6zqYHMsxTx4NiLZVqHKMX78fi",
+   "symbol": "SosIran",
+   "mcap_g5": 19787.75,
+   "ts": 1798853882
   }
  ],
  "shadow_today": 0,
