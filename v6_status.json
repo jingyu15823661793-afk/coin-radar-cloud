@@ -1,22 +1,16 @@
 {
- "checked_at": 1798860460,
- "checked_cn": "01-02 11:27",
+ "checked_at": 1798861027,
+ "checked_cn": "01-02 11:37",
  "mode": "live",
- "cursor": 1798860333,
- "pending": 148,
- "waiting": 142,
- "recon_today": 2928,
- "tracking": 98,
- "today_events": 514,
- "today_slow": 212,
- "today_hits": 82,
+ "cursor": 1798860996,
+ "pending": 145,
+ "waiting": 144,
+ "recon_today": 2947,
+ "tracking": 99,
+ "today_events": 521,
+ "today_slow": 213,
+ "today_hits": 83,
  "today_hits_list": [
-  {
-   "mint": "4diuJyJEP5oat523pNLjrtyc5KGqw2YPuTp7foxkpump",
-   "symbol": "KILROY",
-   "mcap_g5": 18904.74,
-   "ts": 1798850279
-  },
   {
    "mint": "CDmpN8iSYcq61VKB3M1mCmgc4EvYzQwwNiQcCjgXpump",
    "symbol": "Backed",
@@ -136,6 +130,12 @@
    "symbol": "LiveWar",
    "mcap_g5": 25711.92,
    "ts": 1798860460
+  },
+  {
+   "mint": "4fjH8FrELqCXS3nTWgLvbaXMv1hqEUdDkPG3Hw29pump",
+   "symbol": "NOCTURNE",
+   "mcap_g5": 10941.97,
+   "ts": 1798861027
   }
  ],
  "shadow_today": 0,
@@ -143,9 +143,9 @@
  "shadow_pass_list": [],
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
- "near_waiting": 64,
+ "near_waiting": 63,
  "near_today": 10,
- "near_done_today": 56,
+ "near_done_today": 57,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
  "near_watch_waiting": 5,
  "near_pushed_today": 0,
