@@ -1,22 +1,16 @@
 {
- "checked_at": 1798851473,
- "checked_cn": "01-02 08:57",
+ "checked_at": 1798852083,
+ "checked_cn": "01-02 09:08",
  "mode": "live",
- "cursor": 1798851397,
+ "cursor": 1798852037,
  "pending": 131,
- "waiting": 131,
- "recon_today": 2595,
- "tracking": 79,
- "today_events": 408,
- "today_slow": 160,
- "today_hits": 63,
+ "waiting": 130,
+ "recon_today": 2607,
+ "tracking": 80,
+ "today_events": 420,
+ "today_slow": 163,
+ "today_hits": 64,
  "today_hits_list": [
-  {
-   "mint": "6gLLK9bzdsvQWTCkJUYBRDRdzDGjFBjbGuxhrszNvBmq",
-   "symbol": "Starknet",
-   "mcap_g5": 11976.64,
-   "ts": 1798840096
-  },
   {
    "mint": "DUoKuiZqiEksn5yFnmEUxwThEeeznJdB24XSDikQK5Y4",
    "symbol": "fomo",
@@ -136,6 +130,12 @@
    "symbol": "Backed",
    "mcap_g5": 33314.22,
    "ts": 1798850279
+  },
+  {
+   "mint": "hjr4CujHULckmqXWVmmZXDKyJtBS565Bz17N6K49FA6",
+   "symbol": "MOAB",
+   "mcap_g5": 20891.99,
+   "ts": 1798852083
   }
  ],
  "shadow_today": 0,
