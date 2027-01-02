@@ -1,22 +1,16 @@
 {
- "checked_at": 1798870923,
- "checked_cn": "01-02 14:22",
+ "checked_at": 1798871490,
+ "checked_cn": "01-02 14:31",
  "mode": "live",
- "cursor": 1798870850,
- "pending": 168,
- "waiting": 167,
- "recon_today": 3757,
- "tracking": 119,
- "today_events": 633,
- "today_slow": 277,
- "today_hits": 103,
+ "cursor": 1798871456,
+ "pending": 169,
+ "waiting": 168,
+ "recon_today": 3816,
+ "tracking": 120,
+ "today_events": 636,
+ "today_slow": 279,
+ "today_hits": 104,
  "today_hits_list": [
-  {
-   "mint": "4fjH8FrELqCXS3nTWgLvbaXMv1hqEUdDkPG3Hw29pump",
-   "symbol": "NOCTURNE",
-   "mcap_g5": 10941.97,
-   "ts": 1798861027
-  },
   {
    "mint": "vMMhjBcigGdJxZQLcFZXWhHvwEahEQpHduCw8Vm2Jwp",
    "symbol": "TikTok US",
@@ -136,6 +130,12 @@
    "symbol": "TACR",
    "mcap_g5": 34393.04,
    "ts": 1798870923
+  },
+  {
+   "mint": "FBdsvuy62nUtdmaPtF8j6269mRHT9AvzLGggBLaspump",
+   "symbol": "PLETHORA",
+   "mcap_g5": 15259.91,
+   "ts": 1798871490
   }
  ],
  "shadow_today": 0,
