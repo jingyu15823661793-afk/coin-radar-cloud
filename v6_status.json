@@ -1,28 +1,16 @@
 {
- "checked_at": 1798883597,
- "checked_cn": "01-02 17:53",
+ "checked_at": 1798884096,
+ "checked_cn": "01-02 18:01",
  "mode": "live",
- "cursor": 1798883540,
- "pending": 146,
- "waiting": 144,
- "recon_today": 4365,
- "tracking": 137,
- "today_events": 726,
+ "cursor": 1798884030,
+ "pending": 143,
+ "waiting": 143,
+ "recon_today": 4386,
+ "tracking": 139,
+ "today_events": 728,
  "today_slow": 310,
- "today_hits": 121,
+ "today_hits": 123,
  "today_hits_list": [
-  {
-   "mint": "37stknGVEN7UyVfTET5wBfWWZ6wmgzX6CQLHmDonSD9P",
-   "symbol": "fomo",
-   "mcap_g5": 26418.59,
-   "ts": 1798869137
-  },
-  {
-   "mint": "5GopVcL7yF5xwntDMkb6GPdP6ECUHfwsMBfNSEebpump",
-   "symbol": "Horse",
-   "mcap_g5": 23586.92,
-   "ts": 1798870337
-  },
   {
    "mint": "4ZPbNAawgPg5smRREXyYTQEaxZ8K4YbPgoHWQvHLpump",
    "symbol": "TACR",
@@ -136,6 +124,18 @@
    "symbol": "$LEANBOY",
    "mcap_g5": 23183.18,
    "ts": 1798883597
+  },
+  {
+   "mint": "EQLCUSd5VmJTLpGXHstmhYyW3upmukSvRBpXVUePmAoH",
+   "symbol": "AOH",
+   "mcap_g5": 10738.66,
+   "ts": 1798884096
+  },
+  {
+   "mint": "6jT5nLCgN2CsduUsvBB9bPAALvSK5qLQJutkh63gpump",
+   "symbol": "BARREL",
+   "mcap_g5": 18038.3,
+   "ts": 1798884096
   }
  ],
  "shadow_today": 0,
