@@ -1,28 +1,16 @@
 {
- "checked_at": 1798856868,
- "checked_cn": "01-02 10:27",
+ "checked_at": 1798857464,
+ "checked_cn": "01-02 10:37",
  "mode": "live",
- "cursor": 1798856805,
+ "cursor": 1798857185,
  "pending": 134,
- "waiting": 132,
- "recon_today": 2756,
- "tracking": 91,
- "today_events": 477,
- "today_slow": 186,
- "today_hits": 75,
+ "waiting": 133,
+ "recon_today": 2780,
+ "tracking": 93,
+ "today_events": 481,
+ "today_slow": 189,
+ "today_hits": 77,
  "today_hits_list": [
-  {
-   "mint": "AXbtD6ypgeCnN1EjuGHvb4bJck1pRjoEJ7AFn8R3pump",
-   "symbol": "WARFIGHTER",
-   "mcap_g5": 17840.43,
-   "ts": 1798845481
-  },
-  {
-   "mint": "2qkJ3GQKgpY3S4G6FFJEbtBEu5nuHAzbsKfX5sWbpump",
-   "symbol": "OMENFIRE",
-   "mcap_g5": 20087.0,
-   "ts": 1798845481
-  },
   {
    "mint": "7yAtCRYC9Nan3VQatc9BcFDtM8MHRUaeYbvLGLWSpump",
    "symbol": "FAFO",
@@ -136,6 +124,18 @@
    "symbol": "FENT",
    "mcap_g5": 29889.84,
    "ts": 1798856868
+  },
+  {
+   "mint": "69HJXrWTysA7YHWR8C4R4syuFpUBQK3R7Fn8nTSLpump",
+   "symbol": "Night",
+   "mcap_g5": 11503.04,
+   "ts": 1798857464
+  },
+  {
+   "mint": "F9WFXc5YNTAktPEdqj2aSuFqAq4P1aaRo1eMrRtLpump",
+   "symbol": "blub",
+   "mcap_g5": 26802.0,
+   "ts": 1798857464
   }
  ],
  "shadow_today": 0,
@@ -144,10 +144,10 @@
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
  "near_waiting": 65,
- "near_today": 8,
- "near_done_today": 54,
+ "near_today": 9,
+ "near_done_today": 55,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
- "near_watch_waiting": 3,
+ "near_watch_waiting": 4,
  "near_pushed_today": 0,
  "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(0条)",
  "a_push_enabled": true,
