@@ -1,22 +1,16 @@
 {
- "checked_at": 1798854490,
- "checked_cn": "01-02 09:48",
+ "checked_at": 1798855044,
+ "checked_cn": "01-02 09:57",
  "mode": "live",
- "cursor": 1798854223,
+ "cursor": 1798854971,
  "pending": 131,
  "waiting": 130,
- "recon_today": 2677,
- "tracking": 85,
- "today_events": 450,
- "today_slow": 172,
- "today_hits": 69,
+ "recon_today": 2689,
+ "tracking": 86,
+ "today_events": 456,
+ "today_slow": 173,
+ "today_hits": 70,
  "today_hits_list": [
-  {
-   "mint": "7d9m7BchY8JE2QxgbE7JRtizwy3YPnNvE5fHuapMpump",
-   "symbol": "SMOKEFREE",
-   "mcap_g5": 30194.98,
-   "ts": 1798841878
-  },
   {
    "mint": "5QJseXYqGsUQ15if9LSTsWsgtJKujXUuo16qZmJspump",
    "symbol": "FABRICE",
@@ -136,6 +130,12 @@
    "symbol": "COD",
    "mcap_g5": 16497.63,
    "ts": 1798854490
+  },
+  {
+   "mint": "BUCcBtr52B9vpbs3veeQPBsi8AYfTtr8cRyjnE6ipump",
+   "symbol": "FungiFarms",
+   "mcap_g5": 22170.0,
+   "ts": 1798855044
   }
  ],
  "shadow_today": 0,
@@ -147,7 +147,7 @@
  "near_today": 8,
  "near_done_today": 53,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
- "near_watch_waiting": 4,
+ "near_watch_waiting": 3,
  "near_pushed_today": 0,
  "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(0条)",
  "a_push_enabled": true,
