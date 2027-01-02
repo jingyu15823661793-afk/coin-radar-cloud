@@ -1,40 +1,16 @@
 {
- "checked_at": 1798861634,
- "checked_cn": "01-02 11:47",
+ "checked_at": 1798863133,
+ "checked_cn": "01-02 12:12",
  "mode": "live",
- "cursor": 1798861461,
+ "cursor": 1798862886,
  "pending": 148,
  "waiting": 147,
- "recon_today": 2978,
- "tracking": 101,
- "today_events": 532,
- "today_slow": 218,
- "today_hits": 85,
+ "recon_today": 3004,
+ "tracking": 105,
+ "today_events": 553,
+ "today_slow": 226,
+ "today_hits": 89,
  "today_hits_list": [
-  {
-   "mint": "Br67ZwuqR7n7VZJUs4gcmJ1rHu9t3dc5NWes5vha5EoX",
-   "symbol": "fomo",
-   "mcap_g5": 23882.7,
-   "ts": 1798852667
-  },
-  {
-   "mint": "tyv1rGRnHuAMWwQDyasjXjX9WdbXSVNCK8RPJWspump",
-   "symbol": "Peace",
-   "mcap_g5": 29688.65,
-   "ts": 1798853287
-  },
-  {
-   "mint": "5g5pYFqnizmtKN7fmisGrHte9mr9221fNXhLEwA9pump",
-   "symbol": "SANTAFRAUD",
-   "mcap_g5": 28652.85,
-   "ts": 1798853287
-  },
-  {
-   "mint": "7rw7tkGoc6UW9nAeQqZ6zqYHMsxTx4NiLZVqHKMX78fi",
-   "symbol": "SosIran",
-   "mcap_g5": 19787.75,
-   "ts": 1798853882
-  },
   {
    "mint": "CXE7BEUrit9zCdC47fAtZkGm19n8W1442dVd61qSpump",
    "symbol": "COD",
@@ -136,6 +112,30 @@
    "symbol": "LEBOMB",
    "mcap_g5": 11737.77,
    "ts": 1798861634
+  },
+  {
+   "mint": "83gtXpaHWW7L52yMmEP2NayWmvxX3ug8vCQDpTZ6pump",
+   "symbol": "FAUCAT",
+   "mcap_g5": 35974.51,
+   "ts": 1798863133
+  },
+  {
+   "mint": "8WnK5psDf7sXY1fCWB6LyLH5pkZfGfTqw2ChkpMbpump",
+   "symbol": "Willow",
+   "mcap_g5": 29812.94,
+   "ts": 1798863133
+  },
+  {
+   "mint": "H2RegTAR5VfvifgKkkJMmzJ8gso91rifTEZK2GjNpump",
+   "symbol": "COSMO",
+   "mcap_g5": 11062.2,
+   "ts": 1798863133
+  },
+  {
+   "mint": "BHgnPKRCfHAeWneP81sfFaHuEofcr8JJh34jvVmpump",
+   "symbol": "LiveWar",
+   "mcap_g5": 27263.23,
+   "ts": 1798863133
   }
  ],
  "shadow_today": 0,
@@ -143,9 +143,9 @@
  "shadow_pass_list": [],
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
- "near_waiting": 63,
+ "near_waiting": 60,
  "near_today": 10,
- "near_done_today": 57,
+ "near_done_today": 60,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
  "near_watch_waiting": 5,
  "near_pushed_today": 0,
