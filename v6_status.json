@@ -1,34 +1,16 @@
 {
- "checked_at": 1798847875,
- "checked_cn": "01-02 07:57",
+ "checked_at": 1798850279,
+ "checked_cn": "01-02 08:37",
  "mode": "live",
- "cursor": 1798847778,
- "pending": 130,
- "waiting": 129,
- "recon_today": 2542,
- "tracking": 76,
- "today_events": 363,
- "today_slow": 146,
- "today_hits": 60,
+ "cursor": 1798850030,
+ "pending": 134,
+ "waiting": 133,
+ "recon_today": 2563,
+ "tracking": 79,
+ "today_events": 394,
+ "today_slow": 156,
+ "today_hits": 63,
  "today_hits_list": [
-  {
-   "mint": "FAXTtQiLoDhQA7HgRt7i9oP1u2PRy7f5pGTsr1hHiML9",
-   "symbol": "HER",
-   "mcap_g5": 34861.08,
-   "ts": 1798836508
-  },
-  {
-   "mint": "H2Q4i4ZBpV5DCrxPGfefWGkbvWj5om7bSLzYVxDLpump",
-   "symbol": "CLOAK",
-   "mcap_g5": 27042.68,
-   "ts": 1798837089
-  },
-  {
-   "mint": "6PgQTnhQUUfyMC5HKcu7uyobKDKyEZ2mFYJo7R4sQr4c",
-   "symbol": "BABYSIR",
-   "mcap_g5": 27688.4,
-   "ts": 1798839487
-  },
   {
    "mint": "6gLLK9bzdsvQWTCkJUYBRDRdzDGjFBjbGuxhrszNvBmq",
    "symbol": "Starknet",
@@ -136,6 +118,24 @@
    "symbol": "Peace",
    "mcap_g5": 13502.54,
    "ts": 1798847288
+  },
+  {
+   "mint": "ELYmzgGTpgvVexnvZD5AEJ7GxL5qZVcrXw5cWMbBNgDC",
+   "symbol": "WIF",
+   "mcap_g5": 13919.97,
+   "ts": 1798850279
+  },
+  {
+   "mint": "4diuJyJEP5oat523pNLjrtyc5KGqw2YPuTp7foxkpump",
+   "symbol": "KILROY",
+   "mcap_g5": 18904.74,
+   "ts": 1798850279
+  },
+  {
+   "mint": "CDmpN8iSYcq61VKB3M1mCmgc4EvYzQwwNiQcCjgXpump",
+   "symbol": "Backed",
+   "mcap_g5": 33314.22,
+   "ts": 1798850279
   }
  ],
  "shadow_today": 0,
@@ -143,11 +143,11 @@
  "shadow_pass_list": [],
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
- "near_waiting": 72,
+ "near_waiting": 69,
  "near_today": 7,
- "near_done_today": 47,
+ "near_done_today": 50,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
- "near_watch_waiting": 5,
+ "near_watch_waiting": 3,
  "near_pushed_today": 0,
  "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(0条)",
  "a_push_enabled": true,
