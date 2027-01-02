@@ -1,34 +1,16 @@
 {
- "checked_at": 1798877519,
- "checked_cn": "01-02 16:11",
+ "checked_at": 1798878151,
+ "checked_cn": "01-02 16:22",
  "mode": "live",
- "cursor": 1798877489,
- "pending": 165,
- "waiting": 164,
- "recon_today": 4138,
- "tracking": 127,
- "today_events": 676,
- "today_slow": 293,
- "today_hits": 111,
+ "cursor": 1798878137,
+ "pending": 160,
+ "waiting": 158,
+ "recon_today": 4167,
+ "tracking": 130,
+ "today_events": 687,
+ "today_slow": 298,
+ "today_hits": 114,
  "today_hits_list": [
-  {
-   "mint": "3wQ58LW9VYCDnwkcYmBS8kpQSWUEgtcSn9kHgHhopump",
-   "symbol": "HIGHER",
-   "mcap_g5": 21059.94,
-   "ts": 1798864951
-  },
-  {
-   "mint": "7ZhrHYZekxv6jb5MgQfZUrHYnc6tEnZp6gTybY1pump",
-   "symbol": "FINE",
-   "mcap_g5": 12553.19,
-   "ts": 1798865532
-  },
-  {
-   "mint": "spKkSboogiKfA9Ci82JGjpv37mZVEHxwnufWWQJpump",
-   "symbol": "TAR",
-   "mcap_g5": 11986.05,
-   "ts": 1798866162
-  },
   {
    "mint": "4fpNiEhezHnEwqWdVGDZncavSuTUM9rhMYsn3FCXpump",
    "symbol": "WARPAD",
@@ -136,6 +118,24 @@
    "symbol": "GROKBOY",
    "mcap_g5": 26479.53,
    "ts": 1798875735
+  },
+  {
+   "mint": "7orVKPoKvmxwCGPkV1NBb9VSDMxvj28cZWaR4icspump",
+   "symbol": "AF",
+   "mcap_g5": 32570.18,
+   "ts": 1798878151
+  },
+  {
+   "mint": "8JxQpynPEh434eDoqdbmib4MH4hs9jqaEXZGW3Fypump",
+   "symbol": "GTA 6 Coin",
+   "mcap_g5": 21399.03,
+   "ts": 1798878151
+  },
+  {
+   "mint": "637p9n6uSESTPR2hNyzTghLiiTeJ5qHEo2xFZmmUpump",
+   "symbol": "",
+   "mcap_g5": 25400.29,
+   "ts": 1798878151
   }
  ],
  "shadow_today": 0,
