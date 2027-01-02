@@ -1,34 +1,16 @@
 {
- "checked_at": 1798865532,
- "checked_cn": "01-02 12:52",
+ "checked_at": 1798866162,
+ "checked_cn": "01-02 13:02",
  "mode": "live",
- "cursor": 1798865395,
- "pending": 170,
+ "cursor": 1798865980,
+ "pending": 168,
  "waiting": 168,
- "recon_today": 3194,
- "tracking": 108,
- "today_events": 590,
- "today_slow": 254,
- "today_hits": 92,
+ "recon_today": 3254,
+ "tracking": 111,
+ "today_events": 594,
+ "today_slow": 257,
+ "today_hits": 95,
  "today_hits_list": [
-  {
-   "mint": "98Pk96yBNFKTgkk5BRWocqwagZh5Dt3Unhr9QFGZpump",
-   "symbol": "ICG",
-   "mcap_g5": 12947.92,
-   "ts": 1798856259
-  },
-  {
-   "mint": "BN8XqZTUiJfLWfptX41Pqk38BH99U2JCchooWQjb74ez",
-   "symbol": "SosIran",
-   "mcap_g5": 18760.45,
-   "ts": 1798856259
-  },
-  {
-   "mint": "2Qqh9vSHY3y8SRAhM2p7aDNthk78T4mR26kqfh3Mpump",
-   "symbol": "",
-   "mcap_g5": 31824.65,
-   "ts": 1798856259
-  },
   {
    "mint": "HjBnngtcQbuTGRqFr1Yeaqs3WvYNJppKxuiHowF8pump",
    "symbol": "FENT",
@@ -136,6 +118,24 @@
    "symbol": "FINE",
    "mcap_g5": 12553.19,
    "ts": 1798865532
+  },
+  {
+   "mint": "spKkSboogiKfA9Ci82JGjpv37mZVEHxwnufWWQJpump",
+   "symbol": "TAR",
+   "mcap_g5": 11986.05,
+   "ts": 1798866162
+  },
+  {
+   "mint": "4fpNiEhezHnEwqWdVGDZncavSuTUM9rhMYsn3FCXpump",
+   "symbol": "WARPAD",
+   "mcap_g5": 17809.89,
+   "ts": 1798866162
+  },
+  {
+   "mint": "FnKrGhcFXDaPKY1gE4PG49F57x8YYjy4NUX8EdADpump",
+   "symbol": "CLANK",
+   "mcap_g5": 29823.18,
+   "ts": 1798866162
   }
  ],
  "shadow_today": 0,
@@ -143,11 +143,11 @@
  "shadow_pass_list": [],
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
- "near_waiting": 58,
- "near_today": 11,
- "near_done_today": 63,
+ "near_waiting": 59,
+ "near_today": 13,
+ "near_done_today": 64,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
- "near_watch_waiting": 5,
+ "near_watch_waiting": 7,
  "near_pushed_today": 0,
  "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(0条)",
  "a_push_enabled": true,
