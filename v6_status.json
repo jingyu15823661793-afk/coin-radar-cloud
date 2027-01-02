@@ -1,22 +1,16 @@
 {
- "checked_at": 1798886475,
- "checked_cn": "01-02 18:41",
+ "checked_at": 1798887075,
+ "checked_cn": "01-02 18:51",
  "mode": "live",
- "cursor": 1798886345,
- "pending": 143,
- "waiting": 143,
- "recon_today": 4466,
- "tracking": 139,
- "today_events": 743,
- "today_slow": 316,
- "today_hits": 123,
+ "cursor": 1798886973,
+ "pending": 149,
+ "waiting": 146,
+ "recon_today": 4485,
+ "tracking": 140,
+ "today_events": 753,
+ "today_slow": 323,
+ "today_hits": 124,
  "today_hits_list": [
-  {
-   "mint": "4ZPbNAawgPg5smRREXyYTQEaxZ8K4YbPgoHWQvHLpump",
-   "symbol": "TACR",
-   "mcap_g5": 34393.04,
-   "ts": 1798870923
-  },
   {
    "mint": "FBdsvuy62nUtdmaPtF8j6269mRHT9AvzLGggBLaspump",
    "symbol": "PLETHORA",
@@ -136,6 +130,12 @@
    "symbol": "BARREL",
    "mcap_g5": 18038.3,
    "ts": 1798884096
+  },
+  {
+   "mint": "2JgM3ZW2S5RBWHviek5HmUjWJXepE7BgPdaEVPxdpump",
+   "symbol": "SliTaz",
+   "mcap_g5": 21848.22,
+   "ts": 1798887075
   }
  ],
  "shadow_today": 0,
