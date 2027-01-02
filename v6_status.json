@@ -1,22 +1,16 @@
 {
- "checked_at": 1798853882,
- "checked_cn": "01-02 09:38",
+ "checked_at": 1798854490,
+ "checked_cn": "01-02 09:48",
  "mode": "live",
- "cursor": 1798853863,
- "pending": 130,
- "waiting": 129,
- "recon_today": 2664,
- "tracking": 84,
- "today_events": 445,
- "today_slow": 169,
- "today_hits": 68,
+ "cursor": 1798854223,
+ "pending": 131,
+ "waiting": 130,
+ "recon_today": 2677,
+ "tracking": 85,
+ "today_events": 450,
+ "today_slow": 172,
+ "today_hits": 69,
  "today_hits_list": [
-  {
-   "mint": "86W7KXoUNhnwDi9S2u3AKbF6cS57Eh9Z8UdCEQ5fpump",
-   "symbol": "FROQ",
-   "mcap_g5": 22409.22,
-   "ts": 1798841878
-  },
   {
    "mint": "7d9m7BchY8JE2QxgbE7JRtizwy3YPnNvE5fHuapMpump",
    "symbol": "SMOKEFREE",
@@ -136,6 +130,12 @@
    "symbol": "SosIran",
    "mcap_g5": 19787.75,
    "ts": 1798853882
+  },
+  {
+   "mint": "CXE7BEUrit9zCdC47fAtZkGm19n8W1442dVd61qSpump",
+   "symbol": "COD",
+   "mcap_g5": 16497.63,
+   "ts": 1798854490
   }
  ],
  "shadow_today": 0,
@@ -143,11 +143,11 @@
  "shadow_pass_list": [],
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
- "near_waiting": 67,
- "near_today": 7,
- "near_done_today": 52,
+ "near_waiting": 66,
+ "near_today": 8,
+ "near_done_today": 53,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
- "near_watch_waiting": 3,
+ "near_watch_waiting": 4,
  "near_pushed_today": 0,
  "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(0条)",
  "a_push_enabled": true,
