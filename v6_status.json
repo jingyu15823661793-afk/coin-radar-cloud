@@ -1,22 +1,16 @@
 {
- "checked_at": 1798855044,
- "checked_cn": "01-02 09:57",
+ "checked_at": 1798855657,
+ "checked_cn": "01-02 10:07",
  "mode": "live",
- "cursor": 1798854971,
- "pending": 131,
- "waiting": 130,
- "recon_today": 2689,
- "tracking": 86,
- "today_events": 456,
- "today_slow": 173,
- "today_hits": 70,
+ "cursor": 1798855626,
+ "pending": 132,
+ "waiting": 129,
+ "recon_today": 2698,
+ "tracking": 87,
+ "today_events": 461,
+ "today_slow": 176,
+ "today_hits": 71,
  "today_hits_list": [
-  {
-   "mint": "5QJseXYqGsUQ15if9LSTsWsgtJKujXUuo16qZmJspump",
-   "symbol": "FABRICE",
-   "mcap_g5": 22749.11,
-   "ts": 1798842480
-  },
   {
    "mint": "mdYyBkhhYUdghMYsK5Q2AvqwjLoCFwoCngJDWAppump",
    "symbol": "NI",
@@ -136,6 +130,12 @@
    "symbol": "FungiFarms",
    "mcap_g5": 22170.0,
    "ts": 1798855044
+  },
+  {
+   "mint": "AgHXpkRQVYv4RzPWtNSjR5Jk3yKxtbpFAgsdsTstwA5R",
+   "symbol": "fomo",
+   "mcap_g5": 20973.93,
+   "ts": 1798855657
   }
  ],
  "shadow_today": 0,
