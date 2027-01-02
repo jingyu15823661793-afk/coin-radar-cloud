@@ -1,22 +1,16 @@
 {
- "checked_at": 1798867935,
- "checked_cn": "01-02 13:32",
+ "checked_at": 1798868513,
+ "checked_cn": "01-02 13:41",
  "mode": "live",
- "cursor": 1798867763,
- "pending": 167,
- "waiting": 165,
- "recon_today": 3448,
- "tracking": 115,
- "today_events": 613,
- "today_slow": 267,
- "today_hits": 99,
+ "cursor": 1798868482,
+ "pending": 168,
+ "waiting": 168,
+ "recon_today": 3512,
+ "tracking": 116,
+ "today_events": 619,
+ "today_slow": 270,
+ "today_hits": 100,
  "today_hits_list": [
-  {
-   "mint": "2t5SVjMHj8B8FVqWeCem5czYRDRceXD4gi44zHDfmdw5",
-   "symbol": "",
-   "mcap_g5": 31943.96,
-   "ts": 1798858080
-  },
   {
    "mint": "13Hp4Ri3WUrmhrCbYjktyDd6aP1EJ1fkCcdbcAsJpump",
    "symbol": "USIRAN",
@@ -136,6 +130,12 @@
    "symbol": "PUMPWAR",
    "mcap_g5": 25136.7,
    "ts": 1798867935
+  },
+  {
+   "mint": "4n4Qu8R2GhmU9vsfoubFk7Db32QCuNLHXTPPdqGfpump",
+   "symbol": "MONEY",
+   "mcap_g5": 22716.13,
+   "ts": 1798868513
   }
  ],
  "shadow_today": 0,
