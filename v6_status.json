@@ -1,28 +1,16 @@
 {
- "checked_at": 1798881104,
- "checked_cn": "01-02 17:11",
+ "checked_at": 1798881708,
+ "checked_cn": "01-02 17:21",
  "mode": "live",
- "cursor": 1798880597,
+ "cursor": 1798881699,
  "pending": 148,
  "waiting": 148,
- "recon_today": 4273,
- "tracking": 132,
- "today_events": 696,
- "today_slow": 302,
- "today_hits": 116,
+ "recon_today": 4299,
+ "tracking": 134,
+ "today_events": 704,
+ "today_slow": 304,
+ "today_hits": 118,
  "today_hits_list": [
-  {
-   "mint": "HtezJHTt7fothepPZt4wpjscA2bqvD97Y9T21aBxpump",
-   "symbol": "SKATEWICK",
-   "mcap_g5": 26042.61,
-   "ts": 1798867311
-  },
-  {
-   "mint": "5N2MgRwDbxFMgmZMS86g55pDjzR6U6414CSTgcVtpump",
-   "symbol": "Peace",
-   "mcap_g5": 16538.99,
-   "ts": 1798867311
-  },
   {
    "mint": "Bhhe58c9Vh3bs5qYghYqKjibMWMHqwNMjsJbpyzkpump",
    "symbol": "AEVO",
@@ -136,6 +124,18 @@
    "symbol": "SIP",
    "mcap_g5": 19170.12,
    "ts": 1798879914
+  },
+  {
+   "mint": "GXhU2zyAogGbgy9rmmwJPKTLq62GoyR7k5wQQkJJ7Vo6",
+   "symbol": "CHUNKYBOY",
+   "mcap_g5": 26466.05,
+   "ts": 1798881708
+  },
+  {
+   "mint": "VEwDrPgckR5zjtf6MFzivrKexMED7cEUtuth2S6pump",
+   "symbol": "",
+   "mcap_g5": 13912.9,
+   "ts": 1798881708
   }
  ],
  "shadow_today": 0,
