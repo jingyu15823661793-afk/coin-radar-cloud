@@ -1,28 +1,16 @@
 {
- "checked_at": 1798882905,
- "checked_cn": "01-02 17:41",
+ "checked_at": 1798883597,
+ "checked_cn": "01-02 17:53",
  "mode": "live",
- "cursor": 1798882732,
+ "cursor": 1798883540,
  "pending": 146,
  "waiting": 144,
- "recon_today": 4344,
- "tracking": 135,
- "today_events": 720,
- "today_slow": 307,
- "today_hits": 119,
+ "recon_today": 4365,
+ "tracking": 137,
+ "today_events": 726,
+ "today_slow": 310,
+ "today_hits": 121,
  "today_hits_list": [
-  {
-   "mint": "mmcznDNUqT3FKo53iX59Pw1EDbB2gHkj5aztdXNpump",
-   "symbol": "PUMPWAR",
-   "mcap_g5": 25136.7,
-   "ts": 1798867935
-  },
-  {
-   "mint": "4n4Qu8R2GhmU9vsfoubFk7Db32QCuNLHXTPPdqGfpump",
-   "symbol": "MONEY",
-   "mcap_g5": 22716.13,
-   "ts": 1798868513
-  },
   {
    "mint": "37stknGVEN7UyVfTET5wBfWWZ6wmgzX6CQLHmDonSD9P",
    "symbol": "fomo",
@@ -136,6 +124,18 @@
    "symbol": "DTB",
    "mcap_g5": 12131.28,
    "ts": 1798882307
+  },
+  {
+   "mint": "5ANARUHErhCJQ59doLaEAgkwE5djwfxfoPD1hT3GAStG",
+   "symbol": "SosIran",
+   "mcap_g5": 37952.5,
+   "ts": 1798883597
+  },
+  {
+   "mint": "67Qt9FgPFkt2MVhr7h7Y5tALvbD48uxhJBdiEDwpump",
+   "symbol": "$LEANBOY",
+   "mcap_g5": 23183.18,
+   "ts": 1798883597
   }
  ],
  "shadow_today": 0,
