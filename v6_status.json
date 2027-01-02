@@ -1,22 +1,16 @@
 {
- "checked_at": 1798863780,
- "checked_cn": "01-02 12:23",
+ "checked_at": 1798864951,
+ "checked_cn": "01-02 12:42",
  "mode": "live",
- "cursor": 1798863629,
- "pending": 166,
- "waiting": 165,
- "recon_today": 3071,
- "tracking": 106,
- "today_events": 576,
- "today_slow": 248,
- "today_hits": 90,
+ "cursor": 1798864920,
+ "pending": 168,
+ "waiting": 168,
+ "recon_today": 3133,
+ "tracking": 107,
+ "today_events": 584,
+ "today_slow": 251,
+ "today_hits": 91,
  "today_hits_list": [
-  {
-   "mint": "BUCcBtr52B9vpbs3veeQPBsi8AYfTtr8cRyjnE6ipump",
-   "symbol": "FungiFarms",
-   "mcap_g5": 22170.0,
-   "ts": 1798855044
-  },
   {
    "mint": "AgHXpkRQVYv4RzPWtNSjR5Jk3yKxtbpFAgsdsTstwA5R",
    "symbol": "fomo",
@@ -136,6 +130,12 @@
    "symbol": "GL",
    "mcap_g5": 24367.1,
    "ts": 1798863780
+  },
+  {
+   "mint": "3wQ58LW9VYCDnwkcYmBS8kpQSWUEgtcSn9kHgHhopump",
+   "symbol": "HIGHER",
+   "mcap_g5": 21059.94,
+   "ts": 1798864951
   }
  ],
  "shadow_today": 0,
@@ -143,11 +143,11 @@
  "shadow_pass_list": [],
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
- "near_waiting": 60,
+ "near_waiting": 59,
  "near_today": 11,
- "near_done_today": 61,
+ "near_done_today": 62,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
- "near_watch_waiting": 6,
+ "near_watch_waiting": 5,
  "near_pushed_today": 0,
  "near_watch_rule": "P(实时盯盘补推): 入场后6h内每轮查实时市值，首次>=10万且>=入场2倍→补推微信；卖出=从最高点回落约20%走；每日上限=微信5条-主规则当日已推(0条)",
  "a_push_enabled": true,
