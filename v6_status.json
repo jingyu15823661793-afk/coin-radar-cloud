@@ -1,22 +1,16 @@
 {
- "checked_at": 1798873908,
- "checked_cn": "01-02 15:11",
+ "checked_at": 1798874534,
+ "checked_cn": "01-02 15:22",
  "mode": "live",
- "cursor": 1798873891,
+ "cursor": 1798874287,
  "pending": 169,
- "waiting": 167,
- "recon_today": 3964,
- "tracking": 123,
- "today_events": 653,
- "today_slow": 285,
- "today_hits": 107,
+ "waiting": 168,
+ "recon_today": 3998,
+ "tracking": 124,
+ "today_events": 659,
+ "today_slow": 287,
+ "today_hits": 108,
  "today_hits_list": [
-  {
-   "mint": "8WnK5psDf7sXY1fCWB6LyLH5pkZfGfTqw2ChkpMbpump",
-   "symbol": "Willow",
-   "mcap_g5": 29812.94,
-   "ts": 1798863133
-  },
   {
    "mint": "H2RegTAR5VfvifgKkkJMmzJ8gso91rifTEZK2GjNpump",
    "symbol": "COSMO",
@@ -136,6 +130,12 @@
    "symbol": "胖虎",
    "mcap_g5": 28463.05,
    "ts": 1798873309
+  },
+  {
+   "mint": "DkmPSdAMACtJK4qY5oupgpsZqhgoPHjvUPD2bPbYpump",
+   "symbol": "CHUNKYBOY",
+   "mcap_g5": 39779.21,
+   "ts": 1798874534
   }
  ],
  "shadow_today": 0,
@@ -143,9 +143,9 @@
  "shadow_pass_list": [],
  "shadow_fix_waiting": 0,
  "shadow_rule": "B(只记不推): 3600<=grad<86400 & 3000<=mcap5<8000 & 0.2<=bundle<0.4 & 5<=buyers10s<20",
- "near_waiting": 49,
+ "near_waiting": 48,
  "near_today": 13,
- "near_done_today": 71,
+ "near_done_today": 72,
  "near_rule": "N(只记不推): 10000<=mcap5<100000，24h后回算5mK线峰值",
  "near_watch_waiting": 5,
  "near_pushed_today": 0,
